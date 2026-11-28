@@ -15,3 +15,7 @@ Further source fixes protect unsaved notes when back gestures or route replaceme
 Build 32 has not been started or uploaded. The owner made it conditional on a verified 10/10 app. That condition has not been established. PR 43 remains a draft; no native release follows from source checks passing. Build 31 was canceled. Build 30 is the last independently verified internally processed TestFlight build.
 
 Exact-build phone/visual/accessibility QA, retention evidence, final screenshots, Apple verification and public submission remain pending. No universal or 10/10 claim is made.
+
+## Verification-clock correction
+
+The first PostgreSQL CI run crossed a real minute boundary during the shared fixed-window login-quota test, which cleared the process limiter and expected the previous database window to remain active. The test now fixes its clock within one window. A separate test verifies rejection before the boundary, Retry-After, and reopening exactly at the boundary. Production quota code and limits are unchanged. Both SQLite and PostgreSQL verification are required for the final commit.

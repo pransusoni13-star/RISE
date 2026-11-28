@@ -535,7 +535,19 @@ def test_access_claims_are_required_and_absolute_refresh_expiry_is_retained() ->
             assert db.query(RefreshSession).one().expires_at == before
 
 
-def test_shared_auth_limit_survives_process_limiter_reset() -> None:
+def _fixed_budget_clock(monkeypatch, instant):
+    from datetime import datetime
+    from types import SimpleNamespace
+    import app.budgets as budget_module
+    clock = [instant]
+    monkeypatch.setattr(budget_module, "datetime", SimpleNamespace(now=lambda _tz: clock[0], fromtimestamp=datetime.fromtimestamp))
+    return clock
+
+
+def test_shared_auth_limit_survives_process_limiter_reset(monkeypatch) -> None:
+    from datetime import datetime, timezone
+    # Keep every attempt in one quota window, even when CI crosses a real minute.
+    _fixed_budget_clock(monkeypatch, datetime(2026, 11, 28, 12, 0, 15, tzinfo=timezone.utc))
     with TestClient(app) as client:
         for _ in range(6):
             assert client.post("/auth/login", json={"email": "limited@example.com", "password": "incorrect-password"}).status_code == 401
@@ -544,6 +556,25 @@ def test_shared_auth_limit_survives_process_limiter_reset() -> None:
         result = client.post("/auth/login", json={"email": "limited@example.com", "password": "incorrect-password"})
         assert result.status_code == 429
         assert int(result.headers["Retry-After"]) > 0
+
+
+def test_shared_budget_reopens_only_at_its_fixed_window_boundary(monkeypatch) -> None:
+    from datetime import datetime, timezone, timedelta
+    import pytest
+    from fastapi import HTTPException
+    from app.budgets import enforce_budgets
+    clock = _fixed_budget_clock(monkeypatch, datetime(2026, 11, 28, 12, 0, 55, tzinfo=timezone.utc))
+    with SessionLocal() as db:
+        enforce_budgets(db, [("boundary-budget", 1, 60, 1)])
+        with pytest.raises(HTTPException) as rejected:
+            enforce_budgets(db, [("boundary-budget", 1, 60, 1)])
+        assert rejected.value.status_code == 429
+        assert rejected.value.headers["Retry-After"] == "5"
+        clock[0] += timedelta(seconds=4)
+        with pytest.raises(HTTPException):
+            enforce_budgets(db, [("boundary-budget", 1, 60, 1)])
+        clock[0] += timedelta(seconds=1)
+        enforce_budgets(db, [("boundary-budget", 1, 60, 1)])
 
 
 def test_cumulative_minutes_are_bounded_and_duplicate_retry_is_free() -> None:
