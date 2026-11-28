@@ -1,6 +1,6 @@
 # Goal, roadmap and evidence follow-up
 
-Source-only additions to draft PR 43. Build 32 remains held and has not been started. A 10/10 rating, universal goal expertise, native usability or improved retention is not established by this work.
+These changes are included in internally processed TestFlight Build 32 from draft PR 43. See TESTFLIGHT_BUILD_32.md for receipts. A 10/10 rating, universal goal expertise, native usability or improved retention is not established by compilation/upload.
 
 ## Implemented
 

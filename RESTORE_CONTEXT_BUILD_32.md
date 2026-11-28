@@ -1,4 +1,4 @@
-# Source candidate — Build 32 held
+# TestFlight candidate — Build 32
 
 Build 32 includes the measurable-practice features described in MEASURABLE_PRACTICE_BUILD_31.md plus a final sign-in recovery correction. Build 31 was stopped before completion because this correction changes runtime behavior.
 
@@ -10,9 +10,9 @@ Further source fixes protect unsaved notes when back gestures or route replaceme
 
 113 logic tests passed locally. TypeScript/lint/dependency checks and exports are recorded in CI for the final source commit. These checks do not exercise native gestures, screen readers or interrupted device storage.
 
-## Release hold
+## TestFlight authorization and receipt
 
-Build 32 has not been started or uploaded. The owner made it conditional on a verified 10/10 app. That condition has not been established. PR 43 remains a draft; no native release follows from source checks passing. Build 31 was canceled. Build 30 is the last independently verified internally processed TestFlight build.
+The owner explicitly requested Build 32 on TestFlight on November 28. It is now uploaded, processed as VALID and IN_BETA_TESTING internally. See TESTFLIGHT_BUILD_32.md for the exact source/artifact/submission receipts. PR 43 remains a draft for final device review. The earlier 10/10 build hold was lifted for this TestFlight candidate; no 10/10 or universal suitability claim is made. Build 31 was canceled.
 
 Exact-build phone/visual/accessibility QA, retention evidence, final screenshots, Apple verification and public submission remain pending. No universal or 10/10 claim is made.
 
