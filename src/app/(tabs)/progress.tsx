@@ -19,6 +19,7 @@ import { createSevenDayPlan, loadProfile, RiseProfile } from "../../services/per
 import { missionRepository, MissionRecord } from "../../services/missionRepository";
 import { useRiseAppearance } from "../../services/appearance";
 import { summarizeMeasurements, practiceContextKey } from "../../services/practiceResults";
+import {PracticeRoadmap} from "../../components/practice-roadmap";
 
 export default function ProgressTabScreen() {
   const { theme } = useRiseAppearance();
@@ -65,11 +66,12 @@ export default function ProgressTabScreen() {
   const achievements = useMemo(() => adaptiveSummary.achievements, [adaptiveSummary]);
   const milestones = useMemo(() => adaptiveSummary.milestones, [adaptiveSummary]);
   const streakCount = useMemo(() => adaptiveSummary.streak, [adaptiveSummary]);
-  const cycleMissionIds = profile ? createSevenDayPlan(profile).map((mission) => mission.id) : [];
+  const currentPlan = useMemo(()=>profile ? createSevenDayPlan(profile) : [],[profile]);
+  const cycleMissionIds = currentPlan.map(mission=>mission.id);
   const cycleTotal = cycleMissionIds.length || 7;
   const cycleCompleted = missionRecords.filter((record) => record.status === "completed" && cycleMissionIds.includes(record.missionId)).length;
   const completedRecords = missionRecords.filter((record) => record.status === "completed");
-  const allowedContexts = new Set(profile ? createSevenDayPlan(profile).map(mission=>practiceContextKey(profile.customGoal,mission.focusSkill,mission.goal)):[]);
+  const allowedContexts = new Set(profile ? currentPlan.map(mission=>practiceContextKey(profile.customGoal,mission.focusSkill,mission.goal,profile.goalLibraryVersion || 1)):[]);
   const measured = summarizeMeasurements(completedRecords.filter(record=>record.measurement && allowedContexts.has(record.measurement.contextKey)));
   const feedbackRecords = missionRecords.filter((record) => record.feedback?.difficulty || typeof record.feedback?.useful === "boolean");
   const usefulCount = feedbackRecords.filter((record) => record.feedback?.useful === true).length;
@@ -123,6 +125,7 @@ export default function ProgressTabScreen() {
         <Text style={[styles.summaryText, { color: theme.muted }]}>{profile?.weeklySkill || adaptiveSummary.currentSkill?.name || "Foundations"} · {cycleCompleted}/{cycleTotal} missions proved</Text>
       </View>
 
+      {profile ? <PracticeRoadmap profile={profile} plan={currentPlan} records={missionRecords}/>:null}
       <View style={[styles.summaryCard, {backgroundColor:theme.surface,borderColor:theme.border}]}>
         <Text style={[styles.summaryLabel,{color:theme.accent}]}>YOUR OBSERVATIONS</Text>
         {measured ? <>
@@ -184,6 +187,7 @@ export default function ProgressTabScreen() {
         <Text style={[styles.listSubtitle, { color: theme.muted }]}>Compare your attempts and lessons. XP reflects participation, not measured mastery.</Text>
         {recentResults.length ? recentResults.map(record => <View key={record.missionId} style={[styles.listItem, { backgroundColor: theme.surfaceStrong }]}><View style={styles.listTextWrap}>
           <Text style={[styles.listTitle, { color: theme.text }]}>{record.chosenResult || "Completed practice"}</Text>
+          {record.measurement ? <Text selectable style={[styles.listSubtitle,{color:theme.text}]}>Saved observation: {record.measurement.value} {record.measurement.unit}</Text>:null}
           {record.proof?.description ? <Text selectable style={[styles.listSubtitle, { color: theme.text }]}>{record.proof.description}</Text> : null}
           {record.reflection && record.reflection !== record.proof?.description ? <Text selectable style={[styles.listSubtitle, { color: theme.muted }]}>{record.reflection}</Text> : null}
           <Text style={[styles.listSubtitle, { color: theme.muted }]}>{record.proof?.type === "text" ? "Written result" : "Practice result"} · {record.completedAt && !Number.isNaN(Date.parse(record.completedAt)) ? new Date(record.completedAt).toLocaleDateString() : "Saved on this device"}</Text>

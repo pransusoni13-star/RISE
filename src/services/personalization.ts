@@ -17,8 +17,11 @@ async function readProfile(): Promise<RiseProfile> {
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error("Saved plan could not be read. It has not been replaced.");
   if (raw !== null && !["selectedGoals", "customGoal", "weeklySkill"].some(key => Object.hasOwn(saved,key))) throw new Error("Saved plan needs recovery. It has not been replaced.");
   if ([saved.selectedGoals,saved.focusSkills,saved.cycleBadges].some(items => items !== undefined && (!Array.isArray(items) || !items.every(item => typeof item === "string")))) throw new Error("Saved plan contains unreadable choices. It has not been replaced.");
-  if ([saved.customGoal,saved.weeklySkill,saved.currentSituation,saved.experience,saved.availableTime,saved.accountability,saved.commitment,saved.skillStartDate,saved.practiceAction,saved.practiceMeasure].some(value => value !== undefined && typeof value !== "string")) throw new Error("Saved plan contains unreadable fields. It has not been replaced.");
+  if ([saved.customGoal,saved.weeklySkill,saved.currentSituation,saved.experience,saved.availableTime,saved.accountability,saved.commitment,saved.skillStartDate,saved.practiceAction,saved.practiceMeasure,saved.practiceReason].some(value => value !== undefined && typeof value !== "string")) throw new Error("Saved plan contains unreadable fields. It has not been replaced.");
   if(saved.practiceCycle!==undefined && (!Number.isSafeInteger(saved.practiceCycle) || saved.practiceCycle<1)) throw new Error("Saved practice cycle could not be read. It has not been replaced.");
+  if (saved.practiceMode !== undefined && !["steady","repair","transfer","explore"].includes(saved.practiceMode)) throw new Error("Saved practice strategy needs recovery. It has not been replaced.");
+  if (saved.roadmapStage !== undefined && ![1,2,3,4].includes(saved.roadmapStage)) throw new Error("Saved roadmap needs recovery. It has not been replaced.");
+  if(saved.goalLibraryVersion!==undefined && saved.goalLibraryVersion!==2) throw new Error("Saved goal library needs recovery. It has not been replaced.");
   const legacySensitive: SensitiveProfile = {
     spiritualTradition: saved.spiritualTradition,
     trustedSources: saved.trustedSources,
@@ -88,6 +91,10 @@ export async function hydrateProfileFromCloud(): Promise<RiseProfile> {
       hydrated.practiceCycle = 1;
       hydrated.practiceAction = undefined;
       hydrated.practiceMeasure = undefined;
+      hydrated.practiceMode = undefined;
+      hydrated.practiceReason = undefined;
+      hydrated.roadmapStage = 1;
+      hydrated.goalLibraryVersion = 2;
       hydrated.lastDifficultyFeedback = undefined;
       hydrated.lastMissionUseful = undefined;
       hydrated.lastBlocker = undefined;

@@ -67,6 +67,7 @@ export function nextPracticeCycle(
     throw new Error("Your cycle is saved. The next one opens tomorrow.");
   return {
     skillStartDate: now.toISOString(),
+    goalLibraryVersion: 2,
     practiceCycle: Math.max(1, Math.floor(profile.practiceCycle || 1)) + 1,
   };
 }

@@ -354,6 +354,46 @@ def test_admin_analytics_reports_matured_retention_windows(monkeypatch) -> None:
         assert retention["day_30"] == {"eligible_members": 1, "retained_members": 0, "rate_percent": 0.0}
 
 
+def test_practice_retention_requires_real_practice_closed_windows_and_consent(monkeypatch) -> None:
+    from app.models import ProductFeedback
+    monkeypatch.setattr(settings, "admin_api_key", "test-admin-key-long-enough-for-a-test-123")
+    admin = {"X-RISE-ADMIN-KEY": settings.admin_api_key}
+    with TestClient(app) as client:
+        empty = client.get("/admin/analytics", headers=admin).json()
+        assert empty["practice_retention"]["day_7"]["return_rate_percent"] is None
+        assert empty["mission_feedback"]["average_rating"] is None
+        for index, consent in enumerate([True, False, True]):
+            assert client.post("/auth/register", json={"email": f"practice-retention-{index}@example.com", "password": "very-secure-password", "display_name": "Practice Member", "usage_analytics_opt_in": consent}).status_code == 201
+        first = now_utc() - timedelta(days=12)
+        with SessionLocal() as db:
+            users = [db.query(User).filter(User.email == f"practice-retention-{index}@example.com").one() for index in range(3)]
+            for index, user in enumerate(users):
+                anchor = first if index < 2 else now_utc() - timedelta(hours=2)
+                user.created_at = anchor - timedelta(days=1)
+                db.add(ProgressEvent(user_id=user.id, client_event_id=f"first:{index}", event_type="mission_completed", skill_slug="focus", value=0, minutes=0, event_metadata={}, created_at=anchor))
+                if index < 2:
+                    db.add(ProgressEvent(user_id=user.id, client_event_id=f"view:{index}", event_type="app_session", skill_slug="app", value=0, minutes=0, event_metadata={"duration_seconds": 60}, created_at=first + timedelta(days=7, hours=1)))
+            db.add(ProductFeedback(user_id=users[0].id, category="mission", rating=4, message="A useful practice example.", app_version="test"))
+            user_id = users[0].id
+            db.commit()
+        baseline = client.get("/admin/analytics", headers=admin).json()
+        window = baseline["practice_retention"]["day_7"]
+        assert window["eligible_members"] == 1
+        assert window["returned_to_practice"] == 0
+        assert window["completed_again"] == 0
+        assert baseline["mission_feedback"] == {"responses": 1, "positive_ratings": 1, "average_rating": 4.0}
+        with SessionLocal() as db:
+            db.add(ProgressEvent(user_id=user_id, client_event_id="repeat:start", event_type="mission_started", skill_slug="focus", value=0, minutes=0, event_metadata={}, created_at=first + timedelta(days=7, hours=2)))
+            db.commit()
+        started = client.get("/admin/analytics", headers=admin).json()["practice_retention"]["day_7"]
+        assert started["returned_to_practice"] == 1 and started["completed_again"] == 0
+        with SessionLocal() as db:
+            db.add(ProgressEvent(user_id=user_id, client_event_id="repeat:done", event_type="mission_completed", skill_slug="focus", value=0, minutes=0, event_metadata={}, created_at=first + timedelta(days=7, hours=3)))
+            db.commit()
+        completed = client.get("/admin/analytics", headers=admin).json()["practice_retention"]["day_7"]
+        assert completed["repeat_completion_rate_percent"] == 100.0
+
+
 def test_production_settings_require_private_database_and_https_origin() -> None:
     settings = Settings(env="production", jwt_secret="a-strong-production-secret-at-least-32", database_url="sqlite:///./local.db", allowed_origins="https://rise.example")
     try:

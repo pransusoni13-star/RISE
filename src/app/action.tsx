@@ -242,7 +242,6 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
     try {
       await updateProfile({
         lastDifficultyFeedback: value,
-        lastBlocker: "none",
       });
       const saved = await missionRepository.patch(mission.id, {
         feedback: {

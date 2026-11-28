@@ -20,6 +20,10 @@ export type RiseProfile = {
   practiceCycle?: number;
   practiceAction?: string;
   practiceMeasure?: string;
+  practiceMode?: "steady" | "repair" | "transfer" | "explore";
+  practiceReason?: string;
+  roadmapStage?: 1 | 2 | 3 | 4;
+  goalLibraryVersion?: 2;
 };
 
 export type PersonalizedMission = {
@@ -110,9 +114,9 @@ const skillRecommendations: Record<string, string[]> = {
   spirituality: ["Foundational Texts", "Prayer or Meditation", "Reflection & Journaling", "Community & Service", "Ethical Practice", "Questions & Understanding"],
 };
 
-export function getRecommendedSkills(goal: string, customGoal = ""): string[] {
+export function getRecommendedSkills(goal: string, customGoal = "", expandedLibrary = true): string[] {
   if (/^custom-|^personal$/.test(goal) && customGoal.trim()) {
-    const template = resolveTemplate("", customGoal);
+    const template = resolveTemplate("", customGoal, expandedLibrary);
     if (template !== genericTemplate) return [...template.skills];
     return ["Goal-specific practice", "Technique", "Performance review"];
   }
@@ -365,6 +369,14 @@ const genericTemplate: MissionTemplate = {
 // Each offered direction has a concrete practice task. Unrecognized goals use
 // the member's own focus instead of being misrepresented as a coding plan.
 const practiceDomains: Record<string, { task: string; metric: string; skills: string[] }> = {
+  language: {task:"Choose five useful phrases from a trusted beginner lesson in your chosen language. Read, write, say or sign them, then cover the source and recall their meanings before checking",metric:"correct phrase meanings out of five under the same conditions",skills:["Phrase Recall","Vocabulary","Comprehension"]},
+  chess: {task:"Use one beginner chess puzzle with an answer explanation. Choose a move, write your reason, then check the explanation and identify the idea you missed or used",metric:"correct puzzle decisions and the idea behind each move",skills:["Chess Tactics","Calculation","Position Review"]},
+  drawing: {task:"Draw a simple household object from observation using a tool you already have. Compare its main shapes and proportions with the object and make one correction",metric:"one consistent proportion or shape comparison",skills:["Observation","Shape","Proportion"]},
+  writing: {task:"Write a short paragraph about a fictional scene or a topic you know. Revise one unclear sentence and compare the two versions",metric:"whether the main idea and one concrete detail are clear",skills:["Clarity","Drafting","Revision"]},
+  speaking: {task:"Write or say a short explanation of a topic you know, with one main point and one example. Check whether the point is clear without extra context",metric:"one clear point, a relevant example and any unnecessary words",skills:["Clear Explanation","Structure","Audience Awareness"]},
+  reading: {task:"Read a short passage you choose, close it, and explain its main idea in your own words. Reopen the passage and correct one missed detail",metric:"main ideas recalled accurately and one corrected detail",skills:["Reading Comprehension","Recall","Reflection"]},
+  organization: {task:"Choose one small task or space you want to organize. Name the next physical action, do a small part within your time limit, and leave a clear next step",metric:"one finished small action and how easy it is to resume",skills:["Next Actions","Planning","Organization"]},
+  conversation: {task:"Draft one respectful, low-pressure conversation opener and two open questions about a shared interest. Practise privately; involving another person is optional and their choice",metric:"questions that invite a response without pressure or private information",skills:["Listening","Respectful Questions","Conversation Practice"]},
   fitness: { task: "Practice five slow chair sit-to-stands using a stable chair, only within a comfortable pain-free range", metric: "comfortable repetitions and control", skills: ["Safe Form", "Strength Basics", "Consistency"] },
   athlete: { task: "Walk for five comfortable minutes and practise five slow, supported bodyweight squats within a pain-free range", metric: "comfortable repetitions and movement control", skills: ["Technique", "Mobility", "Recovery"] },
   basketball: { task: "In a clear practice area, dribble for 30 seconds with each hand without looking down", metric: "controlled bounces and lost dribbles", skills: ["Ball Handling", "Footwork", "Game Awareness"] },
@@ -402,6 +414,12 @@ function domainTemplate(domain: typeof practiceDomains[string]): MissionTemplate
 
 const domainTemplates = Object.fromEntries(Object.entries(practiceDomains).map(([key, domain]) => [key, domainTemplate(domain)]));
 const domainAliases: [string, RegExp][] = [
+  ["chess", /\bchess\b/], ["drawing", /\b(?:drawing|sketching|illustration)\b|learn to draw/],
+  ["writing", /creative writing|write.{0,12}\b(?:story|novel|poem|essay)\b|\bpoetry\b|\bjournaling\b/],
+  ["speaking", /public speaking|presentation skills|speech practice/],
+  ["reading", /reading habit|read more|read books|reading comprehension/],
+  ["organization", /time management|stop procrastinat|declutter|\btidy\b|organization skills|organisation skills/],
+  ["conversation", /make friends|friendship|social confidence|conversation skills/],
   ["basketball", /\bbasketball\b/], ["photography", /\bphotograph(?:y|er|s)?\b/],
   ["music", /\bmusic(?:ian)?\b|\bpiano\b|\bguitar\b|\bdrum(?:s|ming)?\b/],
   ["graphic-design", /graphic design|typography|visual hierarchy/], ["finance", /financial literacy|budget(?:ing)?|spending plan/],
@@ -411,12 +429,15 @@ const domainAliases: [string, RegExp][] = [
   ["medicine", /\bmedicine\b|\bmedical student\b/], ["law", /\blawyer\b|\blegal research\b|\blaw school\b/],
 ];
 
-function resolveTemplate(goal: string, customGoal: string): MissionTemplate {
+const expandedDomains=new Set(["language","chess","drawing","writing","speaking","reading","organization","conversation"]);
+
+function resolveTemplate(goal: string, customGoal: string, expandedLibrary = true): MissionTemplate {
   const combined = `${goal} ${customGoal}`.toLowerCase();
   if (/\bbeyblad(?:e\w*|ing)\b/i.test(combined)) return templates.beyblade;
-  if (domainTemplates[goal]) return domainTemplates[goal];
-  const customDomain = domainAliases.find(([, pattern]) => pattern.test(combined));
+  if (domainTemplates[goal] && (expandedLibrary || !expandedDomains.has(goal))) return domainTemplates[goal];
+  const customDomain = domainAliases.find(([name, pattern]) => (expandedLibrary || !expandedDomains.has(name)) && pattern.test(combined));
   if (customDomain) return domainTemplates[customDomain[0]];
+  if (expandedLibrary && /\b(?:language|fluent|fluency|vocabulary|phrases)\b|\b(?:learn|speak)\s+(?:spanish|french|english|hindi|punjabi|mandarin|arabic|german|italian|portuguese|korean|japanese)\b/.test(combined) && !/cooking|cuisine|programming language|coding language/.test(combined)) return domainTemplates.language;
   if (/customer research|user research|customer interview|user interview/.test(combined)) return templates["customer-research"];
   if (/\b(?:spiritual(?:ity)?|faith|religion|god|prayer|scripture)\b/.test(combined)) return templates.spirituality;
   if (/\bai\b|artificial intelligence|machine learning|prompt engineering|model evaluation|codex|claude code/.test(combined)) return templates["ai-engineering"];
@@ -559,12 +580,12 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     const goalContext = goalParts.length === selectedGoals.length
       ? goalParts[selectedGoals.indexOf(missionGoal)] : selectedGoals.length === 1 ? customGoal : "";
     const isCustom = missionGoal.startsWith("custom-") || missionGoal === "personal";
-    const recommendedSkills = getRecommendedSkills(missionGoal, isCustom ? goalContext : "");
+    const recommendedSkills = getRecommendedSkills(missionGoal, isCustom ? goalContext : "", profile.goalLibraryVersion===2);
     const matchingFocusSkill = focusSkills.find((focusSkill) =>
       recommendedSkills.some((recommended) => recommended.toLowerCase() === focusSkill.toLowerCase())
     );
     const missionFocusSkill = matchingFocusSkill || (selectedGoals.length === 1 ? focusSkills[index % focusSkills.length] : undefined) || recommendedSkills[index % recommendedSkills.length] || weeklySkill;
-    const template = resolveTemplate(missionGoal, `${missionFocusSkill} ${isCustom ? goalContext : ""}`);
+    const template = resolveTemplate(missionGoal, `${missionFocusSkill} ${isCustom ? goalContext : ""}`, profile.goalLibraryVersion===2);
     const goalDay = Array.from({ length: index }, (_, previous) => balancedGoals[previous % balancedGoals.length]).filter((item) => item === missionGoal).length;
     const templateIndex = goalDay % template.titles.length;
     const round = Math.floor(goalDay / template.titles.length) + Math.max(1, Math.floor(profile.practiceCycle || 1));
@@ -607,6 +628,16 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     if (round > 1) {
       baseSteps[0] += ` Use your saved result from round ${round - 1} as the baseline. Choose one safe quality constraint, such as accuracy or consistency, and keep the other conditions comparable.`;
       baseSteps[1] = "Compare this attempt with your earlier result. Record the constraint, what improved or regressed, and one correction for the next round.";
+    }
+    if (profile.practiceMode === "repair") {
+      baseSteps[0] += " Keep the conditions comparable and focus on one previously difficult part. Stay within your current safe effort and time limit.";
+      baseSteps[1] = "Compare this attempt with your last saved result. Notice one recurring mistake and one correction; a lower result is useful information, not a failed day.";
+    } else if (profile.practiceMode === "transfer") {
+      baseSteps[0] += " Try the same technique with one different safe example. Keep the equipment, effort and time at your current safe level.";
+      baseSteps[1] = "Compare the familiar example with the new one. Notice what carries over and what needs more practice.";
+    } else if (profile.practiceMode === "explore") {
+      baseSteps[0] += " Choose a version that serves a real purpose you care about, rather than doing it only for points.";
+      baseSteps[1] = "Notice whether this example was useful for your actual goal. Keep what helped and change one irrelevant part next time.";
     }
     const adjustment = profile.lastBlocker;
     const steps = adjustment === "tools"
@@ -652,7 +683,7 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       // A faith preference is sensitive. Keep it out of route parameters and
       // external map links; the learning screen reads it locally on demand.
       mapQuery: isSpiritual ? undefined : template.mapQuery,
-      why: `${day === 1 ? "This creates a clear baseline for the rest of your cycle." : `Day ${day} builds on the previous step so you improve one measurable part at a time.`}${adaptation === "too_hard" ? " Your last mission felt hard, so this version is smaller and more guided." : adaptation === "too_easy" ? " Your last mission felt easy, so this version raises the challenge." : ""}${profile.lastMissionUseful === false ? " The focus has been made more practical because the last mission was not useful enough." : ""}${personalizedContext}`,
+      why: `${profile.practiceReason ? `${profile.practiceReason} ` : ""}${day === 1 ? "This creates a clear baseline for the rest of your cycle." : `Day ${day} builds on the previous step so you improve one measurable part at a time.`}${adaptation === "too_hard" ? " Your last mission felt hard, so this version is smaller and more guided." : adaptation === "too_easy" ? " Your last mission felt easy, so this version raises the challenge." : ""}${profile.lastMissionUseful === false ? " The focus has been made more practical because the last mission was not useful enough." : ""}${personalizedContext}`,
       onePercent: `Today you are not trying to master ${missionFocusSkill}. You are improving one specific part: ${title.toLowerCase()}.`,
       successCriteria: adjustment === "tools"
         ? "Save a clearly labelled preparation or simulation, the missing tool, and the next real test. Do not record a simulated result as a real-world outcome."
