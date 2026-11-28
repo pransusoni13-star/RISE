@@ -90,6 +90,8 @@ export default function FocusScreen() {
         customGoal,
         planIdentityVersion: 2,
         practiceCycle: 1,
+        practiceAction: undefined,
+        practiceMeasure: undefined,
         weeklySkill: chosenSkills[0],
         focusSkills: chosenSkills,
         skillStartDate,

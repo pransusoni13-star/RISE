@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Alert, Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { feedbackRepository, ProductFeedback } from "../services/feedbackRepository";
@@ -17,6 +17,7 @@ export default function FeedbackScreen() {
   const [rating, setRating] = useState<ProductFeedback["rating"]>(5);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const submissionLock = useRef(false);
   const [firstName, setFirstName] = useState("");
   const [user, setUser] = useState<RiseUser | null>(null);
   const [emailReady, setEmailReady] = useState(false);
@@ -49,12 +50,13 @@ export default function FeedbackScreen() {
           setReceipt({ tone: "warning", title: "Feedback saved; inbox alert pending", detail: "RISE has your note. You can retry the private inbox notification without submitting it twice." });
         }
       }
-    }).catch(() => undefined);
+    }).catch(() => { if(active) setReceipt({tone:"warning",title:"Saved feedback could not be opened",detail:"Your existing notes have not been replaced. Reopen this screen to retry, or use the email option below."}); });
     return () => { active = false; };
   }, []);
 
   const submit = async () => {
-    if (!valid || saving) return;
+    if (!valid || submissionLock.current) return;
+    submissionLock.current = true;
     setSaving(true);
     try {
       const submittedMessage = message.trim();
@@ -77,11 +79,12 @@ export default function FeedbackScreen() {
       }
     } catch {
       Alert.alert("Could not save feedback", "Please try again.");
-    } finally { setSaving(false); }
+    } finally { submissionLock.current = false; setSaving(false); }
   };
 
   const retryInboxDelivery = async () => {
-    if (!user || !retryableFeedback || saving) return;
+    if (!user || !retryableFeedback || submissionLock.current) return;
+    submissionLock.current = true;
     setSaving(true);
     try {
       const result = await submitProductFeedback({ clientFeedbackId: retryableFeedback.id, category: retryableFeedback.category, rating: retryableFeedback.rating, message: retryableFeedback.message, appVersion: retryableFeedback.appVersion }).catch(() => ({ received: true, emailNotified: false }));
@@ -92,7 +95,9 @@ export default function FeedbackScreen() {
       } else {
         setReceipt({ tone: "warning", title: "Feedback is safe; inbox alert still pending", detail: "Your note remains stored in your RISE account. Use the email draft below if you want an immediate inbox copy." });
       }
-    } finally { setSaving(false); }
+    } catch {
+      setReceipt({tone:"warning",title:"Delivery status could not be saved",detail:"Your existing feedback is still retained. Retry later to check the inbox notification."});
+    } finally { submissionLock.current = false; setSaving(false); }
   };
 
   const openEmailDraft = async () => {

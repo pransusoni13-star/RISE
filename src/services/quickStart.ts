@@ -56,6 +56,12 @@ export function quickStartProfile(
   minutes: number,
   customGoal = "",
   now = new Date().toISOString(),
+  details: {
+    action?: string;
+    measure?: string;
+    experienced?: boolean;
+    noTools?: boolean;
+  } = {},
 ): Partial<RiseProfile> {
   const choice = QUICK_START_GOALS.find((option) => option.id === id);
   if (!choice || ![5, 10, 20].includes(minutes))
@@ -66,6 +72,15 @@ export function quickStartProfile(
     throw new Error("Describe your goal in 3–200 characters.");
   if (!Number.isFinite(Date.parse(now)))
     throw new Error("The start date could not be read.");
+  const action = details.action?.trim();
+  const measure = details.measure?.trim();
+  if (
+    (action && (action.length < 5 || action.length > 200)) ||
+    (measure && measure.length > 100)
+  )
+    throw new Error(
+      "Keep your practice action to 5–200 characters and its measure to 100 characters.",
+    );
   const skills =
     id === "coding" ? ["Programming"] : getRecommendedSkills(choice.goal, goal);
   return {
@@ -75,12 +90,16 @@ export function quickStartProfile(
     focusSkills: skills.slice(0, 1),
     availableTime: `${minutes} minutes`,
     commitment: "Every 7 days",
-    experience: "Complete beginner",
+    experience: details.experienced
+      ? "Already practising"
+      : "Complete beginner",
+    practiceAction: action || undefined,
+    practiceMeasure: measure || undefined,
     skillStartDate: now,
     planIdentityVersion: 2,
     practiceCycle: 1,
     lastDifficultyFeedback: undefined,
     lastMissionUseful: undefined,
-    lastBlocker: minutes === 5 ? "time" : undefined,
+    lastBlocker: details.noTools ? "tools" : minutes === 5 ? "time" : undefined,
   };
 }

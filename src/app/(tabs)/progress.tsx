@@ -18,6 +18,7 @@ import {
 import { createSevenDayPlan, loadProfile, RiseProfile } from "../../services/personalization";
 import { missionRepository, MissionRecord } from "../../services/missionRepository";
 import { useRiseAppearance } from "../../services/appearance";
+import { summarizeMeasurements, practiceContextKey } from "../../services/practiceResults";
 
 export default function ProgressTabScreen() {
   const { theme } = useRiseAppearance();
@@ -68,6 +69,8 @@ export default function ProgressTabScreen() {
   const cycleTotal = cycleMissionIds.length || 7;
   const cycleCompleted = missionRecords.filter((record) => record.status === "completed" && cycleMissionIds.includes(record.missionId)).length;
   const completedRecords = missionRecords.filter((record) => record.status === "completed");
+  const allowedContexts = new Set(profile ? createSevenDayPlan(profile).map(mission=>practiceContextKey(profile.customGoal,mission.focusSkill,mission.goal)):[]);
+  const measured = summarizeMeasurements(completedRecords.filter(record=>record.measurement && allowedContexts.has(record.measurement.contextKey)));
   const feedbackRecords = missionRecords.filter((record) => record.feedback?.difficulty || typeof record.feedback?.useful === "boolean");
   const usefulCount = feedbackRecords.filter((record) => record.feedback?.useful === true).length;
   const hardCount = feedbackRecords.filter((record) => record.feedback?.difficulty === "too_hard").length;
@@ -120,6 +123,13 @@ export default function ProgressTabScreen() {
         <Text style={[styles.summaryText, { color: theme.muted }]}>{profile?.weeklySkill || adaptiveSummary.currentSkill?.name || "Foundations"} · {cycleCompleted}/{cycleTotal} missions proved</Text>
       </View>
 
+      <View style={[styles.summaryCard, {backgroundColor:theme.surface,borderColor:theme.border}]}>
+        <Text style={[styles.summaryLabel,{color:theme.accent}]}>YOUR OBSERVATIONS</Text>
+        {measured ? <>
+          <Text style={[styles.summaryTitle,{color:theme.text}]}>{measured.latest.value} {measured.latest.unit}</Text>
+          <Text style={[styles.summaryText,{color:theme.muted}]}>{measured.count < 2 ? "Your first result is saved. Record the same measure after another task to compare." : `First: ${measured.baseline.value} · Latest: ${measured.latest.value} · ${measured.count} comparable saved tasks. ${measured.change === 0 ? "No change recorded yet." : measured.improved ? "Moving in your chosen direction." : "A different result is useful feedback. Keep conditions comparable."}`}</Text>
+        </> : <Text style={[styles.summaryText,{color:theme.muted}]}>After a task, optionally save a number such as clean launches or mistakes. Compare like-for-like attempts here. XP tracks participation, not measured improvement.</Text>}
+      </View>
       <View style={styles.gridRow}>
         <View style={[styles.smallCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.smallLabel, { color: theme.muted }]}>TOTAL XP</Text>
@@ -154,6 +164,9 @@ export default function ProgressTabScreen() {
                 <Text style={[styles.rewardDescription, { color: theme.muted }]} numberOfLines={1}>{reward.description}</Text>
               </View>
               <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={unlocked ? `${reward.title}, already unlocked` : `Unlock ${reward.title} for ${reward.cost} coins`}
+                accessibilityState={{disabled:unlocked}}
                 onPress={() => redeem(reward)}
                 disabled={unlocked}
                 style={[styles.redeemButton, { backgroundColor: theme.accent }, (!canAfford || unlocked) && styles.redeemDisabled]}

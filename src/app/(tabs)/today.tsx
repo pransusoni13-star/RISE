@@ -25,6 +25,7 @@ import { useRiseAppearance } from "../../services/appearance";
 import {
   canStartNextCycle,
   nextPracticeCycle,
+  cycleFeedback,
 } from "../../services/practiceCycle";
 
 export default function TodayTabScreen() {
@@ -133,7 +134,7 @@ export default function TodayTabScreen() {
       if (current.skillStartDate !== profile.skillStartDate)
         throw new Error("Your plan changed. Reopen Today to continue.");
       setProfile(
-        await updateProfile(nextPracticeCycle(current, lastCompletedAt)),
+        await updateProfile({...nextPracticeCycle(current, lastCompletedAt), ...cycleFeedback(plan.map(item=>records[item.id]).filter(Boolean))}),
       );
     } catch (error) {
       setRenewError(

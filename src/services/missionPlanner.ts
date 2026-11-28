@@ -18,6 +18,8 @@ export type RiseProfile = {
   cycleBadges?: string[];
   planIdentityVersion?: 2;
   practiceCycle?: number;
+  practiceAction?: string;
+  practiceMeasure?: string;
 };
 
 export type PersonalizedMission = {
@@ -569,7 +571,8 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     const baseTitle = template === genericTemplate
       ? [ `Measure your ${missionFocusSkill} baseline`, `Study one ${missionFocusSkill} technique`, `Repeat your ${missionFocusSkill} drill`, `Get feedback on ${missionFocusSkill}`, `Apply ${missionFocusSkill} in practice`, `Correct one ${missionFocusSkill} mistake`, `Retest your ${missionFocusSkill} baseline` ][templateIndex]
       : template.titles[templateIndex];
-    const title = `${round > 1 ? `Level ${round}: ` : ""}${baseTitle}`;
+    const personalAction = selectedGoals.length === 1 && template === genericTemplate ? profile.practiceAction?.trim() : undefined;
+    const title = `${round > 1 ? `Level ${round}: ` : ""}${personalAction ? `${["First try", "Learn", "Repeat", "Feedback", "Apply", "Adjust", "Compare"][templateIndex]}: ${personalAction.slice(0,100)}` : baseTitle}`;
     const resources = trustedResources(missionGoal, template, title, missionFocusSkill, level);
     const difficulty: PersonalizedMission["difficulty"] = adaptation === "too_easy"
       ? (day <= 2 ? "Stretch" : "Challenge")
@@ -597,6 +600,10 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
           "Review the result against today’s success criteria, improve the weakest part once, and save the final version.",
         ];
 
+    if (personalAction) {
+      baseSteps[0] = `${personalAction}. ${["Try one small version at your own pace.", "Study one trusted example before trying again.", "Repeat under the same conditions as your first attempt.", "Ask a willing person for one observation, or compare with a trusted example.", "Use your last observation to make one useful change.", "Change one safe variable to address a recurring difficulty.", "Repeat your first attempt under comparable conditions."][templateIndex]}`;
+      baseSteps[1] = `Notice ${profile.practiceMeasure?.trim() || "one observable result"}. Compare with an earlier attempt if you have one, and keep one next step.`;
+    }
     if (round > 1) {
       baseSteps[0] += ` Use your saved result from round ${round - 1} as the baseline. Choose one safe quality constraint, such as accuracy or consistency, and keep the other conditions comparable.`;
       baseSteps[1] = "Compare this attempt with your earlier result. Record the constraint, what improved or regressed, and one correction for the next round.";
@@ -619,6 +626,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
                 ? [baseSteps[0], "Make a second controlled attempt with one safe variable changed. Compare both results against the same quality measure and explain which change helped; do not add risk or rush the task."]
                 : baseSteps;
 
+    if (personalAction && profile.practiceMeasure && !steps.some(step => step.includes(profile.practiceMeasure!))) {
+      steps[steps.length - 1] += ` If practical, observe ${profile.practiceMeasure}.`;
+    }
     return {
       id: `plan-${planKey}-${(skillSlug || "focus").slice(0, 32)}-${cycleKey}-day-${day}`,
       day,

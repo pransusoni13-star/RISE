@@ -1,4 +1,45 @@
 import type { RiseProfile } from "./missionPlanner";
+import type { MissionRecord } from "./missionRepository";
+
+export function cycleFeedback(records: MissionRecord[]): Partial<RiseProfile> {
+  const feedback = records
+    .filter((record) => record.status === "completed" && record.feedback)
+    .map((record) => record.feedback!);
+  const difficulties = feedback.map((item) => item.difficulty).filter(Boolean);
+  const usefulness = feedback.filter(
+    (item) => typeof item.useful === "boolean",
+  );
+  const blockers = feedback.map((item) => item.blocker).filter(Boolean);
+  const patch: Partial<RiseProfile> = {};
+  for (const value of ["too_hard", "right", "too_easy"] as const) {
+    if (
+      difficulties.filter((item) => item === value).length >
+      difficulties.length / 2
+    )
+      patch.lastDifficultyFeedback = value;
+  }
+  if (
+    usefulness.filter((item) => item.useful === true).length >
+    usefulness.length / 2
+  )
+    patch.lastMissionUseful = true;
+  if (
+    usefulness.filter((item) => item.useful === false).length >
+    usefulness.length / 2
+  )
+    patch.lastMissionUseful = false;
+  for (const value of [
+    "time",
+    "instructions",
+    "tools",
+    "confidence",
+    "none",
+  ] as const) {
+    if (blockers.filter((item) => item === value).length > blockers.length / 2)
+      patch.lastBlocker = value;
+  }
+  return patch;
+}
 
 function dayKey(date: Date) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;

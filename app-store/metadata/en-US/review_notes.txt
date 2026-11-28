@@ -12,3 +12,5 @@ Proof photos and videos selected inside RISE remain on the device and are not up
 The free-tier account API can require a short wake-up after inactivity. If the first account request is slow, wait for the in-app service check to finish and retry once.
 
 Progress is self-reported; competitive rankings are disabled. Signing out locks retained member data until the same account signs in again. A different account cannot take over those records. Export and account deletion require a sign-in within the last fifteen minutes; sign out and sign back in if prompted. Updated privacy wording is presented for acknowledgment before entering a plan.
+
+Build 31 adds optional numeric observations after completion. These stay on-device, do not grant extra XP, and compare only matching goals, skills, measures and improvement directions. Quick start offers optional context and a personal practice brief for unfamiliar goals. Progress shows these observations separately from participation XP. All results remain self-reported.

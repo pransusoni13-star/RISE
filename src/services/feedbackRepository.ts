@@ -17,13 +17,17 @@ export type ProductFeedback = {
 };
 
 async function list(): Promise<ProductFeedback[]> {
-  try {
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
-    const value = raw ? JSON.parse(raw) : [];
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
+  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+  if (raw === null) return [];
+  const value: unknown = JSON.parse(raw);
+  if (!Array.isArray(value) || !value.every(item => item && typeof item === "object" &&
+    [item.id,item.message,item.createdAt,item.appVersion].every(field => typeof field === "string") &&
+    ["idea","bug","confusing","mission","accessibility"].includes(item.category) &&
+    [1,2,3,4,5].includes(item.rating) && ["pending","received","emailed"].includes(item.deliveryStatus) &&
+    (item.lastAttemptAt === undefined || typeof item.lastAttemptAt === "string"))) {
+    throw new Error("Saved feedback could not be read. It has not been replaced.");
   }
+  return value;
 }
 
 export const feedbackRepository = {

@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import {createSerializedMutationQueue} from '../src/services/serializedMutations.ts';
+import * as practiceResults from '../src/services/practiceResults.ts';
 
 function harness(initial = null) {
   let raw = initial;
@@ -17,6 +18,7 @@ function harness(initial = null) {
   const source = ts.transpileModule(readFileSync(new URL('../src/services/missionRepository.ts', import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const exports = {};
   vm.runInNewContext(source,{exports,require:name => {
+    if(name==='./practiceResults')return practiceResults;
     if(name==='./serializedMutations') return {createSerializedMutationQueue};
     assert.equal(name,'@react-native-async-storage/async-storage');
     return {__esModule:true,default:storage};
@@ -62,4 +64,14 @@ test('failed mission writes preserve existing history and do not poison later sa
   await h.repo.patch('new',{status:'in_progress'});
   assert.equal((await h.repo.get('existing')).chosenResult,'Keep this result');
   assert.equal((await h.repo.list()).length,2);
+});
+
+test('malformed notes, proof and feedback are retained for recovery rather than rendered or overwritten',async()=>{
+  const valid={missionId:'old',status:'in_progress',completedSteps:[]};
+  for(const changes of [{reflection:{}},{chosenResult:[]},{proof:null},{proof:{type:'photo',uri:4,missionId:'old',submittedAt:'now'}},{feedback:{difficulty:'unknown',submittedAt:'now'}}]) {
+    const raw=JSON.stringify({old:{...valid,...changes}}),h=harness(raw);
+    await assert.rejects(h.repo.get('old'),/recovery/);
+    await assert.rejects(h.repo.patch('new',{status:'in_progress'}),/recovery/);
+    assert.equal(h.raw(),raw);assert.equal(h.writes(),0);
+  }
 });

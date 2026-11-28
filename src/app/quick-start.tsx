@@ -9,6 +9,7 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,6 +25,12 @@ export default function QuickStartScreen() {
   const [custom, setCustom] = useState("");
   const [minutes, setMinutes] = useState(5);
   const [saving, setSaving] = useState(false);
+  const [showFit, setShowFit] = useState(false);
+  const [action, setAction] = useState("");
+  const [measure, setMeasure] = useState("");
+  const [experienced, setExperienced] = useState(false);
+  const [noTools, setNoTools] = useState(false);
+  const { width, fontScale } = useWindowDimensions();
   const lock = useRef(false);
   const valid =
     Boolean(goal) && (goal !== "custom" || custom.trim().length >= 3);
@@ -40,7 +47,12 @@ export default function QuickStartScreen() {
         return;
       }
       const profile = await updateProfile(
-        quickStartProfile(goal, minutes, custom),
+        quickStartProfile(goal, minutes, custom, new Date().toISOString(), {
+          action: goal === "custom" ? action : undefined,
+          measure: goal === "custom" ? measure : undefined,
+          experienced,
+          noTools,
+        }),
       );
       const mission = createSevenDayPlan(profile)[0];
       router.replace({
@@ -104,6 +116,7 @@ export default function QuickStartScreen() {
                 onPress={() => setGoal(option.id)}
                 style={({ pressed }) => [
                   styles.choice,
+                  (width < 380 || fontScale > 1.2) && { width: "100%" },
                   {
                     backgroundColor: selected
                       ? theme.surfaceStrong
@@ -151,6 +164,93 @@ export default function QuickStartScreen() {
               },
             ]}
           />
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: showFit }}
+          onPress={() => setShowFit(!showFit)}
+          style={styles.advanced}
+        >
+          <Text style={{ color: theme.accent, fontSize: 14 }}>
+            {showFit
+              ? "Hide personal options −"
+              : "Make this fit me (optional) +"}
+          </Text>
+        </Pressable>
+        {showFit ? (
+          <View style={{ gap: 12 }}>
+            {goal === "custom" ? (
+              <>
+                <Text
+                  style={{ color: theme.muted, fontSize: 14, lineHeight: 22 }}
+                >
+                  If your goal is unfamiliar, name a safe practice action and
+                  what you want to observe. RISE uses this brief for goals
+                  outside its exercise library.
+                </Text>
+                <TextInput
+                  accessibilityLabel="My specific practice action"
+                  placeholder="For example: practise one juggling throw"
+                  placeholderTextColor={theme.muted}
+                  value={action}
+                  onChangeText={setAction}
+                  maxLength={200}
+                  editable={!saving}
+                  multiline
+                  style={[
+                    styles.input,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                />
+                <TextInput
+                  accessibilityLabel="What I want to observe"
+                  placeholder="For example: catches before dropping"
+                  placeholderTextColor={theme.muted}
+                  value={measure}
+                  onChangeText={setMeasure}
+                  maxLength={100}
+                  editable={!saving}
+                  style={[
+                    styles.input,
+                    { color: theme.text, borderColor: theme.border },
+                  ]}
+                />
+              </>
+            ) : null}
+            {[
+              {
+                label: "I already practise this",
+                value: experienced,
+                set: setExperienced,
+              },
+              {
+                label: "I don’t have the equipment yet",
+                value: noTools,
+                set: setNoTools,
+              },
+            ].map((option) => (
+              <Pressable
+                key={option.label}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: option.value, disabled: saving }}
+                disabled={saving}
+                onPress={() => option.set(!option.value)}
+                style={{
+                  minHeight: 48,
+                  justifyContent: "center",
+                  padding: 12,
+                  borderWidth: 1,
+                  borderRadius: 12,
+                  borderColor: option.value ? theme.accent : theme.border,
+                }}
+              >
+                <Text style={{ color: theme.text, fontSize: 15 }}>
+                  {option.value ? "✓ " : "○ "}
+                  {option.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
         ) : null}
         <Text style={[styles.timeTitle, { color: theme.text }]}>
           How much room do you have today?
