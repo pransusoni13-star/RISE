@@ -200,3 +200,20 @@ test('retry after a failed completion record preserves the reward once and keeps
   assert.equal((await h.missions.get(mission.id)).reflection,'A private note.');
   assert.equal(JSON.stringify(h.progressEvents).includes('A private note.'),false);
 });
+
+test('numeric observations stay local, require completion and cannot grant more XP',async()=>{
+  const h=await taskHarness(), mission=h.plan[0];
+  await assert.rejects(h.completion.saveMissionMeasurement(mission.id,'3','recall answers','higher'),/completed task/);
+  await h.missions.patch(mission.id,{completedSteps:[0,1]});
+  await h.completion.completeMission(mission.id,'');
+  const beforeEvents=h.progressEvents.length;
+  const saved=await h.completion.saveMissionMeasurement(mission.id,'3','recall answers','higher');
+  assert.equal(saved.measurement.value,3);
+  assert.equal(h.progressEvents.length,beforeEvents);
+  assert.equal((await h.engine.progressRepository.load()).totalXP,mission.reward);
+  await assert.rejects(h.completion.saveMissionMeasurement(mission.id,'not a number','answers','higher'));
+  assert.equal((await h.missions.get(mission.id)).measurement.value,3);
+  h.setLocked(true);
+  await assert.rejects(h.completion.saveMissionMeasurement(mission.id,'4','answers','higher'),/owns/);
+  assert.equal((await h.missions.get(mission.id)).measurement.value,3);
+});

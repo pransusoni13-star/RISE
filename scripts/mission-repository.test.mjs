@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import {createSerializedMutationQueue} from '../src/services/serializedMutations.ts';
+import * as practiceResults from '../src/services/practiceResults.ts';
 
 function harness(initial = null) {
   let raw = initial;
@@ -17,6 +18,7 @@ function harness(initial = null) {
   const source = ts.transpileModule(readFileSync(new URL('../src/services/missionRepository.ts', import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const exports = {};
   vm.runInNewContext(source,{exports,require:name => {
+    if(name==='./practiceResults')return practiceResults;
     if(name==='./serializedMutations') return {createSerializedMutationQueue};
     assert.equal(name,'@react-native-async-storage/async-storage');
     return {__esModule:true,default:storage};

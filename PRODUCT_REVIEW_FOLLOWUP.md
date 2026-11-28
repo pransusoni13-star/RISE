@@ -1,6 +1,6 @@
 # Product review follow-up
 
-Released baseline: Build 30. This branch contains further source changes and is not represented as shipped in that binary. No native build number has been advanced here.
+Released baseline: Build 30. This branch contains further source changes and is not represented as shipped in that binary. The final candidate is now Build 31; its release receipt is recorded separately.
 
 ## Fixed in source
 

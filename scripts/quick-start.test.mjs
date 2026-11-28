@@ -8,6 +8,7 @@ import {
   createSevenDayPlan,
   fallbackProfile,
 } from "../src/services/missionPlanner.ts";
+import {measurementInput,practiceContextKey,summarizeMeasurements} from "../src/services/practiceResults.ts";
 
 const compiled = ts.transpileModule(
   readFileSync(
@@ -47,6 +48,39 @@ vm.runInNewContext(
   { exports: cycleExports },
 );
 const { canStartNextCycle, nextPracticeCycle } = cycleExports;
+
+test("an unfamiliar goal can use a concrete personal practice brief without exceeding its budget",()=>{
+  const action="Practise one juggling throw with a soft scarf";
+  const patch=quickStartProfile("custom",5,"Learn scarf juggling","2026-11-28T12:00:00Z",{action,measure:"catches before dropping"});
+  const plan=createSevenDayPlan({...fallbackProfile,...patch});
+  assert.ok(plan.every(task=>task.duration<=5));
+  assert.match(plan[0].steps.join(" "),/soft scarf/);
+  assert.match(plan[0].steps.join(" "),/catches before dropping/);
+  assert.throws(()=>quickStartProfile("custom",5,"Juggling",undefined,{action:"x"}));
+  const noTools=createSevenDayPlan({...fallbackProfile,...quickStartProfile("custom",5,"Beyblade",undefined,{noTools:true})});
+  assert.match(noTools[0].steps[0],/safe alternative/);
+});
+
+test("new cycles use a clear feedback majority and leave ties unspecified",()=>{
+  const record=(difficulty,blocker,useful)=>({missionId:Math.random().toString(),status:"completed",completedSteps:[],feedback:{difficulty,blocker,useful,submittedAt:"2026-11-28T12:00:00Z"}});
+  const patch=cycleExports.cycleFeedback([record("too_hard","tools",false),record("too_hard","tools",false),record("too_easy","none",true)]);
+  assert.equal(patch.lastDifficultyFeedback,"too_hard");assert.equal(patch.lastBlocker,"tools");assert.equal(patch.lastMissionUseful,false);
+  assert.equal(Object.keys(cycleExports.cycleFeedback([])).length,0);
+  assert.equal(Object.keys(cycleExports.cycleFeedback([record("too_hard","tools",false),record("too_easy","none",true)])).length,0);
+});
+
+test("result tracking validates input and only compares the same goal, measure and direction",()=>{
+  assert.equal(measurementInput("3,5"," clean launches ","higher").value,3.5);
+  for(const value of ["","NaN","Infinity","1e9","3 seconds","1000000001"])assert.throws(()=>measurementInput(value,"launches","higher"));
+  const contextKey=practiceContextKey("Learn Beyblade","Launch consistency");
+  const item=(value,recordedAt,extra={})=>({measurement:{value,unit:"mistakes",direction:"lower",contextKey,recordedAt,...extra}});
+  const records=[item(5,"2026-11-27T12:00:00Z"),item(3,"2026-11-28T12:00:00Z"),item(999,"2026-11-28T13:00:00Z",{contextKey:"other"})];
+  const summary=summarizeMeasurements(records,contextKey);
+  assert.equal(summary.count,2);assert.equal(summary.improved,true);assert.equal(summary.change,-2);
+  assert.equal(summarizeMeasurements([records[0]]).improved,null);
+  assert.equal(summarizeMeasurements([...records.slice(0,2),item(9,"2026-11-29T12:00:00Z",{unit:"seconds"})],contextKey).count,1);
+  assert.equal(summarizeMeasurements([]),null);
+});
 
 test("a completed week continues tomorrow with its goal and time budget intact", () => {
   const completed = new Date(2026, 10, 27, 12);

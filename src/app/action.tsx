@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
+  AccessibilityInfo,
   KeyboardAvoidingView,
   Linking,
   Platform,
@@ -26,6 +27,8 @@ import { completeMission } from "../services/missionCompletion";
 import { recordProgressEvent } from "../services/auth";
 import { useRiseAppearance } from "../services/appearance";
 import { LoadFailure, LoadPending } from "../components/load-failure";
+import { PracticeResultForm } from "../components/practice-result-form";
+import { ActionInstruction } from "../components/action-instruction";
 
 export default function ActionScreen() {
   const params = useLocalSearchParams();
@@ -52,10 +55,11 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const [showNote, setShowNote] = useState(false);
   const [earned, setEarned] = useState(0);
   const [feedback, setFeedback] = useState<string>();
+  const [useful, setUseful] = useState<boolean>();
   const [feedbackBusy, setFeedbackBusy] = useState(false);
   const lock = useRef(false);
   const feedbackLock = useRef(false);
-  const draft = useRef({note:"",dirty:false,loaded:false});
+  const draft = useRef({ note: "", dirty: false, loaded: false });
   const changeNote = (value: string) => {
     draft.current.note = value;
     draft.current.dirty = true;
@@ -64,16 +68,26 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const saveDraft = async () => {
     if (!draft.current.loaded || !draft.current.dirty) return;
     const value = draft.current.note;
-    await missionRepository.patch(mission.id, {reflection:value});
+    await missionRepository.patch(mission.id, { reflection: value });
     if (draft.current.note === value) draft.current.dirty = false;
   };
   const closeTask = async () => {
-    if(lock.current) return;
-    lock.current=true;
+    if (lock.current) return;
+    lock.current = true;
     setSaving(true);
-    try { await saveDraft(); router.replace("/(tabs)/today" as never); }
-    catch { setDraftError(true); Alert.alert("Your note hasn’t saved", "Stay here and try again. Your current note is still on this screen."); }
-    finally { lock.current=false; setSaving(false); }
+    try {
+      await saveDraft();
+      router.replace("/(tabs)/today" as never);
+    } catch {
+      setDraftError(true);
+      Alert.alert(
+        "Your note hasn’t saved",
+        "Stay here and try again. Your current note is still on this screen.",
+      );
+    } finally {
+      lock.current = false;
+      setSaving(false);
+    }
   };
   useEffect(() => {
     let active = true;
@@ -91,8 +105,13 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         if (!active) return;
         setRecord(next);
         setNote(next.reflection || "");
-        draft.current = {note:next.reflection || "",dirty:false,loaded:true};
+        draft.current = {
+          note: next.reflection || "",
+          dirty: false,
+          loaded: true,
+        };
         setFeedback(next.feedback?.difficulty);
+        setUseful(next.feedback?.useful);
         if (next.status !== "completed")
           void recordProgressEvent({
             clientEventId: `mission-started:${mission.id}`,
@@ -114,7 +133,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
       void missionRepository
         .patch(mission.id, { reflection: note })
         .then(() => {
-          if(draft.current.note === note) draft.current.dirty = false;
+          if (draft.current.note === note) draft.current.dirty = false;
           setDraftError(false);
         })
         .catch(() => setDraftError(true));
@@ -129,6 +148,17 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const current = mission.steps.findIndex((_, index) => !done.has(index));
   const ready = current === -1;
   const completed = record?.status === "completed";
+  const taskLoaded = Boolean(record);
+  useEffect(() => {
+    if (taskLoaded)
+      AccessibilityInfo.announceForAccessibility(
+        completed
+          ? "Your win is saved."
+          : ready
+            ? "Your task steps are saved. You can save your win."
+            : `Step ${current + 1} of ${mission.steps.length}.`,
+      );
+  }, [current, completed, ready, taskLoaded, mission.steps.length]);
   const saveStep = async (index: number, checked: boolean) => {
     if (lock.current || completed) return false;
     lock.current = true;
@@ -192,18 +222,44 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         lastDifficultyFeedback: value,
         lastBlocker: "none",
       });
-      await missionRepository.patch(mission.id, {
+      const saved = await missionRepository.patch(mission.id, {
         feedback: {
           ...record?.feedback,
           difficulty: value,
           submittedAt: new Date().toISOString(),
         },
       });
+      setRecord(saved);
       setFeedback(value);
     } catch {
       Alert.alert(
         "Preference wasn’t saved",
         "Your task is complete. You can try this again later.",
+      );
+    } finally {
+      feedbackLock.current = false;
+      setFeedbackBusy(false);
+    }
+  };
+  const rateUsefulness = async (value: boolean) => {
+    if (feedbackLock.current) return;
+    feedbackLock.current = true;
+    setFeedbackBusy(true);
+    try {
+      await updateProfile({ lastMissionUseful: value });
+      const saved = await missionRepository.patch(mission.id, {
+        feedback: {
+          ...record?.feedback,
+          useful: value,
+          submittedAt: new Date().toISOString(),
+        },
+      });
+      setRecord(saved);
+      setUseful(value);
+    } catch {
+      Alert.alert(
+        "Feedback wasn’t saved",
+        "Your completed task is safe. You can retry later.",
       );
     } finally {
       feedbackLock.current = false;
@@ -284,6 +340,41 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             See my saved progress →
           </Text>
         </Pressable>
+        <PracticeResultForm record={record} onSaved={setRecord} />
+        <View style={{ width: "100%", marginTop: 24, gap: 10 }}>
+          <Text style={[styles.tuneTitle, { color: theme.text }]}>
+            Was this worth your time?
+          </Text>
+          <Text style={[styles.small, { color: theme.muted }]}>
+            Optional. Help RISE choose more useful practice.
+          </Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+            {([true, false] as const).map((value) => (
+              <Pressable
+                key={String(value)}
+                accessibilityRole="radio"
+                accessibilityState={{
+                  checked: useful === value,
+                  disabled: feedbackBusy,
+                }}
+                disabled={feedbackBusy}
+                onPress={() => void rateUsefulness(value)}
+                style={{
+                  minHeight: 48,
+                  padding: 14,
+                  borderWidth: 1,
+                  borderRadius: 12,
+                  borderColor: useful === value ? theme.accent : theme.border,
+                }}
+              >
+                <Text style={{ fontSize: 14, color: theme.text }}>
+                  {useful === value ? "✓ " : ""}
+                  {value ? "Yes, useful" : "Not yet"}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
         <View style={[styles.tune, { borderColor: theme.border }]}>
           <Text style={[styles.tuneTitle, { color: theme.text }]}>
             Next time, I’d like…
@@ -456,9 +547,11 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                 {current + 1}
               </Text>
             </View>
-            <Text style={[styles.instruction, { color: theme.text }]}>
-              {mission.steps[current]}
-            </Text>
+            <ActionInstruction
+              key={current}
+              text={mission.steps[current]}
+              style={{ ...styles.instruction, color: theme.text }}
+            />
             <Text style={[styles.small, { color: theme.muted }]}>
               A rough first attempt counts. Use the finish line below to guide
               you.

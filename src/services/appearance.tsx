@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {createSerializedMutationQueue} from "./serializedMutations";
 
 export type RiseAppearanceMode = "dark" | "light";
 
@@ -18,6 +19,7 @@ export type RiseTheme = {
 };
 
 const STORAGE_KEY = "RISE_APPEARANCE_MODE";
+const writeAppearance = createSerializedMutationQueue();
 
 const themes: Record<RiseAppearanceMode, RiseTheme> = {
   dark: {
@@ -65,7 +67,7 @@ export function RiseAppearanceProvider({ children }: { children: React.ReactNode
     let active = true;
     void AsyncStorage.getItem(STORAGE_KEY).then((saved) => {
       if (active && (saved === "dark" || saved === "light")) setModeState(saved);
-    }).finally(() => { if (active) setReady(true); });
+    }).catch(() => undefined).finally(() => { if (active) setReady(true); });
     return () => { active = false; };
   }, []);
 
@@ -74,8 +76,10 @@ export function RiseAppearanceProvider({ children }: { children: React.ReactNode
     theme: themes[mode],
     ready,
     setMode: async (nextMode) => {
-      setModeState(nextMode);
-      await AsyncStorage.setItem(STORAGE_KEY, nextMode);
+      await writeAppearance(async()=>{
+        await AsyncStorage.setItem(STORAGE_KEY, nextMode);
+        setModeState(nextMode);
+      });
     },
   }), [mode, ready]);
 

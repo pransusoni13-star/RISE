@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createSerializedMutationQueue } from "./serializedMutations";
+import { isPracticeMeasurement, type PracticeMeasurement } from "./practiceResults";
 
 const STORAGE_KEY = "RISE_MISSION_RECORDS";
 const runMutation = createSerializedMutationQueue();
@@ -41,9 +42,11 @@ export type MissionRecord = {
   startedAt?: string;
   completedAt?: string;
   feedback?: MissionFeedback;
+  measurement?: PracticeMeasurement;
 };
 
 function readableOptionalFields(record: Partial<MissionRecord>): boolean {
+  if (record.measurement !== undefined && !isPracticeMeasurement(record.measurement)) return false;
   if ([record.chosenResult, record.reflection, record.startedAt, record.completedAt].some(value => value !== undefined && typeof value !== "string")) return false;
   const proof = record.proof;
   if (proof !== undefined) {

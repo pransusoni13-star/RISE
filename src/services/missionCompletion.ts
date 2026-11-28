@@ -5,8 +5,23 @@ import { missionRepository } from "./missionRepository";
 import { addSkillXP, addXP, progressRepository } from "./progressEngine";
 import { createSerializedMutationQueue } from "./serializedMutations";
 import { getAvailableMissionDay } from "./dayUnlock";
+import { measurementInput, practiceContextKey } from "./practiceResults";
 
 const completeInOrder = createSerializedMutationQueue();
+
+export function saveMissionMeasurement(missionId: string, value: string, unit: string, direction: "higher" | "lower") {
+  return completeInOrder(async () => {
+    const input = measurementInput(value, unit, direction);
+    if (await isMemberDataLocked()) throw new Error("Sign in to the account that owns this saved work.");
+    if (!(await consentRepository.hasCurrentConsent())) throw new Error("Review the current privacy information first.");
+    const profile = await loadProfile();
+    const mission = createSevenDayPlan(profile).find(item => item.id === missionId);
+    if (!mission) throw new Error("Your plan changed. Open your current task from Today.");
+    const saved = await missionRepository.get(missionId);
+    if (saved.status !== "completed") throw new Error("Save your completed task before adding a result.");
+    return missionRepository.patch(missionId, {measurement:{...input, contextKey:practiceContextKey(profile.customGoal, mission.focusSkill, mission.goal), recordedAt:saved.measurement?.recordedAt || new Date().toISOString()}});
+  });
+}
 
 /** A deliberate completion tap is a self-report, not independent proof of ability. */
 export function completeMission(missionId: string, note: string) {
