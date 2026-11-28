@@ -93,6 +93,20 @@ test('cloud restoration keeps protected preferences out of ordinary profile stor
   assert.equal(JSON.parse(h.secure.get('RISE_SENSITIVE_PROFILE')).trustedSources,'Private guidance');
 });
 
+test('a different restored goal cannot inherit the old practice brief or calendar unlocks',async()=>{
+  const h=harness(), profile=h.load('personalization');
+  await profile.updateProfile({selectedGoals:['custom-life'],customGoal:'Learn juggling',weeklySkill:'Goal-specific practice',focusSkills:['Goal-specific practice'],practiceAction:'Throw a soft scarf',practiceMeasure:'catches',practiceCycle:4,skillStartDate:'2026-01-01T12:00:00Z',lastBlocker:'tools',lastDifficultyFeedback:'too_easy'});
+  h.setCloud({selected_goals:['custom-life'],custom_goal:'Improve chess',weekly_skill:'Chess tactics',focus_skills:['Chess tactics']});
+  const restored=await profile.hydrateProfileFromCloud();
+  assert.equal(restored.practiceAction,undefined);assert.equal(restored.practiceMeasure,undefined);
+  assert.equal(restored.practiceCycle,1);assert.equal(restored.lastDifficultyFeedback,undefined);
+  assert.equal(h.load('dayUnlock').getUnlockedDay(restored.skillStartDate,7),1);
+  const unchanged=await profile.updateProfile({practiceAction:'Solve one chess puzzle',practiceMeasure:'correct moves',practiceCycle:3});
+  const same=await profile.hydrateProfileFromCloud();
+  assert.equal(same.practiceAction,'Solve one chess puzzle');assert.equal(same.practiceCycle,3);
+  assert.equal(same.skillStartDate,unchanged.skillStartDate);
+});
+
 test('failed protected migration keeps the legacy copy and profile updates preserve concurrent fields',async()=>{
   const h=harness(), profile=h.load('personalization');
   const raw=JSON.stringify({selectedGoals:['music'],customGoal:'Practise piano',spiritualTradition:'Private tradition'});

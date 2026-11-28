@@ -82,6 +82,17 @@ export async function hydrateProfileFromCloud(): Promise<RiseProfile> {
       availableTime: cloud.available_time || local.availableTime,
       experience: cloud.experience || local.experience,
     };
+    const identity = (profile:RiseProfile) => JSON.stringify([profile.selectedGoals,profile.customGoal,profile.weeklySkill || "",profile.focusSkills || []]);
+    if(identity(local)!==identity(hydrated)) {
+      hydrated.skillStartDate = new Date().toISOString();
+      hydrated.practiceCycle = 1;
+      hydrated.practiceAction = undefined;
+      hydrated.practiceMeasure = undefined;
+      hydrated.lastDifficultyFeedback = undefined;
+      hydrated.lastMissionUseful = undefined;
+      hydrated.lastBlocker = undefined;
+      hydrated.feedbackCount = undefined;
+    }
     await writeProfileLocally(hydrated);
     return hydrated;
   });
