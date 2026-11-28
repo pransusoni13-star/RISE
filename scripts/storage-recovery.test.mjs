@@ -30,6 +30,7 @@ function harness() {
       if(dependency==='@react-native-async-storage/async-storage')return {__esModule:true,default:storage};
       if(dependency==='react-native')return {Platform:{OS:'ios'}};
       if(dependency==='expo-secure-store')return nativeSecure;
+      if(dependency==='expo-constants')return {__esModule:true,default:{expoConfig:{version:'test',ios:{buildNumber:'test'}}}};
       if(dependency==='./auth')return {syncUserProfile:async()=>{},getCloudProfile:async()=>cloud,isMemberDataLocked:async()=>memberLocked,recordProgressEvent:async event=>{progressEvents.push(event);}};
       assert.match(dependency,/^\.\/[\w]+$/);
       return load(dependency.slice(2));
@@ -142,6 +143,27 @@ async function taskHarness() {
   const plan=h.load('missionPlanner').createSevenDayPlan(profile);
   return {...h,plan,missions:h.load('missionRepository').missionRepository,completion:h.load('missionCompletion'),engine:h.load('progressEngine')};
 }
+
+test('feedback read failures and malformed history cannot erase earlier notes',async()=>{
+  const h=harness(), repo=h.load('feedbackRepository').feedbackRepository;
+  const input={category:'bug',rating:3,message:'Please keep this private note.'};
+  const first=await repo.add(input);
+  const before=h.data.get('RISE_PRODUCT_FEEDBACK');
+  h.failRead.add('RISE_PRODUCT_FEEDBACK');
+  await assert.rejects(repo.add(input),/read failed/);
+  await assert.rejects(repo.markDelivery(first.id,'received'),/read failed/);
+  assert.equal(h.data.get('RISE_PRODUCT_FEEDBACK'),before);
+  h.failRead.clear();
+  for(const raw of ['{broken','{}','[null]','[{"message":{}}]']) {
+    h.data.set('RISE_PRODUCT_FEEDBACK',raw);
+    await assert.rejects(repo.add(input));
+    assert.equal(h.data.get('RISE_PRODUCT_FEEDBACK'),raw);
+  }
+  h.data.set('RISE_PRODUCT_FEEDBACK',before);
+  await repo.markDelivery(first.id,'received');
+  assert.equal((await repo.list())[0].message,input.message);
+  assert.equal((await repo.list())[0].deliveryStatus,'received');
+});
 
 test('a task completes without a required note or media and repeated taps cannot repeat rewards',async()=>{
   const h=await taskHarness(), mission=h.plan[0];

@@ -55,6 +55,26 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const [feedbackBusy, setFeedbackBusy] = useState(false);
   const lock = useRef(false);
   const feedbackLock = useRef(false);
+  const draft = useRef({note:"",dirty:false,loaded:false});
+  const changeNote = (value: string) => {
+    draft.current.note = value;
+    draft.current.dirty = true;
+    setNote(value);
+  };
+  const saveDraft = async () => {
+    if (!draft.current.loaded || !draft.current.dirty) return;
+    const value = draft.current.note;
+    await missionRepository.patch(mission.id, {reflection:value});
+    if (draft.current.note === value) draft.current.dirty = false;
+  };
+  const closeTask = async () => {
+    if(lock.current) return;
+    lock.current=true;
+    setSaving(true);
+    try { await saveDraft(); router.replace("/(tabs)/today" as never); }
+    catch { setDraftError(true); Alert.alert("Your note hasn’t saved", "Stay here and try again. Your current note is still on this screen."); }
+    finally { lock.current=false; setSaving(false); }
+  };
   useEffect(() => {
     let active = true;
     void missionRepository
@@ -71,6 +91,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         if (!active) return;
         setRecord(next);
         setNote(next.reflection || "");
+        draft.current = {note:next.reflection || "",dirty:false,loaded:true};
         setFeedback(next.feedback?.difficulty);
         if (next.status !== "completed")
           void recordProgressEvent({
@@ -92,7 +113,10 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
     const timer = setTimeout(() => {
       void missionRepository
         .patch(mission.id, { reflection: note })
-        .then(() => setDraftError(false))
+        .then(() => {
+          if(draft.current.note === note) draft.current.dirty = false;
+          setDraftError(false);
+        })
         .catch(() => setDraftError(true));
     }, 400);
     return () => clearTimeout(timer);
@@ -324,7 +348,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             accessibilityRole="button"
             accessibilityLabel="Close task and return to Today"
             disabled={saving}
-            onPress={() => router.replace("/(tabs)/today" as never)}
+            onPress={() => void closeTask()}
             style={styles.back}
           >
             <Text style={{ color: theme.muted, fontSize: 15 }}>← Today</Text>
@@ -387,7 +411,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             <TextInput
               accessibilityLabel="Optional note about my task"
               value={note}
-              onChangeText={setNote}
+              onChangeText={changeNote}
               editable={!saving}
               maxLength={1200}
               multiline
@@ -457,7 +481,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               <TextInput
                 accessibilityLabel="Optional task note"
                 value={note}
-                onChangeText={setNote}
+                onChangeText={changeNote}
                 editable={!saving}
                 multiline
                 maxLength={1200}
