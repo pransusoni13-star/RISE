@@ -22,6 +22,7 @@ import {
   RiseProfile,
 } from "../../services/personalization";
 import { useRiseAppearance } from "../../services/appearance";
+import {useLocalDay} from "../../services/useLocalDay";
 import {
   canStartNextCycle,
   nextPracticeCycle,
@@ -29,6 +30,7 @@ import {
 } from "../../services/practiceCycle";
 
 export default function TodayTabScreen() {
+  useLocalDay();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [user, setUser] = useState<RiseUser | null>(null);

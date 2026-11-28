@@ -1,3 +1,4 @@
+import {useLocalDay} from "../../services/useLocalDay";
 import React, { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
@@ -9,6 +10,7 @@ import { missionRepository, MissionRecord } from "../../services/missionReposito
 import { useRiseAppearance } from "../../services/appearance";
 
 export default function LearnTabScreen() {
+  useLocalDay();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [records, setRecords] = useState<Record<string, MissionRecord>>({});

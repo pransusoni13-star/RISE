@@ -1,3 +1,4 @@
+import {useLocalDay} from "../../services/useLocalDay";
 import { LoadFailure } from "../../components/load-failure";
 import React, { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -13,6 +14,7 @@ import { daysUntilMission, getAvailableMissionDay, getUnlockedDay } from "../../
 import { useRiseAppearance } from "../../services/appearance";
 
 export default function MissionsTabScreen() {
+  useLocalDay();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [loadError, setLoadError] = useState(false);

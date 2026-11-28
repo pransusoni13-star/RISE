@@ -121,7 +121,7 @@ export default function QuickStartScreen() {
                     backgroundColor: selected
                       ? theme.surfaceStrong
                       : theme.surface,
-                    borderColor: selected ? theme.accent : theme.border,
+                    borderColor: selected ? theme.accent : theme.controlBorder,
                   },
                   pressed && styles.pressed,
                 ]}
@@ -199,7 +199,7 @@ export default function QuickStartScreen() {
                   multiline
                   style={[
                     styles.input,
-                    { color: theme.text, borderColor: theme.border },
+                    { color: theme.text, borderColor: theme.controlBorder },
                   ]}
                 />
                 <TextInput
@@ -212,7 +212,7 @@ export default function QuickStartScreen() {
                   editable={!saving}
                   style={[
                     styles.input,
-                    { color: theme.text, borderColor: theme.border },
+                    { color: theme.text, borderColor: theme.controlBorder },
                   ]}
                 />
               </>
@@ -241,7 +241,7 @@ export default function QuickStartScreen() {
                   padding: 12,
                   borderWidth: 1,
                   borderRadius: 12,
-                  borderColor: option.value ? theme.accent : theme.border,
+                  borderColor: option.value ? theme.accent : theme.controlBorder,
                 }}
               >
                 <Text style={{ color: theme.text, fontSize: 15 }}>
@@ -271,7 +271,7 @@ export default function QuickStartScreen() {
                 {
                   backgroundColor:
                     minutes === value ? theme.accent : theme.surface,
-                  borderColor: minutes === value ? theme.accent : theme.border,
+                  borderColor: minutes === value ? theme.accent : theme.controlBorder,
                 },
               ]}
             >
@@ -306,7 +306,7 @@ export default function QuickStartScreen() {
           {
             paddingBottom: insets.bottom + 12,
             backgroundColor: theme.background,
-            borderColor: theme.border,
+            borderColor: theme.controlBorder,
           },
         ]}
       >

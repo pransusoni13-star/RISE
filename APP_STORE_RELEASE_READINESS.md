@@ -2,6 +2,10 @@
 
 Updated: 2026-11-27
 
+## Source candidate — Build 32 held
+
+The measurable-practice and recovery changes are documented in MEASURABLE_PRACTICE_BUILD_31.md and RESTORE_CONTEXT_BUILD_32.md. Build 31 was canceled after a cloud-restoration edge case was identified. Build 32 has not been started or uploaded. PR 43 is a source-only draft while final device/visual/accessibility verification remains incomplete; the owner's 10/10 release condition has not been established. 113 local logic tests passed. Automated checks cannot certify universal goal suitability or real retention.
+
 ## Current result — Build 30
 
 Version 1.0.0 (30) built, uploaded and processed successfully. Apple's API reports VALID, IN_BETA_TESTING internally, and READY_FOR_BETA_SUBMISSION externally. The default flow now uses one quick-start screen, one action step at a time, direct self-reported completion, a focused Today view and three visible tabs. Detailed planning, the tour, media and quizzes are optional. Time budgets remain bounded, next-week continuation retains the goal, and daily unlocks handle daylight-saving changes.

@@ -1,3 +1,4 @@
+import {themes} from "./appearanceColors";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import {createSerializedMutationQueue} from "./serializedMutations";
@@ -10,6 +11,7 @@ export type RiseTheme = {
   surface: string;
   surfaceStrong: string;
   border: string;
+  controlBorder: string;
   text: string;
   muted: string;
   accent: string;
@@ -21,34 +23,7 @@ export type RiseTheme = {
 const STORAGE_KEY = "RISE_APPEARANCE_MODE";
 const writeAppearance = createSerializedMutationQueue();
 
-const themes: Record<RiseAppearanceMode, RiseTheme> = {
-  dark: {
-    mode: "dark",
-    background: "#050806",
-    surface: "#0D120F",
-    surfaceStrong: "#142019",
-    border: "#263129",
-    text: "#F8FBF9",
-    muted: "#A1ADA6",
-    accent: "#56E28A",
-    accentInk: "#07110B",
-    blueSurface: "#101A15",
-    blueBorder: "#315840",
-  },
-  light: {
-    mode: "light",
-    background: "#F7F8F4",
-    surface: "#FFFFFF",
-    surfaceStrong: "#EAF5ED",
-    border: "#D7DED8",
-    text: "#101511",
-    muted: "#626E66",
-    accent: "#167D45",
-    accentInk: "#FFFFFF",
-    blueSurface: "#EEF6F0",
-    blueBorder: "#A7C8B2",
-  },
-};
+
 
 type AppearanceContextValue = {
   mode: RiseAppearanceMode;

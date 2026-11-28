@@ -4,8 +4,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP_HEADER_ACTIONS } from "../src/services/appNavigation.ts";
 import { TOUR_STEPS } from "../src/services/tourGuide.ts";
+import {themes} from "../src/services/appearanceColors.ts";
 
 const appRoot = join(process.cwd(), "src", "app");
+
+test("shared text, primary actions and control outlines retain their contrast in both themes",()=>{
+  const luminance=hex=>{
+    const values=hex.match(/[0-9a-f]{2}/gi).map(value=>parseInt(value,16)/255).map(value=>value<=0.04045?value/12.92:((value+0.055)/1.055)**2.4);
+    return values[0]*0.2126+values[1]*0.7152+values[2]*0.0722;
+  };
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+  for(const theme of Object.values(themes)) {
+    for(const background of [theme.background,theme.surface,theme.surfaceStrong]) {
+      for(const text of [theme.text,theme.muted,theme.accent])assert.ok(contrast(text,background)>=4.5,`${theme.mode}: text contrast`);
+      assert.ok(contrast(theme.controlBorder,background)>=3,`${theme.mode}: control outline`);
+    }
+    assert.ok(contrast(theme.accentInk,theme.accent)>=4.5,`${theme.mode}: primary action text`);
+  }
+});
 
 function routeFile(route) {
   const clean = route.replace(/^\//, "");

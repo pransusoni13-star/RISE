@@ -160,7 +160,7 @@ function Check({
       style={[
         styles.check,
         {
-          borderColor: checked ? theme.accent : theme.border,
+          borderColor: checked ? theme.accent : theme.controlBorder,
           backgroundColor: checked ? theme.surfaceStrong : theme.surface,
         },
       ]}
@@ -169,7 +169,7 @@ function Check({
         style={[
           styles.box,
           {
-            borderColor: checked ? theme.accent : theme.border,
+            borderColor: checked ? theme.accent : theme.controlBorder,
             backgroundColor: checked ? theme.accent : "transparent",
           },
         ]}

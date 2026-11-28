@@ -35,7 +35,7 @@ export function RiseButton({
         styles.button,
         {
           backgroundColor: primary ? theme.accent : "transparent",
-          borderColor: primary ? theme.accent : theme.border,
+          borderColor: primary ? theme.accent : theme.controlBorder,
         },
         disabled && styles.disabled,
         pressed && styles.pressed,

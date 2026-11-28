@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Alert,
   AccessibilityInfo,
@@ -12,7 +18,8 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, useNavigation } from "expo-router";
+import { usePreventRemove } from "expo-router/react-navigation";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   parseMissionPayload,
@@ -44,12 +51,14 @@ export default function ActionScreen() {
 }
 
 function TaskFlow({ mission }: { mission: PersonalizedMission }) {
+  const navigation = useNavigation();
   const { theme } = useRiseAppearance();
   const insets = useSafeAreaInsets();
   const [record, setRecord] = useState<MissionRecord | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [note, setNote] = useState("");
   const [draftError, setDraftError] = useState(false);
+  const [draftDirty, setDraftDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [details, setDetails] = useState(false);
   const [showNote, setShowNote] = useState(false);
@@ -63,31 +72,41 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const changeNote = (value: string) => {
     draft.current.note = value;
     draft.current.dirty = true;
+    setDraftDirty(true);
     setNote(value);
   };
-  const saveDraft = async () => {
+  const saveDraft = useCallback(async () => {
     if (!draft.current.loaded || !draft.current.dirty) return;
     const value = draft.current.note;
     await missionRepository.patch(mission.id, { reflection: value });
-    if (draft.current.note === value) draft.current.dirty = false;
-  };
-  const closeTask = async () => {
-    if (lock.current) return;
-    lock.current = true;
-    setSaving(true);
-    try {
-      await saveDraft();
-      router.replace("/(tabs)/today" as never);
-    } catch {
-      setDraftError(true);
-      Alert.alert(
-        "Your note hasn’t saved",
-        "Stay here and try again. Your current note is still on this screen.",
-      );
-    } finally {
-      lock.current = false;
-      setSaving(false);
+    if (draft.current.note === value) {
+      draft.current.dirty = false;
+      setDraftDirty(false);
     }
+  }, [mission.id]);
+  usePreventRemove(
+    Boolean(record) && record?.status !== "completed" && draftDirty,
+    ({ data }) => {
+      if (lock.current) return;
+      lock.current = true;
+      setSaving(true);
+      void saveDraft()
+        .then(() => navigation.dispatch(data.action))
+        .catch(() => {
+          setDraftError(true);
+          Alert.alert(
+            "Your note hasn’t saved",
+            "Your note is still here. Retry leaving after it saves.",
+          );
+        })
+        .finally(() => {
+          lock.current = false;
+          setSaving(false);
+        });
+    },
+  );
+  const closeTask = () => {
+    if (!lock.current) router.replace("/(tabs)/today" as never);
   };
   useEffect(() => {
     let active = true;
@@ -133,7 +152,10 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
       void missionRepository
         .patch(mission.id, { reflection: note })
         .then(() => {
-          if (draft.current.note === note) draft.current.dirty = false;
+          if (draft.current.note === note) {
+            draft.current.dirty = false;
+            setDraftDirty(false);
+          }
           setDraftError(false);
         })
         .catch(() => setDraftError(true));
@@ -513,7 +535,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                 {
                   color: theme.text,
                   backgroundColor: theme.background,
-                  borderColor: theme.border,
+                  borderColor: theme.controlBorder,
                 },
               ]}
             />
@@ -584,7 +606,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                   styles.input,
                   {
                     color: theme.text,
-                    borderColor: theme.border,
+                    borderColor: theme.controlBorder,
                     backgroundColor: theme.surface,
                   },
                 ]}
