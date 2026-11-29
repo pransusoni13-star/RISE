@@ -92,46 +92,20 @@ export function nextPracticeFocus(
       practiceReason:
         "Your feedback points to an obstacle. The next cycle will review one difficult part within your chosen time budget.",
     };
-  if (
-    summary &&
-    hasNewObservation &&
-    summary.recentChange !== null &&
-    summary.recentChange !== 0
-  ) {
-    const improved =
-      summary.latest.direction === "higher"
-        ? summary.recentChange > 0
-        : summary.recentChange < 0;
-    if (!improved)
-      return {
-        ...feedback,
-        roadmapStage: stage,
-        practiceMode: "repair",
-        practiceReason:
-          "Your latest comparable observation moved away from your chosen direction. Repeat under similar conditions and investigate one variable.",
-      };
-    if (summary.count >= 3 && feedback.lastMissionUseful === true)
-      return {
-        ...feedback,
-        roadmapStage: advanced,
-        practiceMode: "transfer",
-        practiceReason:
-          "Your comparable observations improved and the practice felt useful. Try one different safe example while keeping effort and time steady.",
-      };
+  if (summary && hasNewObservation && summary.recentValues.length === 3) {
+    const [a, b, c] = summary.recentValues;
+    const direction = summary.latest.direction === "higher" ? 1 : -1;
+    const earlier = (b - a) * direction;
+    const latest = (c - b) * direction;
+    if ((earlier < 0 && latest < 0) || (earlier === 0 && latest === 0))
+      return { ...feedback, roadmapStage: stage, practiceMode: "repair",
+        practiceReason: earlier === 0
+          ? "Three comparable observations were unchanged. Review one specific difficulty within your current time budget."
+          : "Two consecutive comparable changes moved away from your chosen direction. Review one variable under similar conditions." };
+    if (earlier > 0 && latest > 0 && feedback.lastMissionUseful === true)
+      return { ...feedback, roadmapStage: advanced, practiceMode: "transfer",
+        practiceReason: "Two consecutive comparable changes improved and the practice felt useful. Try one different safe example while keeping effort and time steady." };
   }
-  if (
-    summary &&
-    hasNewObservation &&
-    summary.count >= 3 &&
-    summary.recentChange === 0
-  )
-    return {
-      ...feedback,
-      roadmapStage: stage,
-      practiceMode: "repair",
-      practiceReason:
-        "Your latest comparable observations were unchanged. Review one specific difficulty rather than increasing the workload.",
-    };
   return {
     ...feedback,
     roadmapStage: advanced,

@@ -8,6 +8,7 @@ import { progressRepository } from "../services/progressRepository";
 import { createSevenDayPlan, loadProfile, updateProfile } from "../services/personalization";
 import { missionRepository } from "../services/missionRepository";
 import { recordProgressEvent } from "../services/auth";
+import { missionLessonQuiz } from "../services/missionLesson";
 import { useRiseAppearance } from "../services/appearance";
 
 type QuizResult = {
@@ -57,9 +58,6 @@ export default function QuizScreen() {
   const skillId = routeString(params.skillId, "foundations");
   const primaryGoal = routeString(params.goal, "personal");
   const selectedGoals = routeString(params.goals, JSON.stringify([primaryGoal]));
-  const time = routeString(params.time);
-  const accountability = routeString(params.accountability);
-  const commitment = routeString(params.commitment);
 
   const learningContext = useMemo<QuizLearningContext>(() => ({
     focusSkill: routeString(params.focusSkill, displayName(skillId)),
@@ -70,8 +68,10 @@ export default function QuizScreen() {
   }), [params.focusSkill, params.missionSteps, params.missionTitle, params.reflectionPrompt, params.successCriteria, params.task, skillId]);
 
   const questions = useMemo<CycleQuestion[]>(
-    () => getCycleQuestions(primaryGoal, `${primaryGoal} ${selectedGoals}`, learningContext),
-    [learningContext, primaryGoal, selectedGoals],
+    () => !cycleGate && params.lessonVersion === "1"
+      ? missionLessonQuiz(primaryGoal, learningContext.focusSkill || skillId)
+      : getCycleQuestions(primaryGoal, `${primaryGoal} ${selectedGoals}`, learningContext),
+    [learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, skillId],
   );
 
   const submitting = useRef(false);
@@ -220,30 +220,30 @@ export default function QuizScreen() {
   if (finished && quizResult) {
     const rank = getQuizRank(quizResult.percentage);
     const missed = questions.map((item, index) => ({ item, answer: quizResult.answers[index] })).filter(({ item, answer }) => answer !== item.answer);
-    const nextSkill = recommendation?.skillId ?? quizResult.skillId;
-    const nextDifficulty = recommendation?.difficulty ?? "Practice";
 
     return (
       <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.resultContent} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.eyebrow, { color: theme.accent }]}>RANK TRIAL COMPLETE</Text>
-        <Text style={[styles.resultTitle, { color: theme.text }]}>{rank.name}</Text>
-        <Text style={[styles.resultSubtitle, { color: theme.muted }]}>{quizResult.score} of {questions.length} mastered · {quizResult.percentage}%</Text>
+        <Text style={[styles.eyebrow, { color: theme.accent }]}>QUIZ COMPLETE</Text>
+        <Text style={[styles.resultTitle, { color: theme.text }]}>{cycleGate ? rank.name : "Quiz complete"}</Text>
+        <Text style={[styles.resultSubtitle, { color: theme.muted }]}>{quizResult.score} of {questions.length} correct · {quizResult.percentage}%</Text>
 
+        {cycleGate ? <>
         <View style={[styles.rankCard, { backgroundColor: theme.surface, borderColor: quizResult.passed ? theme.accent : theme.border }]}>
           <View style={[styles.rankMark, { borderColor: theme.accent }]}><Text style={[styles.rankMarkText, { color: theme.accent }]}>{rank.name.slice(0, 1)}</Text></View>
           <View style={styles.rankBody}>
-            <Text style={[styles.rankLabel, { color: theme.accent }]}>{quizResult.passed ? "TRIAL CLEARED" : "TRAIN, THEN RETURN"}</Text>
+            <Text style={[styles.rankLabel, { color: theme.accent }]}>{quizResult.passed ? "QUIZ COMPLETE" : "REVIEW AND RETRY"}</Text>
             <Text style={[styles.rankName, { color: theme.text }]}>{rank.name} rank</Text>
-            <Text style={[styles.rankHelp, { color: theme.muted }]}>{rank.nextName ? `${Math.max(0, (rank.nextMinimum || 100) - quizResult.percentage)} points to ${rank.nextName}` : "Every answer mastered"}</Text>
+            <Text style={[styles.rankHelp, { color: theme.muted }]}>{rank.nextName ? `${Math.max(0, (rank.nextMinimum || 100) - quizResult.percentage)} points to ${rank.nextName}` : "Every answer correct"}</Text>
           </View>
         </View>
 
         <View style={[styles.rankTrack, { backgroundColor: theme.surfaceStrong }]}><View style={[styles.rankFill, { backgroundColor: theme.accent, width: `${quizResult.percentage}%` as `${number}%` }]} /></View>
-        <Text style={[styles.rewardText, { color: theme.text }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Mastery saved · reward already claimed" : `${requiredCorrect} correct answers are needed to unlock the next cycle`}</Text>
+        </> : null}
+        <Text style={[styles.rewardText, { color: theme.text }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Result saved · reward already claimed" : cycleGate ? `${requiredCorrect} correct answers are needed to unlock the next cycle` : "Your result is saved. Review the explanations below."}</Text>
 
         {quizResult.badge ? <View style={[styles.badgeCard, { backgroundColor: theme.surfaceStrong }]}><Text style={[styles.eyebrow, { color: theme.accent }]}>NEW RISE BADGE</Text><Text style={[styles.badgeTitle, { color: theme.text }]}>{quizResult.badge}</Text></View> : null}
 
-        <Text style={[styles.sectionTitle, { color: theme.text }]}>{missed.length ? "Turn misses into mastery" : "Clean run"}</Text>
+        <Text style={[styles.sectionTitle, { color: theme.text }]}>{missed.length ? "Review your answers" : "Clean run"}</Text>
         <Text style={[styles.sectionHelp, { color: theme.muted }]}>{missed.length ? "Review the exact idea behind every missed answer." : "You explained and applied every idea in this trial."}</Text>
         {missed.map(({ item, answer }, index) => (
           <View key={item.question} style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
@@ -255,11 +255,14 @@ export default function QuizScreen() {
           </View>
         ))}
 
+        {cycleGate ? <>
         <View style={[styles.nextCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.eyebrow, { color: theme.accent }]}>NEXT TRAINING MOVE</Text>
           <Text style={[styles.nextTitle, { color: theme.text }]}>{recommendation?.title ?? "Apply what you learned"}</Text>
           <Text style={[styles.nextText, { color: theme.muted }]}>{recommendation?.description ?? "Use the review above in one focused attempt."}</Text>
         </View>
+
+        </> : null}
 
         <Pressable accessibilityRole="button" style={({ pressed }) => [styles.primaryButton, { backgroundColor: theme.accent }, pressed && styles.pressed]} onPress={async () => {
           if (cycleGate && !quizResult.passed) return resetTrial();
@@ -269,10 +272,10 @@ export default function QuizScreen() {
             router.replace({ pathname: "/focus", params: { goal: goals[0], secondaryGoal: goals[1] || "personal", goals: JSON.stringify(goals), customGoal: profile.customGoal } } as any);
             return;
           }
-          router.push({ pathname: "/action", params: { skillId: nextSkill, goal: primaryGoal, goals: selectedGoals, time, accountability, commitment, difficulty: nextDifficulty } } as any);
-        }}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{cycleGate && !quizResult.passed ? "Train again" : cycleGate ? "Choose my next skills" : "Use this in my next mission"}</Text></Pressable>
+          router.replace("/(tabs)/today" as never);
+        }}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{cycleGate && !quizResult.passed ? "Train again" : cycleGate ? "Choose my next skills" : "Back to today’s mission"}</Text></Pressable>
 
-        {!cycleGate && missed.length ? <Pressable accessibilityRole="button" style={({ pressed }) => [styles.secondaryButton, { borderColor: theme.border }, pressed && styles.pressed]} onPress={resetTrial}><Text style={[styles.secondaryButtonText, { color: theme.text }]}>Retry the rank trial</Text></Pressable> : null}
+        {!cycleGate && missed.length ? <Pressable accessibilityRole="button" style={({ pressed }) => [styles.secondaryButton, { borderColor: theme.border }, pressed && styles.pressed]} onPress={resetTrial}><Text style={[styles.secondaryButtonText, { color: theme.text }]}>Retry quiz</Text></Pressable> : null}
         <Pressable accessibilityRole="button" style={({ pressed }) => [styles.textButton, pressed && styles.pressed]} onPress={() => router.push({ pathname: "/progress-screen", params: { goal: primaryGoal, goals: selectedGoals } } as any)}><Text style={[styles.textButtonText, { color: theme.accent }]}>View my progress</Text></Pressable>
       </ScrollView>
     );
@@ -284,16 +287,16 @@ export default function QuizScreen() {
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <Text style={[styles.eyebrow, { color: theme.accent }]}>{cycleGate ? "FINAL RANK TRIAL" : "MASTERY CHECK"}</Text>
-      <Text style={[styles.title, { color: theme.text }]}>Earn your next rank.</Text>
-      <Text style={[styles.subtitle, { color: theme.muted }]}>Answer from the work you learned. Every answer includes the reason, so a miss still makes you stronger.</Text>
+      <Text style={[styles.eyebrow, { color: theme.accent }]}>{cycleGate ? "CYCLE QUIZ" : "MISSION QUIZ"}</Text>
+      <Text style={[styles.title, { color: theme.text }]}>Check what you learned.</Text>
+      <Text style={[styles.subtitle, { color: theme.muted }]}>{questions.length} questions · answers explained</Text>
 
       <View style={styles.statusRow}>
         <View style={[styles.skillPill, { backgroundColor: theme.surfaceStrong }]}><Text style={[styles.skillPillText, { color: theme.text }]} numberOfLines={1}>{displayName(learningContext.focusSkill || skillId)}</Text></View>
-        <Text style={[styles.scoreNow, { color: theme.muted }]}>{liveScore} mastered</Text>
+        <Text style={[styles.scoreNow, { color: theme.muted }]}>{liveScore} correct</Text>
       </View>
       <View style={[styles.progressTrack, { backgroundColor: theme.surfaceStrong }]}><View style={[styles.progressFill, { backgroundColor: theme.accent, width: `${progress}%` as `${number}%` }]} /></View>
-      <View style={styles.progressLabels}><Text style={[styles.progressText, { color: theme.muted }]}>MOVE {currentQuestion + 1} OF {questions.length}</Text><Text style={[styles.progressText, { color: theme.muted }]}>{cycleGate ? `${requiredCorrect}/${questions.length} TO CLEAR` : "LEARN · APPLY · PROVE"}</Text></View>
+      <View style={styles.progressLabels}><Text style={[styles.progressText, { color: theme.muted }]}>QUESTION {currentQuestion + 1} OF {questions.length}</Text><Text style={[styles.progressText, { color: theme.muted }]}>{cycleGate ? `${requiredCorrect}/${questions.length} TO CLEAR` : "LEARN · APPLY · PROVE"}</Text></View>
 
       <View style={[styles.questionCard, { backgroundColor: theme.surface, borderColor: selectedAnswer === null ? theme.border : isCorrect ? theme.accent : theme.border }]}>
         <Text style={[styles.focusLabel, { color: theme.accent }]}>{questionItem.focus.toUpperCase()}</Text>
@@ -334,7 +337,7 @@ export default function QuizScreen() {
         ) : null}
       </View>
 
-      {selectedAnswer !== null ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} style={({ pressed }) => [styles.primaryButton, { backgroundColor: theme.accent }, pressed && styles.pressed, saving && styles.disabled]} onPress={nextQuestion}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{saving ? "Saving trial…" : currentQuestion === questions.length - 1 ? "Reveal my rank" : "Next move"}</Text></Pressable> : <Text style={[styles.chooseHint, { color: theme.muted }]}>Choose the strongest answer to continue.</Text>}
+      {selectedAnswer !== null ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} style={({ pressed }) => [styles.primaryButton, { backgroundColor: theme.accent }, pressed && styles.pressed, saving && styles.disabled]} onPress={nextQuestion}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{saving ? "Saving…" : currentQuestion === questions.length - 1 ? "See results" : "Next question"}</Text></Pressable> : <Text style={[styles.chooseHint, { color: theme.muted }]}>Choose the strongest answer to continue.</Text>}
     </ScrollView>
   );
 }
@@ -374,7 +377,7 @@ const styles = StyleSheet.create({
   textButton: { minHeight: 48, alignItems: "center", justifyContent: "center", marginTop: 4 },
   textButtonText: { fontSize: 13, fontWeight: "800" },
   chooseHint: { textAlign: "center", fontSize: 12, marginTop: 16 },
-  resultTitle: { fontSize: 42, lineHeight: 48, fontWeight: "900", letterSpacing: -1.2, marginTop: 7 },
+  resultTitle: { fontSize: 28, lineHeight: 34, fontWeight: "900", letterSpacing: -1.2, marginTop: 7 },
   resultSubtitle: { fontSize: 14, marginTop: 5, marginBottom: 20 },
   rankCard: { borderRadius: 22, borderWidth: 1, padding: 18, flexDirection: "row", alignItems: "center", gap: 15 },
   rankMark: { width: 62, height: 62, borderRadius: 18, borderWidth: 2, alignItems: "center", justifyContent: "center" },

@@ -35,6 +35,7 @@ import { recordProgressEvent } from "../services/auth";
 import { useRiseAppearance } from "../services/appearance";
 import { LoadFailure, LoadPending } from "../components/load-failure";
 import { PracticeResultForm } from "../components/practice-result-form";
+import { missionQuizParams } from "../services/missionLesson";
 import { ActionInstruction } from "../components/action-instruction";
 
 export default function ActionScreen() {
@@ -175,9 +176,9 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
     if (taskLoaded)
       AccessibilityInfo.announceForAccessibility(
         completed
-          ? "Your win is saved."
+          ? "Your mission is saved."
           : ready
-            ? "Your task steps are saved. You can save your win."
+            ? "Your task steps are saved. You can save your mission."
             : `Step ${current + 1} of ${mission.steps.length}.`,
       );
   }, [current, completed, ready, taskLoaded, mission.steps.length]);
@@ -225,7 +226,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
       setRecord(await missionRepository.get(mission.id));
     } catch (error) {
       Alert.alert(
-        "Couldn’t save your win",
+        "Couldn’t save your mission",
         error instanceof Error
           ? error.message
           : "Your work is still here. Try again.",
@@ -317,13 +318,13 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           <Text style={[styles.successCheck, { color: theme.accent }]}>✓</Text>
         </View>
         <Text style={[styles.eyebrow, { color: theme.accent }]}>
-          {earned > 0 ? `SAVED · +${earned} XP` : "YOUR WIN IS SAVED"}
+          {earned > 0 ? `SAVED · +${earned} XP` : "MISSION SAVED"}
         </Text>
         <Text
           accessibilityRole="header"
           style={[styles.successTitle, { color: theme.text }]}
         >
-          One small win.{"\n"}All yours.
+          Mission complete.
         </Text>
         <Text style={[styles.successBody, { color: theme.muted }]}>
           {mission.title}
@@ -340,15 +341,16 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             </Text>
           </View>
         ) : null}
-        <Text style={[styles.gentle, { color: theme.muted }]}>
-          That’s enough for today. Your next task will be here when it opens.
-        </Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: missionQuizParams(mission) } as never)} style={[styles.primary, { backgroundColor: theme.accent, marginTop: 20 }]}>
+          <Text style={[styles.primaryText, { color: theme.accentInk }]}>Next: mission quiz</Text>
+        </Pressable>
+        <Text style={[styles.small, { color: theme.muted }]}>Optional · check what you learned</Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => router.replace("/(tabs)/today" as never)}
-          style={[styles.primary, { backgroundColor: theme.accent }]}
+          style={styles.textButton}
         >
-          <Text style={[styles.primaryText, { color: theme.accentInk }]}>
+          <Text style={[styles.link, { color: theme.accent }]}>
             Back to Today
           </Text>
         </Pressable>
@@ -495,18 +497,19 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         </View>
         <Text style={[styles.eyebrow, { color: theme.muted }]}>
           {ready
-            ? "THE LAST LITTLE STEP"
+            ? "READY TO SAVE"
             : `STEP ${current + 1} OF ${mission.steps.length}`}
         </Text>
         <Text
           accessibilityRole="header"
           style={[styles.title, { color: theme.text }]}
         >
-          {ready ? "Keep the win." : "Just this, for now."}
+          {ready ? "Save your mission" : mission.title}
         </Text>
         <Text style={[styles.taskName, { color: theme.muted }]}>
-          {mission.title}
+          {mission.focusSkill} · {mission.duration} min
         </Text>
+        {!ready ? <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/learn" as never)} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>Read the lesson & see an example →</Text></Pressable> : null}
         {ready ? (
           <View
             style={[
@@ -515,7 +518,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ]}
           >
             <Text style={[styles.cardTitle, { color: theme.text }]}>
-              Anything you want to remember?
+              Summary (optional)
             </Text>
             <Text style={[styles.small, { color: theme.muted }]}>
               A result, a lesson, or your next idea. You can leave this blank.
@@ -543,7 +546,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                 accessibilityRole="alert"
                 style={[styles.small, { color: theme.text }]}
               >
-                Your note has not saved yet. Save my win will try again.
+                Your note has not saved yet. Save mission will try again.
               </Text>
             ) : null}
             <Text style={[styles.small, { color: theme.muted }]}>
@@ -574,8 +577,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               style={{ ...styles.instruction, color: theme.text }}
             />
             <Text style={[styles.small, { color: theme.muted }]}>
-              A rough first attempt counts. Use the finish line below to guide
-              you.
+              Use the help below if you get stuck.
             </Text>
           </View>
         )}
@@ -620,7 +622,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           style={styles.textButton}
         >
           <Text style={[styles.link, { color: theme.muted }]}>
-            {details ? "Hide task details −" : "Finish line, help & safety +"}
+            {details ? "Hide task details −" : "Help & task details +"}
           </Text>
         </Pressable>
         {details ? (
@@ -700,7 +702,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             style={styles.textButton}
           >
             <Text style={[styles.link, { color: theme.muted }]}>
-              I did this — add a photo or video (optional) →
+              Add a photo or video →
             </Text>
           </Pressable>
         ) : null}
@@ -737,7 +739,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             {saving
               ? "Saving…"
               : ready || current === mission.steps.length - 1
-                ? "I did it — save my win  ✓"
+                ? "Save completed mission"
                 : "I did this step  →"}
           </Text>
         </Pressable>
@@ -757,7 +759,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 640,
     alignSelf: "center",
-    padding: 24,
+    padding: 18,
     paddingBottom: 24,
   },
   top: {
@@ -776,9 +778,9 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     marginBottom: 12,
   },
-  title: { fontSize: 37, lineHeight: 44, fontWeight: "800", letterSpacing: -1 },
+  title: { fontSize: 25, lineHeight: 31, fontWeight: "800", letterSpacing: -1 },
   taskName: { fontSize: 15, lineHeight: 23, marginTop: 10, marginBottom: 22 },
-  taskCard: { borderWidth: 1, borderRadius: 25, padding: 23 },
+  taskCard: { borderWidth: 1, borderRadius: 12, padding: 16 },
   stepBadge: {
     height: 42,
     width: 42,
@@ -788,7 +790,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   stepNumber: { fontSize: 20, fontWeight: "800" },
-  instruction: { fontSize: 19, lineHeight: 29, fontWeight: "600" },
+  instruction: { fontSize: 17, lineHeight: 25, fontWeight: "600" },
   small: { fontSize: 13, lineHeight: 20, marginTop: 10 },
   cardTitle: { fontSize: 19, lineHeight: 26, fontWeight: "700" },
   input: {
@@ -829,14 +831,14 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   primary: {
-    minHeight: 58,
-    borderRadius: 18,
+    minHeight: 50,
+    borderRadius: 12,
     paddingHorizontal: 20,
     paddingVertical: 16,
     alignItems: "center",
     justifyContent: "center",
   },
-  primaryText: { fontSize: 18, fontWeight: "800", textAlign: "center" },
+  primaryText: { fontSize: 16, fontWeight: "700", textAlign: "center" },
   pressed: { opacity: 0.8, transform: [{ scale: 0.985 }] },
   success: {
     width: "100%",
@@ -847,23 +849,23 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   successOrb: {
-    height: 104,
-    width: 104,
-    borderRadius: 36,
+    height: 40,
+    width: 40,
+    borderRadius: 10,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 30,
+    marginBottom: 16,
   },
-  successCheck: { fontSize: 48, fontWeight: "600" },
+  successCheck: { fontSize: 32, fontWeight: "600" },
   successTitle: {
-    fontSize: 42,
-    lineHeight: 48,
+    fontSize: 28,
+    lineHeight: 34,
     fontWeight: "800",
     letterSpacing: -1.3,
   },
   successBody: { fontSize: 17, lineHeight: 26, marginTop: 16 },
   gentle: { fontSize: 15, lineHeight: 24, marginTop: 18, marginBottom: 24 },
-  noteCard: { borderWidth: 1, borderRadius: 18, padding: 18, marginTop: 20 },
+  noteCard: { borderWidth: 1, borderRadius: 12, padding: 18, marginTop: 20 },
   tune: {
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 23,

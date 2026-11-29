@@ -1,8 +1,16 @@
 # RISE App Store release readiness
 
-Updated: 2026-11-27
+Updated: 2026-11-29
 
-## Current result — Build 32
+## Current result — Build 33
+
+Version 1.0.0 (33) is built and uploaded. Apple's API reports VALID and IN_BETA_TESTING internally and externally; assignment to RISE Public Beta was read back. See [Build 33 receipts](TESTFLIGHT_BUILD_33.md) and [the changes](BUILD_33_GUIDED_PRACTICE.md).
+
+The verified source passed 123 app tests, TypeScript/lint/dependency checks, iOS export and all CI/security/backend jobs. The actual IPA metadata and bundled privacy manifests were inspected. The changes restore a compact daily mission, account-first setup, tour, short lessons/examples, accessible videos and post-mission quiz while preserving Projects, Progress, existing milestones and saved work.
+
+Phone layout/VoiceOver/keyboard/offline/upgrade QA and exact-build screenshots remain unverified. No public App Store selection/review submission was performed for 33. The Apple address-verification browser handoff remains pending. No perfect quality score or retention claim follows from these checks.
+
+## Historical result — Build 32
 
 Version 1.0.0 (32) is built, uploaded and processed as VALID and IN_BETA_TESTING both internally and externally. Public TestFlight assignment and working demo review access were completed through the API on November 29; see EXTERNAL_TESTFLIGHT_BUILD_32.md. The owner explicitly requested this TestFlight candidate on November 28, lifting the previous build hold. It includes the goal previews, expanded/versioned exercise library, four-stage roadmap, observation-guided next-cycle strategy, protected note navigation, daily refresh, contrast/larger-text changes and recovery fixes.
 

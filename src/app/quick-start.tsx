@@ -17,6 +17,7 @@ import { useRiseAppearance } from "../services/appearance";
 import { QUICK_START_GOALS, quickStartProfile } from "../services/quickStart";
 import { createSevenDayPlan, updateProfile } from "../services/personalization";
 import { consentRepository } from "../services/consentRepository";
+import { hasCompletedRequiredTour } from "../services/tourState";
 import { fallbackProfile } from "../services/missionPlanner";
 
 export default function QuickStartScreen() {
@@ -66,7 +67,7 @@ export default function QuickStartScreen() {
         } as never);
         return;
       }
-      const profile = await updateProfile(
+      await updateProfile(
         quickStartProfile(goal, minutes, custom, new Date().toISOString(), {
           action: goal === "custom" ? action : undefined,
           measure: goal === "custom" ? measure : undefined,
@@ -74,11 +75,8 @@ export default function QuickStartScreen() {
           noTools,
         }),
       );
-      const mission = createSevenDayPlan(profile)[0];
-      router.replace({
-        pathname: "/action",
-        params: { mission: JSON.stringify(mission) },
-      } as never);
+      if (await hasCompletedRequiredTour()) router.replace("/(tabs)/today" as never);
+      else router.replace({ pathname: "/tour", params: { required: "1" } } as never);
     } catch (error) {
       Alert.alert(
         "Couldn’t open your task",
@@ -119,7 +117,7 @@ export default function QuickStartScreen() {
           accessibilityRole="header"
           style={[styles.title, { color: theme.text }]}
         >
-          What’s your{"\n"}next small win?
+          What’s your goal?
         </Text>
         <Text style={[styles.subtitle, { color: theme.muted }]}>
           Pick one to try. You can change it later.
@@ -136,7 +134,7 @@ export default function QuickStartScreen() {
                 onPress={() => setGoal(option.id)}
                 style={({ pressed }) => [
                   styles.choice,
-                  (width < 380 || fontScale > 1.2) && { width: "100%" },
+                  (width < 330 || fontScale > 1.2) && { width: "100%" },
                   {
                     backgroundColor: selected
                       ? theme.surfaceStrong
@@ -157,9 +155,7 @@ export default function QuickStartScreen() {
                 <Text style={[styles.choiceTitle, { color: theme.text }]}>
                   {option.label}
                 </Text>
-                <Text style={[styles.choiceDetail, { color: theme.muted }]}>
-                  {option.detail}
-                </Text>
+
               </Pressable>
             );
           })}
@@ -275,7 +271,7 @@ export default function QuickStartScreen() {
           </View>
         ) : null}
         <Text style={[styles.timeTitle, { color: theme.text }]}>
-          How much room do you have today?
+          Time for today
         </Text>
         <View style={styles.times}>
           {[5, 10, 20].map((value) => (
@@ -314,7 +310,7 @@ export default function QuickStartScreen() {
             style={{
               padding: 18,
               marginTop: 20,
-              borderRadius: 16,
+              borderRadius: 10,
               backgroundColor: theme.surfaceStrong,
               gap: 8,
             }}
@@ -334,11 +330,7 @@ export default function QuickStartScreen() {
             >
               {preview.title}
             </Text>
-            <Text style={{ color: theme.muted, fontSize: 14, lineHeight: 22 }}>
-              {preview.focusSkill === "Goal-specific practice"
-                ? "This is an exploratory starting point. Add a practice action in the personal options if the match is too broad."
-                : `Starting with ${preview.focusSkill}. You can adjust the plan later.`}
-            </Text>
+            {preview.focusSkill === "Goal-specific practice" ? <Text style={{ color: theme.muted, fontSize: 14, lineHeight: 21 }}>Add a practice action if this feels too broad.</Text> : null}
             <Pressable
               accessibilityRole="button"
               onPress={() => setShowFit(true)}
@@ -351,7 +343,7 @@ export default function QuickStartScreen() {
           </View>
         ) : null}
         <Text style={[styles.note, { color: theme.muted }]}>
-          No skill survey. No account needed. Just a first attempt.
+          Your plan can change later.
         </Text>
         <Pressable
           accessibilityRole="button"
@@ -389,9 +381,9 @@ export default function QuickStartScreen() {
         >
           <Text style={[styles.primaryText, { color: theme.accentInk }]}>
             {saving
-              ? "Finding your first task…"
+              ? "Saving…"
               : valid
-                ? `Show my ${minutes}-minute task  ↗`
+                ? `Continue`
                 : "Choose a direction to start"}
           </Text>
         </Pressable>
@@ -406,7 +398,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 600,
     alignSelf: "center",
-    padding: 24,
+    padding: 18,
     paddingBottom: 24,
   },
   back: {
@@ -415,21 +407,21 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     marginBottom: 16,
   },
-  eyebrow: { fontSize: 10, fontWeight: "800", letterSpacing: 1.5 },
+  eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 1.5 },
   title: {
-    fontSize: 37,
-    lineHeight: 43,
-    fontWeight: "800",
+    fontSize: 27,
+    lineHeight: 33,
+    fontWeight: "700",
     letterSpacing: -1,
     marginTop: 12,
   },
-  subtitle: { fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 24 },
+  subtitle: { fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 16 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   choice: {
     width: "48%",
     flexGrow: 1,
-    minHeight: 130,
-    borderRadius: 19,
+    minHeight: 82,
+    borderRadius: 12,
     borderWidth: 1,
     padding: 15,
   },
@@ -437,7 +429,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 13,
+    marginBottom: 5,
   },
   mark: { fontSize: 23, fontWeight: "600" },
   choiceTitle: { fontSize: 17, fontWeight: "700" },
@@ -445,7 +437,7 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 72,
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: 10,
     padding: 16,
     fontSize: 16,
     marginTop: 14,
@@ -454,14 +446,14 @@ const styles = StyleSheet.create({
   timeTitle: {
     fontSize: 16,
     fontWeight: "700",
-    marginTop: 26,
+    marginTop: 18,
     marginBottom: 12,
   },
   times: { flexDirection: "row", gap: 10 },
   time: {
     flex: 1,
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: 10,
     minHeight: 52,
     justifyContent: "center",
     alignItems: "center",
@@ -476,12 +468,12 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   primary: {
-    minHeight: 58,
-    borderRadius: 17,
+    minHeight: 50,
+    borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
   },
-  primaryText: { fontSize: 17, fontWeight: "800", textAlign: "center" },
+  primaryText: { fontSize: 17, fontWeight: "700", textAlign: "center" },
   pressed: { opacity: 0.8 },
 });

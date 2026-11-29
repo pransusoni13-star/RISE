@@ -95,7 +95,7 @@ function ThemedRootLayout() {
   }, []);
   return (<View style={{ flex: 1, backgroundColor: theme.background }}>
     <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
-    {showMemberHeader && memberLocked === false ? <AppPageHeader /> : null}
+    {showMemberHeader && memberLocked === false && !["/account", "/onboarding", "/quick-start", "/tour", "/"].includes(pathname) ? <AppPageHeader /> : null}
     <Stack
       unstable_screenErrorBoundary={ScreenErrorBoundary}
       screenOptions={{

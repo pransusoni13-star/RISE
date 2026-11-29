@@ -415,21 +415,9 @@ export default function SkillTreeScreen() {
   // OPEN NEXT MISSION
   // ==========================================================
 
-  const openNextAction =
-    useCallback(() => {
-      router.push({
-        pathname: "/action",
-        params: {
-          ...navigationParams,
-          skillId:
-            currentSkill?.id ||
-            "foundations",
-        },
-      } as any);
-    }, [
-      navigationParams,
-      currentSkill,
-    ]);
+  const openNextAction = useCallback(() => {
+    router.push("/(tabs)/today" as never);
+  }, []);
 
   // ==========================================================
   // OPEN LEARNING

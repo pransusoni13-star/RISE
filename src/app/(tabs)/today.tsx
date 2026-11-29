@@ -2,6 +2,7 @@ import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -238,13 +239,13 @@ export default function TodayTabScreen() {
         style={[styles.heading, { color: theme.text }]}
       >
         {todayComplete
-          ? "A little progress.\nA good place to pause."
-          : "One small thing.\nYou’ve got room for this."}
+          ? "Today, completed."
+          : "Today’s mission"}
       </Text>
       <RiseCard style={styles.missionCard}>
         <View style={styles.cardTop}>
           <RiseEyebrow>
-            {todayComplete ? "SAVED FOR YOU" : "YOUR ONE THING"}
+            {`DAY ${todayMission.day} · ${todayMission.focusSkill}`}
           </RiseEyebrow>
           <View
             style={[styles.timePill, { backgroundColor: theme.surfaceStrong }]}
@@ -253,13 +254,6 @@ export default function TodayTabScreen() {
               {todayComplete ? "✓ Done" : `${todayMission?.duration || 5} min`}
             </Text>
           </View>
-        </View>
-        <View
-          style={[styles.taskMark, { backgroundColor: theme.surfaceStrong }]}
-        >
-          <Text style={[styles.taskGlyph, { color: theme.accent }]}>
-            {todayComplete ? "✓" : "↗"}
-          </Text>
         </View>
         <Text style={[styles.missionTitle, { color: theme.text }]}>
           {todayMission?.title || "Try one small practice task"}
@@ -281,12 +275,12 @@ export default function TodayTabScreen() {
                 : cycleComplete
                   ? canRenew
                     ? "Start a fresh week  ↗"
-                    : "See this week’s wins"
+                    : "Review completed missions"
                   : todayComplete
-                    ? "See my saved win"
+                    ? "View completed mission"
                     : hasStarted
-                      ? "Pick up where I left off"
-                      : "Let’s do this  ↗"
+                      ? "Continue mission"
+                      : "Start today’s mission"
             }
             disabled={renewing}
             onPress={() =>
@@ -317,10 +311,10 @@ export default function TodayTabScreen() {
               ? "Same goal. One fresh step at a time."
               : "Your next week opens tomorrow. No setup needed."
             : todayComplete
-              ? "That’s enough for today."
+              ? "Saved. Your next mission opens tomorrow."
               : hasStarted
                 ? "Your last step is saved. Start from there."
-                : "One step at a time. Notes and photos are optional."}
+                : "Learn first, or start with step one."}
         </Text>
         {cycleComplete ? (
           <View style={styles.primaryAction}>
@@ -333,6 +327,13 @@ export default function TodayTabScreen() {
           </View>
         ) : null}
       </RiseCard>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
+        {[["/(tabs)/learn", "Guide & quiz"], ["/tour", "How to use RISE"]].map(([route, label]) => (
+          <Pressable key={route} accessibilityRole="button" onPress={() => router.push(route as never)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12, borderWidth: 1, borderColor: theme.controlBorder, borderRadius: 12 }}>
+            <Text style={{ color: theme.accent, fontSize: 14 }}>{label}</Text>
+          </Pressable>
+        ))}
+      </View>
       <View style={styles.cycleHeader}>
         <Text style={[styles.cycleTitle, { color: theme.text }]}>
           {plan.length === 7 ? "Your week" : "Your practice cycle"}
@@ -360,8 +361,8 @@ export default function TodayTabScreen() {
       </View>
       <Text style={[styles.cycleHelp, { color: theme.muted }]}>
         {completedDays.length
-          ? `${completedDays.length} small win${completedDays.length === 1 ? "" : "s"} saved. Progress you can come back to.`
-          : "Your first small win starts here."}
+          ? `${completedDays.length} mission${completedDays.length === 1 ? "" : "s"} saved. Progress you can come back to.`
+          : "Your first mission starts here."}
       </Text>
       {todayComplete && !cycleComplete && plan[availableDay] ? (
         <View
@@ -371,13 +372,13 @@ export default function TodayTabScreen() {
           ]}
         >
           <Text style={[styles.tomorrowLabel, { color: theme.accent }]}>
-            A PEEK AT TOMORROW
+            NEXT MISSION · TOMORROW
           </Text>
           <Text style={[styles.tomorrowTitle, { color: theme.text }]}>
             {plan[availableDay].title}
           </Text>
           <Text style={[styles.cycleHelp, { color: theme.muted }]}>
-            No need to do it now. It will be ready after the daily wait.
+            Opens tomorrow. Your completed mission stays available above.
           </Text>
         </View>
       ) : null}
@@ -391,9 +392,9 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 640,
     alignSelf: "center",
-    padding: 24,
-    paddingTop: 22,
-    paddingBottom: 110,
+    padding: 18,
+    paddingTop: 14,
+    paddingBottom: 32,
   },
   statePage: {
     flex: 1,
@@ -416,14 +417,14 @@ const styles = StyleSheet.create({
   stateAction: { width: "100%", marginTop: 22 },
   greeting: { fontSize: 14, lineHeight: 21 },
   heading: {
-    fontSize: 31,
-    lineHeight: 38,
+    fontSize: 26,
+    lineHeight: 32,
     fontWeight: "800",
     letterSpacing: -0.8,
     marginTop: 9,
-    marginBottom: 26,
+    marginBottom: 16,
   },
-  missionCard: { padding: 23, borderRadius: 26 },
+  missionCard: { padding: 18, borderRadius: 12 },
   cardTop: {
     flexDirection: "row",
     alignItems: "center",
@@ -443,13 +444,13 @@ const styles = StyleSheet.create({
   },
   taskGlyph: { fontSize: 30, fontWeight: "500" },
   missionTitle: {
-    fontSize: 29,
-    lineHeight: 36,
+    fontSize: 23,
+    lineHeight: 29,
     fontWeight: "700",
     letterSpacing: -0.7,
   },
-  missionSummary: { fontSize: 16, lineHeight: 25, marginTop: 14 },
-  primaryAction: { marginTop: 25 },
+  missionSummary: { fontSize: 15, lineHeight: 22, marginTop: 10 },
+  primaryAction: { marginTop: 16 },
   progressNote: {
     fontSize: 12,
     lineHeight: 19,
