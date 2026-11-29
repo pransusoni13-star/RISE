@@ -16,6 +16,6 @@ Build 33 combines the saved-plan and progress behavior of earlier builds with th
 
 ## Verification
 
-Source checks and release receipts will be recorded after completion. Native iPhone visual fit, VoiceOver, keyboard, fresh-account and upgrade QA still require observation on the exact binary. No phone screenshots have been captured for Build 33. No claim of universal goal understanding, mastery, retention, or a 10/10 rating is made.
+All 123 app tests, TypeScript/lint/dependency checks, iOS export and CI/security/backend jobs passed. Build 33 was uploaded and is Testing internally and externally; see TESTFLIGHT_BUILD_33.md for exact source, artifact and distribution receipts. Native iPhone visual fit, VoiceOver, keyboard, fresh-account and upgrade QA still require observation on the exact binary. No phone screenshots have been captured for Build 33. No claim of universal goal understanding, mastery, retention, or a 10/10 rating is made.
 
 Projects, Progress, existing milestones, mission history and private proof storage remain in place. Short lessons are introductory; they are not a complete course for every goal. The three-question lesson quiz is not an independent skill assessment.
