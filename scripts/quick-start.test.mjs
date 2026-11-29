@@ -409,3 +409,13 @@ test("quick start rejects empty custom goals and unsupported choices", () => {
   ])
     assert.throws(() => quickStartProfile(...args));
 });
+
+
+test("a single bad day, rebound or tied pair does not overrule an otherwise mixed trend", () => {
+  for (const values of [[1, 3, 2], [10, 5, 6], [1, 2, 2], [3, 2]]) {
+    const { profile, plan, records } = roadmapFixture(values);
+    assert.equal(roadmapExports.nextPracticeFocus(profile, plan, records).practiceMode, "steady", values.join(","));
+  }
+  const { profile, plan, records } = roadmapFixture([3, 2, 1], "lower");
+  assert.equal(roadmapExports.nextPracticeFocus(profile, plan, records).practiceMode, "transfer");
+});

@@ -68,8 +68,7 @@ export default function OnboardingScreen() {
             : "Your pace. Your progress."}
         </Text>
         <Text style={[styles.body, { color: theme.muted }]}>
-          Your written notes and proof stay on this device. An account is
-          optional. Signed-in members can sync their task and quiz activity.
+          Your written notes and proof stay on this device. Your account can sync task and quiz activity.
         </Text>
         <Check
           checked={age}

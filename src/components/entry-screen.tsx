@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,27 +11,21 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { consentRepository } from "../services/consentRepository";
 import { hasSavedProfile } from "../services/personalization";
 import { useRiseAppearance } from "../services/appearance";
+import { setupDestination } from "../services/setupNavigation";
+import { hasCompletedRequiredTour } from "../services/tourState";
 import { LoadFailure, LoadPending } from "./load-failure";
 
 export default function EntryScreen() {
   const { theme } = useRiseAppearance();
-  const [checking, setChecking] = useState(Platform.OS !== "web");
+  const [checking, setChecking] = useState(true);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
-    void Promise.all([hasSavedProfile(), consentRepository.hasCurrentConsent()])
-      .then(([saved, consent]) => {
+    void Promise.all([hasSavedProfile(), consentRepository.hasCurrentConsent(), hasCompletedRequiredTour()])
+      .then(([saved, consent, toured]) => {
         if (!active) return;
-        if (saved)
-          router.replace(
-            consent
-              ? ("/(tabs)/today" as never)
-              : ({
-                  pathname: "/onboarding",
-                  params: { next: "today", reacknowledge: "1" },
-                } as never),
-          );
+        if (saved) router.replace(setupDestination(saved, consent, toured) as never);
         else setChecking(false);
       })
       .catch(() => {
@@ -62,97 +55,26 @@ export default function EntryScreen() {
       >
         <View style={styles.header}>
           <Text style={[styles.brand, { color: theme.text }]}>RISE</Text>
-          <View style={[styles.pill, { backgroundColor: theme.surfaceStrong }]}>
-            <View style={[styles.dot, { backgroundColor: theme.accent }]} />
-            <Text style={[styles.pillText, { color: theme.text }]}>
-              A little, every day
-            </Text>
-          </View>
+
         </View>
         <View style={styles.hero}>
-          <Text style={[styles.eyebrow, { color: theme.muted }]}>
-            SMALL TASK. FRESH START.
-          </Text>
-          <Text
-            accessibilityRole="header"
-            style={[styles.title, { color: theme.text }]}
-          >
-            Less thinking.{"\n"}
-            <Text style={{ color: theme.accent }}>More doing.</Text>
+          <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
+            Build a skill.{'\n'}A little, every day.
           </Text>
           <Text style={[styles.subtitle, { color: theme.muted }]}>
-            Choose something you care about. Get one small task you can start
-            today.
+            Pick a goal. Learn a skill. Try one mission.
           </Text>
         </View>
-        <View
-          style={[
-            styles.preview,
-            { backgroundColor: theme.surface, borderColor: theme.border },
-          ]}
-        >
-          <View style={styles.previewTop}>
-            <Text style={[styles.previewLabel, { color: theme.muted }]}>
-              YOUR DAILY MOMENT
-            </Text>
-            <View
-              style={[
-                styles.duration,
-                { backgroundColor: theme.surfaceStrong },
-              ]}
-            >
-              <Text style={[styles.durationText, { color: theme.accent }]}>
-                5 min to start
-              </Text>
-            </View>
-          </View>
-          <View
-            style={[styles.art, { backgroundColor: theme.surfaceStrong }]}
-            accessible
-            accessibilityLabel="One small step, then another"
-          >
-            <View
-              style={[
-                styles.artStep,
-                styles.stepOne,
-                { backgroundColor: theme.accent, opacity: 0.18 },
-              ]}
-            />
-            <View
-              style={[
-                styles.artStep,
-                styles.stepTwo,
-                { backgroundColor: theme.accent, opacity: 0.4 },
-              ]}
-            />
-            <View
-              style={[
-                styles.artStep,
-                styles.stepThree,
-                { backgroundColor: theme.accent },
-              ]}
-            >
-              <Text style={[styles.artCheck, { color: theme.accentInk }]}>
-                ✓
-              </Text>
-            </View>
-          </View>
-          <Text style={[styles.previewTitle, { color: theme.text }]}>
-            Something small.{"\n"}Something done.
-          </Text>
-          <Text style={[styles.previewBody, { color: theme.muted }]}>
-            One task at a time. Your own pace.
-          </Text>
+        <View style={[styles.preview, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <Text style={[styles.previewTitle, { color: theme.text }]}>Your goal → Today’s mission</Text>
+          <Text style={[styles.previewBody, { color: theme.muted }]}>A few minutes. One clear next step.</Text>
         </View>
       </ScrollView>
       <View style={styles.footer}>
         <Pressable
           accessibilityRole="button"
           onPress={() =>
-            router.push({
-              pathname: "/onboarding",
-              params: { next: "quick-start" },
-            } as never)
+            router.push({ pathname: "/account", params: { setup: "1" } } as never)
           }
           style={({ pressed }) => [
             styles.primary,
@@ -161,16 +83,16 @@ export default function EntryScreen() {
           ]}
         >
           <Text style={[styles.primaryText, { color: theme.accentInk }]}>
-            Find my first task
+            Get started
           </Text>
           <Text style={[styles.arrow, { color: theme.accentInk }]}>↗</Text>
         </Pressable>
         <Text style={[styles.reassurance, { color: theme.muted }]}>
-          Free · No account needed · For ages 13+
+          Free to start · Ages 13+
         </Text>
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.push("/account" as never)}
+          onPress={() => router.push({ pathname: "/account", params: { mode: "login" } } as never)}
           style={styles.signIn}
         >
           <Text style={[styles.signInText, { color: theme.muted }]}>
@@ -221,7 +143,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 12,
   },
-  brand: { fontSize: 22, fontWeight: "900", letterSpacing: 5 },
+  brand: { fontSize: 22, fontWeight: "700", letterSpacing: 5 },
   pill: {
     flexDirection: "row",
     gap: 7,
@@ -232,19 +154,19 @@ const styles = StyleSheet.create({
   },
   pillText: { fontSize: 11, fontWeight: "600" },
   dot: { width: 6, height: 6, borderRadius: 3 },
-  hero: { marginTop: 44, marginBottom: 28 },
+  hero: { marginTop: 30, marginBottom: 20 },
   eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 1.8 },
   title: {
-    fontSize: 46,
-    lineHeight: 51,
+    fontSize: 30,
+    lineHeight: 38,
     fontWeight: "800",
-    letterSpacing: -1.8,
+    letterSpacing: -0.5,
     marginTop: 14,
   },
   subtitle: { fontSize: 17, lineHeight: 25, marginTop: 18, maxWidth: 410 },
   preview: {
     borderWidth: 1,
-    borderRadius: 26,
+    borderRadius: 12,
     padding: 20,
     overflow: "hidden",
     marginBottom: 24,
@@ -256,11 +178,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   previewLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 1.2 },
-  duration: { borderRadius: 18, paddingHorizontal: 10, paddingVertical: 6 },
+  duration: { borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6 },
   durationText: { fontSize: 11, fontWeight: "700" },
   art: {
     height: 108,
-    borderRadius: 18,
+    borderRadius: 12,
     marginTop: 20,
     flexDirection: "row",
     alignItems: "flex-end",
@@ -274,8 +196,8 @@ const styles = StyleSheet.create({
   stepThree: { height: 73, justifyContent: "center", alignItems: "center" },
   artCheck: { fontSize: 27, fontWeight: "600" },
   previewTitle: {
-    fontSize: 27,
-    lineHeight: 33,
+    fontSize: 19,
+    lineHeight: 26,
     fontWeight: "700",
     letterSpacing: -0.6,
     marginTop: 18,
@@ -290,10 +212,10 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   primary: {
-    minHeight: 60,
+    minHeight: 50,
     paddingHorizontal: 22,
     paddingVertical: 16,
-    borderRadius: 18,
+    borderRadius: 12,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",

@@ -85,6 +85,7 @@ export function summarizeMeasurements(
     count: comparable.length,
     change,
     previous,
+    recentValues: comparable.slice(-3).map(item => item.value),
     recentChange:previous ? latest.value-previous.value : null,
     improved:
       comparable.length < 2
