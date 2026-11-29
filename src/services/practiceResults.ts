@@ -6,8 +6,9 @@ export type PracticeMeasurement = {
   recordedAt: string;
 };
 
-export function practiceContextKey(goal: string, focus: string, domain = ""): string {
+export function practiceContextKey(goal: string, focus: string, domain = "", libraryVersion = 1): string {
   return JSON.stringify([
+    libraryVersion,
     domain.trim().normalize("NFKC").toLowerCase(),
     goal.trim().normalize("NFKC").toLowerCase(),
     focus.trim().normalize("NFKC").toLowerCase(),
@@ -77,11 +78,14 @@ export function summarizeMeasurements(
   );
   const baseline = comparable[0];
   const change = latest.value - baseline.value;
+  const previous=comparable.length>1 ? comparable[comparable.length-2] : null;
   return {
     baseline,
     latest,
     count: comparable.length,
     change,
+    previous,
+    recentChange:previous ? latest.value-previous.value : null,
     improved:
       comparable.length < 2
         ? null

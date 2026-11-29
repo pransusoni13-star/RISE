@@ -48,7 +48,7 @@ export function PracticeResultForm({
   const inputStyle = {
     color: theme.text,
     backgroundColor: theme.surface,
-    borderColor: theme.border,
+    borderColor: theme.controlBorder,
     borderWidth: 1,
     borderRadius: 12,
     padding: 14,
@@ -119,7 +119,7 @@ export function PracticeResultForm({
                   borderRadius: 12,
                   borderWidth: 1,
                   borderColor:
-                    direction === option ? theme.accent : theme.border,
+                    direction === option ? theme.accent : theme.controlBorder,
                 }}
               >
                 <Text style={{ color: theme.text, fontSize: 14 }}>

@@ -22,13 +22,15 @@ import {
   RiseProfile,
 } from "../../services/personalization";
 import { useRiseAppearance } from "../../services/appearance";
+import {useLocalDay} from "../../services/useLocalDay";
 import {
   canStartNextCycle,
   nextPracticeCycle,
-  cycleFeedback,
 } from "../../services/practiceCycle";
+import {nextPracticeFocus} from "../../services/practiceRoadmap";
 
 export default function TodayTabScreen() {
+  useLocalDay();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [user, setUser] = useState<RiseUser | null>(null);
@@ -134,7 +136,7 @@ export default function TodayTabScreen() {
       if (current.skillStartDate !== profile.skillStartDate)
         throw new Error("Your plan changed. Reopen Today to continue.");
       setProfile(
-        await updateProfile({...nextPracticeCycle(current, lastCompletedAt), ...cycleFeedback(plan.map(item=>records[item.id]).filter(Boolean))}),
+        await updateProfile({...nextPracticeCycle(current, lastCompletedAt), ...nextPracticeFocus(current,plan,Object.values(records))}),
       );
     } catch (error) {
       setRenewError(

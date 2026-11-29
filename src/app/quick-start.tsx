@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
@@ -17,6 +17,7 @@ import { useRiseAppearance } from "../services/appearance";
 import { QUICK_START_GOALS, quickStartProfile } from "../services/quickStart";
 import { createSevenDayPlan, updateProfile } from "../services/personalization";
 import { consentRepository } from "../services/consentRepository";
+import { fallbackProfile } from "../services/missionPlanner";
 
 export default function QuickStartScreen() {
   const { theme } = useRiseAppearance();
@@ -33,7 +34,26 @@ export default function QuickStartScreen() {
   const { width, fontScale } = useWindowDimensions();
   const lock = useRef(false);
   const valid =
-    Boolean(goal) && (goal !== "custom" || custom.trim().length >= 3);
+    Boolean(goal) &&
+    (goal !== "custom" ||
+      (custom.trim().length >= 3 &&
+        (!action.trim() || action.trim().length >= 5)));
+  const preview = useMemo(() => {
+    if (!goal || (goal === "custom" && custom.trim().length < 3)) return null;
+    try {
+      return createSevenDayPlan({
+        ...fallbackProfile,
+        ...quickStartProfile(goal, minutes, custom, new Date().toISOString(), {
+          action: goal === "custom" ? action : undefined,
+          measure: goal === "custom" ? measure : undefined,
+          experienced,
+          noTools,
+        }),
+      })[0];
+    } catch {
+      return null;
+    }
+  }, [goal, minutes, custom, action, measure, experienced, noTools]);
   const start = async () => {
     if (!valid || lock.current) return;
     lock.current = true;
@@ -121,7 +141,7 @@ export default function QuickStartScreen() {
                     backgroundColor: selected
                       ? theme.surfaceStrong
                       : theme.surface,
-                    borderColor: selected ? theme.accent : theme.border,
+                    borderColor: selected ? theme.accent : theme.controlBorder,
                   },
                   pressed && styles.pressed,
                 ]}
@@ -199,7 +219,7 @@ export default function QuickStartScreen() {
                   multiline
                   style={[
                     styles.input,
-                    { color: theme.text, borderColor: theme.border },
+                    { color: theme.text, borderColor: theme.controlBorder },
                   ]}
                 />
                 <TextInput
@@ -212,7 +232,7 @@ export default function QuickStartScreen() {
                   editable={!saving}
                   style={[
                     styles.input,
-                    { color: theme.text, borderColor: theme.border },
+                    { color: theme.text, borderColor: theme.controlBorder },
                   ]}
                 />
               </>
@@ -241,7 +261,9 @@ export default function QuickStartScreen() {
                   padding: 12,
                   borderWidth: 1,
                   borderRadius: 12,
-                  borderColor: option.value ? theme.accent : theme.border,
+                  borderColor: option.value
+                    ? theme.accent
+                    : theme.controlBorder,
                 }}
               >
                 <Text style={{ color: theme.text, fontSize: 15 }}>
@@ -271,7 +293,8 @@ export default function QuickStartScreen() {
                 {
                   backgroundColor:
                     minutes === value ? theme.accent : theme.surface,
-                  borderColor: minutes === value ? theme.accent : theme.border,
+                  borderColor:
+                    minutes === value ? theme.accent : theme.controlBorder,
                 },
               ]}
             >
@@ -286,6 +309,47 @@ export default function QuickStartScreen() {
             </Pressable>
           ))}
         </View>
+        {preview ? (
+          <View
+            style={{
+              padding: 18,
+              marginTop: 20,
+              borderRadius: 16,
+              backgroundColor: theme.surfaceStrong,
+              gap: 8,
+            }}
+          >
+            <Text
+              style={{ color: theme.accent, fontSize: 12, fontWeight: "700" }}
+            >
+              YOUR FIRST TASK · {preview.duration} MIN
+            </Text>
+            <Text
+              style={{
+                color: theme.text,
+                fontSize: 18,
+                lineHeight: 25,
+                fontWeight: "700",
+              }}
+            >
+              {preview.title}
+            </Text>
+            <Text style={{ color: theme.muted, fontSize: 14, lineHeight: 22 }}>
+              {preview.focusSkill === "Goal-specific practice"
+                ? "This is an exploratory starting point. Add a practice action in the personal options if the match is too broad."
+                : `Starting with ${preview.focusSkill}. You can adjust the plan later.`}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setShowFit(true)}
+              style={{ minHeight: 48, justifyContent: "center" }}
+            >
+              <Text style={{ color: theme.accent, fontSize: 14 }}>
+                Adjust the personal options
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
         <Text style={[styles.note, { color: theme.muted }]}>
           No skill survey. No account needed. Just a first attempt.
         </Text>
@@ -306,7 +370,7 @@ export default function QuickStartScreen() {
           {
             paddingBottom: insets.bottom + 12,
             backgroundColor: theme.background,
-            borderColor: theme.border,
+            borderColor: theme.controlBorder,
           },
         ]}
       >

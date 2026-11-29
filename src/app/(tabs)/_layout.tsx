@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { Tabs, router } from "expo-router";
-import { StyleSheet, Text, View, type ColorValue } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+  type ColorValue,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRiseAppearance } from "../../services/appearance";
 import { consentRepository } from "../../services/consentRepository";
 import { LoadFailure, LoadPending } from "../../components/load-failure";
 
 export default function TabsLayout() {
+  const { fontScale } = useWindowDimensions();
   const { theme } = useRiseAppearance();
   const insets = useSafeAreaInsets();
   const [ready, setReady] = useState(false),
@@ -44,7 +51,7 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: theme.background,
           borderTopColor: theme.border,
-          height: 64 + insets.bottom,
+          height: Math.max(64, 42 + 16 * fontScale) + insets.bottom,
           paddingTop: 8,
           paddingBottom: Math.max(8, insets.bottom),
         },

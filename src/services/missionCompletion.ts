@@ -19,7 +19,7 @@ export function saveMissionMeasurement(missionId: string, value: string, unit: s
     if (!mission) throw new Error("Your plan changed. Open your current task from Today.");
     const saved = await missionRepository.get(missionId);
     if (saved.status !== "completed") throw new Error("Save your completed task before adding a result.");
-    return missionRepository.patch(missionId, {measurement:{...input, contextKey:practiceContextKey(profile.customGoal, mission.focusSkill, mission.goal), recordedAt:saved.measurement?.recordedAt || new Date().toISOString()}});
+    return missionRepository.patch(missionId, {measurement:{...input, contextKey:practiceContextKey(profile.customGoal, mission.focusSkill, mission.goal, profile.goalLibraryVersion || 1), recordedAt:saved.measurement?.recordedAt || new Date().toISOString()}});
   });
 }
 

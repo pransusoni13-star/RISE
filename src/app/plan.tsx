@@ -1,3 +1,4 @@
+import {useLocalDay} from "../services/useLocalDay";
 import React, { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
@@ -14,6 +15,7 @@ import { useRiseAppearance } from "../services/appearance";
 import { consentRepository } from "../services/consentRepository";
 
 export default function PlanScreen() {
+  useLocalDay();
   const insets = useSafeAreaInsets();
   const { theme } = useRiseAppearance();
   const [savedProfile, setSavedProfile] = useState<RiseProfile | null>(null);
