@@ -4,11 +4,11 @@ Updated: 2026-11-27
 
 ## Current result — Build 32
 
-Version 1.0.0 (32) is built, uploaded and processed as VALID, IN_BETA_TESTING internally and READY_FOR_BETA_SUBMISSION externally. The owner explicitly requested this TestFlight candidate on November 28, lifting the previous build hold. It includes the goal previews, expanded/versioned exercise library, four-stage roadmap, observation-guided next-cycle strategy, protected note navigation, daily refresh, contrast/larger-text changes and recovery fixes.
+Version 1.0.0 (32) is built, uploaded and processed as VALID and IN_BETA_TESTING both internally and externally. Public TestFlight assignment and working demo review access were completed through the API on November 29; see EXTERNAL_TESTFLIGHT_BUILD_32.md. The owner explicitly requested this TestFlight candidate on November 28, lifting the previous build hold. It includes the goal previews, expanded/versioned exercise library, four-stage roadmap, observation-guided next-cycle strategy, protected note navigation, daily refresh, contrast/larger-text changes and recovery fixes.
 
 The exact source commit passed 118 app tests, PostgreSQL 56 tests, SQLite 55 tests plus one PostgreSQL-only skip, TypeScript/lint/dependency checks, iOS export and security jobs. The actual IPA metadata and pattern-scan contexts were inspected. See [Build 32 TestFlight receipts](TESTFLIGHT_BUILD_32.md).
 
-PR 43 remains a draft for device evaluation. The mobile artifact was built from its verified source; new backend owner-analytics fields are not deployed by this upload. Real iPhone/VoiceOver/keyboard/offline/upgrade QA, current screenshots and retention evidence remain unverified. Build 32 has not been externally distributed or selected/submitted for public App Store review. Apple verification remains under the pending manual browser handoff.
+PR 43 remains a draft for device evaluation. The mobile artifact was built from its verified source; new backend owner-analytics fields are not deployed by this upload. Real iPhone/VoiceOver/keyboard/offline/upgrade QA, current screenshots and retention evidence remain unverified. Build 32 is externally distributed through RISE Public Beta. It has not been selected/submitted for public App Store review. Apple verification remains under the pending manual browser handoff.
 
 ## Historical result — Build 30
 
