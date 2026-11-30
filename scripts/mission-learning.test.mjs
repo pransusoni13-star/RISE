@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { setupDestination } from "../src/services/setupNavigation.ts";
-import { missionLesson, missionLessonQuiz, missionQuizParams } from "../src/services/missionLesson.ts";
+import { setupDestination, missionStartRoute } from "../src/services/setupNavigation.ts";
+import vm from "node:vm";
+import ts from "typescript";
+import { lessonChecks } from "../src/services/lessonChecks.ts";
 import { createSevenDayPlan, fallbackProfile } from "../src/services/missionPlanner.ts";
 import { readFileSync } from "node:fs";
+
+const lessonExports = {};
+vm.runInNewContext(ts.transpileModule(readFileSync(new URL("../src/services/missionLesson.ts", import.meta.url), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: lessonExports, require: name => { assert.equal(name, "./lessonChecks"); return { lessonChecks }; } });
+const { missionLesson, missionLessonQuiz, missionQuizParams } = lessonExports;
 
 test("account continuation restores saved plans and introduces new users without resetting work", () => {
   assert.equal(setupDestination(false, true, false), "/quick-start");
@@ -32,7 +40,7 @@ test("mission lessons give a concrete example and review the same material offli
     assert.ok(lesson.example.length > 40 && lesson.example.length < 240);
     const quiz = missionLessonQuiz(goal, focusSkill);
     assert.equal(quiz.length, 3);
-    assert.equal(quiz[0].options[quiz[0].answer], lesson.idea);
+    assert.ok(quiz.every(q => q.options.every(option => option.length <= 100)));
     assert.ok(quiz.every(q => q.options.length === 3 && q.explanation.length > 20));
     assert.equal(new Set(quiz.map(q => q.question)).size, 3);
   }
@@ -41,7 +49,8 @@ test("mission lessons give a concrete example and review the same material offli
 test("every mission quiz receives its skill and exercise rather than a generic rank-only context", () => {
   const mission = createSevenDayPlan(fallbackProfile)[0];
   const params = missionQuizParams(mission);
-  assert.equal(params.lessonVersion, "1");
+  assert.equal(params.lessonVersion, "2");
+  assert.equal(params.lessonSeed, mission.id);
   assert.equal(params.focusSkill, mission.focusSkill);
   assert.deepEqual(JSON.parse(params.missionSteps), mission.steps);
   assert.equal(params.successCriteria, mission.successCriteria);
@@ -53,4 +62,53 @@ test("quiz and legacy skill tree continue through the current saved mission rout
   for (const source of [quiz, tree]) assert.doesNotMatch(source, /pathname:\s*["']\/action["']/);
   assert.match(quiz, /router.replace\("\/\(tabs\)\/today"/);
   assert.match(tree, /router.push\("\/\(tabs\)\/today"/);
+});
+
+
+test("first-time missions teach before practice without adding steps to resumed or completed work", () => {
+  assert.equal(missionStartRoute(undefined), "/(tabs)/learn");
+  assert.equal(missionStartRoute("not_started"), "/(tabs)/learn");
+  for (const status of ["in_progress", "proof_required", "proof_submitted", "completed"])
+    assert.equal(missionStartRoute(status), "/action");
+});
+
+test("quiz scenarios differ by lesson and preserve their correct answer through stable ordering", () => {
+  const study = missionLessonQuiz("student", "Active Recall", "mission-a");
+  const coding = missionLessonQuiz("software-engineer", "Programming", "mission-a");
+  assert.notEqual(study[0].question, coding[0].question);
+  assert.match(study[0].options[study[0].answer], /recalling/);
+  assert.match(coding[0].options[coding[0].answer], /return 12/);
+  assert.deepEqual(study, missionLessonQuiz("student", "Active Recall", "mission-a"));
+  const positions = new Set();
+  for (let i = 0; i < 20; i++) {
+    const changed = missionLessonQuiz("student", "Active Recall", `mission-${i}`);
+    positions.add(changed[0].answer);
+    for (let j = 0; j < study.length; j++) {
+      assert.equal(changed[j].options[changed[j].answer], study[j].options[study[j].answer]);
+      assert.deepEqual([...changed[j].options].sort(), [...study[j].options].sort());
+      assert.equal(new Set(changed[j].options).size, 3);
+    }
+  }
+  assert.ok(positions.size > 1);
+});
+
+
+test("a custom Beyblade plan retains its lesson topic for every task and quiz", () => {
+  const plan = createSevenDayPlan({ ...fallbackProfile, selectedGoals: ["custom-life"], customGoal: "Become the best Beyblader", weeklySkill: "Launch control", focusSkills: ["Launch control"], goalLibraryVersion: 2 });
+  for (const mission of plan) {
+    const lesson = missionLesson(mission);
+    assert.equal(lesson.title, "Compare a repeatable launch");
+    const params = missionQuizParams(mission);
+    const quiz = missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic);
+    assert.match(quiz[0].question, /launch/);
+  }
+  assert.equal(missionLesson({ goal: "custom-life", focusSkill: "Reaction speed" }).title, "Learn from one controlled attempt");
+});
+
+test("unknown or prototype-like lesson topics fall back to the general lesson without crashing", () => {
+  for (const topic of ["constructor", "toString", "__proto__", "unknown topic"]) {
+    const quiz = lessonChecks(topic, "same-task");
+    assert.equal(quiz.length, 3);
+    assert.match(quiz[0].question, /explanation/);
+  }
 });

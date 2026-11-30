@@ -68,10 +68,10 @@ export default function QuizScreen() {
   }), [params.focusSkill, params.missionSteps, params.missionTitle, params.reflectionPrompt, params.successCriteria, params.task, skillId]);
 
   const questions = useMemo<CycleQuestion[]>(
-    () => !cycleGate && params.lessonVersion === "1"
-      ? missionLessonQuiz(primaryGoal, learningContext.focusSkill || skillId)
+    () => !cycleGate && (params.lessonVersion === "1" || params.lessonVersion === "2")
+      ? missionLessonQuiz(primaryGoal, learningContext.focusSkill || skillId, routeString(params.lessonSeed, `${primaryGoal}:${skillId}`), routeString(params.lessonTopic) || undefined)
       : getCycleQuestions(primaryGoal, `${primaryGoal} ${selectedGoals}`, learningContext),
-    [learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, skillId],
+    [learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, params.lessonSeed, params.lessonTopic, skillId],
   );
 
   const submitting = useRef(false);

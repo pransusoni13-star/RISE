@@ -28,6 +28,7 @@ import {
   canStartNextCycle,
   nextPracticeCycle,
 } from "../../services/practiceCycle";
+import { missionStartRoute } from "../../services/setupNavigation";
 import {nextPracticeFocus} from "../../services/practiceRoadmap";
 
 export default function TodayTabScreen() {
@@ -244,9 +245,9 @@ export default function TodayTabScreen() {
       </Text>
       <RiseCard style={styles.missionCard}>
         <View style={styles.cardTop}>
-          <RiseEyebrow>
+          <View style={{ flex: 1, minWidth: 0 }}><RiseEyebrow>
             {`DAY ${todayMission.day} · ${todayMission.focusSkill}`}
-          </RiseEyebrow>
+          </RiseEyebrow></View>
           <View
             style={[styles.timePill, { backgroundColor: theme.surfaceStrong }]}
           >
@@ -289,7 +290,7 @@ export default function TodayTabScreen() {
                   ? void renewCycle()
                   : router.push("/(tabs)/progress" as never)
                 : router.push({
-                    pathname: "/action",
+                    pathname: missionStartRoute(todayRecord?.status),
                     params: todayMission
                       ? { mission: JSON.stringify(todayMission) }
                       : {},
