@@ -2,6 +2,12 @@
 
 Version 1.0.1 (34) includes the owner's requested visual direction from Build 27 alongside Build 33's daily practice, Projects, Progress and milestones. It also includes PR 45's lesson/quiz improvements.
 
+## Current status — source only
+
+The Build 34 attempt was rejected by Expo on November 30 because the account's free iOS build quota was exhausted. Authenticated inventory confirmed that no Build 34 was created; Build 33 remains the latest finished artifact. The owner then requested keeping the code updates without changing the build. Do not retry a cloud build/upload or publish an OTA update until a new build instruction is given. No paid plan was selected. Version 1.0.1 (34) remains prepared in source for native compatibility, not uploaded.
+
+Exact runtime source: `5c8037d5c62063cf05ed3c61b58b0ccf5f3abe87`. CI run 46519612101 passed verify, secrets and container jobs. All 141 logic tests and final TypeScript/lint/dependency checks passed; the final source was exported for iOS by CI. No device screenshots or native playback/permission tests are claimed.
+
 ## Behavior
 
 - The framed green welcome card, strong white headline, black/green surfaces and compact learning-path panel restore the earlier visual direction, while account-first setup stays in place.
