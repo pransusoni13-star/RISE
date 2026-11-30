@@ -1,16 +1,15 @@
-RISE is a free educational self-improvement app. It has no in-app purchases, subscriptions, advertising, public user-generated content, or third-party/social sign-in.
+RISE 1.0.1 (34) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
 
 Review path:
-1. Use the review credentials entered separately in App Review Information, or choose the on-device path if account review is not required.
-2. After the age/terms check, use the single quick-start screen to choose a goal and 5, 10 or 20 minutes. Full planning options and the tour are optional. Quick start opens the first task directly.
-3. The task screen shows one action step at a time. Tap after doing each step; the final button confirms completion and saves the win. Notes, reflections and photo/video attachments are optional. Default completion does not require the separate media review form. Progress is self-reported. Optional difficulty feedback adjusts the next task within the selected time budget.
-4. Open Learn for the mission guide, optional quiz and suggested projects, and Progress for mission history plus saved written results and reflections. After a completed week, Today offers a fresh week with the same goal on the next local calendar day; taking a quiz is optional.
-5. Open Settings to replay the five-step tour, change reminders or appearance, export data, send feedback, sign out, or delete the account.
+1. Use the demo credentials provided separately in Review Information. New users create an account, select a goal and 5, 10 or 20 minutes, then see an optional replayable tour.
+2. New guided missions have four steps: Learn, Practise, Review, Summary. Each step exposes a guide/demonstration link. Learning and practice should fit the selected time budget; a full external course is not required.
+3. To finish a guided mission, save a 2–3 sentence summary and one photo, screenshot or short video of the work. Screenshots are accepted, so filming a face is not required. Choose an existing file or use the camera with the requested permission. Media stays on the device; the iPhone app keeps a private local copy and can preview it.
+4. After evidence is saved, pass the three-question daily quiz. The app validates the answers against the saved mission and does not mark it complete or unlock the next day until the quiz passes. Explanations and retries are available. The next task still observes the local calendar-day gate.
+5. Existing saved plans retain their prior steps and completed history. Today offers Use four-step missions when no unfinished current task would be abandoned. That explicitly starts a fresh guided cycle for the same goal.
+6. Learn retains courses, video links and practice projects; Progress retains history, milestones and optional numeric observations. Settings contains reminders, appearance, export and deletion. Signing out locks retained account data until the same account signs in again.
 
-Proof photos and videos selected inside RISE remain on the device and are not uploaded by RISE. Account identifiers, plan choices, progress metadata, quiz activity, focused minutes, and explicitly submitted feedback are processed by the first-party account service. Camera, photo, microphone, and notification permissions are requested only when you choose to use the related feature. Account deletion is available in Settings under Delete My RISE Data, followed by Delete Account Everywhere for a signed-in member.
+Evidence checks validate file details, a written summary and user attestations. They do not independently establish that the skill was performed or assess a video's technique. Review criteria and lesson examples help the member choose an improvement. Numeric observations remain local and do not award extra XP.
 
-The free-tier account API can require a short wake-up after inactivity. If the first account request is slow, wait for the in-app service check to finish and retry once.
+The account API can need a wake-up after inactivity. This version starts a shared service warm-up from the welcome screen and uses cached display identity without waiting for a server profile request. Authenticated operations still require valid account credentials.
 
-Progress is self-reported; competitive rankings are disabled. Signing out locks retained member data until the same account signs in again. A different account cannot take over those records. Export and account deletion require a sign-in within the last fifteen minutes; sign out and sign back in if prompted. Updated privacy wording is presented for acknowledgment before entering a plan.
-
-Build 31 adds optional numeric observations after completion. These stay on-device, do not grant extra XP, and compare only matching goals, skills, measures and improvement directions. Quick start offers optional context and a personal practice brief for unfamiliar goals. Progress shows these observations separately from participation XP. All results remain self-reported.
+Account deletion: Settings → Delete My RISE Data or Delete Account Everywhere. Owned private evidence files are removed with local data. Account export/deletion may require recent sign-in. No passwords or private evidence need to be sent to support.

@@ -22,6 +22,7 @@ async function readProfile(): Promise<RiseProfile> {
   if (saved.practiceMode !== undefined && !["steady","repair","transfer","explore"].includes(saved.practiceMode)) throw new Error("Saved practice strategy needs recovery. It has not been replaced.");
   if (saved.roadmapStage !== undefined && ![1,2,3,4].includes(saved.roadmapStage)) throw new Error("Saved roadmap needs recovery. It has not been replaced.");
   if(saved.goalLibraryVersion!==undefined && saved.goalLibraryVersion!==2) throw new Error("Saved goal library needs recovery. It has not been replaced.");
+  if (saved.dailyFlowVersion !== undefined && saved.dailyFlowVersion !== 1) throw new Error("Saved daily flow needs recovery. It has not been replaced.");
   const legacySensitive: SensitiveProfile = {
     spiritualTradition: saved.spiritualTradition,
     trustedSources: saved.trustedSources,
@@ -95,6 +96,7 @@ export async function hydrateProfileFromCloud(): Promise<RiseProfile> {
       hydrated.practiceReason = undefined;
       hydrated.roadmapStage = 1;
       hydrated.goalLibraryVersion = 2;
+      hydrated.dailyFlowVersion = 1;
       hydrated.lastDifficultyFeedback = undefined;
       hydrated.lastMissionUseful = undefined;
       hydrated.lastBlocker = undefined;

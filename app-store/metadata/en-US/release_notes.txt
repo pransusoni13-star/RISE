@@ -1,1 +1,1 @@
-Optional result tracking, personal practice briefs, clearer step guidance, feedback-informed weekly practice, accessibility improvements and safer recovery for saved feedback and mission details.
+Restored the framed RISE welcome design, added four-step guided missions with learning links, required summaries and photo/video evidence, and a daily quiz before progression. Added private media retention and video playback, basketball and barbering lessons, and faster account-screen startup. Existing saved plans and history remain available.

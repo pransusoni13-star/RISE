@@ -21,8 +21,11 @@ function harness({ exportPages = [], failExportPage = null, holdProfileWrites = 
   const user = id => ({ id, email: `${id}@example.com`, display_name: id, is_founding_member: false, founding_expires_at: null });
   const session = id => ({ access_token: `access-${id}`, refresh_token: `refresh-${id}`, token_type: "bearer", user: user(id) });
   const reply = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
+  const requestPaths = [];
   const fetch = async (url, init) => {
     const path = new URL(url).pathname;
+    requestPaths.push(path);
+    if(path === "/config/public") return reply({api_version:"test",email_delivery_ready:false});
     if (path === "/users/me/export") {
       const page = Number(new URL(url).searchParams.get("page"));
       return page === failExportPage
@@ -61,7 +64,7 @@ function harness({ exportPages = [], failExportPage = null, holdProfileWrites = 
   const source = ts.transpileModule(readFileSync(new URL("../src/services/auth.ts", import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const exports = {};
   vm.runInNewContext(source, { exports, require: name => { assert.ok(dependencies[name], name); return dependencies[name]; }, process: { env: { EXPO_PUBLIC_API_URL: "https://api.example.com" } }, __DEV__: false, fetch, URL, AbortController, setTimeout, clearTimeout, console });
-  return { auth: exports, local, secure, started, queued, profileStarted, releaseProfile:()=>finishProfile?.(), expire: () => { profileExpired = true; }, release: () => finishRefresh(reply(session("alice"))) };
+  return { requestPaths, auth: exports, local, secure, started, queued, profileStarted, releaseProfile:()=>finishProfile?.(), expire: () => { profileExpired = true; }, release: () => finishRefresh(reply(session("alice"))) };
 }
 
 test("a refresh response arriving after logout cannot restore credentials", async () => {
@@ -134,4 +137,23 @@ test("profile changes are durably queued without waiting for a slow account serv
   }
   const flushed=await h.auth.flushCloudSyncQueue();
   assert.equal(flushed.pending,0);
+});
+
+
+test("cached display identity opens without a server request and disappears on sign-out", async()=>{
+  const h=harness();
+  await h.auth.login("alice@example.com","password");
+  const calls=h.requestPaths.filter(path=>path === "/users/me" || path === "/auth/refresh").length;
+  assert.equal((await h.auth.getCachedCurrentUser()).id,"alice");
+  assert.equal(h.requestPaths.filter(path=>path === "/users/me" || path === "/auth/refresh").length,calls);
+  await h.auth.logout();
+  assert.equal(await h.auth.getCachedCurrentUser(),null);
+});
+
+test("welcome and account screens can share one account-service warm-up request", async()=>{
+  const h=harness();
+  const first=h.auth.warmAccountService(), second=h.auth.warmAccountService();
+  assert.equal(first,second);
+  await Promise.all([first,second]);
+  assert.equal(h.requestPaths.filter(path=>path === "/config/public").length,1);
 });

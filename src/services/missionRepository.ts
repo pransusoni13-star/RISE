@@ -17,6 +17,7 @@ export type ProofMetadata = {
   type: "photo" | "video" | "text";
   missionId: string;
   submittedAt: string;
+  sourceUri?: string;
   description?: string;
   review?: {
     passed: boolean;
@@ -43,16 +44,21 @@ export type MissionRecord = {
   completedAt?: string;
   feedback?: MissionFeedback;
   measurement?: PracticeMeasurement;
+  dailyQuiz?: { score: number; total: number; passed: boolean; submittedAt: string };
 };
 
 function readableOptionalFields(record: Partial<MissionRecord>): boolean {
+  if (record.dailyQuiz !== undefined) {
+    const q = record.dailyQuiz;
+    if (!q || !Number.isInteger(q.score) || !Number.isInteger(q.total) || q.total < 1 || q.total > 30 || q.score < 0 || q.score > q.total || typeof q.passed !== "boolean" || q.passed !== (q.score >= Math.ceil(q.total * 0.8)) || typeof q.submittedAt !== "string" || !Number.isFinite(Date.parse(q.submittedAt))) return false;
+  }
   if (record.measurement !== undefined && !isPracticeMeasurement(record.measurement)) return false;
   if ([record.chosenResult, record.reflection, record.startedAt, record.completedAt].some(value => value !== undefined && typeof value !== "string")) return false;
   const proof = record.proof;
   if (proof !== undefined) {
     if (!proof || typeof proof !== "object" || !["photo","video","text"].includes(proof.type) ||
       [proof.uri,proof.missionId,proof.submittedAt].some(value => typeof value !== "string") ||
-      proof.missionId !== record.missionId || (proof.description !== undefined && typeof proof.description !== "string")) return false;
+      proof.missionId !== record.missionId || (proof.description !== undefined && typeof proof.description !== "string") || (proof.sourceUri !== undefined && typeof proof.sourceUri !== "string")) return false;
     const review = proof.review;
     if (review !== undefined && (!review || typeof review.passed !== "boolean" || typeof review.checkedAt !== "string" ||
       !Array.isArray(review.checks) || !review.checks.every(check => check && typeof check.passed === "boolean" &&

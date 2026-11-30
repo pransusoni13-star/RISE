@@ -24,6 +24,7 @@ export type RiseProfile = {
   practiceReason?: string;
   roadmapStage?: 1 | 2 | 3 | 4;
   goalLibraryVersion?: 2;
+  dailyFlowVersion?: 1;
 };
 
 export type PersonalizedMission = {
@@ -32,6 +33,7 @@ export type PersonalizedMission = {
   title: string;
   description: string;
   steps: string[];
+  dailyFlowVersion?: 1;
   skills: string[];
   duration: number;
   difficulty: "Starter" | "Stretch" | "Challenge";
@@ -70,6 +72,7 @@ export function parseMissionPayload(raw?: string): PersonalizedMission | null {
     if (!Number.isInteger(candidate.day) || candidate.day < 1 || candidate.day > 30) return null;
     if (!["duration", "reward", "coinReward"].every(key => Number.isFinite(candidate[key]) && candidate[key] >= 0 && candidate[key] <= 1440)) return null;
     if (new URL(candidate.resourceUrl).protocol !== "https:" || (candidate.guideUrl && new URL(candidate.guideUrl).protocol !== "https:")) return null;
+    if (candidate.dailyFlowVersion !== undefined && candidate.dailyFlowVersion !== 1) return null;
     return candidate as PersonalizedMission;
   } catch {
     return null;
@@ -492,6 +495,7 @@ function trustedResources(goal: string, template: MissionTemplate, title: string
   if (/engineer|aerospace/.test(value) || template === templates.engineering) {
     return { video: `NASA engineering design process ${searchContext}`, guideLabel: "NASA engineering design process", guideUrl: "https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/" };
   }
+  if (/basketball/.test(value) || template === domainTemplates.basketball) return { video: "USA Basketball stationary ball handling", videoUrl: "https://www.youtube.com/watch?v=QVCFpcjxArY", guideLabel: "USA Basketball ball-handling guide", guideUrl: "https://www.usab.com/skills-drills-coaching-foundational-ball-handling" };
   if (/fitness|athlete|basketball|mobility|wellbeing|nutrition/.test(value)) {
     return /nutrition/.test(value)
       ? { video: `CDC healthy eating ${searchContext}`, guideLabel: "CDC healthy eating guidance", guideUrl: "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html" }
@@ -660,12 +664,24 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     if (personalAction && profile.practiceMeasure && !steps.some(step => step.includes(profile.practiceMeasure!))) {
       steps[steps.length - 1] += ` If practical, observe ${profile.practiceMeasure}.`;
     }
+    const guidedSteps = profile.dailyFlowVersion === 1 ? [
+      `Learn ${missionFocusSkill}: read the linked guide or watch a short relevant segment, then name the result you will look for. Keep learning and practice within your ${adaptiveDuration}-minute session.`,
+      steps[0],
+      steps[1],
+      "Write a 2–3 sentence summary: what you tried, the result, and one change for next time. Capture one photo, screenshot or short video of your work, then complete today's quiz.",
+    ] : steps;
+    if (profile.dailyFlowVersion === 1 && template === templates.fades && templateIndex === 0) {
+      guidedSteps[0] = "Prepare a side-view drawing or mannequin and choose where the fade will end. Open the safety guide and a demonstration before using any tools.";
+      guidedSteps[1] = "On the drawing, mark the first guideline and the planned guard transitions from shortest to longest. Label each zone before starting a cut.";
+      guidedSteps[2] = "Compare your map with the demonstration. Look for a missing transition or an abrupt jump, then correct one zone. A drawing or mannequin is enough for this planning task.";
+    }
     return {
-      id: `plan-${planKey}-${(skillSlug || "focus").slice(0, 32)}-${cycleKey}-day-${day}`,
+      id: `plan-${planKey}-${(skillSlug || "focus").slice(0, 32)}-${cycleKey}-day-${day}${profile.dailyFlowVersion === 1 ? "-guided1" : ""}`,
       day,
       title,
       description: `${steps[0]} This moves you toward “${goalContext || customGoal}”.`,
-      steps,
+      steps: guidedSteps,
+      dailyFlowVersion: profile.dailyFlowVersion,
       skills: Array.from(new Set([...focusSkills, ...template.skills])).slice(0, 5),
       duration: adaptiveDuration,
       difficulty,
@@ -677,7 +693,7 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       track,
       focusSkill: missionFocusSkill,
       resourceLabel: `${level.includes("advanced") ? "Deeper" : "Beginner-friendly"} video search for this mission`,
-      resourceUrl: `https://www.youtube.com/results?search_query=${query}`,
+      resourceUrl: "videoUrl" in resources && typeof resources.videoUrl === "string" ? resources.videoUrl : `https://www.youtube.com/results?search_query=${query}`,
       guideLabel: resources.guideLabel,
       guideUrl: resources.guideUrl,
       // A faith preference is sensitive. Keep it out of route parameters and

@@ -5,6 +5,8 @@ import { missionRepository } from "./missionRepository";
 import { addSkillXP, addXP, progressRepository } from "./progressEngine";
 import { createSerializedMutationQueue } from "./serializedMutations";
 import { getAvailableMissionDay } from "./dayUnlock";
+import { reflectionQuality, reviewProof, isProofUriReused, type ProofAssetDetails } from "./proofValidation";
+import { missionQuizParams, missionLessonQuiz } from "./missionLesson";
 import { measurementInput, practiceContextKey } from "./practiceResults";
 
 const completeInOrder = createSerializedMutationQueue();
@@ -61,6 +63,8 @@ export function completeMission(missionId: string, note: string) {
       !mission.steps.every((_, index) => record.completedSteps.includes(index))
     )
       throw new Error("Finish each task step before saving your win.");
+    if (mission.dailyFlowVersion === 1 && (!record.dailyQuiz?.passed || !record.proof?.review?.passed || !["photo", "video"].includes(record.proof.type) || !record.proof.uri || !reflectionQuality(note).passed))
+      throw new Error("Save your summary and photo or video, then pass today's mission quiz.");
     const reflection = note.trim().slice(0, 1200);
     let credited = false;
     await progressRepository.update((current) => {
@@ -96,7 +100,7 @@ export function completeMission(missionId: string, note: string) {
       chosenResult: record.chosenResult || mission.title,
       reflection,
       completedAt,
-      proof: {
+      proof: mission.dailyFlowVersion === 1 ? record.proof : {
         type: "text",
         uri: "",
         missionId,
@@ -122,11 +126,55 @@ export function completeMission(missionId: string, note: string) {
       eventType: "mission_completed",
       skillSlug: mission.skillId,
       minutes: mission.duration,
-      metadata: { goal: mission.goal, proofType: "text", completedAt },
+      metadata: { goal: mission.goal, proofType: mission.dailyFlowVersion === 1 ? record.proof?.type : "text", completedAt },
     }).catch(() => undefined);
     return {
       xp: credited ? mission.reward : 0,
       coins: credited ? mission.coinReward : 0,
     };
   });
+}
+
+
+export function submitMissionEvidence(missionId: string, input: { asset: ProofAssetDetails; sourceUri?: string; reflection: string; description: string; matchesMission: boolean; ownsWork: boolean }) {
+  return completeInOrder(async () => {
+    if (await isMemberDataLocked()) throw new Error("Sign in to the account that owns this work.");
+    if (!(await consentRepository.hasCurrentConsent())) throw new Error("Review the current privacy information first.");
+    if (typeof input.reflection !== "string" || input.reflection.length > 1200 || typeof input.description !== "string" || input.description.length > 500) throw new Error("Keep your summary within 1,200 characters and the media description within 500.");
+    if (!input.asset || !["photo", "video"].includes(input.asset.type)) throw new Error("Attach one photo or video for this mission.");
+    const profile = await loadProfile();
+    const plan = createSevenDayPlan(profile);
+    const mission = plan.find(m => m.id === missionId);
+    if (!mission || mission.dailyFlowVersion !== 1) throw new Error("Open your current mission from Today.");
+    const record = await missionRepository.get(missionId);
+    if (record.status === "completed") return record;
+    if (!mission.steps.every((_, i) => record.completedSteps.includes(i))) throw new Error("Complete the four steps before submitting evidence.");
+    const records = await missionRepository.list();
+    const completed = plan.filter(m => records.some(r => r.missionId === m.id && r.status === "completed")).map(m => m.day);
+    if (mission.day > getAvailableMissionDay(profile.skillStartDate, plan.length, completed)) throw new Error("Finish today's mission before opening the next day.");
+    if (isProofUriReused(records, input.asset.uri, missionId) || (input.sourceUri && isProofUriReused(records, input.sourceUri, missionId))) throw new Error("Use a new photo or video for this mission.");
+    const review = reviewProof({ evidenceType: "media", asset: input.asset, reflection: input.reflection, proofDescription: input.description, missionContext: `${mission.title} ${mission.focusSkill} ${mission.successCriteria}`, matchesMission: input.matchesMission === true, ownsWork: input.ownsWork === true });
+    if (!review.passed) throw new Error(review.checks.filter(c => !c.passed).map(c => c.detail).join(" "));
+    return missionRepository.patch(missionId, { status: "proof_submitted", reflection: input.reflection.trim(), dailyQuiz: undefined, proof: { type: input.asset.type, uri: input.asset.uri, sourceUri: input.sourceUri, missionId, submittedAt: new Date().toISOString(), description: input.description.trim(), review } });
+  });
+}
+
+export async function submitDailyMissionQuiz(missionId: string, answers: number[]) {
+  const saved = await completeInOrder(async () => {
+    if (await isMemberDataLocked()) throw new Error("Sign in to the account that owns this work.");
+    if (!(await consentRepository.hasCurrentConsent())) throw new Error("Review the current privacy information first.");
+    const mission = createSevenDayPlan(await loadProfile()).find(m => m.id === missionId);
+    if (!mission || mission.dailyFlowVersion !== 1) throw new Error("Open today's mission quiz from your saved evidence.");
+    const record = await missionRepository.get(missionId);
+    if (!record.proof?.review?.passed || !["photo", "video"].includes(record.proof.type) || !record.proof.uri || !reflectionQuality(record.reflection || "").passed) throw new Error("Save the summary and media evidence before taking this quiz.");
+    const params = missionQuizParams(mission);
+    const questions = missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic);
+    if (!Array.isArray(answers) || answers.length !== questions.length || !answers.every((a, i) => Number.isInteger(a) && a >= 0 && a < questions[i].options.length)) throw new Error("Answer each question before saving.");
+    const score = questions.filter((q, i) => q.answer === answers[i]).length;
+    const passed = score >= Math.ceil(questions.length * 0.8);
+    if (record.status !== "completed") await missionRepository.patch(missionId, { dailyQuiz: { score, total: questions.length, passed, submittedAt: new Date().toISOString() } });
+    return { score, total: questions.length, passed, reflection: record.reflection || "" };
+  });
+  const reward = saved.passed ? await completeMission(missionId, saved.reflection) : { xp: 0, coins: 0 };
+  return { ...saved, ...reward };
 }

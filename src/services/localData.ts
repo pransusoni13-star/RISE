@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { deleteRetainedMissionMedia } from "./missionMedia";
 import { deleteSensitiveProfile, loadSensitiveProfile, SENSITIVE_PROFILE_KEY } from "./sensitiveStorage";
 
 const RISE_STORAGE_PREFIX = "RISE_";
@@ -40,6 +41,8 @@ export async function createRiseDataExport(): Promise<RiseDataExport> {
 export async function deleteAllRiseData(): Promise<number> {
   const keys = await AsyncStorage.getAllKeys();
   const riseKeys = keys.filter((key) => key.startsWith(RISE_STORAGE_PREFIX));
+
+  await deleteRetainedMissionMedia();
 
   if (riseKeys.length > 0) {
     await AsyncStorage.multiRemove(riseKeys);

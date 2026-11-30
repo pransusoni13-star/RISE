@@ -3,7 +3,7 @@
     "name": "RISE",
     "slug": "RISE",
     "description": "Personalized daily missions for building career and life skills through focused action, reflection, and visible progress.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -20,7 +20,7 @@
       "appleTeamId": "C428XF4X3T",
       "bundleIdentifier": "com.riseapp13.riseapp",
       "icon": "./assets/images/rise-icon.png",
-      "buildNumber": "33",
+      "buildNumber": "34",
       "supportsTablet": false,
       "infoPlist": {
         "NSAppTransportSecurity": {
@@ -82,6 +82,13 @@
           "ios": {
             "enableSceneSupport": true
           }
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
         }
       ]
     ],

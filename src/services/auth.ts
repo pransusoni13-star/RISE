@@ -268,6 +268,24 @@ export async function confirmEmailVerification(token: string): Promise<void> {
   await rawRequest("/auth/email-verification/confirm", { method: "POST", body: JSON.stringify({ token: token.trim() }) });
 }
 
+/** Display-only cached identity; account APIs still authenticate every request. */
+export async function getCachedCurrentUser(): Promise<RiseUser | null> {
+  const generation = sessionBoundary.capture();
+  if (await isMemberDataLocked()) return null;
+  const stored = await getStored(USER_KEY);
+  if (!stored || !sessionBoundary.isCurrent(generation)) return null;
+  try {
+    const user = JSON.parse(stored) as RiseUser;
+    return typeof user.id === "string" && typeof user.email === "string" && typeof user.display_name === "string" ? user : null;
+  } catch { return null; }
+}
+
+let warmingService: Promise<PublicApiConfig> | null = null;
+export function warmAccountService() {
+  if (!warmingService) warmingService = getPublicConfig().finally(() => { warmingService = null; });
+  return warmingService;
+}
+
 export async function getCurrentUser(): Promise<RiseUser | null> {
   const generation = sessionBoundary.capture();
   const stored = await getStored(USER_KEY);

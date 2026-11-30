@@ -7,7 +7,6 @@ import {
   Alert,
   Linking,
   ActivityIndicator,
-  Image,
   ScrollView,
   TextInput,
   KeyboardAvoidingView,
@@ -23,12 +22,16 @@ import {
   addSkillXP,
   progressRepository,
 } from "../services/progressEngine";
+import { EvidencePreview } from "../components/evidence-preview";
+import { retainMissionMedia } from "../services/missionMedia";
+import { submitMissionEvidence } from "../services/missionCompletion";
+import { missionQuizParams } from "../services/missionLesson";
 import { MissionFeedback, missionRepository } from "../services/missionRepository";
 import { createSevenDayPlan, loadProfile, PersonalizedMission, updateProfile } from "../services/personalization";
 import { isProofUriReused, ProofAssetDetails, reviewProof, validateProofAsset } from "../services/proofValidation";
 import { recordProgressEvent } from "../services/auth";
 import { getAvailableMissionDay } from "../services/dayUnlock";
-import { useRiseAppearance } from "../services/appearance";
+import { useRiseAppearance, type RiseTheme } from "../services/appearance";
 
 export default function ProofScreen() {
   const params = useLocalSearchParams();
@@ -38,6 +41,7 @@ export default function ProofScreen() {
 function ProofContent() {
   const insets = useSafeAreaInsets();
   const { theme } = useRiseAppearance();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const params = useLocalSearchParams();
 
   const taskTitle =
@@ -57,6 +61,7 @@ function ProofContent() {
   const missionId = typeof params.missionId === "string" ? params.missionId : `${goal}:${taskTitle}`;
   const missionContext = typeof params.missionContext === "string" ? params.missionContext : `${taskTitle} ${goal}`;
 
+  const [guidedMission, setGuidedMission] = useState<PersonalizedMission | null>(null);
   const [proofType, setProofType] = useState<
     "photo" | "video" | "text" | null
   >("text");
@@ -103,6 +108,16 @@ function ProofContent() {
     let active = true;
     void missionRepository.get(missionId).then(async (record) => {
       if (!active) return;
+      const canonical = createSevenDayPlan(await loadProfile()).find(m => m.id === missionId);
+      if (!active) return;
+      if (canonical?.dailyFlowVersion === 1) {
+        setGuidedMission(canonical);
+        setProofType("photo");
+        if (record.status === "proof_submitted" && record.proof?.review?.passed) {
+          router.replace({ pathname: "/quiz", params: { ...missionQuizParams(canonical), dailyMissionId: missionId } } as never);
+          return;
+        }
+      }
       if (record.reflection) setReflection(record.reflection);
       if (record.feedback) {
         setDifficultyFeedback(record.feedback.difficulty);
@@ -297,6 +312,21 @@ function ProofContent() {
       const existingRecords = await missionRepository.list();
       if (proofType !== "text" && isProofUriReused(existingRecords, assetUri, missionId)) {
         Alert.alert("Use new proof for this mission", "This exact attachment was already used for another mission. Add a new photo, screenshot, or video that shows today’s work.");
+        return;
+      }
+      const canonical = createSevenDayPlan(await loadProfile()).find(m => m.id === missionId);
+      if (canonical?.dailyFlowVersion === 1) {
+        if (!assetDetails || proofType === "text") throw new Error("Attach one photo or video before continuing.");
+        const retained = await retainMissionMedia(assetDetails);
+        try { await submitMissionEvidence(missionId, { asset: retained.asset, sourceUri: assetDetails.uri, reflection, description: resultDescription, matchesMission, ownsWork }); }
+        catch (error) {
+          // Retain the file if storage acknowledgement was uncertain and it may be referenced.
+          let referenced = true;
+          try { referenced = (await missionRepository.get(missionId)).proof?.uri === retained.asset.uri; } catch { /* Preserve both possible copies for recovery. */ }
+          if (!referenced) await retained.discard();
+          throw error;
+        }
+        router.replace({ pathname: "/quiz", params: { ...missionQuizParams(canonical), dailyMissionId: missionId } } as never);
         return;
       }
       const parsedReward = Number(
@@ -651,14 +681,20 @@ function ProofContent() {
           </View>
         </View>
 
+        {guidedMission ? <View style={[styles.reviewCard, { backgroundColor: theme.surfaceStrong, borderColor: theme.controlBorder }]}>
+          <Text style={[styles.reviewTitle, { color: theme.text }]}>Review your result</Text>
+          <Text style={[styles.reviewText, { color: theme.muted }]}>{guidedMission.successCriteria}</Text>
+          <Text style={[styles.reviewText, { color: theme.muted }]}>{guidedMission.coachTip || guidedMission.ifStuck || "Compare your attempt with the guide. Choose one specific part to improve next time."}</Text>
+          <Text style={[styles.localNote, { color: theme.muted }]}>Use this guide to review your work. File checks do not judge the skill shown in a photo or video.</Text>
+        </View> : null}
         <Text style={styles.sectionTitle}>
           Choose how to record it
         </Text>
 
-        <Pressable accessibilityRole="radio" accessibilityState={{ selected: proofType === "text", disabled: saving || pickerBusy }} disabled={saving || pickerBusy} onPress={() => { setProofType("text"); setAssetUri(""); setAssetDetails(null); setPickerError(""); setMatchesMission(false); setOwnsWork(false); }} style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: proofType === "text" ? theme.accent : theme.border }]}>
+        {!guidedMission ? <Pressable accessibilityRole="radio" accessibilityState={{ selected: proofType === "text", disabled: saving || pickerBusy }} disabled={saving || pickerBusy} onPress={() => { setProofType("text"); setAssetUri(""); setAssetDetails(null); setPickerError(""); setMatchesMission(false); setOwnsWork(false); }} style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: proofType === "text" ? theme.accent : theme.border }]}>
           <Text style={[styles.reviewTitle, { color: theme.text }]}>✍️ Written result</Text>
           <Text style={[styles.reviewText, { color: theme.muted }]}>Describe your attempt and what happened. No camera or photo permission needed.</Text>
-        </Pressable>
+        </Pressable> : null}
 
         <View style={styles.options}>
           <Pressable
@@ -739,10 +775,7 @@ function ProofContent() {
                 ? "Video attached and ready"
                 : "Screenshot or photo attached and ready"}
             </Text>
-            {proofType === "photo" ? <Image accessible accessibilityLabel="Selected mission proof preview" source={{ uri: assetUri }} style={styles.preview} onError={() => {
-              setAssetDetails(null);
-              setPickerError("This photo could not be opened. Remove it and choose another downloaded image.");
-            }} /> : null}
+            <EvidencePreview key={assetUri} uri={assetUri} type={proofType === "video" ? "video" : "photo"} description={proofDescription} onUnavailable={() => { setAssetDetails(null); setPickerError("This attachment could not be opened. Choose another downloaded file."); }} />
             <Pressable accessibilityRole="button" accessibilityLabel="Remove or replace proof attachment" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => { setProofType(null); setAssetUri(""); setAssetDetails(null); setMatchesMission(false); setOwnsWork(false); }}>
               <Text style={styles.replaceText}>Remove or replace</Text>
             </Pressable>
@@ -793,7 +826,7 @@ function ProofContent() {
           <Text style={styles.submitText}>
             {!recordReady ? "Opening saved result…" : saving
               ? "Saving..."
-              : proofReview.passed ? "Save result + finish" : `Finish ${proofReview.checks.filter((check) => !check.passed).length} result checks`}
+              : proofReview.passed ? guidedMission ? "Save evidence → daily quiz" : "Save result + finish" : `Finish ${proofReview.checks.filter((check) => !check.passed).length} result checks`}
           </Text>
 
           <Text style={styles.arrow}>
@@ -811,18 +844,20 @@ function ProofContent() {
 
 function ReviewCheck({ checked, onPress, text }: { checked: boolean; onPress: () => void; text: string }) {
   const { theme } = useRiseAppearance();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   return <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} onPress={onPress} style={[styles.attestation, { backgroundColor: theme.surfaceStrong, borderColor: theme.border }, checked && styles.attestationChecked]}><View style={[styles.checkBox, checked && styles.checkBoxChecked]}><Text style={styles.checkBoxText}>{checked ? "✓" : ""}</Text></View><Text style={[styles.attestationText, { color: theme.text }]}>{text}</Text></Pressable>;
 }
 
 function FeedbackChoice({selected, disabled, label, onPress}: {selected:boolean; disabled:boolean; label:string; onPress:()=>void}) {
   const {theme} = useRiseAppearance();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   return <Pressable accessibilityRole="button" accessibilityState={{selected,disabled}} disabled={disabled} onPress={onPress} style={[styles.feedbackChip, {backgroundColor:selected ? theme.accent : theme.surfaceStrong,borderColor:selected ? theme.accent : theme.border}]}><Text style={[styles.feedbackChipText,{color:selected ? theme.accentInk : theme.text}]}>{label}</Text></Pressable>;
 }
 
-const styles = StyleSheet.create({
+function createStyles(theme: RiseTheme) { return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#010807",
+    backgroundColor: theme.background,
   },
 
   header: {
@@ -833,23 +868,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#010807",
+    backgroundColor: theme.background,
   },
 
   backButton: {
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   backText: {
     fontSize: 30,
-    color: "#7AF5B8",
+    color: theme.accent,
     marginTop: -4,
   },
 
@@ -857,7 +892,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
-    color: "#7AF5B8",
+    color: theme.accent,
   },
 
   headerSpace: {
@@ -879,60 +914,60 @@ const styles = StyleSheet.create({
     fontSize: 39,
     lineHeight: 43,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
     marginBottom: 14,
   },
 
   greenText: {
-    color: "#7AF5B8",
+    color: theme.accent,
   },
 
   subtitle: {
     fontSize: 15,
     lineHeight: 23,
-    color: "#C8EED9",
+    color: theme.muted,
     marginBottom: 22,
   },
 
   taskCard: {
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     borderRadius: 20,
     padding: 19,
     marginBottom: 15,
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   taskLabel: {
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.5,
-    color: "#B4D4C2",
+    color: theme.muted,
     marginBottom: 7,
   },
 
   taskTitle: {
     fontSize: 18,
     fontWeight: "800",
-    color: "#F5FFF9",
+    color: theme.text,
   },
 
   xpInfoCard: {
-    backgroundColor: "#11382B",
+    backgroundColor: theme.surfaceStrong,
     borderRadius: 18,
     padding: 15,
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 25,
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   xpInfoIcon: {
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
@@ -949,20 +984,20 @@ const styles = StyleSheet.create({
   xpInfoTitle: {
     fontSize: 14,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
     marginBottom: 3,
   },
 
   xpInfoText: {
     fontSize: 12,
     lineHeight: 17,
-    color: "#C8EED9",
+    color: theme.muted,
   },
 
   sectionTitle: {
     fontSize: 19,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
     marginBottom: 12,
   },
 
@@ -975,17 +1010,17 @@ const styles = StyleSheet.create({
 
   optionCard: {
     width: "48%",
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     borderRadius: 20,
     padding: 16,
     borderWidth: 1.5,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
     marginBottom: 2,
   },
 
   optionSelected: {
-    borderColor: "#7AF5B8",
-    backgroundColor: "#11382B",
+    borderColor: theme.controlBorder,
+    backgroundColor: theme.surfaceStrong,
   },
 
   optionPressed: {
@@ -996,7 +1031,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 15,
-    backgroundColor: "#11382B",
+    backgroundColor: theme.surfaceStrong,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 12,
@@ -1009,21 +1044,21 @@ const styles = StyleSheet.create({
   optionTitle: {
     fontSize: 16,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
     marginBottom: 5,
   },
 
   optionDescription: {
     fontSize: 12,
     lineHeight: 17,
-    color: "#C8EED9",
+    color: theme.muted,
     minHeight: 35,
   },
 
   reward: {
     fontSize: 12,
     fontWeight: "900",
-    color: "#7AF5B8",
+    color: theme.accent,
     marginTop: 10,
   },
 
@@ -1031,20 +1066,20 @@ const styles = StyleSheet.create({
     marginTop: 15,
     padding: 12,
     borderRadius: 14,
-    backgroundColor: "#11382B",
+    backgroundColor: theme.surfaceStrong,
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   selectedCheck: {
     width: 23,
     height: 23,
     borderRadius: 12,
-    backgroundColor: "#7AF5B8",
-    color: "#010807",
+    backgroundColor: theme.accent,
+    color: theme.accentInk,
     textAlign: "center",
     lineHeight: 23,
     fontWeight: "900",
@@ -1054,34 +1089,34 @@ const styles = StyleSheet.create({
   selectedText: {
     fontSize: 13,
     fontWeight: "800",
-    color: "#F5FFF9",
+    color: theme.text,
     flex: 1,
   },
-  preview: { width: "100%", height: 180, borderRadius: 12, marginTop: 12, backgroundColor: "#071B16" },
-  replaceText: { color: "#7AF5B8", fontSize: 12, fontWeight: "800", marginTop: 10 },
+  preview: { width: "100%", height: 180, borderRadius: 12, marginTop: 12, backgroundColor: theme.surface },
+  replaceText: { color: theme.accent, fontSize: 12, fontWeight: "800", marginTop: 10 },
   pickerStatus: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 14 },
-  pickerStatusText: { color: "#BBD8C8", fontSize: 13, fontWeight: "700" },
-  errorText: { color: "#FFB4A8", fontSize: 12, lineHeight: 18, marginTop: 12 },
-  reviewCard: { marginTop: 16, padding: 16, borderRadius: 18, backgroundColor: "#071B16", borderWidth: 1, borderColor: "#29483B" },
-  reviewEyebrow: { color: "#7AF5B8", fontSize: 9, fontWeight: "900", letterSpacing: 1.2 },
-  reviewTitle: { color: "#F5FFF9", fontSize: 18, fontWeight: "900", marginTop: 7 },
-  reviewText: { color: "#A7CBB7", fontSize: 12, lineHeight: 18, marginTop: 6 },
-  reviewInput: { minHeight: 84, borderRadius: 14, borderWidth: 1, borderColor: "#29483B", backgroundColor: "#010807", color: "#F5FFF9", padding: 13, marginTop: 12, marginBottom: 11, textAlignVertical: "top", fontSize: 13, lineHeight: 19 },
+  pickerStatusText: { color: theme.muted, fontSize: 13, fontWeight: "700" },
+  errorText: { color: theme.muted, fontSize: 12, lineHeight: 18, marginTop: 12 },
+  reviewCard: { marginTop: 16, padding: 16, borderRadius: 18, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.controlBorder },
+  reviewEyebrow: { color: theme.accent, fontSize: 9, fontWeight: "900", letterSpacing: 1.2 },
+  reviewTitle: { color: theme.text, fontSize: 18, fontWeight: "900", marginTop: 7 },
+  reviewText: { color: theme.muted, fontSize: 12, lineHeight: 18, marginTop: 6 },
+  reviewInput: { minHeight: 84, borderRadius: 14, borderWidth: 1, borderColor: theme.controlBorder, backgroundColor: theme.background, color: theme.text, padding: 13, marginTop: 12, marginBottom: 11, textAlignVertical: "top", fontSize: 13, lineHeight: 19 },
   attestation: { flexDirection: "row", alignItems: "center", minHeight: 44, paddingVertical: 9 },
   attestationChecked: { opacity: 1 },
-  checkBox: { width: 24, height: 24, borderRadius: 7, borderWidth: 1, borderColor: "#527263", alignItems: "center", justifyContent: "center", marginRight: 10 },
-  checkBoxChecked: { backgroundColor: "#7AF5B8", borderColor: "#7AF5B8" },
-  checkBoxText: { color: "#010807", fontWeight: "900" },
-  attestationText: { color: "#DFFDEE", fontSize: 12, lineHeight: 18, flex: 1 },
+  checkBox: { width: 24, height: 24, borderRadius: 7, borderWidth: 1, borderColor: theme.controlBorder, alignItems: "center", justifyContent: "center", marginRight: 10 },
+  checkBoxChecked: { backgroundColor: theme.accent, borderColor: theme.controlBorder },
+  checkBoxText: { color: theme.accentInk, fontWeight: "900" },
+  attestationText: { color: theme.muted, fontSize: 12, lineHeight: 18, flex: 1 },
   reviewList: { marginTop: 12, borderTopWidth: 1, borderTopColor: "#1E3A31", paddingTop: 9 },
   reviewRow: { flexDirection: "row", paddingVertical: 6 },
-  reviewMark: { color: "#6E9581", width: 24, fontWeight: "900" },
-  reviewMarkPassed: { color: "#7AF5B8" },
+  reviewMark: { color: theme.muted, width: 24, fontWeight: "900" },
+  reviewMarkPassed: { color: theme.accent },
   reviewBody: { flex: 1 },
-  reviewCheckTitle: { color: "#BBD8C8", fontSize: 12, fontWeight: "800" },
-  reviewCheckPassed: { color: "#7AF5B8" },
-  reviewCheckDetail: { color: "#789886", fontSize: 10, lineHeight: 15, marginTop: 2 },
-  localNote: { color: "#6E9581", fontSize: 9, lineHeight: 14, marginTop: 11 },
+  reviewCheckTitle: { color: theme.muted, fontSize: 12, fontWeight: "800" },
+  reviewCheckPassed: { color: theme.accent },
+  reviewCheckDetail: { color: theme.muted, fontSize: 10, lineHeight: 15, marginTop: 2 },
+  localNote: { color: theme.muted, fontSize: 9, lineHeight: 14, marginTop: 11 },
 
   bottomSpace: {
     height: 30,
@@ -1092,28 +1127,28 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 30,
-    backgroundColor: "#010807",
+    backgroundColor: theme.background,
     borderWidth: 2,
-    borderColor: "#7AF5B8",
+    borderColor: theme.controlBorder,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
   },
 
   submitButtonDisabled: {
-    backgroundColor: "#1B2B26",
-    borderColor: "#4D665D",
+    backgroundColor: theme.surfaceStrong,
+    borderColor: theme.controlBorder,
   },
 
   submitText: {
     fontSize: 17,
     fontWeight: "900",
-    color: "#7AF5B8",
+    color: theme.accent,
   },
 
   arrow: {
     fontSize: 22,
-    color: "#7AF5B8",
+    color: theme.accent,
     marginLeft: 10,
   },
 
@@ -1130,11 +1165,11 @@ const styles = StyleSheet.create({
   skipText: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#B4D4C2",
+    color: theme.muted,
   },
 
   requiredText: {
-    color: "#8FB6A2",
+    color: theme.muted,
     fontSize: 12,
     lineHeight: 18,
     textAlign: "center",
@@ -1146,12 +1181,12 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     padding: 10,
     borderRadius: 28,
-    backgroundColor: "rgba(1,8,7,0.96)",
+    backgroundColor: theme.background,
   },
 
   successContainer: {
     flex: 1,
-    backgroundColor: "#010807",
+    backgroundColor: theme.background,
   },
 
   successContent: {
@@ -1166,7 +1201,7 @@ const styles = StyleSheet.create({
     width: 90,
     height: 90,
     borderRadius: 45,
-    backgroundColor: "#7AF5B8",
+    backgroundColor: theme.accent,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 25,
@@ -1174,34 +1209,34 @@ const styles = StyleSheet.create({
 
   successCheck: {
     fontSize: 48,
-    color: "#010807",
+    color: theme.accentInk,
     fontWeight: "900",
   },
 
   successTitle: {
     fontSize: 36,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
     marginBottom: 8,
   },
 
   successSubtitle: {
     fontSize: 16,
-    color: "#C8EED9",
+    color: theme.muted,
     marginBottom: 30,
     textAlign: "center",
   },
 
   xpCard: {
     width: "100%",
-    backgroundColor: "#11382B",
+    backgroundColor: theme.surfaceStrong,
     borderRadius: 22,
     padding: 20,
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   xpEmoji: {
@@ -1216,25 +1251,25 @@ const styles = StyleSheet.create({
   xpAmount: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#7AF5B8",
+    color: theme.accent,
   },
 
   xpText: {
     fontSize: 12,
-    color: "#C8EED9",
+    color: theme.muted,
     marginTop: 3,
   },
 
   coinCard: {
     width: "100%",
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     borderRadius: 22,
     padding: 20,
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   coinEmoji: {
@@ -1249,25 +1284,25 @@ const styles = StyleSheet.create({
   coinAmount: {
     fontSize: 19,
     fontWeight: "900",
-    color: "#F5FFF9",
+    color: theme.text,
   },
 
   coinText: {
     fontSize: 12,
-    color: "#C8EED9",
+    color: theme.muted,
     marginTop: 3,
   },
 
   verifiedCard: {
     width: "100%",
-    backgroundColor: "#071B16",
+    backgroundColor: theme.surface,
     borderRadius: 18,
     padding: 17,
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 30,
     borderWidth: 1,
-    borderColor: "#1E3A31",
+    borderColor: theme.controlBorder,
   },
 
   verifiedIcon: {
@@ -1282,39 +1317,39 @@ const styles = StyleSheet.create({
   verifiedTitle: {
     fontSize: 14,
     fontWeight: "900",
-    color: "#7AF5B8",
+    color: theme.accent,
   },
 
   verifiedText: {
     fontSize: 12,
-    color: "#C8EED9",
+    color: theme.muted,
     marginTop: 3,
   },
-  feedbackCard: { width: "100%", backgroundColor: "#071B16", borderRadius: 20, padding: 17, borderWidth: 1, borderColor: "#1E3A31", marginBottom: 18 },
-  feedbackEyebrow: { color: "#7AF5B8", fontSize: 9, fontWeight: "900", letterSpacing: 1.1 },
-  feedbackTitle: { color: "#F5FFF9", fontSize: 18, fontWeight: "900", marginTop: 7, marginBottom: 11 },
-  feedbackQuestion: { color: "#BBD8C8", fontSize: 12, fontWeight: "800", marginTop: 13, marginBottom: 8 },
+  feedbackCard: { width: "100%", backgroundColor: theme.surface, borderRadius: 20, padding: 17, borderWidth: 1, borderColor: theme.controlBorder, marginBottom: 18 },
+  feedbackEyebrow: { color: theme.accent, fontSize: 9, fontWeight: "900", letterSpacing: 1.1 },
+  feedbackTitle: { color: theme.text, fontSize: 18, fontWeight: "900", marginTop: 7, marginBottom: 11 },
+  feedbackQuestion: { color: theme.muted, fontSize: 12, fontWeight: "800", marginTop: 13, marginBottom: 8 },
   feedbackRow: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
-  feedbackChip: { minHeight: 44, borderRadius: 19, borderWidth: 1, borderColor: "#36594A", paddingHorizontal: 12, paddingVertical: 9, alignItems: "center", justifyContent: "center" },
-  feedbackChipActive: { backgroundColor: "#7AF5B8", borderColor: "#7AF5B8" },
-  feedbackChipText: { color: "#C8EED9", fontSize: 11, fontWeight: "800" },
-  feedbackChipTextActive: { color: "#010807" },
-  feedbackSaving: { color: "#8FB6A2", fontSize: 11, marginTop: 10 },
+  feedbackChip: { minHeight: 44, borderRadius: 19, borderWidth: 1, borderColor: theme.controlBorder, paddingHorizontal: 12, paddingVertical: 9, alignItems: "center", justifyContent: "center" },
+  feedbackChipActive: { backgroundColor: theme.accent, borderColor: theme.controlBorder },
+  feedbackChipText: { color: theme.muted, fontSize: 11, fontWeight: "800" },
+  feedbackChipTextActive: { color: theme.accentInk },
+  feedbackSaving: { color: theme.muted, fontSize: 11, marginTop: 10 },
 
   continueButton: {
     width: "100%",
     height: 58,
     borderRadius: 30,
-    backgroundColor: "#010807",
+    backgroundColor: theme.background,
     borderWidth: 2,
-    borderColor: "#7AF5B8",
+    borderColor: theme.controlBorder,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
   },
 
   continueButtonText: {
-    color: "#7AF5B8",
+    color: theme.accent,
     fontSize: 17,
     fontWeight: "900",
   },
@@ -1328,6 +1363,7 @@ const styles = StyleSheet.create({
   todayButtonText: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#B4D4C2",
+    color: theme.muted,
   },
 });
+}

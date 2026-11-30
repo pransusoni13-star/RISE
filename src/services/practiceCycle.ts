@@ -68,6 +68,7 @@ export function nextPracticeCycle(
   return {
     skillStartDate: now.toISOString(),
     goalLibraryVersion: 2,
+    dailyFlowVersion: 1,
     practiceCycle: Math.max(1, Math.floor(profile.practiceCycle || 1)) + 1,
   };
 }

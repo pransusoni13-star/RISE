@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { claimFoundingMembership, getCurrentUser, getEmailVerificationStatus, getPublicConfig, isApiConfigured, login, register, requestEmailVerification, RiseUser } from "../services/auth";
+import { claimFoundingMembership, getCachedCurrentUser, getCurrentUser, getEmailVerificationStatus, warmAccountService, isApiConfigured, login, register, requestEmailVerification, RiseUser } from "../services/auth";
 import { hasSavedProfile, hydrateProfileFromCloud } from "../services/personalization";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { setupDestination } from "../services/setupNavigation";
@@ -31,12 +31,20 @@ export default function AccountScreen() {
   const [emailVerified, setEmailVerified] = useState<boolean | null>(null);
   const [serviceWaking, setServiceWaking] = useState(false);
   const signupStartedAt = useRef(0);
+  const submitLock = useRef(false);
 
   useEffect(() => {
     signupStartedAt.current = Date.now();
     if (!apiReady) return;
-    void getCurrentUser().then(setExistingUser).catch(() => setError("We couldn’t check your session. Please try signing in again.")).finally(() => setCheckingSession(false));
-    void getPublicConfig().then((value) => { setFoundingOpen(value.founding_redemption_enabled); setEmailDeliveryReady(value.email_delivery_ready); setServiceCompatible(value.compatible); }).catch(() => { setFoundingOpen(false); setEmailDeliveryReady(false); setServiceCompatible(false); });
+    let active = true;
+    void getCachedCurrentUser().then(user => {
+      if (!active) return;
+      setExistingUser(user);
+      setCheckingSession(false);
+      if (user) void getCurrentUser().then(refreshed => { if (active) setExistingUser(refreshed); }).catch(() => undefined);
+    }).catch(() => { if (active) setCheckingSession(false); });
+    void warmAccountService().then((value) => { setFoundingOpen(value.founding_redemption_enabled); setEmailDeliveryReady(value.email_delivery_ready); setServiceCompatible(value.compatible); }).catch(() => { setFoundingOpen(false); setEmailDeliveryReady(false); setServiceCompatible(false); });
+    return () => { active = false; };
   }, [apiReady]);
   useEffect(() => {
     if (!existingUser) return;
@@ -57,7 +65,8 @@ export default function AccountScreen() {
   };
 
   const submit = async () => {
-    if (!valid || busy) return;
+    if (!valid || busy || submitLock.current) return;
+    submitLock.current = true;
     Keyboard.dismiss(); setBusy(true); setError(""); setNotice("");
     try {
       const registration = mode === "create" ? await register({ email, password, displayName, foundingCode: foundingOpen ? foundingCode : undefined, usageAnalyticsOptIn, signupElapsedSeconds: usageAnalyticsOptIn && signupStartedAt.current ? Math.min(3600, Math.max(0, Math.round((Date.now() - signupStartedAt.current) / 1000))) : undefined }) : null;
@@ -66,14 +75,13 @@ export default function AccountScreen() {
       setExistingUser(user);
       if (registration && !registration.verificationEmailSent) {
         setEmailVerified(false);
-        setNotice("Your account is saved and ready to use, but the verification message could not be delivered. You can continue your plan now and retry later or contact support.");
-        return;
+        setNotice("Your account is ready. You can retry email verification later from Account.");
       }
       if (mode === "login") await hydrateProfileFromCloud();
       await continueSetup();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "RISE could not complete sign in.");
-    } finally { setBusy(false); }
+    } finally { submitLock.current = false; setBusy(false); }
   };
 
   const claim = async () => {
