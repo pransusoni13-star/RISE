@@ -142,3 +142,9 @@ test("custom basketball tasks have basketball-specific guide and demonstration l
  assert.match(fades[0].steps[1],/label each zone/i);
  assert.match(fades[0].steps[2],/drawing or mannequin/i);
 });
+
+
+test("custom basketball footwork keeps its lesson topic with a direct video link",()=>{
+ const plan=createSevenDayPlan({...fallbackProfile,selectedGoals:["custom-life"],customGoal:"Improve basketball",weeklySkill:"Footwork",focusSkills:["Footwork"],goalLibraryVersion:2,dailyFlowVersion:1});
+ for(const mission of plan)assert.equal(missionLesson(mission).title,"Control before speed");
+});

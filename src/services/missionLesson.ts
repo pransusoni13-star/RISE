@@ -4,9 +4,9 @@ import type { PersonalizedMission } from "./missionPlanner";
 export type MissionLesson = { title: string; idea: string; example: string; recall: string };
 
 /** Small offline lessons. Domain examples are teaching examples, not reported user results. */
-export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl">>): MissionLesson {
+export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl" | "guideUrl">>): MissionLesson {
   const context = `${mission.goal} ${mission.focusSkill}`.toLowerCase();
-  if (/basketball|ball handling|dribbl/i.test(`${context} ${mission.resourceUrl || ""}`)) return {
+  if (/basketball|ball[- ]handling|dribbl|usab\.com/i.test(`${context} ${mission.resourceUrl || ""} ${mission.guideUrl || ""}`)) return {
     title: "Control before speed",
     idea: "Practise a stationary dribble in a clear area. Use a comfortable stance and controlled bounces before trying to go faster. Count losses of control so you have something to compare.",
     example: "Dribble for 30 seconds with the same hand and conditions. Record three losses of control, repeat, then compare control rather than how quickly you moved.",

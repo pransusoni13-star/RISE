@@ -15,7 +15,7 @@ Version 1.0.1 (34) includes the owner's requested visual direction from Build 27
 
 Expo Video adds native code. Marketing/runtime version is therefore 1.0.1 with iOS build 34; appVersion runtime policy keeps this bundle separate from existing 1.0.0 binaries. No OTA update is sent to Build 33. Background video and picture-in-picture are disabled.
 
-All 140 logic tests, final TypeScript/lint/Expo dependency checks and iOS export passed locally. Tests cover evidence/quiz progression gates, invalid/missing evidence, failed answers, duplicate rewards, retained media, deletion failures, cached identity and lesson/resource matching. CI and upload receipts will identify the exact built source.
+All 141 logic tests, final TypeScript/lint/Expo dependency checks and iOS export passed locally. Tests cover evidence/quiz progression gates, invalid/missing evidence, failed answers, duplicate rewards, retained media, deletion failures, cached identity and lesson/resource matching. CI and upload receipts will identify the exact built source.
 
 Static and simulated tests do not establish iPhone 16 visual fit, actual camera/player behavior, VoiceOver, native interrupted saves, or retention. Evidence checks validate files and user attestations; they do not independently judge the technique or authenticity of work in a photo/video. Web picker URLs retain their existing tab-lifetime behavior; durable media copies apply to the native app.
 
