@@ -1,11 +1,18 @@
+import { lessonChecks } from "./lessonChecks";
 import type { PersonalizedMission } from "./missionPlanner";
 
 export type MissionLesson = { title: string; idea: string; example: string; recall: string };
 
 /** Small offline lessons. Domain examples are teaching examples, not reported user results. */
-export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill">): MissionLesson {
+export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl">>): MissionLesson {
   const context = `${mission.goal} ${mission.focusSkill}`.toLowerCase();
-  if (/software|program|coding|react|typescript|debug/.test(context)) return {
+  if (/\bbeyblade\b/i.test(`${context} ${mission.resourceUrl || ""}`)) return {
+    title: "Compare a repeatable launch",
+    idea: "Keep the Beyblade, launcher and enclosed stadium the same. Change one safe variable and record each result before drawing a conclusion.",
+    example: "Compare several launches at the same angle. One unusually long spin does not establish improvement; look for a repeatable pattern.",
+    recall: "Which conditions must stay the same for a fair comparison?",
+  };
+  if (/\b(?:software|program(?:ming)?|coding|react|typescript|debug(?:ging)?)\b/.test(context)) return {
     title: "Make the result testable",
     idea: "Describe the input and the output before writing code. Try one normal case and one failure case.",
     example: "A total-price function takes price and quantity. Price 4 × quantity 3 should return 12. A negative quantity should show a clear error.",
@@ -35,12 +42,6 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
     example: "For a gentle shoulder movement, compare two comfortable ranges. Choose the one you can control without pain; more range is not automatically better.",
     recall: "What tells you to make the movement smaller or stop?",
   };
-  if (/beyblade/.test(context)) return {
-    title: "Compare a repeatable launch",
-    idea: "Keep the Beyblade, launcher and enclosed stadium the same. Change one safe variable and record each result before drawing a conclusion.",
-    example: "Compare several launches at the same angle. One unusually long spin does not establish improvement; look for a repeatable pattern.",
-    recall: "Which conditions must stay the same for a fair comparison?",
-  };
   return {
     title: "Learn from one controlled attempt",
     idea: "Start with today’s first action. Compare the result with the finish line, then change one specific thing on your next attempt.",
@@ -50,22 +51,12 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
 }
 
 export function missionQuizParams(mission: PersonalizedMission) {
-  return { lessonVersion: "1", skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
+  return { lessonVersion: "2", lessonSeed: mission.id, lessonTopic: missionLesson(mission).title, skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
     missionTitle: mission.title, missionSteps: JSON.stringify(mission.steps),
     successCriteria: mission.successCriteria, reflectionPrompt: mission.reflectionPrompt || "" };
 }
 
 /** A short review of the lesson actually shown, rather than an unrelated skill exam. */
-export function missionLessonQuiz(goal: string, focusSkill: string) {
-  const lesson = missionLesson({ goal, focusSkill });
-  return [
-    { focus: "Apply" as const, question: `In “${lesson.title}”, what should guide your practice?`,
-      options: [lesson.idea, "Complete as many unrelated tasks as possible", "Tap complete before trying the task"], answer: 0, explanation: lesson.idea },
-    { focus: "Improve" as const, question: "Which way of reviewing an attempt is useful?",
-      options: ["Only compare reward totals", "Notice one result and choose one specific adjustment", "Change the whole goal after every mistake"], answer: 1,
-      explanation: "Review the work itself. One specific adjustment gives the next attempt a clear purpose." },
-    { focus: "Prove" as const, question: "What does a completed mission tell you?",
-      options: ["You have mastered the whole skill", "You never need to practise again", "You recorded a practice attempt; the result still needs review"], answer: 2,
-      explanation: "Completion records practice. Look at your actual result to judge what improved and what needs work." },
-  ];
+export function missionLessonQuiz(goal: string, focusSkill: string, seed = `${goal}:${focusSkill}`, topic?: string) {
+  return lessonChecks(topic || missionLesson({ goal, focusSkill }).title, seed);
 }

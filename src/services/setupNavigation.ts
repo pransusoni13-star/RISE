@@ -4,3 +4,8 @@ export function setupDestination(saved: boolean, consent: boolean, toured: boole
   if (!toured) return { pathname: "/tour", params: { required: "1" } };
   return "/(tabs)/today";
 }
+
+/** Learn on the first start; saved practice and completed work reopen directly. */
+export function missionStartRoute(status: string | undefined): "/(tabs)/learn" | "/action" {
+  return !status || status === "not_started" ? "/(tabs)/learn" : "/action";
+}

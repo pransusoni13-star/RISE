@@ -1,0 +1,53 @@
+import type { CycleQuestion } from "./cycleQuiz";
+
+type Check = [prompt: string, correct: string, alternative: string, alternative: string, explanation: string];
+const checks: Record<string, Check[]> = {
+  "Make the result testable": [
+    ["A price function takes price and quantity. Which test checks its result?", "Price 4 and quantity 3 return 12", "The function has a descriptive filename", "The code uses the fewest lines", "An expected output lets you compare what the function actually returns."],
+    ["Which second test checks a different kind of case?", "A negative quantity produces a clear error", "Price 4 and quantity 3 again", "The same case with a different function name", "A failure case checks how the function handles an invalid input."],
+    ["Before coding a new feature, what would make its behavior clearer?", "Name its input and expected output", "Choose its final colors", "Write every possible feature first", "Input and output describe the behavior you can later test."],
+  ],
+  "Recall before you reread": [
+    ["You recognize a paragraph but cannot explain it with the page closed. What next?", "Try recalling it, check the gap, then retry", "Highlight the entire paragraph", "Read it faster until it feels familiar", "Closed-book recall shows what you can produce without the source."],
+    ["Your explanation misses one important point. What helps?", "Check that gap and explain it again", "Copy the whole chapter", "Treat familiarity as understanding", "Checking and retrying turns a specific gap into useful practice."],
+    ["Which attempt checks recall?", "Explain evaporation with the page covered", "Read the explanation aloud from the page", "Underline the definition while looking at it", "Covering the source separates recall from reading."],
+  ],
+  "Change one thing in the frame": [
+    ["An object behind your subject distracts the viewer. What is a useful first test?", "Move slightly to remove it from the frame", "Change the camera, subject and lighting together", "Add several filters before comparing", "Changing the framing lets you inspect the effect of that choice."],
+    ["To compare two compositions, what should stay similar?", "The subject and light", "Only the filename", "Only the number of photos taken", "Comparable conditions help you see what the composition changed."],
+    ["What should you inspect in the two mug photos?", "Where your eye goes first", "Which image earned more points", "Which image has the longest filename", "The exercise tests whether framing directs attention to the subject."],
+  ],
+  "Slow enough to notice": [
+    ["Beat three is late in a four-beat pattern. What should you practise?", "That transition at the same comfortable pace", "The whole pattern as fast as possible", "A different instrument before checking timing", "A short repeated transition isolates the recurring difficulty."],
+    ["What makes a comparison of two rhythm attempts useful?", "Keep the pace similar", "Increase speed after every attempt", "Change rhythm and speed together", "A similar pace helps reveal whether the difficult part is improving."],
+    ["When a phrase keeps breaking down, what is a manageable next move?", "Practise a short part slowly", "Add several new phrases", "Repeat faster to finish sooner", "A comfortable pace leaves room to notice and correct the difficult part."],
+  ],
+  "Comfortable movement first": [
+    ["Which range is the better choice for this gentle practice?", "A comfortable range you can control", "The largest range you can force", "The range used by the most advanced person", "Comfort and control guide this introductory exercise."],
+    ["What should you do if a movement causes sharp pain or dizziness?", "Stop the movement", "Move faster to finish the set", "Force a larger range to loosen up", "These symptoms are a reason to stop, not to push the exercise further."],
+    ["Why is more range not automatically a better result?", "Control and comfort still matter", "Only repetition totals matter", "A larger range always replaces good control", "The lesson prioritizes comfortable controlled movement over size."],
+  ],
+  "Compare a repeatable launch": [
+    ["One launch spins much longer than the rest. What can you conclude?", "Repeat comparable launches before judging a pattern", "The technique is now mastered", "Every future launch will last as long", "One unusually good result does not establish repeatable improvement."],
+    ["Which setup makes a launch comparison fairer?", "The same Beyblade, launcher and enclosed stadium", "A different launcher and stadium each time", "Only the same person recording the score", "Keeping the equipment and conditions similar reduces competing explanations."],
+    ["Which next test is easier to learn from?", "Change one safe variable and record each result", "Change several variables and remember the best spin", "Record only the longest spin", "One controlled change and a full log make the comparison useful."],
+  ],
+  "Learn from one controlled attempt": [
+    ["You want to improve an explanation. Which comparison is useful?", "Keep the topic and change only its opening", "Change the topic, length and audience together", "Compare only the reward totals", "Changing one part makes its effect easier to inspect."],
+    ["What should guide your review of today's attempt?", "The task's finish line", "Only how long you spent", "Only the number of completion taps", "The finish line describes the result the practice is aiming for."],
+    ["What makes the next attempt more focused?", "Choose one specific adjustment from the result", "Replace every part at once", "Start an unrelated goal immediately", "A specific adjustment connects the next attempt to what you observed."],
+  ],
+};
+
+/** Stable per mission so rerenders cannot change the right answer mid-attempt. */
+export function lessonChecks(title: string, seed: string): CycleQuestion[] {
+  return (Object.hasOwn(checks, title) ? checks[title] : checks["Learn from one controlled attempt"]).map((check, index) => {
+    const [prompt, correct, wrongA, wrongB, explanation] = check;
+    let hash = 2166136261;
+    for (const char of `${seed.slice(0, 512)}:${index}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
+    const shift = hash % 3;
+    const original = [correct, wrongA, wrongB];
+    const options = original.map((_, i) => original[(i + shift) % 3]);
+    return { focus: index === 0 ? "Apply" : index === 1 ? "Improve" : "Remember", question: prompt, options, answer: (3 - shift) % 3, explanation };
+  });
+}
