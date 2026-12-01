@@ -1,6 +1,6 @@
 # Refined mission experience
 
-Source changes after the uploaded 1.0.1 (34) artifact. This work does not change the existing TestFlight build, version number, or update channel.
+These changes were built and uploaded as 1.0.1 (35). See [Build 35 release receipt](TESTFLIGHT_BUILD_35.md) for exact source, checks, Apple processing and beta-review status. The previously uploaded Build 34 artifact is unchanged.
 
 ## Design
 
@@ -19,4 +19,4 @@ Text scales normally, content can scroll, and action targets remain at least 44 
 
 144 logic tests pass, including receipts with missing steps, wrong-mission records or media, invalid summaries, text-only evidence, failed reviews, and inconsistent quiz scores. TypeScript, lint, Expo dependency compatibility and iOS export are checked separately.
 
-Native iPhone layout, large text, VoiceOver, camera/player use and learning outcomes still need device/user validation. No new native build, OTA, App Store submission or backend deployment was performed for this refinement.
+Native iPhone layout, large text, VoiceOver, camera/player use and learning outcomes still need device/user validation. Build 35 was uploaded to TestFlight after this refinement. No OTA, public App Store submission or backend deployment was performed.
