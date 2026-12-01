@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 
+import { MissionReceipt } from "../../components/mission-receipt";
 import { RiseButton, RiseCard, RiseEyebrow } from "../../components/rise-ui";
 import { getCachedCurrentUser, RiseUser } from "../../services/auth";
 import { getAvailableMissionDay } from "../../services/dayUnlock";
@@ -269,6 +270,7 @@ export default function TodayTabScreen() {
               "Your task is saved on this device."
             : missionSummary}
         </Text>
+        <MissionReceipt mission={todayMission} record={todayRecord} />
         <View style={styles.primaryAction}>
           <RiseButton
             label={
@@ -442,7 +444,7 @@ const styles = StyleSheet.create({
     marginTop: 9,
     marginBottom: 16,
   },
-  missionCard: { padding: 18, borderRadius: 12 },
+  missionCard: { padding: 18, borderRadius: 10 },
   cardTop: {
     flexDirection: "row",
     alignItems: "center",
@@ -487,7 +489,7 @@ const styles = StyleSheet.create({
   cycleTrack: { height: 7, borderRadius: 8, overflow: "hidden" },
   cycleFill: { height: "100%", borderRadius: 8 },
   cycleHelp: { fontSize: 13, lineHeight: 20, marginTop: 10 },
-  tomorrow: { padding: 20, borderRadius: 20, borderWidth: 1, marginTop: 26 },
+  tomorrow: { padding: 16, borderRadius: 10, borderWidth: 1, marginTop: 26 },
   tomorrowLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 1.2 },
   tomorrowTitle: {
     fontSize: 18,

@@ -1,0 +1,40 @@
+import React, { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useRiseAppearance } from "../services/appearance";
+import type { MissionLesson } from "../services/missionLesson";
+
+/** Mounted with the mission ID as its key so each new lesson starts unrevealed. */
+export function LessonPractice({ lesson, finishLine }: { lesson: MissionLesson; finishLine: string }) {
+  const { theme } = useRiseAppearance();
+  const [revealed, setRevealed] = useState(false);
+  return <View style={[styles.lesson, { borderColor: theme.border }]}>
+    <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>{lesson.title}</Text>
+    <Text style={[styles.body, { color: theme.text }]}>{lesson.idea}</Text>
+    <View style={[styles.recall, { borderColor: theme.border }]}>
+      <Text style={[styles.label, { color: theme.accent }]}>Try from memory</Text>
+      <Text style={[styles.body, { color: theme.text }]}>{lesson.recall}</Text>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: revealed }} onPress={() => setRevealed(value => !value)} style={styles.disclosure}>
+        <Text style={[styles.link, { color: theme.accent }]}>{revealed ? "Hide example −" : "Compare with an example +"}</Text>
+      </Pressable>
+      {revealed ? <View>
+        <Text style={[styles.example, { color: theme.muted }]}>{lesson.example}</Text>
+        <Text style={[styles.example, { color: theme.text }]}>What would you change in your own attempt?</Text>
+      </View> : null}
+    </View>
+    <View style={[styles.finish, { borderColor: theme.border }]}>
+      <Text style={[styles.label, { color: theme.muted }]}>Today’s finish line</Text>
+      <Text style={[styles.body, { color: theme.text }]}>{finishLine}</Text>
+    </View>
+  </View>;
+}
+const styles = StyleSheet.create({
+  lesson: { borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 18, marginBottom: 18 },
+  title: { fontSize: 19, lineHeight: 26, fontWeight: "600", letterSpacing: -.3 },
+  body: { fontSize: 14, lineHeight: 22, marginTop: 8 },
+  recall: { borderTopWidth: StyleSheet.hairlineWidth, marginTop: 18, paddingTop: 16 },
+  label: { fontSize: 12, lineHeight: 18, fontWeight: "600" },
+  disclosure: { minHeight: 44, justifyContent: "center", paddingVertical: 10 },
+  link: { fontSize: 13, lineHeight: 20, fontWeight: "600" },
+  example: { fontSize: 14, lineHeight: 22, marginBottom: 10 },
+  finish: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 14, marginTop: 4 },
+});

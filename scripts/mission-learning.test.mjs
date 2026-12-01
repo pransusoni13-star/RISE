@@ -3,6 +3,7 @@ import test from "node:test";
 import { setupDestination, missionStartRoute } from "../src/services/setupNavigation.ts";
 import vm from "node:vm";
 import ts from "typescript";
+import { reflectionQuality } from "../src/services/proofValidation.ts";
 import { lessonChecks } from "../src/services/lessonChecks.ts";
 import { createSevenDayPlan, fallbackProfile } from "../src/services/missionPlanner.ts";
 import { readFileSync } from "node:fs";
@@ -147,4 +148,38 @@ test("custom basketball tasks have basketball-specific guide and demonstration l
 test("custom basketball footwork keeps its lesson topic with a direct video link",()=>{
  const plan=createSevenDayPlan({...fallbackProfile,selectedGoals:["custom-life"],customGoal:"Improve basketball",weeklySkill:"Footwork",focusSkills:["Footwork"],goalLibraryVersion:2,dailyFlowVersion:1});
  for(const mission of plan)assert.equal(missionLesson(mission).title,"Control before speed");
+});
+
+const readinessExports = {};
+vm.runInNewContext(ts.transpileModule(readFileSync(new URL("../src/services/missionReadiness.ts", import.meta.url), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: readinessExports, require: name => { assert.equal(name, "./proofValidation"); return { reflectionQuality }; } });
+const { missionReadiness } = readinessExports;
+const receiptMission = { id: "today", steps: ["learn", "try", "review", "summarise"] };
+const receiptRecord = {
+  missionId: "today", status: "proof_submitted", completedSteps: [0,1,2,3],
+  reflection: "I practised the same dribble twice and recorded my losses of control. Next time I will keep my stance steady while checking the count again.",
+  proof: { missionId: "today", type: "photo", uri: "file:///practice.jpg", review: { passed: true } },
+  dailyQuiz: { passed: true, score: 3, total: 3 },
+};
+const receiptFlags = record => Array.from(missionReadiness(receiptMission, record), item => item.done);
+
+test("accountability receipt distinguishes saved steps from required evidence and quiz", () => {
+  assert.deepEqual(receiptFlags(undefined), [false,false,false]);
+  assert.deepEqual(receiptFlags({ ...receiptRecord, proof: undefined }), [true,false,false]);
+  assert.deepEqual(receiptFlags({ ...receiptRecord, dailyQuiz: undefined }), [true,true,false]);
+  assert.deepEqual(receiptFlags(receiptRecord), [true,true,true]);
+});
+
+test("completion labels cannot conceal missing steps, mismatched proof or failed quiz", () => {
+  assert.deepEqual(receiptFlags({ ...receiptRecord, status: "completed", completedSteps: [0,1,2,99] }), [false,false,false]);
+  for (const proof of [{ ...receiptRecord.proof, type: "text" }, { ...receiptRecord.proof, missionId: "yesterday" }, { ...receiptRecord.proof, uri: " " }, { ...receiptRecord.proof, review: { passed: false } }])
+    assert.deepEqual(receiptFlags({ ...receiptRecord, proof }), [true,false,false]);
+  assert.deepEqual(receiptFlags({ ...receiptRecord, dailyQuiz: { passed: true, score: 1, total: 3 } }), [true,true,false]);
+});
+
+test("receipt rejects another mission record and a summary edited below the completion requirement", () => {
+  assert.deepEqual(receiptFlags({ ...receiptRecord, missionId: "yesterday" }), [false,false,false]);
+  assert.deepEqual(receiptFlags({ ...receiptRecord, reflection: "done" }), [true,false,false]);
+  assert.deepEqual(receiptFlags({ ...receiptRecord, completedSteps: [0,0,1,2] }), [false,false,false]);
 });

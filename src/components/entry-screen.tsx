@@ -54,25 +54,29 @@ export default function EntryScreen() {
     <SafeAreaView style={[styles.page, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.brandRow}>
-          <Text style={[styles.logo, { color: theme.text }]}>RISE</Text>
-          <Text style={[styles.badge, { color: theme.accent, borderColor: theme.controlBorder }]}>DAILY MISSIONS</Text>
+          <Text style={[styles.logo, { color: theme.text }]}>RISE<Text style={{ color: theme.accent }}>.</Text></Text>
+          <Text style={[styles.badge, { color: theme.muted }]}>A little, every day.</Text>
         </View>
-        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.controlBorder }]}>
-          <Text style={[styles.eyebrow, { color: theme.accent }]}>YOUR NEXT WIN STARTS NOW</Text>
-          <Text accessibilityRole="header" style={[styles.title, { color: theme.text }, (height < 720 || fontScale > 1.2) && { fontSize: 30, lineHeight: 36 }]}>One mission.{'\n'}Real progress.</Text>
-          <Text style={[styles.subtitle, { color: theme.muted }]}>Build a skill through a little learning, focused practice and work you can look back on.</Text>
-          <View style={[styles.path, { backgroundColor: theme.surfaceStrong, borderLeftColor: theme.accent }]}>
-            <Text style={[styles.pathTitle, { color: theme.text }]}>Learn → Practise → Show your work</Text>
-            <Text style={[styles.pathText, { color: theme.muted }]}>Four guided steps. A summary and photo or video. One daily quiz.</Text>
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <View style={[styles.rule, { backgroundColor: theme.accent }]} />
+          <Text accessibilityRole="header" style={[styles.title, { color: theme.text }, (height < 720 || fontScale > 1.2) && { fontSize: 32, lineHeight: 38 }]}>One mission.{'\n'}Real progress.</Text>
+          <Text style={[styles.subtitle, { color: theme.muted }]}>Build the skill you care about. Know what to practise today.</Text>
+          <View accessibilityLabel="How RISE works" style={[styles.path, { borderColor: theme.border }]}>
+            {[["01", "Learn something", "A short lesson and a clear example."], ["02", "Put it into practice", "Four steps. One focused mission."], ["03", "Show what changed", "Your work, a summary and a daily quiz."]].map(([number, title, detail]) => (
+              <View key={number} style={styles.pathRow}>
+                <Text style={[styles.pathNumber, { color: theme.accent }]}>{number}</Text>
+                <View style={styles.pathCopy}><Text style={[styles.pathTitle, { color: theme.text }]}>{title}</Text><Text style={[styles.pathText, { color: theme.muted }]}>{detail}</Text></View>
+              </View>
+            ))}
           </View>
           <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/account", params: { setup: "1" } } as never)} style={({ pressed }) => [styles.primary, { backgroundColor: theme.accent, opacity: pressed ? .8 : 1 }]}>
             <Text style={[styles.primaryText, { color: theme.accentInk }]}>Get started</Text><Text style={{ color: theme.accentInk, fontSize: 20 }}>→</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/account", params: { mode: "login" } } as never)} style={styles.signIn}>
-            <Text style={{ color: theme.muted, fontSize: 14 }}>Already started? <Text style={{ color: theme.text, fontWeight: "700" }}>Sign in</Text></Text>
+            <Text style={{ color: theme.muted, fontSize: 14 }}>Already started? <Text style={{ color: theme.text, fontWeight: "600" }}>Sign in</Text></Text>
           </Pressable>
-          <Text style={[styles.promise, { color: theme.muted }]}>Free to start · Ages 13+</Text>
         </View>
+        <Text style={[styles.promise, { color: theme.muted }]}>Free to start · Ages 13+</Text>
         <View style={styles.links}>
           {[["/support", "Help"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([route, label]) => <Pressable key={route} accessibilityRole="link" onPress={() => router.push(route as never)} style={styles.link}><Text style={{ color: theme.muted, fontSize: 13 }}>{label}</Text></Pressable>)}
         </View>
@@ -83,21 +87,24 @@ export default function EntryScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { flexGrow: 1, width: "100%", maxWidth: 520, alignSelf: "center", justifyContent: "center", padding: 20 },
-  brandRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 16 },
-  logo: { fontSize: 21, fontWeight: "900", letterSpacing: 4 },
-  badge: { fontSize: 10, fontWeight: "700", letterSpacing: 1, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 6 },
-  card: { borderWidth: 1, borderRadius: 20, padding: 22 },
-  eyebrow: { fontSize: 10, fontWeight: "800", letterSpacing: 1.2 },
-  title: { fontSize: 38, lineHeight: 44, fontWeight: "800", letterSpacing: -1, marginTop: 13 },
-  subtitle: { fontSize: 15, lineHeight: 23, marginTop: 14 },
-  path: { borderLeftWidth: 3, padding: 16, marginVertical: 20 },
-  pathTitle: { fontSize: 15, lineHeight: 22, fontWeight: "700" },
-  pathText: { fontSize: 13, lineHeight: 20, marginTop: 7 },
-  primary: { minHeight: 52, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 12, flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 12 },
-  primaryText: { fontSize: 16, fontWeight: "800" },
-  signIn: { minHeight: 48, justifyContent: "center", alignItems: "center", paddingVertical: 10 },
-  promise: { fontSize: 11, textAlign: "center" },
-  links: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 14, marginTop: 6 },
+  content: { flexGrow: 1, width: "100%", maxWidth: 480, alignSelf: "center", justifyContent: "center", padding: 20 },
+  brandRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 22 },
+  logo: { fontSize: 24, fontWeight: "800", letterSpacing: 2 },
+  badge: { fontSize: 12, fontWeight: "500" },
+  card: { borderWidth: 1, borderRadius: 12, padding: 22 },
+  rule: { width: 28, height: 3, marginBottom: 18 },
+  title: { fontSize: 38, lineHeight: 44, fontWeight: "700", letterSpacing: -1.4 },
+  subtitle: { fontSize: 15, lineHeight: 22, marginTop: 12 },
+  path: { borderTopWidth: StyleSheet.hairlineWidth, marginTop: 22, paddingTop: 6, marginBottom: 20 },
+  pathRow: { flexDirection: "row", gap: 14, paddingTop: 14 },
+  pathNumber: { fontSize: 11, lineHeight: 20, fontVariant: ["tabular-nums"] },
+  pathCopy: { flex: 1 },
+  pathTitle: { fontSize: 14, lineHeight: 20, fontWeight: "600" },
+  pathText: { fontSize: 12, lineHeight: 18, marginTop: 2 },
+  primary: { minHeight: 50, borderRadius: 8, paddingHorizontal: 16, paddingVertical: 12, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 },
+  primaryText: { fontSize: 15, fontWeight: "600" },
+  signIn: { minHeight: 48, justifyContent: "center", alignItems: "center", paddingTop: 12 },
+  promise: { fontSize: 11, textAlign: "center", marginTop: 16 },
+  links: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 14 },
   link: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "center" },
 });

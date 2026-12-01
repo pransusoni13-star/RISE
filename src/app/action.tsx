@@ -34,6 +34,7 @@ import { completeMission } from "../services/missionCompletion";
 import { recordProgressEvent } from "../services/auth";
 import { useRiseAppearance } from "../services/appearance";
 import { LoadFailure, LoadPending } from "../components/load-failure";
+import { MissionReceipt } from "../components/mission-receipt";
 import { EvidencePreview } from "../components/evidence-preview";
 import { PracticeResultForm } from "../components/practice-result-form";
 import { missionQuizParams } from "../services/missionLesson";
@@ -514,7 +515,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           accessibilityRole="header"
           style={[styles.title, { color: theme.text }]}
         >
-          {ready ? "Save your mission" : mission.title}
+          {ready ? mission.dailyFlowVersion === 1 ? "Show your work" : "Save your mission" : mission.title}
         </Text>
         <Text style={[styles.taskName, { color: theme.muted }]}>
           {mission.focusSkill} · {mission.duration} min
@@ -540,7 +541,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               editable={!saving}
               maxLength={1200}
               multiline
-              placeholder="One thing I noticed… (optional)"
+              placeholder={mission.dailyFlowVersion === 1 ? "I tried… I noticed… Next time I’ll…" : "One thing I noticed… (optional)"}
               placeholderTextColor={theme.muted}
               style={[
                 styles.input,
@@ -685,10 +686,11 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ))}
           </View>
         ) : null}
+        {ready ? <MissionReceipt mission={mission} record={record} /> : null}
         <Text style={[styles.safety, { color: theme.muted }]}>
           {mission.safetyNote}
         </Text>
-        {ready || current === mission.steps.length - 1 ? (
+        {mission.dailyFlowVersion !== 1 && (ready || current === mission.steps.length - 1) ? (
           <Pressable
             accessibilityRole="button"
             disabled={saving}
@@ -785,7 +787,7 @@ const styles = StyleSheet.create({
   },
   back: { minHeight: 44, justifyContent: "center" },
   time: { fontSize: 12, fontWeight: "700" },
-  stepDots: { flexDirection: "row", gap: 7, marginTop: 22, marginBottom: 26 },
+  stepDots: { flexDirection: "row", gap: 7, marginTop: 16, marginBottom: 18 },
   stepDot: { height: 4, borderRadius: 3, flex: 1 },
   eyebrow: {
     fontSize: 10,
@@ -799,7 +801,7 @@ const styles = StyleSheet.create({
   stepBadge: {
     height: 42,
     width: 42,
-    borderRadius: 15,
+    borderRadius: 8,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 20,
@@ -811,7 +813,7 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 110,
     borderWidth: 1,
-    borderRadius: 15,
+    borderRadius: 8,
     padding: 15,
     fontSize: 17,
     lineHeight: 25,
@@ -831,7 +833,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   body: { fontSize: 15, lineHeight: 24, marginTop: 12 },
-  details: { borderWidth: 1, borderRadius: 20, padding: 18, marginBottom: 16 },
+  details: { borderWidth: 1, borderRadius: 10, padding: 18, marginBottom: 16 },
   reviewStep: {
     flexDirection: "row",
     gap: 12,
