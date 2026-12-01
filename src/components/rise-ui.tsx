@@ -9,7 +9,7 @@ export function RiseCard({ children, style }: { children: React.ReactNode; style
 
 export function RiseEyebrow({ children }: { children: React.ReactNode }) {
   const { theme } = useRiseAppearance();
-  return <Text style={[styles.eyebrow, { color: theme.accent }]}>{children}</Text>;
+  return <Text style={[styles.eyebrow, { color: theme.muted }]}>{children}</Text>;
 }
 
 export function RiseButton({
@@ -47,10 +47,10 @@ export function RiseButton({
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 12, borderWidth: 1, padding: 20 },
-  eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 1.4 },
-  button: { minHeight: 54, borderRadius: 10, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 18, paddingVertical: 12 },
-  buttonText: { fontSize: 14, fontWeight: "700", textAlign: "center" },
+  card: { borderRadius: 10, borderWidth: 1, padding: 16 },
+  eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 0.8 },
+  button: { minHeight: 50, borderRadius: 8, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 18, paddingVertical: 12 },
+  buttonText: { fontSize: 14, fontWeight: "600", textAlign: "center" },
   disabled: { opacity: 0.52 },
   pressed: { opacity: 0.72 },
 });

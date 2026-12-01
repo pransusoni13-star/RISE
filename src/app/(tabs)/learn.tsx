@@ -1,3 +1,4 @@
+import { LessonPractice } from "../../components/lesson-practice";
 import {useLocalDay} from "../../services/useLocalDay";
 import React, { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -63,13 +64,8 @@ export default function LearnTabScreen() {
     <RiseEyebrow>{`DAY ${mission.day} · ${mission.duration} MIN`}</RiseEyebrow>
     <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{mission.focusSkill}</Text>
     <Text style={[styles.subtitle, { color: theme.muted }]}>{mission.title}</Text>
-    <RiseCard style={styles.focusCard}>
-      <Text style={[styles.focusTitle, { color: theme.text }]}>{lesson.title}</Text>
-      <Text style={[styles.focusText, { color: theme.text }]}>{lesson.idea}</Text>
-      <Text style={[styles.focusText, { color: theme.muted }]}>Example: {lesson.example}</Text>
-    </RiseCard>
+    <LessonPractice key={mission.id} lesson={lesson} finishLine={mission.successCriteria} />
     <RiseButton label={records[mission.id]?.status === "completed" ? "View completed mission" : "Next: practise this"} onPress={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
-    <Text style={[styles.focusText, { color: theme.muted }]}>{lesson.recall}</Text>
     <View style={styles.learningHeader}>
       <View style={styles.learningHeaderCopy}><RiseEyebrow>RESOURCES</RiseEyebrow><Text style={[styles.learningHeaderText, { color: theme.muted }]}>Read or watch, then return to practise.</Text></View>
     </View>
@@ -101,12 +97,12 @@ function rankedGuides(mission: PersonalizedMission) {
 }
 
 const styles = StyleSheet.create({
-  loading:{flex:1,alignItems:"center",justifyContent:"center",paddingHorizontal:32},loadingText:{maxWidth:420,fontSize:14,lineHeight:21,textAlign:"center",marginTop:10},stateTitle:{fontSize:26,lineHeight:32,fontWeight:"900",textAlign:"center"},stateAction:{width:"100%",maxWidth:360,marginTop:22},page:{flex:1},content:{width:"100%",maxWidth:640,alignSelf:"center",padding:18,paddingTop:16,paddingBottom:32},
-  heading:{fontSize:25,lineHeight:31,fontWeight:"800",letterSpacing:-.7,marginTop:7},subtitle:{fontSize:15,lineHeight:22,marginTop:8,marginBottom:16},
-  focusCard:{padding:16,marginBottom:16},focusTitle:{fontSize:17,fontWeight:"800",marginTop:8},focusText:{fontSize:15,lineHeight:22,marginTop:6},
-  sequence:{borderTopWidth:1,borderBottomWidth:1,marginBottom:16},learningStep:{minHeight:52,flexDirection:"row",alignItems:"center",gap:12},stepNumber:{width:26,height:26,borderRadius:13,alignItems:"center",justifyContent:"center"},stepNumberText:{fontSize:11,fontWeight:"900"},stepTitle:{fontSize:13,fontWeight:"800"},
-  learningHeader:{marginTop:28,marginBottom:2},learningHeaderCopy:{flex:1},learningHeaderText:{fontSize:12,lineHeight:18,marginTop:6},actionGap:{marginTop:12},moreToggle:{minHeight:52,borderTopWidth:1,borderBottomWidth:1,flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginTop:8},moreToggleText:{fontSize:12,fontWeight:"900"},moreToggleMark:{fontSize:22,fontWeight:"500"},moreLearning:{paddingTop:2},
-  quizButton:{minHeight:82,flexDirection:"row",alignItems:"center",borderRadius:18,borderWidth:1,padding:15,marginTop:6,marginBottom:2},quizTitle:{fontSize:15,fontWeight:"800",marginTop:5},quizHelp:{fontSize:11,marginTop:3},quizArrow:{fontSize:22,fontWeight:"900",marginLeft:"auto"},
-  guideCard:{minHeight:70,flexDirection:"row",alignItems:"center",borderRadius:14,borderWidth:1,padding:13,marginTop:11,marginBottom:9},guideBody:{flex:1},guideTitle:{fontSize:13,fontWeight:"800"},guideReason:{fontSize:11,lineHeight:17,marginTop:3},guideArrow:{fontSize:11,fontWeight:"900",marginLeft:8},sourceCaution:{fontSize:11,lineHeight:17,marginTop:8,marginBottom:10},
-  faithContext:{padding:15,marginTop:11,marginBottom:12},faithTitle:{fontSize:13,fontWeight:"900"},faithText:{fontSize:12,lineHeight:19,marginTop:6},
+  loading:{flex:1,alignItems:"center",justifyContent:"center",paddingHorizontal:32},loadingText:{maxWidth:420,fontSize:14,lineHeight:21,textAlign:"center",marginTop:10},stateTitle:{fontSize:26,lineHeight:32,fontWeight:"600",textAlign:"center"},stateAction:{width:"100%",maxWidth:360,marginTop:22},page:{flex:1},content:{width:"100%",maxWidth:640,alignSelf:"center",padding:18,paddingTop:16,paddingBottom:32},
+  heading:{fontSize:25,lineHeight:31,fontWeight:"600",letterSpacing:-.7,marginTop:7},subtitle:{fontSize:15,lineHeight:22,marginTop:8,marginBottom:16},
+  focusCard:{padding:16,marginBottom:16},focusTitle:{fontSize:17,fontWeight:"600",marginTop:8},focusText:{fontSize:15,lineHeight:22,marginTop:6},
+  sequence:{borderTopWidth:1,borderBottomWidth:1,marginBottom:16},learningStep:{minHeight:52,flexDirection:"row",alignItems:"center",gap:12},stepNumber:{width:26,height:26,borderRadius:13,alignItems:"center",justifyContent:"center"},stepNumberText:{fontSize:11,fontWeight:"600"},stepTitle:{fontSize:13,fontWeight:"600"},
+  learningHeader:{marginTop:28,marginBottom:2},learningHeaderCopy:{flex:1},learningHeaderText:{fontSize:12,lineHeight:18,marginTop:6},actionGap:{marginTop:12},moreToggle:{minHeight:52,borderTopWidth:1,borderBottomWidth:1,flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginTop:8},moreToggleText:{fontSize:12,fontWeight:"600"},moreToggleMark:{fontSize:22,fontWeight:"500"},moreLearning:{paddingTop:2},
+  quizButton:{minHeight:82,flexDirection:"row",alignItems:"center",borderRadius:10,borderWidth:1,padding:15,marginTop:6,marginBottom:2},quizTitle:{fontSize:15,fontWeight:"600",marginTop:5},quizHelp:{fontSize:11,marginTop:3},quizArrow:{fontSize:22,fontWeight:"600",marginLeft:"auto"},
+  guideCard:{minHeight:70,flexDirection:"row",alignItems:"center",borderRadius:8,borderWidth:1,padding:13,marginTop:11,marginBottom:9},guideBody:{flex:1},guideTitle:{fontSize:13,fontWeight:"600"},guideReason:{fontSize:11,lineHeight:17,marginTop:3},guideArrow:{fontSize:11,fontWeight:"600",marginLeft:8},sourceCaution:{fontSize:11,lineHeight:17,marginTop:8,marginBottom:10},
+  faithContext:{padding:15,marginTop:11,marginBottom:12},faithTitle:{fontSize:13,fontWeight:"600"},faithText:{fontSize:12,lineHeight:19,marginTop:6},
 });
