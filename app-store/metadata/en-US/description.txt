@@ -17,7 +17,7 @@ LEARN BY DOING
 PROVE AND REFLECT
 • Write a short summary of your attempt, result and next improvement
 • Save a required photo, screenshot or short video for guided missions; your media and summary stay on your device
-• Reopen completed work without losing proof state or earning duplicate rewards
+• Reopen saved completed work and review its attached evidence
 • Revisit saved attempts and lessons to compare your progress beyond XP
 
 BUILD CONSISTENCY
@@ -30,7 +30,7 @@ STAY IN CONTROL
 • Change your plan at any time
 • Tune the next mission when time, tools, confidence, or clarity gets in the way
 • Explore the optional tour from Settings whenever you want
-• Choose light, dark, or system appearance
+• Choose Light or Dark appearance
 • Export your information or delete local and account data in the app
 
 RISE is free in this release, with no purchases, subscriptions, advertising, or cross-app tracking. It is an educational planning and self-improvement tool, not medical, mental-health, legal, financial, employment, or other professional advice.

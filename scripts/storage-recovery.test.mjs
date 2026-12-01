@@ -278,3 +278,20 @@ test('unreadable saved daily quiz metadata is preserved for recovery',async()=>{
   await assert.rejects(repo.patch('two',{status:'in_progress'}));
   assert.equal(h.data.get('RISE_MISSION_RECORDS'),raw);
 });
+
+
+test('updated policy requires acknowledgement without erasing the saved plan or accepting failed writes',async()=>{
+  const h=harness(), {consentRepository,CURRENT_POLICY_VERSION}=h.load('consentRepository');
+  const plan='{"customGoal":"Keep this practice"}';
+  h.data.set('RISE_PERSONALIZATION',plan);
+  h.data.set('RISE_CONSENT',JSON.stringify({age13Plus:true,acknowledgedEducationalLimits:true,policyVersion:'2026-11-27',acceptedAt:'2026-11-27T12:00:00Z'}));
+  assert.notEqual(CURRENT_POLICY_VERSION,'2026-11-27');
+  assert.equal(await consentRepository.hasCurrentConsent(),false);
+  h.failWrite.add('RISE_CONSENT');
+  await assert.rejects(consentRepository.save(),/write failed/);
+  assert.equal(await consentRepository.hasCurrentConsent(),false);
+  h.failWrite.clear();
+  await consentRepository.save();
+  assert.equal(await consentRepository.hasCurrentConsent(),true);
+  assert.equal(h.data.get('RISE_PERSONALIZATION'),plan);
+});

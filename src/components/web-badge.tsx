@@ -15,7 +15,7 @@ export function WebBadge() {
       <ThemedText type="code" themeColor="textSecondary" style={styles.versionText}>
         v{version}
       </ThemedText>
-      <Image
+      <Image accessibilityLabel="Built with Expo" accessible
         source={
           scheme === 'dark'
             ? require('@/assets/images/expo-badge-white.png')

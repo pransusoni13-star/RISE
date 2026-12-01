@@ -1,0 +1,15 @@
+import React from "react";
+import { router } from "expo-router";
+import { PolicyPage } from "../components/policy-page";
+import { RiseButton } from "../components/rise-ui";
+
+export default function StoragePolicyScreen() {
+  return <PolicyPage title="Cookies & device storage" intro="Last updated November 30, 2026. This explains storage in the RISE website and iPhone app, alongside the Privacy Policy." sections={[
+    { title: "Storage for the features you request", text: "RISE uses browser storage on the website and device storage in the app for your plan, saved progress, consent choices, appearance and queued sync updates. Native sign-in credentials and sensitive faith preferences use protected storage. Website sign-in credentials and sensitive preferences stay in page-session memory rather than persistent browser storage. Other saved website progress can remain in this browser until you clear it." },
+    { title: "Cookies and advertising", text: "RISE does not set advertising cookies, load advertising SDKs, or embed third-party video players in this release. Its account API authenticates requests using tokens rather than a RISE tracking cookie. Hosting and delivery providers still receive technical connection information such as IP addresses and request logs, as described in the Privacy Policy." },
+    { title: "Optional analytics is a separate choice", text: "Account progress syncing supports the account features you request. Optional signup timing, foreground usage timing and invite-share analytics are off by default and require a separate opt-in. You can decline when creating an account or change the choice in Settings. Turning optional analytics off removes previously stored signup, app-session timing and invite-share events from the active account service; ordinary progress records remain for your account." },
+    { title: "External learning resources", text: "A course, map or video opens outside RISE. That provider may use cookies and similar technologies under its own policy. RISE does not load its video player or tracking scripts just because you view a lesson inside the app." },
+    { title: "Clear or withdraw", text: "Use Settings to change analytics consent or delete local/account data. Browser controls can clear website storage; doing so can sign you out and erase unsynced work. Export important records first. Essential storage supports the functions you request; declining optional analytics does not block core missions. No optional cookie category is preselected or enabled by a blanket accept button." },
+    { title: "Changes to storage", text: "If RISE adds non-essential cookies, embedded services or another tracking purpose, its controls and disclosures must be updated before those features are enabled. Optional tracking must respect the consent requirements that apply to that use and location." },
+  ]}><RiseButton variant="secondary" label="Open Privacy Choices" onPress={() => router.push("/privacy-choices" as never)} /></PolicyPage>;
+}

@@ -43,6 +43,7 @@ export default function HelpScreen() {
       <Text style={[styles.title, { color: theme.text }]}>Help that meets you where you are.</Text>
       <Text style={[styles.subtitle, { color: theme.muted }]}>Quick answers for proof, safety, privacy, and getting useful support.</Text>
 
+      <Pressable accessibilityRole="link" onPress={() => router.push("/accessibility" as never)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: theme.accent }}>Accessibility &amp; support →</Text></Pressable>
       <Pressable accessibilityRole="button" style={[styles.tourButton, { backgroundColor: theme.surfaceStrong, borderColor: theme.blueBorder }]} onPress={() => router.push("/tour" as any)}>
         <Text style={[styles.tourEyebrow, { color: theme.accent }]}>NEW TO RISE?</Text>
         <Text style={[styles.tourTitle, { color: theme.text }]}>Take the guided app tour →</Text>

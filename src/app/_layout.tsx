@@ -21,9 +21,9 @@ function ScreenErrorBoundary({ retry }: ErrorBoundaryProps) {
     }
   };
   return <View style={[styles.errorScreen, { backgroundColor: theme.background }]}>
-    <Text style={[styles.errorEyebrow, { color: theme.accent }]}>YOUR PROGRESS IS SAFE</Text>
+    <Text style={[styles.errorEyebrow, { color: theme.accent }]}>LET’S TRY AGAIN</Text>
     <Text style={[styles.errorTitle, { color: theme.text }]}>This screen needs another try.</Text>
-    <Text style={[styles.errorBody, { color: theme.muted }]}>RISE hit a temporary display problem. Retry the screen without losing your saved plan or mission progress.</Text>
+    <Text style={[styles.errorBody, { color: theme.muted }]}>RISE could not display this screen. Retry, or return to your saved plan.</Text>
     <Pressable accessibilityRole="button" onPress={() => void retry()} style={[styles.errorButton, { backgroundColor: theme.accent }]}>
       <Text style={[styles.errorButtonText, { color: theme.background }]}>Try again</Text>
     </Pressable>
@@ -110,6 +110,8 @@ function ThemedRootLayout() {
       <Stack.Screen name="legal" />
       <Stack.Screen name="privacy" />
       <Stack.Screen name="privacy-choices" />
+      <Stack.Screen name="cookies" />
+      <Stack.Screen name="accessibility" />
       <Stack.Screen name="terms" />
       <Stack.Screen name="help" />
       <Stack.Screen name="support" />
