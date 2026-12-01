@@ -49,7 +49,11 @@ export async function deleteAllRiseData(): Promise<number> {
     // Keep the owner marker until protected storage is cleared successfully.
     await deleteFocusDraft();
     const deletedSensitiveProfile = await deleteSensitiveProfile();
-    if (riseKeys.length > 0) await AsyncStorage.multiRemove(riseKeys);
+    const ordinaryKeys = riseKeys.filter(key => key !== "RISE_LOCAL_OWNER");
+    if (ordinaryKeys.length > 0) await AsyncStorage.multiRemove(ordinaryKeys);
+    // A multi-key deletion can fail partially. Remove ownership only after all
+    // private records were acknowledged deleted, so another account stays locked.
+    if (riseKeys.includes("RISE_LOCAL_OWNER")) await AsyncStorage.removeItem("RISE_LOCAL_OWNER");
     return riseKeys.length + (deletedSensitiveProfile ? 1 : 0);
   } finally { resumeDrafts(); }
 }

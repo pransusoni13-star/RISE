@@ -8,14 +8,14 @@ Video pauses when inactive/backgrounded and does not auto-resume. Today/Learn re
 
 ## Validation
 
-- `npm run test:logic`: 167 passing tests, no failures. The final repeating-notification change also passed its two targeted lifecycle tests.
+- `npm run test:logic`: 168 passing tests, no failures. The final repeating-notification change also passed its two targeted lifecycle tests.
 - Direct TypeScript check: passed.
 - Expo SDK dependency compatibility check: passed.
 - iOS and web production exports: passed (`dist-release-lifecycle-verified`, local ignored output).
 - Dependency security gate: zero critical, high or moderate advisories; the patched install reported zero known vulnerabilities.
 - ESLint: full source/scripts review passed with no warnings or errors; the final reminder change also passed its targeted lint check.
 
-New regression coverage includes account isolation, failed storage writes, malformed/unknown drafts, credentials excluded from ordinary drafts, deletion epochs/overlapping pauses, late picker copies, protected focus preferences, bounded quiz restoration, retained media and recurring-notification delivery IDs. Tests model storage/lifecycle behavior; they do not reproduce physical iPhone interruption handling.
+New regression coverage includes account isolation, failed storage writes, malformed/unknown drafts, credentials excluded from ordinary drafts, deletion epochs/overlapping pauses, late picker copies, protected focus preferences, bounded quiz restoration, retained media, partially failed deletion and recurring-notification delivery IDs. Web-only private focus drafts explicitly say they last only while the page is open. Tests model storage/lifecycle behavior; they do not reproduce physical iPhone interruption handling.
 
 ## Source index
 
@@ -39,7 +39,7 @@ New regression coverage includes account isolation, failed storage writes, malfo
 
 This is source work after 1.0.1 (36), not an update already installed in TestFlight. expo-screen-capture adds native code, so appVersion/runtime is isolated to 1.0.2. No incompatible OTA was sent. The next requested binary must receive a new build number; the historical source build number remains 36 until then.
 
-The physical iPhone/device gates, native visual QA, actual 36→new binary update, production RLS and provider billing caps remain unverified. Browser/native visual checks were unavailable during this task; static export is not visual or lifecycle certification. No binary/upload/deploy/App Store form submission was performed. There is no justified claim of perfect reliability, universal legal compliance, attack-proof security or a 10/10 rating.
+The physical iPhone/device gates, native visual QA, actual 36→new binary update, production RLS and provider billing caps remain unverified. Browser/native visual checks were unavailable during this task; static export is not visual or lifecycle certification. No binary/upload/production deployment/App Store form submission was performed. There is no justified claim of perfect reliability, universal legal compliance, attack-proof security or a 10/10 rating.
 
 - [25-case audit and 15-minute triage](app-store/LIFECYCLE_QA_2026-12-01.md)
 - [Ten security and eighteen motion items](app-store/SECURITY_AND_MOTION_REVIEW_2026-12-01.md)

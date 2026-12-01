@@ -81,3 +81,15 @@ test('failed protected deletion retains the ownership marker and ordinary histor
  }});
  await assert.rejects(exports.deleteAllRiseData(),/keychain/);assert.equal(records.get('RISE_LOCAL_OWNER'),'alice');assert.equal(records.get('RISE_MISSION_RECORDS'),'history');
 });
+
+test('partially failed ordinary deletion cannot remove the account ownership marker',async()=>{
+ const records=new Map([['RISE_LOCAL_OWNER','alice'],['RISE_MISSION_RECORDS','history'],['OTHER_APP','untouched']]);const exports={};
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/localData.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>{
+  if(name==='@react-native-async-storage/async-storage')return {__esModule:true,default:{getAllKeys:async()=>[...records.keys()],multiRemove:async keys=>{for(const key of keys.slice(0,1))records.delete(key);throw Error('partial deletion');},removeItem:async key=>records.delete(key)}};
+  if(name==='./formDrafts')return {pauseFormDraftWrites:async()=>()=>{}};
+  if(name==='./missionMedia')return {deleteRetainedMissionMedia:async()=>{}};
+  if(name==='./focusDrafts')return {deleteFocusDraft:async()=>{}};
+  assert.equal(name,'./sensitiveStorage');return {deleteSensitiveProfile:async()=>false};
+ }});
+ await assert.rejects(exports.deleteAllRiseData(),/partial/);assert.equal(records.get('RISE_LOCAL_OWNER'),'alice');assert.equal(records.get('OTHER_APP'),'untouched');
+});

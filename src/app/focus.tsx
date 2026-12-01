@@ -144,7 +144,7 @@ export default function FocusScreen() {
   return (
     <KeyboardAvoidingView style={[styles.page, { backgroundColor: theme.background }]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 130 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-        <DraftStatus status={draft.status} saved={draft.hadSaved} retry={draft.retry} />
+        <DraftStatus status={draft.status} saved={draft.hadSaved} sessionOnly={Platform.OS === "web"} retry={draft.retry} />
         <BuilderHeader step={2} onBack={goBack} />
         <Text style={[styles.eyebrow, { color: theme.accent }]}>{stage === "skills" ? "PICK YOUR FOCUS" : "CHOOSE YOUR RHYTHM"}</Text>
         <Text style={[styles.title, { color: theme.text }]}>{stage === "skills" ? <>Turn your goals into <Text style={{ color: theme.accent }}>skills.</Text></> : <>Make progress at a pace that <Text style={{ color: theme.accent }}>lasts.</Text></>}</Text>
