@@ -30,7 +30,8 @@ import {
   canStartNextCycle,
   nextPracticeCycle,
 } from "../../services/practiceCycle";
-import { missionStartRoute } from "../../services/setupNavigation";
+import { missionNextAction } from "../../services/missionReadiness";
+import { missionQuizParams } from "../../services/missionLesson";
 import {nextPracticeFocus} from "../../services/practiceRoadmap";
 
 export default function TodayTabScreen() {
@@ -45,6 +46,8 @@ export default function TodayTabScreen() {
   const [renewing, setRenewing] = useState(false);
   const [renewError, setRenewError] = useState("");
   const renewLock = useRef(false);
+  const feedbackLock = useRef(false);
+  const [feedbackBusy, setFeedbackBusy] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -101,6 +104,7 @@ export default function TodayTabScreen() {
   const todayMission = plan[availableDay - 1] || plan[0];
   const todayRecord = todayMission ? records[todayMission.id] : undefined;
   const todayComplete = todayRecord?.status === "completed";
+  const nextAction = todayMission ? missionNextAction(todayMission, todayRecord) : { stage: "learn" as const, label: "Start today’s mission" };
   const missionStage = todayComplete
     ? 3
     : todayRecord?.status === "proof_required" ||
@@ -121,7 +125,7 @@ export default function TodayTabScreen() {
           ? "Good evening"
           : "Good night";
   const missionSummary = (
-    todayMission?.description || "Your next focused step is ready."
+    (todayMission?.steps[todayMission.dailyFlowVersion === 1 ? 1 : 0] || todayMission?.description) || "Your next focused step is ready."
   ).split(/(?<=[.!?])\s+/)[0];
   const cycleProgress = plan.length
     ? Math.round((completedDays.length / plan.length) * 100)
@@ -152,6 +156,24 @@ export default function TodayTabScreen() {
       renewLock.current = false;
       setRenewing(false);
     }
+  };
+
+  const openTodayMission = () => {
+    if (!todayMission) return;
+    if (nextAction.stage === "quiz") return router.push({ pathname: "/quiz", params: { ...missionQuizParams(todayMission), dailyMissionId: todayMission.id } } as never);
+    if (nextAction.stage === "evidence") return router.push({ pathname: "/proof", params: { missionId: todayMission.id, task: todayMission.title, goal: todayMission.goal, skillId: todayMission.skillId, reflection: todayRecord?.reflection || "", missionContext: `${todayMission.title} ${todayMission.focusSkill} ${todayMission.successCriteria}` } } as never);
+    router.push({ pathname: nextAction.stage === "learn" ? "/(tabs)/learn" : "/action", params: { mission: JSON.stringify(todayMission) } } as never);
+  };
+  const saveUsefulness = async (useful: boolean) => {
+    if (!todayMission || !todayComplete || feedbackLock.current) return;
+    feedbackLock.current = true; setFeedbackBusy(true);
+    try {
+      const current = await missionRepository.get(todayMission.id);
+      const saved = await missionRepository.patch(todayMission.id, { feedback: { ...current.feedback, useful, submittedAt: new Date().toISOString() } });
+      setRecords(value => ({ ...value, [saved.missionId]: saved }));
+      await updateProfile({ lastMissionUseful: useful });
+    } catch { Alert.alert("Feedback not fully saved", "Your mission remains complete. Try again when ready."); }
+    finally { feedbackLock.current = false; setFeedbackBusy(false); }
   };
 
   const openCycleQuiz = () => {
@@ -280,24 +302,15 @@ export default function TodayTabScreen() {
                   ? canRenew
                     ? "Start a fresh week  ↗"
                     : "Review completed missions"
-                  : todayComplete
-                    ? "View completed mission"
-                    : hasStarted
-                      ? todayMission.dailyFlowVersion === 1 && todayRecord?.status === "proof_submitted" ? "Finish daily quiz" : "Continue mission"
-                      : "Start today’s mission"
+                  : nextAction.label
             }
-            disabled={renewing}
+            disabled={renewing || feedbackBusy}
             onPress={() =>
               cycleComplete
                 ? canRenew
                   ? void renewCycle()
                   : router.push("/(tabs)/progress" as never)
-                : router.push({
-                    pathname: missionStartRoute(todayRecord?.status),
-                    params: todayMission
-                      ? { mission: JSON.stringify(todayMission) }
-                      : {},
-                  } as any)
+                : openTodayMission()
             }
           />
         </View>
@@ -331,6 +344,15 @@ export default function TodayTabScreen() {
           </View>
         ) : null}
       </RiseCard>
+      {todayComplete ? <View style={{ marginTop: 16, borderBottomWidth: 1, borderColor: theme.border, paddingBottom: 12 }}>
+        <Text style={{ color: theme.text, fontSize: 14, fontWeight: "600" }}>Was today’s practice useful?</Text>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+          {([true, false] as const).map(value => <Pressable key={String(value)} accessibilityRole="button" accessibilityState={{ selected: todayRecord?.feedback?.useful === value, disabled: feedbackBusy || renewing }} disabled={feedbackBusy || renewing} onPress={() => void saveUsefulness(value)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderWidth: 1, borderRadius: 8, borderColor: todayRecord?.feedback?.useful === value ? theme.accent : theme.controlBorder }}>
+            <Text style={{ color: theme.text }}>{todayRecord?.feedback?.useful === value ? "✓ " : ""}{value ? "Yes, useful" : "Needs a change"}</Text>
+          </Pressable>)}
+        </View>
+        <Text style={{ color: theme.muted, fontSize: 12, lineHeight: 18, marginTop: 6 }}>Optional. This helps shape your next practice cycle; it awards no extra XP.</Text>
+      </View> : null}
       {profile.dailyFlowVersion !== 1 ? <View style={{ marginTop: 12 }}>
         <RiseButton variant="secondary" label="Use four-step missions" disabled={renewing || (hasStarted && !todayComplete)} onPress={() => Alert.alert("Start guided practice?", "Your completed work stays in Progress. This starts a fresh four-step cycle for the same goal, with a summary, photo or video, and a daily quiz.", [
           { text: "Keep this plan", style: "cancel" },

@@ -12,7 +12,7 @@ const lessonExports = {};
 vm.runInNewContext(ts.transpileModule(readFileSync(new URL("../src/services/missionLesson.ts", import.meta.url), "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: lessonExports, require: name => { assert.equal(name, "./lessonChecks"); return { lessonChecks }; } });
-const { missionLesson, missionLessonQuiz, missionQuizParams } = lessonExports;
+const { missionLesson, missionLessonQuiz, missionQuizParams, missionPracticeFocus } = lessonExports;
 
 test("account continuation restores saved plans and introduces new users without resetting work", () => {
   assert.equal(setupDestination(false, true, false), "/quick-start");
@@ -50,7 +50,7 @@ test("mission lessons give a concrete example and review the same material offli
 test("every mission quiz receives its skill and exercise rather than a generic rank-only context", () => {
   const mission = createSevenDayPlan(fallbackProfile)[0];
   const params = missionQuizParams(mission);
-  assert.equal(params.lessonVersion, "2");
+  assert.equal(params.lessonVersion, "3");
   assert.equal(params.lessonSeed, mission.id);
   assert.equal(params.focusSkill, mission.focusSkill);
   assert.deepEqual(JSON.parse(params.missionSteps), mission.steps);
@@ -182,4 +182,45 @@ test("receipt rejects another mission record and a summary edited below the comp
   assert.deepEqual(receiptFlags({ ...receiptRecord, missionId: "yesterday" }), [false,false,false]);
   assert.deepEqual(receiptFlags({ ...receiptRecord, reflection: "done" }), [true,false,false]);
   assert.deepEqual(receiptFlags({ ...receiptRecord, completedSteps: [0,0,1,2] }), [false,false,false]);
+});
+
+
+test("daily practice focus and quiz progress across seven days while retaining the taught domain", () => {
+  const plan = createSevenDayPlan({...fallbackProfile, dailyFlowVersion: 1});
+  const prompts = new Set(), checks = new Set();
+  for (const mission of plan) {
+    const focus = missionPracticeFocus(mission);
+    assert.equal(focus.task, mission.steps[1]);
+    prompts.add(focus.prompt);
+    const params = missionQuizParams(mission);
+    assert.equal(params.lessonDay, String(mission.day));
+    const quiz = missionLessonQuiz(params.goal,params.focusSkill,params.lessonSeed,params.lessonTopic,mission.day);
+    assert.equal(quiz.length,3);
+    assert.ok(quiz.every(q=>q.options.length===3 && q.answer>=0 && q.answer<3));
+    checks.add(quiz[2].question);
+    const base = missionLessonQuiz(params.goal,params.focusSkill,params.lessonSeed,params.lessonTopic);
+    assert.deepEqual(JSON.parse(JSON.stringify(quiz.slice(0,2))),base.slice(0,2));
+  }
+  assert.equal(prompts.size,7);assert.equal(checks.size,7);
+});
+
+test("Today selects only the missing stage and does not accept another mission's evidence",()=>{
+  const {missionNextAction}=readinessExports;
+  const mission={...receiptMission,dailyFlowVersion:1};
+  assert.equal(missionNextAction(mission).stage,"learn");
+  assert.equal(missionNextAction(mission,{...receiptRecord,completedSteps:[0],proof:undefined,dailyQuiz:undefined}).stage,"practice");
+  assert.equal(missionNextAction(mission,{...receiptRecord,proof:undefined,dailyQuiz:undefined}).stage,"evidence");
+  assert.equal(missionNextAction(mission,{...receiptRecord,dailyQuiz:undefined}).stage,"quiz");
+  assert.equal(missionNextAction(mission,{...receiptRecord,status:"completed"}).stage,"complete");
+  assert.equal(missionNextAction(mission,{...receiptRecord,missionId:"another"}).stage,"learn");
+});
+
+
+test("API, debugging, Git and lighting practice teach and check their own topic",()=>{
+ for(const [goal,focus,title] of [["software-engineer","APIs","Read the response"],["software-engineer","Debugging","Reproduce before changing"],["software-engineer","Git & GitHub","Inspect before committing"],["photography","Lighting","Compare one light change"]]){
+  const lesson=missionLesson({goal,focusSkill:focus});assert.equal(lesson.title,title);
+  const questions=missionLessonQuiz(goal,focus,"specific",title,2);
+  assert.equal(questions.length,3);assert.ok(questions[0].explanation.length>20);
+  assert.ok(questions.every(q=>q.options.every(o=>o.length<=100)));
+ }
 });

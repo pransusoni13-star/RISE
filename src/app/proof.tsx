@@ -140,7 +140,8 @@ function ProofContent() {
     return () => { active = false; };
   }, [missionId]);
 
-  const resultDescription = proofType === "text" ? reflection : proofDescription;
+  const singleSummary = proofType === "text" || guidedMission?.dailyFlowVersion === 1;
+  const resultDescription = singleSummary ? reflection : proofDescription;
   const proofReview = useMemo(() => reviewProof({
     evidenceType: proofType === "text" ? "text" : "media",
     asset: assetDetails,
@@ -775,7 +776,7 @@ function ProofContent() {
                 ? "Video attached and ready"
                 : "Screenshot or photo attached and ready"}
             </Text>
-            <EvidencePreview key={assetUri} uri={assetUri} type={proofType === "video" ? "video" : "photo"} description={proofDescription} onUnavailable={() => { setAssetDetails(null); setPickerError("This attachment could not be opened. Choose another downloaded file."); }} />
+            <EvidencePreview key={assetUri} uri={assetUri} type={proofType === "video" ? "video" : "photo"} description={resultDescription} onUnavailable={() => { setAssetDetails(null); setPickerError("This attachment could not be opened. Choose another downloaded file."); }} />
             <Pressable accessibilityRole="button" accessibilityLabel="Remove or replace proof attachment" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => { setProofType(null); setAssetUri(""); setAssetDetails(null); setMatchesMission(false); setOwnsWork(false); }}>
               <Text style={styles.replaceText}>Remove or replace</Text>
             </Pressable>
@@ -784,25 +785,25 @@ function ProofContent() {
 
         <View style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={styles.reviewEyebrow}>YOUR RESULT</Text>
-          <Text style={[styles.reviewTitle, { color: theme.text }]}>{proofType === "text" ? "Your result and lesson" : "What does your attachment show?"}</Text>
+          <Text style={[styles.reviewTitle, { color: theme.text }]}>{singleSummary ? "One summary of your practice" : "What does your attachment show?"}</Text>
           <Text style={[styles.reviewText, { color: theme.muted }]}>Name the attempt, a result you observed, and how it connects to “{taskTitle}.” Include a count, time or concrete change when useful.</Text>
           <TextInput
-            accessibilityLabel={proofType === "text" ? "Written mission result and reflection" : "Describe how your attachment shows the mission result"}
+            accessibilityLabel={singleSummary ? "Mission summary: attempt, result and next change" : "Describe how your attachment shows the mission result"}
             value={resultDescription}
             editable={!saving}
-            onChangeText={proofType === "text" ? setReflection : setProofDescription}
-            placeholder={proofType === "text" ? "In 2–3 sentences: what did you try, what happened, and what will you change next?" : `Describe what your attachment shows for “${taskTitle}”, including the result you recorded.`}
+            onChangeText={singleSummary ? setReflection : setProofDescription}
+            placeholder={singleSummary ? "In 2–3 sentences: what did you try, what happened, and what will you change next?" : `Describe what your attachment shows for “${taskTitle}”, including the result you recorded.`}
             placeholderTextColor={theme.muted}
             multiline
-            maxLength={proofType === "text" ? 1200 : 500}
+            maxLength={singleSummary ? 1200 : 500}
             style={[styles.reviewInput, { backgroundColor: theme.background, borderColor: theme.border, color: theme.text }]}
           />
-          {proofType === "text" ? <Text style={[styles.reviewText, { color: theme.muted }]}>Your mission reflection is reused here so you don’t need to write it twice. Check that it includes an observed result.</Text> : <><Text style={[styles.reviewTitle, { color: theme.text }]}>What did you learn, and what will you try next?</Text>
+          {singleSummary ? <Text style={[styles.reviewText, { color: theme.muted }]}>Write once: 2–3 sentences naming the task, what happened and one next change. This is saved with your work.</Text> : <><Text style={[styles.reviewTitle, { color: theme.text }]}>What did you learn, and what will you try next?</Text>
           <TextInput accessibilityLabel="Mission reflection" value={reflection} editable={!saving} onChangeText={setReflection} placeholder="I tried… The result was… Next time I’ll change…" placeholderTextColor={theme.muted} multiline maxLength={1200} style={[styles.reviewInput, { backgroundColor: theme.background, borderColor: theme.border, color: theme.text }]} /></>}
           <ReviewCheck checked={matchesMission} onPress={() => setMatchesMission((value) => !value)} text="This is an honest record of my attempt at this mission." />
           <ReviewCheck checked={ownsWork} onPress={() => setOwnsWork((value) => !value)} text="I created this work or have permission to submit it." />
           <View style={styles.reviewList}>{proofReview.checks.map((check) => <View key={check.id} style={styles.reviewRow}><Text style={[styles.reviewMark, check.passed && styles.reviewMarkPassed]}>{check.passed ? "✓" : "○"}</Text><View style={styles.reviewBody}><Text style={[styles.reviewCheckTitle, check.passed && styles.reviewCheckPassed]}>{check.label}</Text><Text style={[styles.reviewCheckDetail, { color: theme.muted }]}>{check.detail}</Text></View></View>)}</View>
-          <Text style={[styles.localNote, { color: theme.muted }]}>RISE performs local consistency checks. It does not use biometric recognition or claim that an image is independently authenticated.</Text>
+          <Text style={[styles.localNote, { color: theme.muted }]}>File and summary checks support your own record. RISE does not verify technique, effort or whether the work was actually performed.</Text>
         </View>
 
         <View style={styles.bottomSpace} />

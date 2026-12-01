@@ -65,6 +65,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   const [saving, setSaving] = useState(false);
   const [details, setDetails] = useState(false);
   const [showNote, setShowNote] = useState(false);
+  const [showTuning, setShowTuning] = useState(false);
   const [earned, setEarned] = useState(0);
   const [feedback, setFeedback] = useState<string>();
   const [useful, setUseful] = useState<boolean>();
@@ -409,6 +410,10 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ))}
           </View>
         </View>
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: showTuning }} onPress={() => setShowTuning(value => !value)} style={styles.textButton}>
+          <Text style={[styles.link, { color: theme.accent }]}>{showTuning ? "Hide next-practice options −" : "Adjust my next practice +"}</Text>
+        </Pressable>
+        {showTuning ? (
         <View style={[styles.tune, { borderColor: theme.border }]}>
           <Text style={[styles.tuneTitle, { color: theme.text }]}>
             Next time, I’d like…
@@ -456,6 +461,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ))}
           </View>
         </View>
+        ) : null}
       </ScrollView>
     );
   return (
@@ -529,19 +535,19 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ]}
           >
             <Text style={[styles.cardTitle, { color: theme.text }]}>
-              {mission.dailyFlowVersion === 1 ? "Your summary" : "Summary (optional)"}
+              {mission.dailyFlowVersion === 1 ? "Practice steps saved" : "Summary (optional)"}
             </Text>
             <Text style={[styles.small, { color: theme.muted }]}>
-              {mission.dailyFlowVersion === 1 ? "Write 2–3 sentences about your attempt, result and next improvement. Add your photo or video on the next screen." : "A result, a lesson, or your next idea. You can leave this blank."}
+              {mission.dailyFlowVersion === 1 ? "Next, attach your work and write one short summary. Any note you already made will be filled in." : "A result, a lesson, or your next idea. You can leave this blank."}
             </Text>
-            <TextInput
-              accessibilityLabel={mission.dailyFlowVersion === 1 ? "Mission summary" : "Optional note about my task"}
+            {mission.dailyFlowVersion !== 1 ? <TextInput
+              accessibilityLabel="Optional note about my task"
               value={note}
               onChangeText={changeNote}
               editable={!saving}
               maxLength={1200}
               multiline
-              placeholder={mission.dailyFlowVersion === 1 ? "I tried… I noticed… Next time I’ll…" : "One thing I noticed… (optional)"}
+              placeholder="One thing I noticed… (optional)"
               placeholderTextColor={theme.muted}
               style={[
                 styles.input,
@@ -551,7 +557,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                   borderColor: theme.controlBorder,
                 },
               ]}
-            />
+            /> : null}
             {draftError ? (
               <Text
                 accessibilityRole="alert"
@@ -763,7 +769,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         <Text
           style={[styles.small, { color: theme.muted, textAlign: "center" }]}
         >
-          {mission.dailyFlowVersion === 1 ? "Four steps → summary & media → daily quiz. Your next mission opens after passing and the daily wait." : "Save only after doing the step. No photo or written report required."}
+          {mission.dailyFlowVersion === 1 ? "Practise → save your work → quiz. Next mission opens tomorrow after completion." : "Save only after doing the step. No photo or written report required."}
         </Text>
       </View>
     </KeyboardAvoidingView>

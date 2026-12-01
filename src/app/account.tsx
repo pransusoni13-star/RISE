@@ -45,7 +45,7 @@ export default function AccountScreen() {
       setCheckingSession(false);
       if (user) void getCurrentUser().then(refreshed => { if (active) setExistingUser(refreshed); }).catch(() => undefined);
     }).catch(() => { if (active) setCheckingSession(false); });
-    void warmAccountService().then((value) => { setFoundingOpen(value.founding_redemption_enabled); setEmailDeliveryReady(value.email_delivery_ready); setServiceCompatible(value.compatible); }).catch(() => { setFoundingOpen(false); setEmailDeliveryReady(false); setServiceCompatible(false); });
+    void warmAccountService().then((value) => { if (!active) return; setFoundingOpen(value.founding_redemption_enabled); setEmailDeliveryReady(value.email_delivery_ready); setServiceCompatible(value.compatible); }).catch(() => { if (active) { setFoundingOpen(false); setEmailDeliveryReady(false); setServiceCompatible(false); } });
     return () => { active = false; };
   }, [apiReady]);
   useEffect(() => {
@@ -57,6 +57,13 @@ export default function AccountScreen() {
     const timer = setTimeout(() => setServiceWaking(waiting), waiting ? 4_000 : 0);
     return () => clearTimeout(timer);
   }, [busy, checkingSession]);
+  const retryService = async () => {
+    if (busy) return;
+    setServiceCompatible(null); setNotice("Checking the account service…");
+    const value = await warmAccountService();
+    setServiceCompatible(value.compatible); setEmailDeliveryReady(value.email_delivery_ready); setFoundingOpen(value.founding_redemption_enabled);
+    setNotice(value.compatible ? "Account service is ready." : "The account service is unavailable or incompatible. Try again later.");
+  };
   const valid = /.+@.+\..+/.test(email.trim()) && password.length >= (mode === "create" ? 10 : 1) && (mode === "login" || displayName.trim().length >= 2 && acceptedTerms);
 
   const continueSetup = async () => {
@@ -128,6 +135,7 @@ export default function AccountScreen() {
       <BackButton /><Brand /><Text style={styles.eyebrow}>{mode === "create" ? "LET’S GET STARTED" : "RISE"}</Text>
       <Text style={styles.title}>{mode === "create" ? "Create your account" : "Welcome back"}</Text>
       <Text style={styles.subtitle}>{mode === "create" ? "Then choose a goal and take a quick tour." : "Your saved plan is waiting."}</Text>
+      {apiReady && serviceCompatible === false ? <Pressable accessibilityRole="button" onPress={() => void retryService()} style={styles.secondaryButton}><Text style={styles.secondaryText}>Retry account connection</Text></Pressable> : null}
       {!apiReady ? <View style={styles.importantCard}><Text style={styles.importantLabel}>IMPORTANT · ON-DEVICE MODE</Text><Text style={styles.importantTitle}>Account sign-in is temporarily unavailable.</Text><Text style={styles.importantText}>Please try again when the account service is available. Existing saved work stays on your device.</Text></View> : <>
         {serviceCompatible === false ? <View style={styles.importantCard}><Text style={styles.importantLabel}>SERVICE UPDATE PENDING</Text><Text style={styles.importantTitle}>Account delivery may be temporarily limited.</Text><Text style={styles.importantText}>Your on-device plan is safe. RISE is waiting for the current account service to finish deploying before verification email and feedback delivery can be confirmed.</Text></View> : null}
         <View style={styles.tabs} accessibilityRole="tablist">
@@ -141,8 +149,8 @@ export default function AccountScreen() {
         {mode === "create" ? <View style={styles.optionalCard}><Text style={styles.optionalLabel}>OPTIONAL</Text><Pressable accessibilityRole="checkbox" accessibilityState={{ checked: usageAnalyticsOptIn }} onPress={() => setUsageAnalyticsOptIn((value) => !value)} style={styles.consentRow}><Text style={styles.consentCheck}>{usageAnalyticsOptIn ? "☑" : "☐"}</Text><View style={styles.consentCopy}><Text style={styles.consentTitle}>Help improve RISE</Text><Text style={styles.consentText}>Let RISE analyse account-linked mission activity, signup and use time, and invite-share counts. You can turn this off in Settings.</Text></View></Pressable></View> : null}
         {mode === "create" && foundingOpen ? <View style={styles.founderCard}><Text style={styles.founderLabel}>FIRST 60 WAITLIST MEMBERS</Text><Text style={styles.founderTitle}>Claim your founding year.</Text><Text style={styles.founderText}>Use the one-time code sent privately to the same email address. Codes cannot be transferred or reused.</Text><TextInput accessibilityLabel="Founding member code" value={foundingCode} onChangeText={setFoundingCode} maxLength={128} autoCapitalize="none" autoCorrect={false} placeholder="Optional founding code" placeholderTextColor="#94A69D" style={styles.founderInput} returnKeyType="done" onSubmitEditing={() => Keyboard.dismiss()} /></View> : null}
         {error ? <View accessibilityRole="alert" style={styles.errorCard}><Text style={styles.errorText}>{error}</Text></View> : null}
-        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !valid || busy }} disabled={!valid || busy} onPress={() => void submit()} style={({ pressed }) => [styles.primaryButton, (!valid || busy) && styles.disabled, pressed && styles.pressed]}><Text style={styles.primaryText}>{busy ? "Setting things up…" : mode === "create" ? "Create my account" : "Sign in"}</Text>{!busy ? <Text style={styles.buttonArrow}>→</Text> : null}</Pressable>
-        {busy && serviceWaking ? <Text accessibilityLiveRegion="polite" style={styles.wakingText}>The secure service is waking up. Keep this screen open—RISE has not lost your information.</Text> : null}
+        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !valid || busy }} disabled={!valid || busy} onPress={() => void submit()} style={({ pressed }) => [styles.primaryButton, (!valid || busy) && styles.disabled, pressed && styles.pressed]}><Text style={styles.primaryText}>{busy ? mode === "create" ? "Creating your account…" : "Signing in…" : mode === "create" ? "Create my account" : "Sign in"}</Text>{!busy ? <Text style={styles.buttonArrow}>→</Text> : null}</Pressable>
+        {busy && serviceWaking ? <Text accessibilityLiveRegion="polite" style={styles.wakingText}>The account service may be waking up. If creation times out, try signing in before registering again.</Text> : null}
         {mode === "login" ? <Pressable accessibilityRole="link" onPress={() => router.push("/recover" as never)} style={styles.policyLink}><Text style={styles.policyText}>Forgot your password?</Text></Pressable> : null}
       </>}
 

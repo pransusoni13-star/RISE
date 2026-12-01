@@ -24,6 +24,10 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
     example: "Compare several launches at the same angle. One unusually long spin does not establish improvement; look for a repeatable pattern.",
     recall: "Which conditions must stay the same for a fair comparison?",
   };
+  if (/\b(?:apis?|http|fetch)\b/.test(context)) return {"title": "Read the response", "idea": "Describe the request and inspect the status and returned data before using a response. Handle a failed response explicitly rather than treating it as successful data.", "example": "A profile request returns 200 with a name when signed in. A 401 response needs a sign-in path; it should not be displayed as a valid profile.", "recall": "What status and data do you expect, and what should happen when the request fails?"};
+  if (/\bdebug(?:ging)?\b/.test(context)) return {"title": "Reproduce before changing", "idea": "Write the input, expected result and actual result for one reproducible failure. Change one suspected cause and rerun that same case.", "example": "A total is wrong only when quantity is zero. Keep that input, note the expected total, change one condition, then run the zero-quantity case again.", "recall": "Which exact case reproduces the issue, and how will you check the fix?"};
+  if (/\bgit(?:hub)?\b/.test(context)) return {"title": "Inspect before committing", "idea": "Review the changed files and diff before committing. Keep a change focused and exclude credentials or private data from the commit.", "example": "Before saving a button fix, inspect its diff. Exclude an unrelated environment file and describe the button behavior in the commit message.", "recall": "What belongs in this change, and what must stay out?"};
+  if (/lighting|exposure/.test(context)) return {"title": "Compare one light change", "idea": "Keep the subject and viewpoint similar. Change one lighting or exposure choice, then compare visible detail rather than changing every camera setting at once.", "example": "Photograph the same mug from the same position before and after moving a lamp to the side. Compare the shadow and visible detail in both images.", "recall": "Which light choice changed, and what visible detail did it affect?"};
   if (/\b(?:software|program(?:ming)?|coding|react|typescript|debug(?:ging)?)\b/.test(context)) return {
     title: "Make the result testable",
     idea: "Describe the input and the output before writing code. Try one normal case and one failure case.",
@@ -63,12 +67,31 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
 }
 
 export function missionQuizParams(mission: PersonalizedMission) {
-  return { lessonVersion: "2", lessonSeed: mission.id, lessonTopic: missionLesson(mission).title, skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
+  return { lessonVersion: "3", lessonDay: String(mission.day), lessonSeed: mission.id, lessonTopic: missionLesson(mission).title, skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
     missionTitle: mission.title, missionSteps: JSON.stringify(mission.steps),
     successCriteria: mission.successCriteria, reflectionPrompt: mission.reflectionPrompt || "" };
 }
 
 /** A short review of the lesson actually shown, rather than an unrelated skill exam. */
-export function missionLessonQuiz(goal: string, focusSkill: string, seed = `${goal}:${focusSkill}`, topic?: string) {
-  return lessonChecks(topic || missionLesson({ goal, focusSkill }).title, seed);
+export function missionLessonQuiz(goal: string, focusSkill: string, seed = `${goal}:${focusSkill}`, topic?: string, day?: number) {
+  const questions = lessonChecks(topic || missionLesson({ goal, focusSkill }).title, seed);
+  if (day !== undefined && Number.isInteger(day) && day >= 1 && day <= 7) return [...questions.slice(0, 2), ...lessonChecks(`Practice day ${day}`, seed)];
+  return questions;
+}
+
+
+const practicePhases = [
+  ["Name the finish line", "Before you begin, say what a finished attempt will show."],
+  ["Repeat fairly", "Repeat under similar conditions. Keep both results, including mistakes."],
+  ["Find the gap", "Compare your result with the finish line. Name one specific gap."],
+  ["Change one thing", "Choose one adjustment from your last attempt. Compare what changes."],
+  ["Recall then check", "Explain the idea without looking at the guide, then check what you missed."],
+  ["Try a small variation", "If the basic attempt is controlled and safe, vary one small condition. Compare the result."],
+  ["Review the evidence", "Compare saved attempts. Choose one useful adjustment for the next practice cycle."],
+] as const;
+
+export function missionPracticeFocus(mission: Pick<PersonalizedMission, "day" | "steps" | "dailyFlowVersion" | "successCriteria">) {
+  const day = Number.isInteger(mission.day) && mission.day >= 1 && mission.day <= 7 ? mission.day : 1;
+  const [title, prompt] = practicePhases[day - 1];
+  return { title, prompt, task: mission.steps[mission.dailyFlowVersion === 1 ? 1 : 0] || mission.successCriteria };
 }

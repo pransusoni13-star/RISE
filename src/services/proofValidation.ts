@@ -155,10 +155,10 @@ export function reviewProof(input: {
     },
     {
       id: "match",
-      label: "Evidence matches this mission",
+      label: "Mission description and your confirmation",
       passed: contextMatch && input.matchesMission,
       detail: contextMatch
-        ? "Your explanation connects the result to this mission."
+        ? "Your summary names this mission; the work itself is self-reported."
         : "Use at least 8 words and name something specific from this mission.",
     },
     {

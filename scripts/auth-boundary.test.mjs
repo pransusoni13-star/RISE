@@ -6,7 +6,7 @@ import ts from "typescript";
 import { createSessionBoundary } from "../src/services/sessionBoundary.ts";
 import { createSerializedMutationQueue } from "../src/services/serializedMutations.ts";
 
-function harness({ exportPages = [], failExportPage = null, holdProfileWrites = false } = {}) {
+function harness({ exportPages = [], failExportPage = null, holdProfileWrites = false, publicVersion = "test" } = {}) {
   const local = new Map();
   const secure = new Map();
   const queued = [];
@@ -25,7 +25,7 @@ function harness({ exportPages = [], failExportPage = null, holdProfileWrites = 
   const fetch = async (url, init) => {
     const path = new URL(url).pathname;
     requestPaths.push(path);
-    if(path === "/config/public") return reply({api_version:"test",email_delivery_ready:false});
+    if(path === "/config/public") return reply({api_version:publicVersion,email_delivery_ready:false});
     if (path === "/users/me/export") {
       const page = Number(new URL(url).searchParams.get("page"));
       return page === failExportPage
@@ -156,4 +156,16 @@ test("welcome and account screens can share one account-service warm-up request"
   assert.equal(first,second);
   await Promise.all([first,second]);
   assert.equal(h.requestPaths.filter(path=>path === "/config/public").length,1);
+});
+
+
+test("resolved compatible warm-up is reused across screens but incompatible responses are retried",async()=>{
+  const compatible=harness({publicVersion:"1.2.0"});
+  await compatible.auth.warmAccountService();
+  await compatible.auth.warmAccountService();
+  assert.equal(compatible.requestPaths.filter(p=>p==="/config/public").length,1);
+  const incompatible=harness();
+  await incompatible.auth.warmAccountService();
+  await incompatible.auth.warmAccountService();
+  assert.equal(incompatible.requestPaths.filter(p=>p==="/config/public").length,2);
 });
