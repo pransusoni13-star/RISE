@@ -181,7 +181,7 @@ test('TestFlight can explicitly retry a canceled build number only when no attem
   [canceled,{appBuildVersion:'37',status:'FINISHED'}],
   [{...canceled,status:'ERRORED'}],
   [canceled,{appBuildVersion:'invalid',status:'CANCELED'}],
-  Array.from({length:100},()=>canceled),
+  Array.from({length:50},()=>canceled),
  ]) assert.ok(check(builds).length>0);
  const strict=[];interpretLatestEasBuild(JSON.stringify([canceled]),'36',strict);assert.ok(strict.length>0);
 });

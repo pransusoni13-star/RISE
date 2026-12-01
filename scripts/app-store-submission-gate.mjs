@@ -254,7 +254,7 @@ export function interpretLatestEasBuild(stdout, localBuildNumber, problems = [],
   // A canceled job without a binary never consumed an Apple build number.
   // Only permit an explicit retry with a complete, bounded inventory and no
   // other attempt for this number that produced a binary or remains active.
-  const retryCanceled = allowCanceledRetry && builds.length < 100 &&
+  const retryCanceled = allowCanceledRetry && builds.length < 50 &&
     builds.every(build => Number.isInteger(Number(build.appBuildVersion))) &&
     Number(localBuildNumber) === latestNumber && sameNumber.length > 0 &&
     !builds.some(build => Number(build.appBuildVersion) > Number(localBuildNumber)) &&

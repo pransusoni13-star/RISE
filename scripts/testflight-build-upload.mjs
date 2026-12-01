@@ -26,8 +26,8 @@ if (preflight.error || preflight.status !== 0) {
 if (/^\d+$/.test(localBuildNumber || "")) {
   const inventoryCommand = process.platform === "win32" ? process.env.ComSpec || "cmd.exe" : "npx";
   const inventoryArgs = process.platform === "win32"
-    ? ["/d", "/s", "/c", "npx eas-cli build:list --platform ios --limit 100 --json --non-interactive"]
-    : ["eas-cli", "build:list", "--platform", "ios", "--limit", "100", "--json", "--non-interactive"];
+    ? ["/d", "/s", "/c", "npx eas-cli build:list --platform ios --limit 50 --json --non-interactive"]
+    : ["eas-cli", "build:list", "--platform", "ios", "--limit", "50", "--json", "--non-interactive"];
   const inventory = spawnSync(inventoryCommand, inventoryArgs, {
     cwd: root,
     env: process.env,
