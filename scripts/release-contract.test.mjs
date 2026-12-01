@@ -18,6 +18,7 @@ test("the app and API require the same release contract", () => {
 test("the safely patchable node-forge advisory stays overridden", () => {
   const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   assert.equal(packageJson.overrides?.["node-forge"], "1.4.3");
+  assert.equal(packageJson.overrides?.["cross-spawn"], "7.1.0");
   assert.equal(packageJson.overrides?.["decode-uri-component"], "0.5.1");
   assert.equal(packageJson.overrides?.["@expo/fingerprint"]?.minimatch, "11.0.8");
 });

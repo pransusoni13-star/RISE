@@ -231,7 +231,7 @@ export function validateScreenshotManifest(root, manifestPath, localBuildNumber,
   return problems;
 }
 
-export function interpretLatestEasBuild(stdout, localBuildNumber, problems = []) {
+export function interpretLatestEasBuild(stdout, localBuildNumber, problems = [], { allowCanceledRetry = false } = {}) {
   let builds;
   try {
     builds = JSON.parse(stdout);
@@ -250,7 +250,17 @@ export function interpretLatestEasBuild(stdout, localBuildNumber, problems = [])
     problems.push("Latest EAS iOS build has an invalid build number.");
     return latest;
   }
-  if (Number(localBuildNumber) <= latestNumber) {
+  const sameNumber = builds.filter(build => Number(build.appBuildVersion) === Number(localBuildNumber));
+  // A canceled job without a binary never consumed an Apple build number.
+  // Only permit an explicit retry with a complete, bounded inventory and no
+  // other attempt for this number that produced a binary or remains active.
+  const retryCanceled = allowCanceledRetry && builds.length < 100 &&
+    builds.every(build => Number.isInteger(Number(build.appBuildVersion))) &&
+    Number(localBuildNumber) === latestNumber && sameNumber.length > 0 &&
+    !builds.some(build => Number(build.appBuildVersion) > Number(localBuildNumber)) &&
+    sameNumber.every(build => build.status === "CANCELED" &&
+      !build.artifacts?.buildUrl && !build.artifacts?.applicationArchiveUrl);
+  if (Number(localBuildNumber) <= latestNumber && !retryCanceled) {
     problems.push(`Local iOS build ${localBuildNumber} must be higher than latest EAS iOS build ${latestNumber}.`);
   }
   return latest;

@@ -11,8 +11,15 @@ Includes the legal/accessibility source fixes from PR 48, plus the six requested
 
 ## Evidence and limits
 
-- 150 app logic tests pass, including stage routing, seven daily teaching checks, topic-specific lessons, canonical quiz completion, a combined summary longer than 500 characters, compatible warm-up reuse and incompatible-result retry.
+- 151 app logic tests pass, including stage routing, seven daily teaching checks, topic-specific lessons, canonical quiz completion, a combined summary longer than 500 characters, compatible warm-up reuse and incompatible-result retry.
 - Live observations on November 30: the first health request returned 200 in 22.828 seconds, the next in 0.345 seconds; public configuration returned API 1.2.0 and email ready in 0.287 seconds. This demonstrates variable response time; it does not establish the cause or prove cold starts are fixed.
 - The confirmed Render workspace still lists only Donorward and vadtaldham. RISE hosting settings and backend deployment are unavailable through that connection. No paid plan, keep-alive cron, hosting change or backend deployment was made.
 - Native iPhone layout, accessibility, permissions and interrupted-save QA remain unverified. The owner's Apple browser handoff is still pending. No perfect-score or legal-compliance guarantee is made.
 - See TESTFLIGHT_BUILD_36.md for the build/upload receipt once complete.
+
+
+## Release security fix
+
+The first EAS attempt `c7526606-b811-4cc2-ab75-584a28cc7016` was canceled without a binary when exact-source CI detected newly listed [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), a Windows batch-command injection issue in cross-spawn. The project now overrides cross-spawn to patched 7.1.0; the lockfile and installed tree were updated. A fresh dependency audit reports zero critical, high or moderate findings.
+
+Apple reported no Build 36 before retry. The TestFlight gate permits an explicit same-number retry only for canceled attempts with no binary, a bounded complete inventory, valid build numbers and no active/finished same-number attempt or higher build. The public App Store gate retains its strict default. Regression cases cover those exclusions. See the final receipt for the replacement build and submission IDs.

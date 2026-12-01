@@ -26,8 +26,8 @@ if (preflight.error || preflight.status !== 0) {
 if (/^\d+$/.test(localBuildNumber || "")) {
   const inventoryCommand = process.platform === "win32" ? process.env.ComSpec || "cmd.exe" : "npx";
   const inventoryArgs = process.platform === "win32"
-    ? ["/d", "/s", "/c", "npx eas-cli build:list --platform ios --limit 1 --json --non-interactive"]
-    : ["eas-cli", "build:list", "--platform", "ios", "--limit", "1", "--json", "--non-interactive"];
+    ? ["/d", "/s", "/c", "npx eas-cli build:list --platform ios --limit 100 --json --non-interactive"]
+    : ["eas-cli", "build:list", "--platform", "ios", "--limit", "100", "--json", "--non-interactive"];
   const inventory = spawnSync(inventoryCommand, inventoryArgs, {
     cwd: root,
     env: process.env,
@@ -37,7 +37,7 @@ if (/^\d+$/.test(localBuildNumber || "")) {
   if (inventory.error || inventory.status !== 0) {
     problems.push(`Authenticated EAS iOS build inventory is required (${inventory.error?.message || inventory.stderr?.trim() || `exit ${inventory.status}`}).`);
   } else {
-    interpretLatestEasBuild(inventory.stdout, localBuildNumber, problems);
+    interpretLatestEasBuild(inventory.stdout, localBuildNumber, problems, { allowCanceledRetry: true });
   }
 }
 
