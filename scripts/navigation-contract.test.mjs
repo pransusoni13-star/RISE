@@ -14,9 +14,12 @@ test("shared text, primary actions and control outlines retain their contrast in
     return values[0]*0.2126+values[1]*0.7152+values[2]*0.0722;
   };
   const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+  const focusColor = readFileSync(join(process.cwd(), "src", "global.css"), "utf8").match(/outline:\s*3px solid (#[a-f0-9]{6})/i)?.[1];
+  assert.ok(focusColor, "Keyboard focus indicator must remain visible");
   for(const theme of Object.values(themes)) {
     for(const background of [theme.background,theme.surface,theme.surfaceStrong]) {
       for(const text of [theme.text,theme.muted,theme.accent])assert.ok(contrast(text,background)>=4.5,`${theme.mode}: text contrast`);
+      assert.ok(contrast(focusColor,background)>=3,`${theme.mode}: keyboard focus contrast`);
       assert.ok(contrast(theme.controlBorder,background)>=3,`${theme.mode}: control outline`);
     }
     assert.ok(contrast(theme.accentInk,theme.accent)>=4.5,`${theme.mode}: primary action text`);

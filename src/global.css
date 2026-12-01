@@ -25,7 +25,7 @@ body {
 }
 
 *:focus-visible {
-  outline: 3px solid #7af5b8 !important;
+  outline: 3px solid #2c8a57 !important;
   outline-offset: 4px;
 }
 
