@@ -2,11 +2,11 @@
 
 Version 1.0.1 (34) includes the owner's requested visual direction from Build 27 alongside Build 33's daily practice, Projects, Progress and milestones. It also includes PR 45's lesson/quiz improvements.
 
-## Current status — source only
+## Current status — built and uploaded
 
-The Build 34 attempt was rejected by Expo on November 30 because the account's free iOS build quota was exhausted. Authenticated inventory confirmed that no Build 34 was created; Build 33 remains the latest finished artifact. The owner then requested keeping the code updates without changing the build. Do not retry a cloud build/upload or publish an OTA update until a new build instruction is given. No paid plan was selected. Version 1.0.1 (34) remains prepared in source for native compatibility, not uploaded.
+The owner reauthorized a single scheduled attempt at 7 p.m. Toronto on November 30 after the free quota reset. Version 1.0.1 (34) built and uploaded successfully. Apple reports VALID and internal Testing; external status is WAITING_FOR_BETA_REVIEW. Public-group assignment and beta metadata were saved, but Build 34 is not claimed publicly available while review is pending. See [exact receipts](TESTFLIGHT_BUILD_34.md).
 
-Exact runtime source: `5c8037d5c62063cf05ed3c61b58b0ccf5f3abe87`. CI run 46519612101 passed verify, secrets and container jobs. All 141 logic tests and final TypeScript/lint/dependency checks passed; the final source was exported for iOS by CI. No device screenshots or native playback/permission tests are claimed.
+The earlier attempt was rejected by the free-plan quota and a source-only hold followed; the scheduled request superseded that hold for this single attempt. No paid plan was selected, no OTA was published, and no public App Store review was submitted. Runtime source remains 5c8037d5c62063cf05ed3c61b58b0ccf5f3abe87; built documentation child da152a4fba6d1be63b666977c528f78e12877144 passed exact-commit CI run 46520857969. Native iPhone screenshots, playback/permission behavior and accessibility are not claimed verified.
 
 ## Behavior
 
