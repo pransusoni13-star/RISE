@@ -1,7 +1,7 @@
 {
   "name": "rise",
   "main": "expo-router/entry",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "dependencies": {
     "@expo/ui": "~57.0.26",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -17,6 +17,7 @@
     "expo-linking": "~57.0.14",
     "expo-notifications": "~57.0.26",
     "expo-router": "~57.0.32",
+    "expo-screen-capture": "~57.0.4",
     "expo-secure-store": "~57.0.4",
     "expo-splash-screen": "~57.0.12",
     "expo-status-bar": "~57.0.1",
@@ -43,11 +44,13 @@
   },
   "overrides": {
     "decode-uri-component": "0.5.1",
-    "node-forge": "1.4.3",
+    "node-forge": "1.4.4",
     "@expo/fingerprint": {
       "minimatch": "11.0.8"
     },
-    "cross-spawn": "7.1.0"
+    "cross-spawn": "7.1.0",
+    "ws@^7.0.0": "7.5.14",
+    "terser": "5.51.3"
   },
   "scripts": {
     "start": "expo start",
@@ -57,7 +60,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test:logic": "node --experimental-strip-types --test scripts/auth-boundary.test.mjs scripts/release-identity.test.mjs scripts/audit-report.test.mjs scripts/app-store-submission-gate.test.mjs scripts/cycle-quiz.test.mjs scripts/day-unlock.test.mjs scripts/growth-loop.test.mjs scripts/mission-planner.test.mjs scripts/mission-progress.test.mjs scripts/mission-repository.test.mjs scripts/navigation-contract.test.mjs scripts/project-ideas.test.mjs scripts/proof-validation.test.mjs scripts/release-contract.test.mjs scripts/serialized-mutations.test.mjs scripts/sync-outbox.test.mjs scripts/storage-recovery.test.mjs scripts/quick-start.test.mjs scripts/mission-learning.test.mjs scripts/mission-media.test.mjs",
+    "test:logic": "node --experimental-strip-types --test scripts/auth-boundary.test.mjs scripts/release-identity.test.mjs scripts/audit-report.test.mjs scripts/app-store-submission-gate.test.mjs scripts/cycle-quiz.test.mjs scripts/day-unlock.test.mjs scripts/growth-loop.test.mjs scripts/mission-planner.test.mjs scripts/mission-progress.test.mjs scripts/mission-repository.test.mjs scripts/navigation-contract.test.mjs scripts/project-ideas.test.mjs scripts/proof-validation.test.mjs scripts/release-contract.test.mjs scripts/serialized-mutations.test.mjs scripts/sync-outbox.test.mjs scripts/storage-recovery.test.mjs scripts/quick-start.test.mjs scripts/mission-learning.test.mjs scripts/mission-media.test.mjs scripts/form-drafts.test.mjs scripts/lifecycle-events.test.mjs",
     "check": "npm run typecheck && npm run lint && expo install --check",
     "testflight:preflight": "node scripts/testflight-preflight.mjs",
     "testflight:build-upload": "node scripts/testflight-build-upload.mjs",

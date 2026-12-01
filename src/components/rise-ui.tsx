@@ -1,5 +1,6 @@
-import React from "react";
-import { Pressable, StyleSheet, Text, View, ViewStyle } from "react-native";
+import React, { useEffect, useState } from "react";
+import { useMotionPolicy } from "../services/useAppActivity";
+import { Animated, Easing, Pressable, StyleSheet, Text, View, ViewStyle } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
 
 export function RiseCard({ children, style }: { children: React.ReactNode; style?: ViewStyle | ViewStyle[] }) {
@@ -25,12 +26,25 @@ export function RiseButton({
 }) {
   const { theme } = useRiseAppearance();
   const primary = variant === "primary";
+  const { animate } = useMotionPolicy();
+  const scale = useState(() => new Animated.Value(1))[0];
+  const lift = useState(() => new Animated.Value(0))[0];
+  const change = (value: Animated.Value, toValue: number) => {
+    value.stopAnimation();
+    if (!animate) { value.setValue(toValue === 0 ? 0 : 1); return; }
+    Animated.timing(value, { toValue, duration: 120, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  };
+  useEffect(() => { if (!animate || disabled) { scale.stopAnimation(); lift.stopAnimation(); scale.setValue(1); lift.setValue(0); } return () => { scale.stopAnimation(); lift.stopAnimation(); }; }, [animate, disabled, scale, lift]);
   return (
-    <Pressable
+    <Animated.View style={{ width: "100%", transform: [{ scale }, { translateY: lift }] }}><Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
+      onPressIn={() => { if (!disabled) change(scale, .985); }}
+      onPressOut={() => change(scale, 1)}
+      onHoverIn={() => { if (animate && !disabled) change(lift, -1); }}
+      onHoverOut={() => change(lift, 0)}
       style={({ pressed }) => [
         styles.button,
         {
@@ -42,7 +56,7 @@ export function RiseButton({
       ]}
     >
       <Text style={[styles.buttonText, { color: primary ? theme.accentInk : theme.text }]}>{label}</Text>
-    </Pressable>
+    </Pressable></Animated.View>
   );
 }
 

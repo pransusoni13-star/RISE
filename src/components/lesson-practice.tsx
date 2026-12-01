@@ -1,5 +1,6 @@
+import { MotionAccordion } from "./motion";
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
 import type { missionPracticeFocus, MissionLesson } from "../services/missionLesson";
 
@@ -18,13 +19,10 @@ export function LessonPractice({ lesson, finishLine, practiceFocus }: { lesson: 
     <View style={[styles.recall, { borderColor: theme.border }]}>
       <Text style={[styles.label, { color: theme.accent }]}>Try from memory</Text>
       <Text style={[styles.body, { color: theme.text }]}>{lesson.recall}</Text>
-      <Pressable accessibilityRole="button" accessibilityState={{ expanded: revealed }} onPress={() => setRevealed(value => !value)} style={styles.disclosure}>
-        <Text style={[styles.link, { color: theme.accent }]}>{revealed ? "Hide example −" : "Compare with an example +"}</Text>
-      </Pressable>
-      {revealed ? <View>
+      <MotionAccordion label="Compare with an example" open={revealed} onToggle={() => setRevealed(value => !value)}>
         <Text style={[styles.example, { color: theme.muted }]}>{lesson.example}</Text>
         <Text style={[styles.example, { color: theme.text }]}>What would you change in your own attempt?</Text>
-      </View> : null}
+      </MotionAccordion>
     </View>
     <View style={[styles.finish, { borderColor: theme.border }]}>
       <Text style={[styles.label, { color: theme.muted }]}>Today’s finish line</Text>

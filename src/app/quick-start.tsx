@@ -1,4 +1,7 @@
-import React, { useMemo, useRef, useState } from "react";
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { LoadFailure, LoadPending } from "../components/load-failure";
+import React, { useRef, useState } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
@@ -23,15 +26,16 @@ import { fallbackProfile } from "../services/missionPlanner";
 export default function QuickStartScreen() {
   const { theme } = useRiseAppearance();
   const insets = useSafeAreaInsets();
-  const [goal, setGoal] = useState("");
-  const [custom, setCustom] = useState("");
-  const [minutes, setMinutes] = useState(5);
+  const draft = useFormDraft("goal-setup", { goal: "", custom: "", minutes: 5, action: "", measure: "", experienced: false, noTools: false }, { pathname: "/quick-start" });
+  const [goal, setGoal] = draft.field("goal");
+  const [custom, setCustom] = draft.field("custom");
+  const [minutes, setMinutes] = draft.field("minutes");
   const [saving, setSaving] = useState(false);
   const [showFit, setShowFit] = useState(false);
-  const [action, setAction] = useState("");
-  const [measure, setMeasure] = useState("");
-  const [experienced, setExperienced] = useState(false);
-  const [noTools, setNoTools] = useState(false);
+  const [action, setAction] = draft.field("action");
+  const [measure, setMeasure] = draft.field("measure");
+  const [experienced, setExperienced] = draft.field("experienced");
+  const [noTools, setNoTools] = draft.field("noTools");
   const { width, fontScale } = useWindowDimensions();
   const lock = useRef(false);
   const valid =
@@ -39,7 +43,7 @@ export default function QuickStartScreen() {
     (goal !== "custom" ||
       (custom.trim().length >= 3 &&
         (!action.trim() || action.trim().length >= 5)));
-  const preview = useMemo(() => {
+  const preview = (() => {
     if (!goal || (goal === "custom" && custom.trim().length < 3)) return null;
     try {
       return createSevenDayPlan({
@@ -54,7 +58,7 @@ export default function QuickStartScreen() {
     } catch {
       return null;
     }
-  }, [goal, minutes, custom, action, measure, experienced, noTools]);
+  })();
   const start = async () => {
     if (!valid || lock.current) return;
     lock.current = true;
@@ -67,6 +71,7 @@ export default function QuickStartScreen() {
         } as never);
         return;
       }
+      await draft.flush();
       await updateProfile(
         quickStartProfile(goal, minutes, custom, new Date().toISOString(), {
           action: goal === "custom" ? action : undefined,
@@ -75,6 +80,7 @@ export default function QuickStartScreen() {
           noTools,
         }),
       );
+      await draft.finish().catch(() => undefined);
       if (await hasCompletedRequiredTour()) router.replace("/(tabs)/today" as never);
       else router.replace({ pathname: "/tour", params: { required: "1" } } as never);
     } catch (error) {
@@ -89,6 +95,8 @@ export default function QuickStartScreen() {
       setSaving(false);
     }
   };
+  if (draft.loadError) return <LoadFailure title="Your goal draft could not be opened" onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   return (
     <KeyboardAvoidingView
       style={[styles.page, { backgroundColor: theme.background }]}
@@ -122,6 +130,7 @@ export default function QuickStartScreen() {
         <Text style={[styles.subtitle, { color: theme.muted }]}>
           Pick one to try. You can change it later.
         </Text>
+        <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
         <View style={styles.grid}>
           {QUICK_START_GOALS.map((option) => {
             const selected = goal === option.id;

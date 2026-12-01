@@ -1,7 +1,8 @@
+import { LoadPending } from "../../components/load-failure";
+import { useResumeRevision } from "../../services/useAppActivity";
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
   Pressable,
   ScrollView,
@@ -36,6 +37,7 @@ import {nextPracticeFocus} from "../../services/practiceRoadmap";
 
 export default function TodayTabScreen() {
   useLocalDay();
+  const resumeRevision = useResumeRevision();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [user, setUser] = useState<RiseUser | null>(null);
@@ -53,6 +55,7 @@ export default function TodayTabScreen() {
     useCallback(() => {
       // A changed key represents an explicit retry and intentionally restarts this load.
       void reloadKey;
+    void resumeRevision;
       let active = true;
       setLoadError("");
       void Promise.all([
@@ -82,7 +85,7 @@ export default function TodayTabScreen() {
       return () => {
         active = false;
       };
-    }, [reloadKey]),
+    }, [reloadKey, resumeRevision]),
   );
 
   const plan = useMemo(
@@ -161,7 +164,7 @@ export default function TodayTabScreen() {
   const openTodayMission = () => {
     if (!todayMission) return;
     if (nextAction.stage === "quiz") return router.push({ pathname: "/quiz", params: { ...missionQuizParams(todayMission), dailyMissionId: todayMission.id } } as never);
-    if (nextAction.stage === "evidence") return router.push({ pathname: "/proof", params: { missionId: todayMission.id, task: todayMission.title, goal: todayMission.goal, skillId: todayMission.skillId, reflection: todayRecord?.reflection || "", missionContext: `${todayMission.title} ${todayMission.focusSkill} ${todayMission.successCriteria}` } } as never);
+    if (nextAction.stage === "evidence") return router.push({ pathname: "/proof", params: { missionId: todayMission.id, task: todayMission.title, goal: todayMission.goal, skillId: todayMission.skillId, missionContext: `${todayMission.title} ${todayMission.focusSkill} ${todayMission.successCriteria}` } } as never);
     router.push({ pathname: nextAction.stage === "learn" ? "/(tabs)/learn" : "/action", params: { mission: JSON.stringify(todayMission) } } as never);
   };
   const saveUsefulness = async (useful: boolean) => {
@@ -197,16 +200,7 @@ export default function TodayTabScreen() {
     } as any);
   };
 
-  if (loading) {
-    return (
-      <View style={[styles.statePage, { backgroundColor: theme.background }]}>
-        <ActivityIndicator color={theme.accent} />
-        <Text style={[styles.stateText, { color: theme.muted }]}>
-          Opening today’s mission…
-        </Text>
-      </View>
-    );
-  }
+  if (loading) return <LoadPending />;
 
   if (loadError) {
     return (

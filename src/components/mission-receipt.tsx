@@ -1,4 +1,5 @@
 import React from "react";
+import { CompletionMark } from "./motion";
 import { StyleSheet, Text, View } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
 import { missionReadiness } from "../services/missionReadiness";
@@ -10,7 +11,7 @@ export function MissionReceipt({ mission, record }: { mission: PersonalizedMissi
   if (mission.dailyFlowVersion !== 1) return null;
   return <View style={[styles.receipt, { borderColor: theme.border }]}>
     {missionReadiness(mission, record).map((item) => <View key={item.id} accessible accessibilityLabel={`${item.label}: ${item.done ? "saved" : "still needed"}`} style={styles.row}>
-      <Text style={[styles.mark, { color: item.done ? theme.accent : theme.muted }]}>{item.done ? "✓" : "○"}</Text>
+      <CompletionMark checked={item.done} />
       <Text style={[styles.label, { color: item.done ? theme.text : theme.muted }]}>{item.label}</Text>
       <Text style={[styles.state, { color: theme.muted }]}>{item.done ? "Saved" : "Needed"}</Text>
     </View>)}

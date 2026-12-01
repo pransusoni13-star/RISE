@@ -10,7 +10,8 @@ import {
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { consentRepository } from "../services/consentRepository";
-import { hasSavedProfile } from "../services/personalization";
+import { draftResumeRoute } from "../services/draftResume";
+import { hasSavedProfile, loadProfile } from "../services/personalization";
 import { useRiseAppearance } from "../services/appearance";
 import { warmAccountService } from "../services/auth";
 import { setupDestination } from "../services/setupNavigation";
@@ -27,8 +28,13 @@ export default function EntryScreen() {
     let active = true;
     void warmAccountService();
     void Promise.all([hasSavedProfile(), consentRepository.hasCurrentConsent(), hasCompletedRequiredTour()])
-      .then(([saved, consent, toured]) => {
+      .then(async ([saved, consent, toured]) => {
         if (!active) return;
+        if (consent && (!saved || toured)) {
+          const resume = await draftResumeRoute(saved ? await loadProfile() : null).catch(() => null);
+          if (!active) return;
+          if (resume) { router.replace(resume as never); return; }
+        }
         if (saved) router.replace(setupDestination(saved, consent, toured) as never);
         else setChecking(false);
       })

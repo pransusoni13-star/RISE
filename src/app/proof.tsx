@@ -1,3 +1,8 @@
+import { retainDraftMissionMedia } from "../services/draftMedia";
+import { getFormDraftGeneration } from "../services/formDrafts";
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { LoadFailure, LoadPending } from "../components/load-failure";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   StyleSheet,
@@ -29,7 +34,7 @@ import { missionQuizParams } from "../services/missionLesson";
 import { MissionFeedback, missionRepository } from "../services/missionRepository";
 import { createSevenDayPlan, loadProfile, PersonalizedMission, updateProfile } from "../services/personalization";
 import { isProofUriReused, ProofAssetDetails, reviewProof, validateProofAsset } from "../services/proofValidation";
-import { recordProgressEvent } from "../services/auth";
+import { capturePrivateDataSession, recordProgressEvent } from "../services/auth";
 import { getAvailableMissionDay } from "../services/dayUnlock";
 import { useRiseAppearance, type RiseTheme } from "../services/appearance";
 
@@ -42,9 +47,11 @@ function ProofContent() {
   const insets = useSafeAreaInsets();
   const { theme } = useRiseAppearance();
   const styles = useMemo(() => createStyles(theme), [theme]);
+  const pickerSession = useRef(capturePrivateDataSession());
+  const pickerEpoch = useRef(getFormDraftGeneration());
   const params = useLocalSearchParams();
 
-  const taskTitle =
+  const routeTaskTitle =
     typeof params.task === "string"
       ? params.task
       : "Today's Task";
@@ -54,23 +61,29 @@ function ProofContent() {
       ? params.skillId
       : "practical-skills";
 
-  const goal =
+  const routeGoal =
     typeof params.goal === "string"
       ? params.goal.trim().toLowerCase().replace(/\s+/g, "-")
       : "personal";
-  const missionId = typeof params.missionId === "string" ? params.missionId : `${goal}:${taskTitle}`;
-  const missionContext = typeof params.missionContext === "string" ? params.missionContext : `${taskTitle} ${goal}`;
+  const missionId = typeof params.missionId === "string" ? params.missionId : `${routeGoal}:${routeTaskTitle}`;
+  const routeMissionContext = typeof params.missionContext === "string" ? params.missionContext : `${routeTaskTitle} ${routeGoal}`;
 
   const [guidedMission, setGuidedMission] = useState<PersonalizedMission | null>(null);
-  const [proofType, setProofType] = useState<
-    "photo" | "video" | "text" | null
-  >("text");
-  const [assetUri, setAssetUri] = useState("");
-  const [assetDetails, setAssetDetails] = useState<ProofAssetDetails | null>(null);
-  const [reflection, setReflection] = useState(typeof params.reflection === "string" ? params.reflection : "");
-  const [proofDescription, setProofDescription] = useState("");
-  const [matchesMission, setMatchesMission] = useState(false);
-  const [ownsWork, setOwnsWork] = useState(false);
+  const taskTitle = guidedMission?.title || routeTaskTitle;
+  const goal = guidedMission?.goal || routeGoal;
+  const missionContext = guidedMission ? `${guidedMission.title} ${guidedMission.focusSkill} ${guidedMission.successCriteria}` : routeMissionContext;
+  const draft = useFormDraft(`proof:${missionId}`, { proofType: "text", uri: "", asset: "", reflection: "", description: "", matches: false, owns: false, sourceUri: "" }, { pathname: "/proof", params: { missionId } });
+  const [draftProofType, setDraftProofType] = draft.field("proofType");
+  const proofType = (["photo", "video", "text"].includes(draftProofType) ? draftProofType : null) as "photo" | "video" | "text" | null;
+  const setProofType = (value: "photo" | "video" | "text" | null) => setDraftProofType(value || "");
+  const [assetUri, setAssetUri] = draft.field("uri");
+  const [assetJson, setAssetJson] = draft.field("asset");
+  const assetDetails = useMemo<ProofAssetDetails | null>(() => { try { const parsed = JSON.parse(assetJson); return validateProofAsset(parsed).allowed ? parsed : null; } catch { return null; } }, [assetJson]);
+  const setAssetDetails = (value: ProofAssetDetails | null) => setAssetJson(value ? JSON.stringify(value) : "");
+  const [reflection, setReflection] = draft.field("reflection");
+  const [proofDescription, setProofDescription] = draft.field("description");
+  const [matchesMission, setMatchesMission] = draft.field("matches");
+  const [ownsWork, setOwnsWork] = draft.field("owns");
   const [nextMission, setNextMission] = useState<PersonalizedMission | null>(null);
   const [hasRemainingMissions, setHasRemainingMissions] = useState(false);
   const [isCycleMission, setIsCycleMission] = useState(false);
@@ -105,6 +118,7 @@ function ProofContent() {
   };
 
   useEffect(() => {
+    if (!draft.ready) return;
     let active = true;
     void missionRepository.get(missionId).then(async (record) => {
       if (!active) return;
@@ -112,13 +126,13 @@ function ProofContent() {
       if (!active) return;
       if (canonical?.dailyFlowVersion === 1) {
         setGuidedMission(canonical);
-        setProofType("photo");
+        if (!draft.hadSaved || proofType === "text") setProofType("photo");
         if (record.status === "proof_submitted" && record.proof?.review?.passed) {
           router.replace({ pathname: "/quiz", params: { ...missionQuizParams(canonical), dailyMissionId: missionId } } as never);
           return;
         }
       }
-      if (record.reflection) setReflection(record.reflection);
+      if (record.reflection && !draft.hadSaved) setReflection(record.reflection);
       if (record.feedback) {
         setDifficultyFeedback(record.feedback.difficulty);
         setUsefulFeedback(record.feedback.useful);
@@ -138,7 +152,9 @@ function ProofContent() {
       if (active) setRecordLoadError("Your saved result could not be opened. Return to Today and try again. Your history has not been replaced.");
     });
     return () => { active = false; };
-  }, [missionId]);
+  // Draft hydration finishes before saved mission data is applied.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [missionId, draft.ready]);
 
   const singleSummary = proofType === "text" || guidedMission?.dailyFlowVersion === 1;
   const resultDescription = singleSummary ? reflection : proofDescription;
@@ -164,7 +180,7 @@ function ProofContent() {
     return `proof:${missionId}`;
   }, [missionId]);
 
-  const acceptPickedAsset = (asset: ImagePicker.ImagePickerAsset, type: "photo" | "video") => {
+  const acceptPickedAsset = async (asset: ImagePicker.ImagePickerAsset, type: "photo" | "video") => {
     let fileSize = asset.file?.size ?? asset.fileSize;
     if (Platform.OS !== "web") {
       try {
@@ -192,9 +208,12 @@ function ProofContent() {
       return;
     }
 
-    setProofType(type);
-    setAssetUri(asset.uri);
-    setAssetDetails(details);
+    try {
+      const retained = await retainDraftMissionMedia(details, pickerSession.current, pickerEpoch.current);
+      await draft.update({ proofType: type, uri: retained.asset.uri, asset: JSON.stringify(retained.asset), sourceUri: details.uri });
+    } catch {
+      setPickerError("Attachment not saved. Check free device storage, then retry. Your typed draft has not been cleared.");
+    }
   };
 
   const attachFromLibrary = async () => {
@@ -220,10 +239,10 @@ function ProofContent() {
       const asset = result.canceled ? undefined : result.assets[0];
       if (asset?.uri) {
         const type = asset.type === "video" ? "video" : "photo";
-        acceptPickedAsset(asset, type);
+        await acceptPickedAsset(asset, type);
       }
-    } catch (error) {
-      console.warn("Proof library picker failed", error);
+    } catch {
+      console.warn("Proof library picker failed");
       setPickerError("Your library did not open. Reload RISE and check photo permission.");
       Alert.alert("Attachment did not open", "Reload RISE and try again. If access was denied, enable Photos in your phone Settings.");
     } finally {
@@ -252,10 +271,10 @@ function ProofContent() {
       });
       const asset = result.canceled ? undefined : result.assets[0];
       if (asset?.uri) {
-        acceptPickedAsset(asset, type);
+        await acceptPickedAsset(asset, type);
       }
-    } catch (error) {
-      console.warn("Proof camera failed", error);
+    } catch {
+      console.warn("Proof camera failed");
       setPickerError("The camera did not open. Reload RISE and check camera permission.");
       Alert.alert("Camera did not open", "Reload RISE and try again. You can also attach a saved screenshot or video.");
     } finally {
@@ -310,6 +329,7 @@ function ProofContent() {
     setSaving(true);
 
     try {
+      await draft.flush();
       const existingRecords = await missionRepository.list();
       if (proofType !== "text" && isProofUriReused(existingRecords, assetUri, missionId)) {
         Alert.alert("Use new proof for this mission", "This exact attachment was already used for another mission. Add a new photo, screenshot, or video that shows today’s work.");
@@ -319,7 +339,7 @@ function ProofContent() {
       if (canonical?.dailyFlowVersion === 1) {
         if (!assetDetails || proofType === "text") throw new Error("Attach one photo or video before continuing.");
         const retained = await retainMissionMedia(assetDetails);
-        try { await submitMissionEvidence(missionId, { asset: retained.asset, sourceUri: assetDetails.uri, reflection, description: resultDescription, matchesMission, ownsWork }); }
+        try { await submitMissionEvidence(missionId, { asset: retained.asset, sourceUri: draft.value.sourceUri || assetDetails.uri, reflection, description: resultDescription, matchesMission, ownsWork }); }
         catch (error) {
           // Retain the file if storage acknowledgement was uncertain and it may be referenced.
           let referenced = true;
@@ -427,6 +447,8 @@ function ProofContent() {
     }
   };
 
+  if (draft.loadError) return <LoadFailure title="Your evidence draft could not be opened" onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   if (submitted) {
     return (
       <View style={[styles.successContainer, { backgroundColor: theme.background }]}>
@@ -773,8 +795,8 @@ function ProofContent() {
 
             <Text style={[styles.selectedText, { color: theme.text }]}>
               {proofType === "video"
-                ? "Video attached and ready"
-                : "Screenshot or photo attached and ready"}
+                ? "Video selected"
+                : "Screenshot or photo selected"}
             </Text>
             <EvidencePreview key={assetUri} uri={assetUri} type={proofType === "video" ? "video" : "photo"} description={resultDescription} onUnavailable={() => { setAssetDetails(null); setPickerError("This attachment could not be opened. Choose another downloaded file."); }} />
             <Pressable accessibilityRole="button" accessibilityLabel="Remove or replace proof attachment" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => { setProofType(null); setAssetUri(""); setAssetDetails(null); setMatchesMission(false); setOwnsWork(false); }}>
@@ -784,6 +806,7 @@ function ProofContent() {
         ) : null}
 
         <View style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
           <Text style={styles.reviewEyebrow}>YOUR RESULT</Text>
           <Text style={[styles.reviewTitle, { color: theme.text }]}>{singleSummary ? "One summary of your practice" : "What does your attachment show?"}</Text>
           <Text style={[styles.reviewText, { color: theme.muted }]}>Name the attempt, a result you observed, and how it connects to “{taskTitle}.” Include a count, time or concrete change when useful.</Text>

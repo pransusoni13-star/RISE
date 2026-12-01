@@ -1,3 +1,9 @@
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { LoadFailure, LoadPending } from "../components/load-failure";
+import { readDraftList } from "../services/draftFields";
+import { focusDrafts } from "../services/focusDrafts";
+import { formDrafts } from "../services/formDrafts";
 import React, { useMemo, useState } from "react";
 import { Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -45,14 +51,17 @@ export default function FocusScreen() {
   const lifeSkills = useMemo(() => Array.from(new Set(lifeGoals.flatMap(skillsForGoal))), [lifeGoals, skillsForGoal]);
   const skills = useMemo(() => Array.from(new Set([...careerSkills, ...lifeSkills, ...(!needsCareer && !needsLife ? selectedGoals.flatMap(skillsForGoal) : [])])), [careerSkills, lifeSkills, needsCareer, needsLife, selectedGoals, skillsForGoal]);
 
-  const [stage, setStage] = useState<"skills" | "rhythm">("skills");
-  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
-  const [customSkill, setCustomSkill] = useState("");
-  const [cycle, setCycle] = useState("");
-  const [experience, setExperience] = useState("");
-  const [showPersonalization, setShowPersonalization] = useState(false);
-  const [spiritualTradition, setSpiritualTradition] = useState("");
-  const [trustedSources, setTrustedSources] = useState("");
+  const draft = useFormDraft(`focus:${selectedGoals.join(",")}:${customGoal}`, { stage: "skills", selectedSkills: "[]", customSkill: "", cycle: "", experience: "", showPersonalization: false, spiritualTradition: "", trustedSources: "" }, undefined, focusDrafts);
+  const stage = draft.value.stage === "rhythm" ? "rhythm" : "skills";
+  const setStage = (next: "skills" | "rhythm") => { void draft.update({ stage: next }).catch(() => undefined); };
+  const selectedSkills = readDraftList(draft.value.selectedSkills);
+  const setSelectedSkills = (next: string[] | ((previous: string[]) => string[])) => { void draft.update({ selectedSkills: JSON.stringify(typeof next === "function" ? next(readDraftList(draft.value.selectedSkills)) : next) }).catch(() => undefined); };
+  const [customSkill, setCustomSkill] = draft.field("customSkill");
+  const [cycle, setCycle] = draft.field("cycle");
+  const [experience, setExperience] = draft.field("experience");
+  const [showPersonalization, setShowPersonalization] = draft.field("showPersonalization");
+  const [spiritualTradition, setSpiritualTradition] = draft.field("spiritualTradition");
+  const [trustedSources, setTrustedSources] = draft.field("trustedSources");
   const [saving, setSaving] = useState(false);
   const saveLock = React.useRef(false);
 
@@ -84,6 +93,7 @@ export default function FocusScreen() {
     saveLock.current = true;
     setSaving(true);
     try {
+      await draft.flush();
       const skillStartDate = new Date().toISOString();
       await updateProfile({
         selectedGoals,
@@ -105,6 +115,7 @@ export default function FocusScreen() {
         spiritualTradition: isSpiritual ? spiritualTradition || undefined : undefined,
         trustedSources: isSpiritual ? trustedSources.trim() || undefined : undefined,
       });
+      await formDrafts.remove("legacy-goals").catch(() => undefined);
       router.push({
         pathname: "/schedule",
         params: { goal, secondaryGoal, goals: JSON.stringify(selectedGoals), customGoal, weeklySkill: chosenSkills[0], focusSkills: JSON.stringify(chosenSkills), skillStartDate, commitment: cycle, experience },
@@ -128,9 +139,12 @@ export default function FocusScreen() {
           : `Choose ${Math.max(1, minimumSkills - chosenSkills.length)} more`
     : cycle ? "Choose my daily pace" : "Choose a learning rhythm";
 
+  if (draft.loadError) return <LoadFailure onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   return (
     <KeyboardAvoidingView style={[styles.page, { backgroundColor: theme.background }]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 130 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+        <DraftStatus status={draft.status} saved={draft.hadSaved} retry={draft.retry} />
         <BuilderHeader step={2} onBack={goBack} />
         <Text style={[styles.eyebrow, { color: theme.accent }]}>{stage === "skills" ? "PICK YOUR FOCUS" : "CHOOSE YOUR RHYTHM"}</Text>
         <Text style={[styles.title, { color: theme.text }]}>{stage === "skills" ? <>Turn your goals into <Text style={{ color: theme.accent }}>skills.</Text></> : <>Make progress at a pace that <Text style={{ color: theme.accent }}>lasts.</Text></>}</Text>

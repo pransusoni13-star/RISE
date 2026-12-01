@@ -514,3 +514,8 @@ export async function getPopularSkills(): Promise<PopularSkill[]> {
   if (!API_URL) return FALLBACK_SKILLS;
   try { return await rawRequest<PopularSkill[]>("/skills/popular"); } catch { return FALLBACK_SKILLS; }
 }
+
+
+// Read-only generation guards for private draft work crossing async boundaries.
+export const capturePrivateDataSession = () => sessionBoundary.capture();
+export const isPrivateDataSessionCurrent = (generation: ReturnType<typeof sessionBoundary.capture>) => sessionBoundary.isCurrent(generation);

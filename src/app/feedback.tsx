@@ -1,3 +1,6 @@
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { LoadFailure, LoadPending } from "../components/load-failure";
 import React, { useEffect, useRef, useState } from "react";
 import { Alert, Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
@@ -13,9 +16,14 @@ type DeliveryReceipt = { tone: "success" | "warning" | "local"; title: string; d
 
 export default function FeedbackScreen() {
   const { theme } = useRiseAppearance();
-  const [category, setCategory] = useState<ProductFeedback["category"]>("idea");
-  const [rating, setRating] = useState<ProductFeedback["rating"]>(5);
-  const [message, setMessage] = useState("");
+  const draft = useFormDraft("feedback", { category: "idea", rating: 5, message: "" }, { pathname: "/feedback" });
+  const [rawCategory, setCategory] = draft.field("category");
+  const category = (categories.some(([key]) => key === rawCategory) ? rawCategory : "idea") as ProductFeedback["category"];
+  const [rawRating, setRating] = draft.field("rating");
+  const rating = Math.min(5, Math.max(1, Math.round(rawRating))) as ProductFeedback["rating"];
+  const [message, setMessage] = draft.field("message");
+  const latestMessage = useRef(message); latestMessage.current = message;
+  const latestDraft = useRef(draft); latestDraft.current = draft;
   const [saving, setSaving] = useState(false);
   const submissionLock = useRef(false);
   const [firstName, setFirstName] = useState("");
@@ -29,6 +37,7 @@ export default function FeedbackScreen() {
   const valid = message.trim().length >= 5;
 
   useEffect(() => {
+    if (!draft.ready) return;
     let active = true;
     void Promise.all([getCurrentUser().catch(() => null), getPublicConfig(), feedbackRepository.list()]).then(([currentUser, config, savedFeedback]) => {
       if (!active) return;
@@ -37,7 +46,7 @@ export default function FeedbackScreen() {
       setServiceCompatible(config.compatible);
       if (currentUser?.display_name) setFirstName(currentUser.display_name.trim().split(/\s+/)[0]);
       const pending = savedFeedback.find((item) => item.deliveryStatus === "pending");
-      if (pending) {
+      if (pending && !latestDraft.current.hadSaved && latestDraft.current.status === "saved" && !latestMessage.current.trim()) {
         setPendingFeedback(pending);
         setCategory(pending.category);
         setRating(pending.rating);
@@ -51,23 +60,29 @@ export default function FeedbackScreen() {
         }
       }
     }).catch(() => { if(active) setReceipt({tone:"warning",title:"Saved feedback could not be opened",detail:"Your existing notes have not been replaced. Reopen this screen to retry, or use the email option below."}); });
-    return () => { active = false; };
-  }, []);
+  return () => { active = false; };
+  // Load pending delivery only after draft hydration.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.ready]);
 
   const submit = async () => {
     if (!valid || submissionLock.current) return;
     submissionLock.current = true;
     setSaving(true);
     try {
+      await draft.flush();
       const submittedMessage = message.trim();
       setLastSubmittedMessage(submittedMessage);
-      const saved = pendingFeedback
-        ? await feedbackRepository.updatePending(pendingFeedback.id, { category, rating, message: submittedMessage }) ?? pendingFeedback
-        : await feedbackRepository.add({ category, rating, message: submittedMessage });
+      const samePending = pendingFeedback && pendingFeedback.message === submittedMessage && pendingFeedback.category === category && pendingFeedback.rating === rating;
+      const saved = samePending ? pendingFeedback : await feedbackRepository.add({ category, rating, message: submittedMessage });
       setPendingFeedback(saved);
       const result = await submitProductFeedback({ clientFeedbackId: saved.id, category: saved.category, rating: saved.rating, message: saved.message, appVersion: saved.appVersion }).catch(() => ({ received: false, emailNotified: false }));
       await feedbackRepository.markDelivery(saved.id, result.emailNotified ? "emailed" : result.received ? "received" : "pending");
-      if (result.received) { setMessage(""); setPendingFeedback(null); }
+      if (result.received) {
+        const latest = latestDraft.current;
+        if (latest.value.message.trim() === submittedMessage && latest.value.category === category && latest.value.rating === rating) await draft.clear().catch(() => undefined);
+        setPendingFeedback(null);
+      }
       setRetryableFeedback(result.received && !result.emailNotified ? { ...saved, deliveryStatus: "received" } : null);
       const thanks = firstName ? `Thank you, ${firstName}.` : "Thank you for helping improve RISE.";
       if (result.received && result.emailNotified) {
@@ -113,6 +128,8 @@ export default function FeedbackScreen() {
     }
   };
 
+  if (draft.loadError) return <LoadFailure title="Your feedback draft could not be opened" onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   return <KeyboardAvoidingView style={[styles.page, { backgroundColor: theme.background }]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={[styles.back, { borderColor: theme.border }]}><Text style={[styles.backText, { color: theme.accent }]}>‹</Text></Pressable>
@@ -129,13 +146,13 @@ export default function FeedbackScreen() {
       {user && retryableFeedback ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => void retryInboxDelivery()} style={[styles.signInButton, { borderColor: theme.border }]}><Text style={[styles.signInText, { color: theme.text }]}>{saving ? "Retrying…" : "Retry inbox delivery →"}</Text></Pressable> : null}
 
       <Text style={[styles.label, { color: theme.muted }]}>WHAT IS THIS ABOUT?</Text>
-      <View style={styles.chips}>{categories.map(([value, label]) => <Pressable accessibilityRole="radio" accessibilityState={{ selected: category === value }} key={value} onPress={() => setCategory(value)} style={[styles.chip, { borderColor: theme.border }, category === value && { backgroundColor: theme.accent, borderColor: theme.accent }]}><Text style={[styles.chipText, { color: theme.text }, category === value && { color: theme.accentInk }]}>{label}</Text></Pressable>)}</View>
+      <View style={styles.chips}>{categories.map(([value, label]) => <Pressable disabled={saving} accessibilityRole="radio" accessibilityState={{ selected: category === value }} key={value} onPress={() => setCategory(value)} style={[styles.chip, { borderColor: theme.border }, category === value && { backgroundColor: theme.accent, borderColor: theme.accent }]}><Text style={[styles.chipText, { color: theme.text }, category === value && { color: theme.accentInk }]}>{label}</Text></Pressable>)}</View>
 
       <Text style={[styles.label, { color: theme.muted }]}>HOW DID IT FEEL?</Text>
-      <View style={styles.rating}>{([1,2,3,4,5] as const).map((value) => <Pressable accessibilityRole="radio" accessibilityLabel={`${value} out of 5`} accessibilityState={{ selected: rating === value }} key={value} onPress={() => setRating(value)} style={[styles.ratingButton, { borderColor: theme.border }, rating === value && { backgroundColor: theme.accent, borderColor: theme.accent }]}><Text style={[styles.ratingText, { color: theme.text }, rating === value && { color: theme.accentInk }]}>{value}</Text></Pressable>)}</View>
+      <View style={styles.rating}>{([1,2,3,4,5] as const).map((value) => <Pressable disabled={saving} accessibilityRole="radio" accessibilityLabel={`${value} out of 5`} accessibilityState={{ selected: rating === value }} key={value} onPress={() => setRating(value)} style={[styles.ratingButton, { borderColor: theme.border }, rating === value && { backgroundColor: theme.accent, borderColor: theme.accent }]}><Text style={[styles.ratingText, { color: theme.text }, rating === value && { color: theme.accentInk }]}>{value}</Text></Pressable>)}</View>
 
       <Text style={[styles.label, { color: theme.muted }]}>WHAT HAPPENED?</Text>
-      <TextInput value={message} onChangeText={setMessage} multiline maxLength={1000} returnKeyType="done" blurOnSubmit onSubmitEditing={() => Keyboard.dismiss()} placeholder="Example: I finished the mission, but could not find where to replace my proof video." placeholderTextColor={theme.muted} style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text }]} />
+      <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} /><TextInput editable={!saving} value={message} onChangeText={setMessage} multiline maxLength={1000} returnKeyType="done" blurOnSubmit onSubmitEditing={() => Keyboard.dismiss()} placeholder="Example: I finished the mission, but could not find where to replace my proof video." placeholderTextColor={theme.muted} style={[styles.input, { backgroundColor: theme.surface, borderColor: theme.border, color: theme.text }]} />
       <Text style={[styles.count, { color: theme.muted }]}>{message.length} / 1000</Text>
       <Text style={[styles.safety, { color: theme.muted }]}>Never include passwords, health records, client information, or private proof files.</Text>
       {(receipt ? receipt.tone !== "success" : !emailReady) ? <View style={styles.emailFallback}><Pressable accessibilityRole="button" accessibilityLabel="Open an email draft to RISE" onPress={() => void openEmailDraft()} style={[styles.emailButton, { borderColor: theme.border }]}><Text style={[styles.emailButtonText, { color: theme.text }]}>Open an email draft instead →</Text></Pressable><Text style={[styles.emailNote, { color: theme.muted }]}>This opens your mail app. Review the note and tap Send yourself.</Text></View> : null}

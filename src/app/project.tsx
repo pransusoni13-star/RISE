@@ -1,3 +1,5 @@
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
 import { LoadFailure, LoadPending } from "../components/load-failure";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
@@ -576,16 +578,20 @@ export default function ProjectScreen() {
   const customGoal = storedProfile?.customGoal || "";
   const isBeyblade = /^(custom-|personal$)/.test(primaryGoal) && /beyblad/i.test(customGoal);
 
-  const [difficulty, setDifficulty] = useState<Difficulty>(() =>
-    params.difficulty === "Medium" || params.difficulty === "Hard" || params.difficulty === "Insane" ? params.difficulty : "Easy");
-  const [selectedIdea, setSelectedIdea] = useState("");
-  const [reflection, setReflection] = useState("");
-  const [checkedRequirements, setCheckedRequirements] = useState<number[]>([]);
+  const initialDifficulty = params.difficulty === "Medium" || params.difficulty === "Hard" || params.difficulty === "Insane" ? params.difficulty : "Easy";
+  const draft = useFormDraft(`project:${primaryGoal}:${focusSkill || ""}`, { difficulty: String(initialDifficulty), idea: "", reflection: "", checked: "[]" }, { pathname: "/project", params: { goals: JSON.stringify(goals), ...(focusSkill ? { focusSkill } : {}) } });
+  const [draftDifficulty, setDifficulty] = draft.field("difficulty");
+  const difficulty: Difficulty = (["Easy", "Medium", "Hard", "Insane"].includes(draftDifficulty) ? draftDifficulty : "Easy") as Difficulty;
+  const [selectedIdea, setSelectedIdea] = draft.field("idea");
+  const [reflection, setReflection] = draft.field("reflection");
+  const [checkedJson, setCheckedJson] = draft.field("checked");
+  const checkedRequirements: number[] = (() => { try { const values = JSON.parse(checkedJson); return Array.isArray(values) ? [...new Set(values.filter((v: unknown): v is number => Number.isInteger(v) && Number(v) >= 0 && Number(v) < 20))] : []; } catch { return []; } })();
+  const setCheckedRequirements = (next: number[] | ((previous: number[]) => number[])) => setCheckedJson(JSON.stringify(typeof next === "function" ? next(checkedRequirements) : next));
   const [savingDraft, setSavingDraft] = useState(false);
   const [footerHeight, setFooterHeight] = useState(96);
 
-  const ideaLevel = useMemo(() => getProjectIdeaLevels(primaryGoal, focusSkill, customGoal)[difficulty], [primaryGoal, focusSkill, customGoal, difficulty]);
-  const project = useMemo(() => {
+  const ideaLevel = getProjectIdeaLevels(primaryGoal, focusSkill, customGoal)[difficulty];
+  const project = (() => {
     const library =
       projectLibrary[primaryGoal] ||
       buildGoalProjectSet(primaryGoal, primaryGoal.startsWith("custom-") ? focusSkill : undefined);
@@ -601,9 +607,9 @@ export default function ProjectScreen() {
       ],
       proof: ["Practice log showing trials and results", "Before-and-after comparison", "One next adjustment"],
     } : {}) };
-  }, [primaryGoal, difficulty, ideaLevel, focusSkill, isBeyblade]);
+  })();
   const reflectionReview = reflectionQuality(reflection);
-  const readyForProof = Boolean(selectedIdea) && reflectionReview.passed && checkedRequirements.length === project.requirements.length;
+  const readyForProof = Boolean(selectedIdea) && reflectionReview.passed && project.requirements.every((_, index) => checkedRequirements.includes(index));
 
   const completeProject = async () => {
     if (!readyForProof || savingDraft) {
@@ -613,6 +619,7 @@ export default function ProjectScreen() {
     const missionId = `project:${primaryGoal}:${difficulty}:${project.skillId}`;
     try {
     // Keep private reflection text out of browser URLs and navigation history.
+    await draft.flush();
     await missionRepository.patch(missionId, { reflection, completedSteps: checkedRequirements });
     router.push({ pathname: "/proof", params: {
       task: selectedIdea, reward: String(project.reward), skillId: project.skillId,
@@ -624,6 +631,8 @@ export default function ProjectScreen() {
     } finally { setSavingDraft(false); }
   };
 
+  if (draft.loadError) return <LoadFailure title="Your project draft could not be opened" onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   if (loadError) return <LoadFailure title="Your saved plan could not be opened" />;
   if (!storedProfile) return <LoadPending />;
 
@@ -635,6 +644,7 @@ export default function ProjectScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
+        <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
         <View style={styles.topRow}>
           <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.back}><Text style={styles.backText}>‹</Text></Pressable>
           <Text style={styles.brand}>RISE PROJECT ENGINE</Text>

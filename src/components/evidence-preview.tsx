@@ -3,6 +3,7 @@ import { Image, Text, View } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { useEvent } from "expo";
 import { VideoView, useVideoPlayer } from "expo-video";
+import { subscribeAppActivity } from "../services/appActivity";
 import { useRiseAppearance } from "../services/appearance";
 
 export function EvidencePreview({ uri, type, description, onUnavailable }: { uri: string; type: "photo" | "video"; description?: string; onUnavailable?: () => void }) {
@@ -17,10 +18,11 @@ export function EvidencePreview({ uri, type, description, onUnavailable }: { uri
 }
 
 function VideoEvidence({ uri, description, onUnavailable }: { uri: string; description?: string; onUnavailable: () => void }) {
-  const player = useVideoPlayer(uri);
+  const player = useVideoPlayer(uri, instance => { instance.staysActiveInBackground = false; instance.showNowPlayingNotification = false; instance.audioMixingMode = "auto"; });
   const { status } = useEvent(player, "statusChange", { status: player.status });
   const { theme } = useRiseAppearance();
   useEffect(() => { if (status === "error") onUnavailable(); }, [status, onUnavailable]);
+  useEffect(() => subscribeAppActivity(state => { if (state !== "active") { try { player.pause(); } catch { /* Released player. */ } } }), [player]);
   useFocusEffect(useCallback(() => () => { try { player.pause(); } catch { /* Already released on unmount. */ } }, [player]));
   return <View>
     <VideoView accessibilityLabel={description || "Your mission video; playback controls"} player={player} nativeControls contentFit="contain" fullscreenOptions={{ enable: true }} style={{ width: "100%", height: 220, borderRadius: 12 }} />

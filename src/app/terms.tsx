@@ -1,3 +1,4 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import React from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -9,7 +10,7 @@ const UPDATED = "November 30, 2026";
 
 export default function TermsScreen() {
   const { theme } = useRiseAppearance();
-  return <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+  return <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}><ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={[styles.back, { borderColor: theme.controlBorder }]}><Text allowFontScaling={false} style={[styles.backText, { color: theme.accent }]}>‹</Text></Pressable>
     <Text style={[styles.eyebrow, { color: theme.accent }]}>RISE TERMS OF USE</Text>
     <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>Clear rules for using RISE.</Text>
@@ -36,7 +37,7 @@ export default function TermsScreen() {
     <Pressable accessibilityRole="link" onPress={() => router.push("/privacy" as never)} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}><Text style={[styles.secondaryText, { color: theme.text }]}>Read the Privacy Policy</Text></Pressable>
     <Pressable accessibilityRole="link" onPress={() => router.push("/legal" as never)} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}><Text style={[styles.secondaryText, { color: theme.text }]}>Read the Safety Disclosure</Text></Pressable>
     <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(SUPPORT_MAILTO).catch(() => Alert.alert("Email app unavailable", "Contact rise.app13@gmail.com from your email service."))} style={[styles.contactButton, { backgroundColor: theme.accent }]}><Text style={[styles.contactText, { color: theme.accentInk }]}>Contact support</Text></Pressable>
-  </ScrollView>;
+  </ScrollView></SafeAreaView>;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

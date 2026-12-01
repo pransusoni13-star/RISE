@@ -1,3 +1,5 @@
+import { deleteFocusDraft } from "./focusDrafts";
+import { pauseFormDraftWrites } from "./formDrafts";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { deleteRetainedMissionMedia } from "./missionMedia";
 import { deleteSensitiveProfile, loadSensitiveProfile, SENSITIVE_PROFILE_KEY } from "./sensitiveStorage";
@@ -39,15 +41,15 @@ export async function createRiseDataExport(): Promise<RiseDataExport> {
 
 /** Removes all RISE-owned local data without touching Expo or library data. */
 export async function deleteAllRiseData(): Promise<number> {
-  const keys = await AsyncStorage.getAllKeys();
-  const riseKeys = keys.filter((key) => key.startsWith(RISE_STORAGE_PREFIX));
-
-  await deleteRetainedMissionMedia();
-
-  if (riseKeys.length > 0) {
-    await AsyncStorage.multiRemove(riseKeys);
-  }
-
-  const deletedSensitiveProfile = await deleteSensitiveProfile();
-  return riseKeys.length + (deletedSensitiveProfile ? 1 : 0);
+  const resumeDrafts = await pauseFormDraftWrites();
+  try {
+    const keys = await AsyncStorage.getAllKeys();
+    const riseKeys = keys.filter((key) => key.startsWith(RISE_STORAGE_PREFIX));
+    await deleteRetainedMissionMedia();
+    // Keep the owner marker until protected storage is cleared successfully.
+    await deleteFocusDraft();
+    const deletedSensitiveProfile = await deleteSensitiveProfile();
+    if (riseKeys.length > 0) await AsyncStorage.multiRemove(riseKeys);
+    return riseKeys.length + (deletedSensitiveProfile ? 1 : 0);
+  } finally { resumeDrafts(); }
 }
