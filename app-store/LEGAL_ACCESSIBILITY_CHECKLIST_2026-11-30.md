@@ -1,10 +1,10 @@
 # RISE: 19-item legal and accessibility review
 
-Reviewed November 30, 2026 against the owner's supplied screenshot. Scope: current app/web source, App Store description, existing data/consent implementation, targeted API tests and public-page HTTP responses. This is an engineering evidence record, not a finding of worldwide legal compliance. Source fixes below are **after Build 35** and have not been deployed to the website or shipped in a new native build.
+Reviewed November 30, 2026 against the owner's supplied screenshot. Scope: current app/web source, App Store description, existing data/consent implementation, targeted API tests and public-page HTTP responses. This is an engineering evidence record, not a finding of worldwide legal compliance. The fixes below were reviewed as source changes after Build 35 and are now included in native **Build 36**, uploaded and available internally. The hosted website has not been redeployed. See TESTFLIGHT_BUILD_36.md for exact release status.
 
 | # | Screenshot item | Finding and action | Evidence / remaining limit |
 |---|---|---|---|
-| 1 | Privacy policy | Present; clarified private on-device media copies, device backups, JSON export limits, storage and optional analytics purposes. | `src/app/privacy.tsx`; live existing privacy URL returned HTTPS 200 and contained the operator and correct postal code. New wording is not live yet. |
+| 1 | Privacy policy | Present; clarified private on-device media copies, device backups, JSON export limits, storage and optional analytics purposes. | `src/app/privacy.tsx`; live existing privacy URL returned HTTPS 200 and contained the operator and correct postal code. New wording is included in Build 36 but not yet live on the hosted website. |
 | 2 | Terms and conditions | Present; updated date and free-release purchase/refund wording. Policy acknowledgement version now matches November 30. Earlier consent requires acknowledgement again without deleting plans. | `src/app/terms.tsx`, `consentRepository.ts`; regression test covers old consent, failed persistence and saved-plan preservation. This does not settle enforceability or all regional contract requirements. |
 | 3 | Cookie policy | Added Cookies & Device Storage, linked from Privacy and Privacy Choices. Describes storage purpose, persistence, token-based sign-in, providers, external resources and clearing. | `src/app/cookies.tsx`; first-party code scan found no cookie setter or embedded third-party tracking player. Checked public responses set no HTTP cookie. These checks do not observe every runtime network request. |
 | 4 | Cookie consent | Existing optional analytics choice remains separate, off by default and withdrawable. Clarified that necessary account progress and optional operator analysis differ. No advertising-cookie category or blanket acceptance was added to a release without those cookies. | Account/Settings consent; API rejects optional session/invite events without consent and deletes signup/session/invite analytics on withdrawal. Consent requirements must be reassessed before changing tracking or launch scope. |
@@ -30,7 +30,7 @@ Reviewed November 30, 2026 against the owner's supplied screenshot. Scope: curre
 - Three targeted API tests passed for analytics/founding/consent behavior; 34 unrelated tests were deselected. No backend production change was deployed.
 - Existing public privacy, privacy-choices and support pages returned HTTPS 200, no Set-Cookie header and a Content-Security-Policy header. Presence of that header is not a full CSP review or runtime tracking test.
 - TypeScript, lint, Expo dependency compatibility, iOS export and web export are checked separately. Browser interaction was not performed while the owner's Apple manual handoff remains pending.
-- No new TestFlight build or OTA was requested or sent for this checklist. Build 35 remains the previously uploaded artifact.
+- The owner subsequently requested Build 36, which includes these checklist fixes and the later practice-loop changes. No OTA or public website deployment was sent. The original 145-test checklist run is historical; the final Build 36 source passed 151 app tests and full CI.
 
 ## Primary guidance checked
 

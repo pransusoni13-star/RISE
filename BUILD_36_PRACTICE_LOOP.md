@@ -15,7 +15,7 @@ Includes the legal/accessibility source fixes from PR 48, plus the six requested
 - Live observations on November 30: the first health request returned 200 in 22.828 seconds, the next in 0.345 seconds; public configuration returned API 1.2.0 and email ready in 0.287 seconds. This demonstrates variable response time; it does not establish the cause or prove cold starts are fixed.
 - The confirmed Render workspace still lists only Donorward and vadtaldham. RISE hosting settings and backend deployment are unavailable through that connection. No paid plan, keep-alive cron, hosting change or backend deployment was made.
 - Native iPhone layout, accessibility, permissions and interrupted-save QA remain unverified. The owner's Apple browser handoff is still pending. No perfect-score or legal-compliance guarantee is made.
-- See TESTFLIGHT_BUILD_36.md for the build/upload receipt once complete.
+- See TESTFLIGHT_BUILD_36.md for the successful build/upload receipt and pending external beta review.
 
 
 ## Release security fix
