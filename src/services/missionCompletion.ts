@@ -140,7 +140,7 @@ export function submitMissionEvidence(missionId: string, input: { asset: ProofAs
   return completeInOrder(async () => {
     if (await isMemberDataLocked()) throw new Error("Sign in to the account that owns this work.");
     if (!(await consentRepository.hasCurrentConsent())) throw new Error("Review the current privacy information first.");
-    if (typeof input.reflection !== "string" || input.reflection.length > 1200 || typeof input.description !== "string" || input.description.length > 500) throw new Error("Keep your summary within 1,200 characters and the media description within 500.");
+    if (typeof input.reflection !== "string" || input.reflection.length > 1200 || typeof input.description !== "string" || input.description.length > (input.description === input.reflection ? 1200 : 500)) throw new Error("Keep your summary within 1,200 characters and a separate media description within 500.");
     if (!input.asset || !["photo", "video"].includes(input.asset.type)) throw new Error("Attach one photo or video for this mission.");
     const profile = await loadProfile();
     const plan = createSevenDayPlan(profile);
@@ -168,7 +168,7 @@ export async function submitDailyMissionQuiz(missionId: string, answers: number[
     const record = await missionRepository.get(missionId);
     if (!record.proof?.review?.passed || !["photo", "video"].includes(record.proof.type) || !record.proof.uri || !reflectionQuality(record.reflection || "").passed) throw new Error("Save the summary and media evidence before taking this quiz.");
     const params = missionQuizParams(mission);
-    const questions = missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic);
+    const questions = missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic, mission.day);
     if (!Array.isArray(answers) || answers.length !== questions.length || !answers.every((a, i) => Number.isInteger(a) && a >= 0 && a < questions[i].options.length)) throw new Error("Answer each question before saving.");
     const score = questions.filter((q, i) => q.answer === answers[i]).length;
     const passed = score >= Math.ceil(questions.length * 0.8);

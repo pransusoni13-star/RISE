@@ -8,7 +8,7 @@ import { spiritualResource, spiritualVideoSearch } from "../../services/spiritua
 import { RiseButton, RiseCard, RiseEyebrow } from "../../components/rise-ui";
 import { getAvailableMissionDay } from "../../services/dayUnlock";
 import { missionRepository, MissionRecord } from "../../services/missionRepository";
-import { missionLesson, missionQuizParams } from "../../services/missionLesson";
+import { missionLesson, missionQuizParams, missionPracticeFocus } from "../../services/missionLesson";
 import { useRiseAppearance } from "../../services/appearance";
 
 export default function LearnTabScreen() {
@@ -64,7 +64,7 @@ export default function LearnTabScreen() {
     <RiseEyebrow>{`DAY ${mission.day} · ${mission.duration} MIN`}</RiseEyebrow>
     <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{mission.focusSkill}</Text>
     <Text style={[styles.subtitle, { color: theme.muted }]}>{mission.title}</Text>
-    <LessonPractice key={mission.id} lesson={lesson} finishLine={mission.successCriteria} />
+    <LessonPractice key={mission.id} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} />
     <RiseButton label={records[mission.id]?.status === "completed" ? "View completed mission" : "Next: practise this"} onPress={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
     <View style={styles.learningHeader}>
       <View style={styles.learningHeaderCopy}><RiseEyebrow>RESOURCES</RiseEyebrow><Text style={[styles.learningHeaderText, { color: theme.muted }]}>Read or watch, then return to practise.</Text></View>

@@ -19,3 +19,15 @@ export function missionReadiness(mission: Pick<PersonalizedMission, "id" | "step
     { id: "quiz", label: "Daily quiz", done: quiz },
   ];
 }
+
+
+export function missionNextAction(mission: Pick<PersonalizedMission, "id" | "steps" | "dailyFlowVersion">, record?: MissionRecord | null) {
+  if (record?.missionId === mission.id && record.status === "completed") return { stage: "complete", label: "Review today’s work" } as const;
+  if (mission.dailyFlowVersion === 1) {
+    const [practice, evidence] = missionReadiness(mission, record);
+    if (evidence.done) return { stage: "quiz", label: "Finish today’s quiz" } as const;
+    if (practice.done) return { stage: "evidence", label: "Add summary & evidence" } as const;
+  }
+  const started = record?.missionId === mission.id && record.status !== "not_started";
+  return started ? { stage: "practice", label: "Continue today’s practice" } as const : { stage: "learn", label: "Start today’s mission" } as const;
+}

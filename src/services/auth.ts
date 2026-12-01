@@ -162,7 +162,7 @@ async function rawRequest<T>(path: string, init: RequestInit = {}, accessToken?:
     lastSuccessfulApiRequestAt = Date.now();
     return body as T;
   } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") throw new Error(isRecentlyWarm ? "RISE took too long to respond. Your work is safe—please try again." : "RISE could not wake the account service. Check your connection and try once more.");
+    if (error instanceof Error && error.name === "AbortError") throw new Error(isRecentlyWarm ? "RISE took too long to respond. If you were creating an account, try signing in before registering again." : "RISE could not wake the account service. Check your connection and try once more.");
     if (error instanceof TypeError) throw new Error("RISE could not connect. Check your internet connection and try again.");
     throw error;
   } finally {
@@ -281,8 +281,13 @@ export async function getCachedCurrentUser(): Promise<RiseUser | null> {
 }
 
 let warmingService: Promise<PublicApiConfig> | null = null;
+let warmConfig: { value: PublicApiConfig; expiresAt: number } | null = null;
 export function warmAccountService() {
-  if (!warmingService) warmingService = getPublicConfig().finally(() => { warmingService = null; });
+  if (warmConfig && warmConfig.expiresAt > Date.now()) return Promise.resolve(warmConfig.value);
+  if (!warmingService) warmingService = getPublicConfig().then(value => {
+    if (value.compatible) warmConfig = { value, expiresAt: Date.now() + 120_000 };
+    return value;
+  }).finally(() => { warmingService = null; });
   return warmingService;
 }
 

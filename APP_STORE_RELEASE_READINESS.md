@@ -1,8 +1,14 @@
 # RISE App Store release readiness
 
-Updated: 2026-11-30
+Updated: 2026-12-01
 
-## Current result — Build 34
+## Current result — Build 36
+
+Version 1.0.1 (36) is built and uploaded. Apple reports VALID, IN_BETA_TESTING internally and READY_FOR_BETA_SUBMISSION externally. Public group assignment and notes are confirmed, but Apple rejects the external review request while another build in the same train is already in beta review. Public availability of 36 is not established. See [Build 36 receipts](TESTFLIGHT_BUILD_36.md).
+
+The exact built commit passed CI with 151 app tests and backend/security checks. The cross-spawn advisory was patched before rebuilding; the initial canceled attempt produced no binary. Actual IPA version/runtime/settings were inspected. See [practice-loop improvements and limits](BUILD_36_PRACTICE_LOOP.md). Production startup latency remains variable; the confirmed Render connection still does not expose RISE. No public App Store submission, OTA, website or backend deployment was performed. Native device QA, exact-build screenshots and Apple address/declaration verification remain unverified.
+
+## Historical result — Build 34
 
 Version 1.0.1 (34) built and uploaded after the owner-authorized November 30 quota-reset attempt. Apple reports VALID, internal IN_BETA_TESTING and external WAITING_FOR_BETA_REVIEW. Public-group assignment is confirmed; public availability of 34 still awaits Apple. See [Build 34 receipts](TESTFLIGHT_BUILD_34.md).
 

@@ -1,15 +1,20 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
-import type { MissionLesson } from "../services/missionLesson";
+import type { missionPracticeFocus, MissionLesson } from "../services/missionLesson";
 
 /** Mounted with the mission ID as its key so each new lesson starts unrevealed. */
-export function LessonPractice({ lesson, finishLine }: { lesson: MissionLesson; finishLine: string }) {
+export function LessonPractice({ lesson, finishLine, practiceFocus }: { lesson: MissionLesson; finishLine: string; practiceFocus: ReturnType<typeof missionPracticeFocus> }) {
   const { theme } = useRiseAppearance();
   const [revealed, setRevealed] = useState(false);
   return <View style={[styles.lesson, { borderColor: theme.border }]}>
     <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>{lesson.title}</Text>
     <Text style={[styles.body, { color: theme.text }]}>{lesson.idea}</Text>
+    <View style={[styles.recall, { borderColor: theme.border }]}>
+      <Text style={[styles.label, { color: theme.accent }]}>{practiceFocus.title}</Text>
+      <Text style={[styles.body, { color: theme.text }]}>{practiceFocus.task}</Text>
+      <Text style={[styles.body, { color: theme.muted }]}>{practiceFocus.prompt}</Text>
+    </View>
     <View style={[styles.recall, { borderColor: theme.border }]}>
       <Text style={[styles.label, { color: theme.accent }]}>Try from memory</Text>
       <Text style={[styles.body, { color: theme.text }]}>{lesson.recall}</Text>

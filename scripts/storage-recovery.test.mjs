@@ -247,7 +247,7 @@ test('guided completion requires steps, a summary, media and a passed canonical 
   assert.equal((await h.engine.progressRepository.load()).totalXP,0);
   await assert.rejects(h.completion.completeMission(mission.id,input.reflection),/summary and photo/);
   const params=h.load('missionLesson').missionQuizParams(mission);
-  const questions=h.load('missionLesson').missionLessonQuiz(params.goal,params.focusSkill,params.lessonSeed,params.lessonTopic);
+  const questions=h.load('missionLesson').missionLessonQuiz(params.goal,params.focusSkill,params.lessonSeed,params.lessonTopic,mission.day);
   await assert.rejects(h.completion.submitDailyMissionQuiz(mission.id,[99]),/each question/);
   const failed=await h.completion.submitDailyMissionQuiz(mission.id,questions.map(q=>(q.answer+1)%q.options.length));
   assert.equal(failed.passed,false);assert.equal(failed.xp,0);
@@ -294,4 +294,16 @@ test('updated policy requires acknowledgement without erasing the saved plan or 
   await consentRepository.save();
   assert.equal(await consentRepository.hasCurrentConsent(),true);
   assert.equal(h.data.get('RISE_PERSONALIZATION'),plan);
+});
+
+
+test('one guided summary can describe the media without an overlapping second writing task',async()=>{
+  const h=await taskHarness(true), mission=h.plan[0];
+  await h.missions.patch(mission.id,{completedSteps:[0,1,2,3],status:'proof_required'});
+  const summary='I practised recall with my notes closed and compared my explanation with the original source, '+ 'checking the missing idea against my notes, '.repeat(12)+'then recorded my result. Next time I will revisit the missing idea and try another explanation without looking at my notes.';
+  assert.ok(summary.length>500 && summary.length<1200);
+  await h.completion.submitMissionEvidence(mission.id,{asset:{type:'photo',uri:'file:///single-summary.jpg',fileSize:20000,width:800,height:600,mimeType:'image/jpeg',fileName:'single-summary.jpg'},reflection:summary,description:summary,matchesMission:true,ownsWork:true});
+  const saved=await h.missions.get(mission.id);
+  assert.equal(saved.reflection,summary);assert.equal(saved.proof.description,summary);
+  assert.equal(saved.status,'proof_submitted');assert.equal((await h.engine.progressRepository.load()).totalXP,0);
 });

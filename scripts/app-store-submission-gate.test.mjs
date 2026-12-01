@@ -168,3 +168,20 @@ test("public review cannot pass an invalid remote inventory", () => {
     assert.ok(problems.length > 0);
   }
 });
+
+
+test('TestFlight can explicitly retry a canceled build number only when no attempt produced a binary',()=>{
+ const canceled={appBuildVersion:'36',status:'CANCELED',artifacts:{}};
+ const check=builds=>{const problems=[];interpretLatestEasBuild(JSON.stringify(builds),'36',problems,{allowCanceledRetry:true});return problems;};
+ assert.equal(check([canceled,{appBuildVersion:'35',status:'FINISHED'}]).length,0);
+ for(const builds of [
+  [{...canceled,artifacts:{buildUrl:'https://example.com/app.ipa'}}],
+  [canceled,{...canceled,status:'FINISHED'}],
+  [canceled,{...canceled,status:'IN_PROGRESS'}],
+  [canceled,{appBuildVersion:'37',status:'FINISHED'}],
+  [{...canceled,status:'ERRORED'}],
+  [canceled,{appBuildVersion:'invalid',status:'CANCELED'}],
+  Array.from({length:50},()=>canceled),
+ ]) assert.ok(check(builds).length>0);
+ const strict=[];interpretLatestEasBuild(JSON.stringify([canceled]),'36',strict);assert.ok(strict.length>0);
+});
