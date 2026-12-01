@@ -1,3 +1,7 @@
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { LoadFailure, LoadPending } from "../components/load-failure";
+import { readDraftList } from "../services/draftFields";
 import React, { useMemo, useState } from "react";
 import { Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
@@ -31,12 +35,16 @@ type Direction = "career" | "life";
 export default function GoalsScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useRiseAppearance();
-  const [growthPath, setGrowthPath] = useState<GrowthPath | null>(null);
-  const [activeDirection, setActiveDirection] = useState<Direction>("career");
-  const [careerIds, setCareerIds] = useState<string[]>([]);
-  const [lifeIds, setLifeIds] = useState<string[]>([]);
-  const [customCareer, setCustomCareer] = useState("");
-  const [customLife, setCustomLife] = useState("");
+  const draft = useFormDraft("legacy-goals", { growthPath: "", activeDirection: "career", careerIds: "[]", lifeIds: "[]", customCareer: "", customLife: "" }, { pathname: "/goals" });
+  const growthPath = ["career", "life", "both"].includes(draft.value.growthPath) ? draft.value.growthPath as GrowthPath : null;
+  const setGrowthPath = (next: GrowthPath | null) => { void draft.update({ growthPath: next || "" }).catch(() => undefined); };
+  const activeDirection: Direction = draft.value.activeDirection === "life" ? "life" : "career";
+  const setActiveDirection = (next: Direction) => { void draft.update({ activeDirection: next }).catch(() => undefined); };
+  const careerIds = readDraftList(draft.value.careerIds), lifeIds = readDraftList(draft.value.lifeIds);
+  const setCareerIds = (next: string[] | ((previous: string[]) => string[])) => { void draft.update({ careerIds: JSON.stringify(typeof next === "function" ? next(readDraftList(draft.value.careerIds)) : next) }).catch(() => undefined); };
+  const setLifeIds = (next: string[] | ((previous: string[]) => string[])) => { void draft.update({ lifeIds: JSON.stringify(typeof next === "function" ? next(readDraftList(draft.value.lifeIds)) : next) }).catch(() => undefined); };
+  const [customCareer, setCustomCareer] = draft.field("customCareer");
+  const [customLife, setCustomLife] = draft.field("customLife");
   const [saving, setSaving] = useState(false);
 
   const needsCareer = growthPath === "career" || growthPath === "both";
@@ -64,7 +72,7 @@ export default function GoalsScreen() {
     setter((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
   };
 
-  const continueNext = () => {
+  const continueNext = async () => {
     if (!growthPath || saving) return;
     if (growthPath === "both" && activeDirection === "career") {
       if (validCareer) setActiveDirection("life");
@@ -77,6 +85,7 @@ export default function GoalsScreen() {
     const selectedGoals = [...activeCareerIds, ...activeLifeIds];
     const combinedGoal = [...(needsCareer ? careerLabels : []), ...(needsLife ? lifeLabels : [])].join(" + ");
     try {
+      await draft.flush();
       router.push({
         pathname: "/focus",
         params: {
@@ -100,9 +109,12 @@ export default function GoalsScreen() {
     ? `Choose a ${shownDirection} goal`
     : growthPath === "both" && activeDirection === "career" ? "Next: life growth" : "Choose my focus";
 
+  if (draft.loadError) return <LoadFailure onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
   return (
     <KeyboardAvoidingView style={[styles.page, { backgroundColor: theme.background }]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 130 }]} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+        <DraftStatus status={draft.status} saved={draft.hadSaved} retry={draft.retry} />
         <BuilderHeader step={1} onBack={() => router.back()} />
         <Text style={[styles.eyebrow, { color: theme.accent }]}>BUILD YOUR PLAN</Text>
         <Text style={[styles.title, { color: theme.text }]}>What do you want to improve <Text style={{ color: theme.accent }}>first?</Text></Text>

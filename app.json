@@ -3,7 +3,7 @@
     "name": "RISE",
     "slug": "RISE",
     "description": "Personalized daily missions for building career and life skills through focused action, reflection, and visible progress.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "runtimeVersion": {
       "policy": "appVersion"
     },

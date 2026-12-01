@@ -1,3 +1,4 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import React from "react";
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -6,7 +7,7 @@ import { useRiseAppearance } from "../services/appearance";
 
 export default function PrivacyChoicesScreen() {
   const { theme } = useRiseAppearance();
-  return <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+  return <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}><ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={[styles.back, { borderColor: theme.controlBorder }]}><Text allowFontScaling={false} style={[styles.backText, { color: theme.accent }]}>‹</Text></Pressable>
     <Text style={[styles.eyebrow, { color: theme.accent }]}>YOUR PRIVACY CHOICES</Text>
     <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>You stay in control.</Text>
@@ -24,7 +25,7 @@ export default function PrivacyChoicesScreen() {
     <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(SUPPORT_MAILTO).catch(() => Alert.alert("Email app unavailable", "Contact rise.app13@gmail.com from your email service."))} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}><Text style={[styles.secondaryText, { color: theme.text }]}>Contact privacy support</Text></Pressable>
     <Pressable accessibilityRole="link" onPress={() => router.push("/cookies" as never)} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}><Text style={[styles.secondaryText, { color: theme.text }]}>Cookies &amp; Device Storage</Text></Pressable>
     <View style={styles.links}><Pressable accessibilityRole="link" onPress={() => router.push("/privacy" as never)}><Text style={[styles.link, { color: theme.accent }]}>Privacy Policy</Text></Pressable><Text style={[styles.dot, { color: theme.muted }]}>·</Text><Pressable accessibilityRole="link" onPress={() => router.push("/terms" as never)}><Text style={[styles.link, { color: theme.accent }]}>Terms of Use</Text></Pressable></View>
-  </ScrollView>;
+  </ScrollView></SafeAreaView>;
 }
 
 function Choice({ number, title, text }: { number: string; title: string; text: string }) {

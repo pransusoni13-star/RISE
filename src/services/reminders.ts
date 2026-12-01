@@ -1,7 +1,10 @@
+import { createSerializedMutationQueue } from "./serializedMutations";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
 
 const KEY = "RISE_DAILY_REMINDER";
+const responseQueue = createSerializedMutationQueue();
+const RESPONSE_KEY = "RISE_LAST_REMINDER_RESPONSE";
 const CHANNEL = "rise-daily-check-in";
 
 export type ReminderTime = "08:00" | "12:00" | "18:00" | "20:00";
@@ -129,10 +132,22 @@ export async function initializeReminderNavigation(onOpen: () => void): Promise<
   api.setNotificationHandler({
     handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
   });
-  const subscription = api.addNotificationResponseReceivedListener((response) => {
-    if (response.notification.request.content.data?.url === "/(tabs)/today") onOpen();
+  const handleResponse = (response: import("expo-notifications").NotificationResponse) => responseQueue(async () => {
+    if (response.notification.request.content.data?.url !== "/(tabs)/today") return;
+    const date = response.notification.date;
+    if (!Number.isFinite(date)) return;
+    // Repeating reminders reuse their request ID; each delivery has a new date.
+    const id = `${response.notification.request.identifier}:${date}:${response.actionIdentifier}`;
+    const raw = await AsyncStorage.getItem(RESPONSE_KEY);
+    let previous: { id?: string; date?: number } | null = null;
+    try { previous = raw ? JSON.parse(raw) : null; } catch { /* Older response marker. */ }
+    if (previous?.id === id || (typeof previous?.date === "number" && previous.date > date)) return;
+    await AsyncStorage.setItem(RESPONSE_KEY, JSON.stringify({ id, date }));
+    onOpen();
+    await api.clearLastNotificationResponseAsync();
   });
+  const subscription = api.addNotificationResponseReceivedListener(response => { void handleResponse(response).catch(() => undefined); });
   const last = await api.getLastNotificationResponseAsync();
-  if (last?.notification.request.content.data?.url === "/(tabs)/today") onOpen();
+  if (last) await handleResponse(last).catch(() => undefined);
   return () => subscription.remove();
 }

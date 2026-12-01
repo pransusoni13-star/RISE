@@ -10,6 +10,8 @@ export async function retainMissionMedia(asset: ProofAssetDetails) {
   const source = new File(asset.uri);
   if (!source.exists || source.size !== asset.fileSize) throw new Error("The attachment changed or is unavailable. Choose it again.");
   const folder = evidenceFolder();
+  const root = new URL(folder.uri.endsWith("/") ? folder.uri : `${folder.uri}/`);
+  if (new URL(source.uri).pathname.startsWith(root.pathname)) return { asset: { ...asset, fileSize: source.size }, discard: async () => undefined };
   folder.create({ idempotent: true, intermediates: true });
   const extension = asset.fileName?.match(/\.(jpe?g|png|webp|heic|heif|mp4|mov|webm|m4v)$/i)?.[1] || (asset.type === "video" ? "mp4" : "jpg");
   const target = new File(folder, `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}.${extension}`);

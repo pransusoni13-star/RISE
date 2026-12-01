@@ -1,3 +1,6 @@
+import { useFormDraft } from "../services/useFormDraft";
+import { DraftStatus } from "../components/draft-status";
+import { createQuizAttemptId, quizDraftKey, readQuizDraft } from "../services/quizDraft";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -92,10 +95,11 @@ export default function QuizScreen() {
 
   const submitting = useRef(false);
   const attemptId = useRef(0);
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [score, setScore] = useState(0);
+  const draft = useFormDraft(quizDraftKey(dailyMissionId || `${cycleId}:${primaryGoal}:${skillId}`, questions), { index: 0, selected: -1, answers: "[]" }, dailyMissionId ? { pathname: "/quiz", params: { dailyMissionId } } : undefined);
+  let draftInvalid = false;
+  let restored = { index: 0, selected: null as number | null, answers: [] as number[], score: 0 };
+  try { restored = readQuizDraft(draft.value, questions); } catch { draftInvalid = true; }
+  const { index: currentQuestion, selected: selectedAnswer, answers, score } = restored;
   const [finished, setFinished] = useState(false);
   const [saving, setSaving] = useState(false);
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
@@ -106,18 +110,15 @@ export default function QuizScreen() {
 
   const handleAnswer = (index: number) => {
     if (selectedAnswer !== null || saving) return;
-    setSelectedAnswer(index);
-    setAnswers((current) => {
-      const next = [...current];
-      next[currentQuestion] = index;
-      return next;
-    });
+    const next = [...answers]; next[currentQuestion] = index;
+    void draft.update({ selected: index, answers: JSON.stringify(next) }).catch(() => undefined);
   };
 
   const finishQuiz = async () => {
     if (submitting.current || selectedAnswer === null) return;
     submitting.current = true;
-    if (!attemptId.current) attemptId.current = Date.now();
+    const submissionTime = createQuizAttemptId();
+    if (!attemptId.current) attemptId.current = submissionTime;
     setSaving(true);
 
     const finalAnswers = [...answers];
@@ -130,6 +131,7 @@ export default function QuizScreen() {
     const masteryRank = getQuizRank(percentage);
 
     try {
+      await draft.flush();
       const dailyResult = dailyMissionId ? await submitDailyMissionQuiz(dailyMissionId, finalAnswers) : null;
       if (cycleGate) {
         const profile = await loadProfile();
@@ -203,10 +205,11 @@ export default function QuizScreen() {
         answers: finalAnswers,
       });
       setRecommendation(nextRecommendation);
+      await draft.clear().catch(() => undefined);
       setFinished(true);
-    } catch (error) {
+    } catch {
       Alert.alert("Couldn’t save your trial", "Your answers are still here. Please try saving again.");
-      console.warn("Quiz progress save failed", error);
+      console.warn("Quiz progress save failed");
     } finally {
       submitting.current = false;
       setSaving(false);
@@ -219,23 +222,21 @@ export default function QuizScreen() {
       void finishQuiz();
       return;
     }
-    if (selectedAnswer === questionItem.answer) setScore((current) => current + 1);
-    setCurrentQuestion((current) => current + 1);
-    setSelectedAnswer(null);
+    void draft.update({ index: currentQuestion + 1, selected: -1 }).catch(() => undefined);
   };
 
   const resetTrial = () => {
-    attemptId.current = Date.now();
-    setCurrentQuestion(0);
-    setSelectedAnswer(null);
-    setAnswers([]);
-    setScore(0);
+    attemptId.current = createQuizAttemptId();
+    void draft.update({ index: 0, selected: -1, answers: "[]" }).catch(() => undefined);
     setFinished(false);
     setQuizResult(null);
   };
 
   if (dailyMissionId && dailyError) return <LoadFailure title="Open your current quiz from Today" />;
   if (dailyMissionId && !dailyMission) return <LoadPending />;
+
+  if (draft.loadError || draftInvalid) return <LoadFailure title="Your saved quiz could not be opened" onRetry={draft.retry} />;
+  if (!draft.ready) return <LoadPending />;
 
   if (finished && quizResult) {
     const rank = getQuizRank(quizResult.percentage);
@@ -307,6 +308,7 @@ export default function QuizScreen() {
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <DraftStatus status={draft.status} saved={draft.hadSaved} retry={draft.retry} />
       <Text style={[styles.eyebrow, { color: theme.accent }]}>{cycleGate ? "CYCLE QUIZ" : dailyMissionId ? "DAILY QUIZ · REQUIRED" : "MISSION QUIZ"}</Text>
       <Text style={[styles.title, { color: theme.text }]}>Check what you learned.</Text>
       <Text style={[styles.subtitle, { color: theme.muted }]}>{questions.length} questions · answers explained</Text>

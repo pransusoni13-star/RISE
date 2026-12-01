@@ -1,13 +1,20 @@
-import React from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
+import React, { useState } from "react";
 import { router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
 
 export function PolicyPage({ title, intro, sections, children }: {
   title: string; intro: string; sections: { title: string; text: string }[]; children?: React.ReactNode;
 }) {
   const { theme } = useRiseAppearance();
-  return <ScrollView style={{ flex: 1, backgroundColor: theme.background }} contentContainerStyle={styles.content}>
+  const scrollY = useState(() => new Animated.Value(0))[0];
+  const [height, setHeight] = useState(0);
+  const [viewport, setViewport] = useState(0);
+  const scrollRange = Math.max(1, height - viewport);
+  return <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+    {height > viewport + 1 ? <View accessible={false} style={{ height: 2, backgroundColor: theme.border }}><Animated.View style={{ height: 2, backgroundColor: theme.accent, transformOrigin: "left center", transform: [{ scaleX: scrollY.interpolate({ inputRange: [0, scrollRange], outputRange: [0, 1], extrapolate: "clamp" }) }] }} /></View> : null}
+    <Animated.ScrollView onLayout={event => setViewport(event.nativeEvent.layout.height)} onContentSizeChange={(_, contentHeight) => setHeight(contentHeight)} onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })} scrollEventThrottle={16} style={{ flex: 1, backgroundColor: theme.background }} contentContainerStyle={styles.content}>
     <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.back}>
       <Text style={{ color: theme.accent }}>← Back</Text>
     </Pressable>
@@ -18,7 +25,7 @@ export function PolicyPage({ title, intro, sections, children }: {
       <Text style={[styles.body, { color: theme.muted }]}>{section.text}</Text>
     </View>)}
     {children}
-  </ScrollView>;
+  </Animated.ScrollView></SafeAreaView>;
 }
 const styles = StyleSheet.create({
   content: { width: "100%", maxWidth: 760, alignSelf: "center", padding: 22, paddingBottom: 48 },

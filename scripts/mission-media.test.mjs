@@ -21,7 +21,7 @@ function harness(){
   async delete(){files.delete(this.uri);}
  }
  const exports={};
- vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/missionMedia.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>{
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/missionMedia.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,URL,require:name=>{
   if(name==='react-native')return {Platform:{OS:'ios'}};
   assert.equal(name,'expo-file-system');return {File,Directory,Paths:{document:'file:///documents'}};
  }});
@@ -57,11 +57,39 @@ test('local media deletion is scoped to the owned evidence directory and reports
 test('failed evidence deletion keeps the records available for recovery',async()=>{
  const records=new Map([['RISE_MISSION_RECORDS','saved history']]);
  const exports={};
- vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/localData.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>{
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/localData.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,URL,require:name=>{
   if(name==='@react-native-async-storage/async-storage')return {__esModule:true,default:{getAllKeys:async()=>[...records.keys()],multiRemove:async keys=>keys.forEach(k=>records.delete(k))}};
+  if(name==='./focusDrafts')return {deleteFocusDraft:async()=>{}};
+  if(name==='./formDrafts')return {pauseFormDraftWrites:async()=>()=>{}};
   if(name==='./missionMedia')return {deleteRetainedMissionMedia:async()=>{throw Error('delete failed');}};
   assert.equal(name,'./sensitiveStorage');return {deleteSensitiveProfile:async()=>false};
  }});
  await assert.rejects(exports.deleteAllRiseData(),/delete failed/);
  assert.equal(records.get('RISE_MISSION_RECORDS'),'saved history');
+});
+
+test('retaining a recovered draft does not duplicate or discard its private attachment',async()=>{ const h=harness(); const first=await h.media.retainMissionMedia(asset); const again=await h.media.retainMissionMedia(first.asset); assert.equal(again.asset.uri,first.asset.uri); await again.discard(); assert.equal(h.files.has(first.asset.uri),true); });
+
+test('failed protected deletion retains the ownership marker and ordinary history',async()=>{
+ const records=new Map([['RISE_LOCAL_OWNER','alice'],['RISE_MISSION_RECORDS','history']]);const exports={};
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/localData.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>{
+  if(name==='@react-native-async-storage/async-storage')return {__esModule:true,default:{getAllKeys:async()=>[...records.keys()],multiRemove:async keys=>keys.forEach(k=>records.delete(k))}};
+  if(name==='./formDrafts')return {pauseFormDraftWrites:async()=>()=>{}};
+  if(name==='./missionMedia')return {deleteRetainedMissionMedia:async()=>{}};
+  if(name==='./focusDrafts')return {deleteFocusDraft:async()=>{}};
+  assert.equal(name,'./sensitiveStorage');return {deleteSensitiveProfile:async()=>{throw Error('keychain unavailable');}};
+ }});
+ await assert.rejects(exports.deleteAllRiseData(),/keychain/);assert.equal(records.get('RISE_LOCAL_OWNER'),'alice');assert.equal(records.get('RISE_MISSION_RECORDS'),'history');
+});
+
+test('partially failed ordinary deletion cannot remove the account ownership marker',async()=>{
+ const records=new Map([['RISE_LOCAL_OWNER','alice'],['RISE_MISSION_RECORDS','history'],['OTHER_APP','untouched']]);const exports={};
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../src/services/localData.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>{
+  if(name==='@react-native-async-storage/async-storage')return {__esModule:true,default:{getAllKeys:async()=>[...records.keys()],multiRemove:async keys=>{for(const key of keys.slice(0,1))records.delete(key);throw Error('partial deletion');},removeItem:async key=>records.delete(key)}};
+  if(name==='./formDrafts')return {pauseFormDraftWrites:async()=>()=>{}};
+  if(name==='./missionMedia')return {deleteRetainedMissionMedia:async()=>{}};
+  if(name==='./focusDrafts')return {deleteFocusDraft:async()=>{}};
+  assert.equal(name,'./sensitiveStorage');return {deleteSensitiveProfile:async()=>false};
+ }});
+ await assert.rejects(exports.deleteAllRiseData(),/partial/);assert.equal(records.get('RISE_LOCAL_OWNER'),'alice');assert.equal(records.get('OTHER_APP'),'untouched');
 });

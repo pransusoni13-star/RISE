@@ -1,3 +1,4 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import React from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -5,12 +6,12 @@ import { LEGAL_IDENTITY_READY, OPERATOR_LEGAL_NAME, OPERATOR_MAILING_ADDRESS } f
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "../constants/support";
 import { useRiseAppearance } from "../services/appearance";
 
-const UPDATED = "November 30, 2026";
+const UPDATED = "December 1, 2026";
 
 export default function PrivacyScreen() {
   const { theme } = useRiseAppearance();
   return (
-    <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}><ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={[styles.back, { borderColor: theme.controlBorder }]}>
         <Text allowFontScaling={false} style={[styles.backText, { color: theme.accent }]}>‹</Text>
       </Pressable>
@@ -39,7 +40,7 @@ export default function PrivacyScreen() {
         Usage analytics is off by default. If you opt in, RISE analyses account-linked mission activity, signup duration, approximate foreground-use duration and invite-share counts so the operator can improve onboarding and missions. Turning it off removes past signup timing, app-session timing and invite-share events from the active account service. Ordinary account progress remains for syncing and is excluded from optional operator activity analytics when consent is off. Progress is self-reported; competitive rankings and new leaderboard enrollment are disabled in this release. Members who previously joined can remove that earlier consent in Your Progress.
       </Section>
       <Section title="Cookies and device storage">
-        RISE uses browser or device storage for requested features such as sign-in, saved plans, consent and appearance. It does not set advertising cookies or embed third-party video trackers in this release. Optional usage analytics remains off until you separately opt in. Read Cookies &amp; Device Storage for storage purposes, persistence and controls.
+        RISE uses browser or device storage for requested features such as sign-in, saved plans, consent and appearance. Unfinished goal setup, quizzes, project checklists, proof notes, feedback and tour steps can be saved locally as you edit. Sensitive focus preferences use protected device storage on iOS and session memory on the web. Saved media stays in the app’s private device storage; choosing a replacement may retain the earlier local file until you delete local data. It does not set advertising cookies or embed third-party video trackers in this release. Optional usage analytics remains off until you separately opt in. Read Cookies &amp; Device Storage for storage purposes, persistence and controls.
       </Section>
       <Section title="Permissions">
         RISE requests photo, camera, microphone, or notification access only when you use a related feature. You can deny or change these permissions in device settings. Notifications are optional on-device reminders and are not guaranteed to arrive.
@@ -78,7 +79,7 @@ export default function PrivacyScreen() {
       <Pressable accessibilityRole="link" onPress={() => router.push("/support" as never)} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}>
         <Text style={[styles.secondaryText, { color: theme.text }]}>Open Support Center</Text>
       </Pressable>
-    </ScrollView>
+    </ScrollView></SafeAreaView>
   );
 }
 

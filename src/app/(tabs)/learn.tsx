@@ -1,7 +1,10 @@
+import { LoadPending } from "../../components/load-failure";
+import { MotionAccordion } from "../../components/motion";
+import { useResumeRevision } from "../../services/useAppActivity";
 import { LessonPractice } from "../../components/lesson-practice";
 import {useLocalDay} from "../../services/useLocalDay";
 import React, { useCallback, useMemo, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { createSevenDayPlan, loadProfile, PersonalizedMission, RiseProfile } from "../../services/personalization";
 import { spiritualResource, spiritualVideoSearch } from "../../services/spiritualResources";
@@ -13,6 +16,7 @@ import { useRiseAppearance } from "../../services/appearance";
 
 export default function LearnTabScreen() {
   useLocalDay();
+  const resumeRevision = useResumeRevision();
   const { theme } = useRiseAppearance();
   const [profile, setProfile] = useState<RiseProfile | null>(null);
   const [records, setRecords] = useState<Record<string, MissionRecord>>({});
@@ -24,6 +28,7 @@ export default function LearnTabScreen() {
   useFocusEffect(useCallback(() => {
     // A changed key represents an explicit retry and intentionally restarts this load.
     void reloadKey;
+    void resumeRevision;
     let active = true;
     setLoadError("");
     void Promise.all([loadProfile(), missionRepository.list()]).then(([saved, storedRecords]) => {
@@ -36,7 +41,7 @@ export default function LearnTabScreen() {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [reloadKey]));
+  }, [reloadKey, resumeRevision]));
 
   const plan = useMemo(() => profile ? createSevenDayPlan(profile) : [], [profile]);
   const completedDays = plan.filter((item) => records[item.id]?.status === "completed").map((item) => item.day);
@@ -56,7 +61,7 @@ export default function LearnTabScreen() {
     }
   };
 
-  if (loading) return <View style={[styles.loading, { backgroundColor: theme.background }]}><ActivityIndicator color={theme.accent} /><Text style={[styles.loadingText, { color: theme.muted }]}>Opening today’s lesson…</Text></View>;
+  if (loading) return <LoadPending />;
   if (loadError) return <View style={[styles.loading, { backgroundColor: theme.background }]}><Text style={[styles.stateTitle, { color: theme.text }]}>Your lesson is still safe.</Text><Text style={[styles.loadingText, { color: theme.muted }]}>{loadError}</Text><View style={styles.stateAction}><RiseButton label="Try again" onPress={() => { setLoading(true); setReloadKey((value) => value + 1); }} /></View></View>;
   if (!profile || !mission || !lesson) return <View style={[styles.loading, { backgroundColor: theme.background }]}><Text style={[styles.stateTitle, { color: theme.text }]}>Build a plan first.</Text><Text style={[styles.loadingText, { color: theme.muted }]}>Choose one direction so RISE can prepare a focused lesson.</Text><View style={styles.stateAction}><RiseButton label="Build my plan" onPress={() => router.replace("/popular-skills" as never)} /></View></View>;
 
@@ -75,11 +80,12 @@ export default function LearnTabScreen() {
       {faithSource ? <Pressable accessibilityRole="link" onPress={() => void openLearningResource(faithSource.url)} style={({ pressed }) => [styles.guideCard, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]}><View style={styles.guideBody}><Text style={[styles.guideTitle, { color: theme.text }]}>{faithSource.label}</Text><Text style={[styles.guideReason, { color: theme.muted }]}>Open reading library</Text></View><Text style={[styles.guideArrow, { color: theme.accent }]}>Open</Text></Pressable> : null}
     </> : guides.length ? guides.slice(0, 1).map((guide) => <Pressable key={guide.url} accessibilityRole="link" onPress={() => void openLearningResource(guide.url)} style={({ pressed }) => [styles.guideCard, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]}><View style={styles.guideBody}><Text style={[styles.guideTitle, { color: theme.text }]}>{guide.label}</Text><Text style={[styles.guideReason, { color: theme.muted }]} numberOfLines={1}>{guide.reason}</Text></View><Text style={[styles.guideArrow, { color: theme.accent }]}>Open</Text></Pressable>) : <Text style={[styles.sourceCaution, { color: theme.muted }]}>Start with a primary book or qualified teacher you trust.</Text>}
       <View style={styles.actionGap}><RiseButton variant="secondary" label={isSpiritual ? "Find a helpful video" : "Watch and learn"} onPress={() => void openLearningResource(isSpiritual ? spiritualVideoSearch(profile.spiritualTradition, mission.title) : mission.resourceUrl)} /></View>
-    <Pressable accessibilityRole="button" accessibilityState={{ expanded: showMoreLearning }} onPress={() => setShowMoreLearning((value) => !value)} style={[styles.moreToggle, { borderColor: theme.border }]}><Text style={[styles.moreToggleText, { color: theme.text }]}>{showMoreLearning ? "Hide projects & more" : "Projects & more resources"}</Text><Text style={[styles.moreToggleMark, { color: theme.accent }]}>{showMoreLearning ? "−" : "+"}</Text></Pressable>
-    {showMoreLearning ? <View style={styles.moreLearning}>
+    <MotionAccordion label="Projects & more resources" open={showMoreLearning} onToggle={() => setShowMoreLearning(value => !value)}>
+    <View style={styles.moreLearning}>
+
       {!isSpiritual ? guides.slice(1).map((guide) => <Pressable key={guide.url} accessibilityRole="link" onPress={() => void openLearningResource(guide.url)} style={({ pressed }) => [styles.guideCard, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]}><View style={styles.guideBody}><Text style={[styles.guideTitle, { color: theme.text }]}>{guide.label}</Text><Text style={[styles.guideReason, { color: theme.muted }]} numberOfLines={1}>{guide.reason}</Text></View><Text style={[styles.guideArrow, { color: theme.accent }]}>Open</Text></Pressable>) : null}
       <View style={styles.actionGap}><RiseButton variant="secondary" label="Explore practice projects" onPress={() => router.push("/(tabs)/projects" as never)} /></View>
-    </View> : null}
+    </View></MotionAccordion>
     <Text style={[styles.sourceCaution, { color: theme.muted }]}>External results are not RISE endorsements. Check the source.</Text>
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed }} disabled={mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed} style={({ pressed }) => [styles.quizButton, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]} onPress={() => router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), ...(mission.dailyFlowVersion === 1 ? { dailyMissionId: mission.id } : {}), goals: JSON.stringify(profile.selectedGoals) } } as any)}>
       <View><RiseEyebrow>MISSION QUIZ</RiseEyebrow><Text style={[styles.quizTitle, { color: theme.text }]}>Check what I learned</Text><Text style={[styles.quizHelp, { color: theme.muted }]}>{mission.dailyFlowVersion === 1 ? records[mission.id]?.proof?.review?.passed ? "Required · answers explained" : "Save your summary and media first" : "Optional · answers explained"}</Text></View><Text style={[styles.quizArrow, { color: theme.accent }]}>→</Text>

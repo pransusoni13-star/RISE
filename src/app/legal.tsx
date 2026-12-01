@@ -1,3 +1,4 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import React from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -28,7 +29,7 @@ export default function LegalScreen() {
     ]
   );
 
-  return <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+  return <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}><ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={[styles.back, { borderColor: theme.border }]}><Text style={[styles.backText, { color: theme.accent }]}>‹</Text></Pressable>
     <Text style={[styles.eyebrow, { color: theme.accent }]}>RISE • SAFETY DISCLOSURE</Text>
     <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>Use RISE safely.</Text>
@@ -95,7 +96,7 @@ export default function LegalScreen() {
       <Text style={[styles.noticeTitle, { color: theme.accent }]}>Release readiness notice</Text>
       <Text style={[styles.noticeText, { color: theme.text }]}>The operator identity and launch jurisdiction are not configured. Public App Store submission is blocked until they are supplied and the final policies are reviewed for the launch countries and audience.</Text>
     </View> : null}
-  </ScrollView>;
+  </ScrollView></SafeAreaView>;
 }
 
 function Section({ title, children }: { title: string; children: string }) {

@@ -126,7 +126,7 @@ export default function SettingsScreen() {
           if (user) await logout();
           setProfile(null);
           setUser(null);
-          Alert.alert("Local RISE data deleted", user ? "Your on-device data was removed and you were signed out. Your server account still exists." : "Your on-device profile and progress were removed.", [{ text: "Start Over", onPress: () => router.replace("/" as never) }]);
+          Alert.alert("Local RISE data deleted", user ? "Your on-device data was removed and you were signed out. Your server account still exists." : "Your on-device profile and progress were removed.", [{ text: "Start Over", onPress: () => { router.dismissAll(); router.replace("/" as never); } }]);
         } catch {
           Alert.alert("Could not finish deleting data", "Some local records may remain. Restart RISE, use Delete My RISE Data again, and verify that onboarding starts cleanly.");
         }
@@ -137,7 +137,7 @@ export default function SettingsScreen() {
   const deleteEverywhere = () => Alert.alert("Delete your RISE account?", "This permanently removes the server account and this device's RISE data. This cannot be undone.", [
     { text: "Cancel", style: "cancel" },
     { text: "Delete Account", style: "destructive", onPress: async () => {
-      try { await deleteCloudAccount(); await cancelDailyReminder(); await deleteAllRiseData(); router.replace("/" as never); }
+      try { await deleteCloudAccount(); await cancelDailyReminder(); await deleteAllRiseData(); router.dismissAll(); router.replace("/" as never); }
       catch { Alert.alert("Could not finish account deletion", "Check your connection and try again. Your account may still exist until the server confirms deletion."); }
     } },
   ]);

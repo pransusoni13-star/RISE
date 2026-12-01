@@ -1,3 +1,4 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import React from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -38,7 +39,8 @@ export default function HelpScreen() {
   };
 
   return (
-    <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}><ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Pressable accessibilityRole="button" onPress={() => router.back()} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: theme.accent }}>← Back</Text></Pressable>
       <Text style={[styles.eyebrow, { color: theme.accent }]}>RISE HELP CENTER</Text>
       <Text style={[styles.title, { color: theme.text }]}>Help that meets you where you are.</Text>
       <Text style={[styles.subtitle, { color: theme.muted }]}>Quick answers for proof, safety, privacy, and getting useful support.</Text>
@@ -74,7 +76,7 @@ export default function HelpScreen() {
       <Pressable accessibilityRole="button" style={[styles.legalButton, { backgroundColor: theme.accent }]} onPress={() => router.push("/legal" as any)}>
         <Text style={[styles.legalButtonText, { color: theme.accentInk }]}>Read Privacy, Safety & Terms →</Text>
       </Pressable>
-    </ScrollView>
+    </ScrollView></SafeAreaView>
   );
 }
 

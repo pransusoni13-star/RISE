@@ -1,3 +1,4 @@
+import { subscribeAppActivity } from "../services/appActivity";
 import React, {
   useCallback,
   useEffect,
@@ -88,6 +89,9 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
       setDraftDirty(false);
     }
   }, [mission.id]);
+  useEffect(() => subscribeAppActivity(state => {
+    if (state !== "active") void saveDraft().catch(() => setDraftError(true));
+  }), [saveDraft]);
   usePreventRemove(
     Boolean(record) && record?.status !== "completed" && draftDirty,
     ({ data }) => {
@@ -151,21 +155,10 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
     };
   }, [mission.id, mission.day, mission.skillId, mission.track]);
   useEffect(() => {
-    if (!record || record.status === "completed") return;
-    const timer = setTimeout(() => {
-      void missionRepository
-        .patch(mission.id, { reflection: note })
-        .then(() => {
-          if (draft.current.note === note) {
-            draft.current.dirty = false;
-            setDraftDirty(false);
-          }
-          setDraftError(false);
-        })
-        .catch(() => setDraftError(true));
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [mission.id, note, record]);
+    if (!record || record.status === "completed" || !draft.current.dirty) return;
+    void saveDraft().then(() => setDraftError(false)).catch(() => setDraftError(true));
+  }, [note, record, saveDraft]);
+
   const done = new Set(
     (record?.completedSteps || []).filter(
       (index) => index >= 0 && index < mission.steps.length,
@@ -228,7 +221,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         await saveDraft();
         if (record?.status === "proof_submitted" && record.proof?.review?.passed)
           router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), dailyMissionId: mission.id } } as never);
-        else router.push({ pathname: "/proof", params: { missionId: mission.id, task: mission.title, goal: mission.goal, skillId: mission.skillId, reflection: note, missionContext: `${mission.title} ${mission.focusSkill} ${mission.successCriteria}` } } as never);
+        else router.push({ pathname: "/proof", params: { missionId: mission.id, task: mission.title, goal: mission.goal, skillId: mission.skillId, missionContext: `${mission.title} ${mission.focusSkill} ${mission.successCriteria}` } } as never);
         return;
       }
       const result = await completeMission(mission.id, note);

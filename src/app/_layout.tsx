@@ -1,3 +1,6 @@
+import { MotionPolicyProvider, useMotionPolicy } from "../services/useAppActivity";
+import { PrivacyProtection } from "../components/privacy-protection";
+import { subscribeAppActivity } from "../services/appActivity";
 import "@/global.css";
 import { router, Stack, type ErrorBoundaryProps, usePathname } from "expo-router";
 import { useEffect, useState } from "react";
@@ -34,10 +37,11 @@ function ScreenErrorBoundary({ retry }: ErrorBoundaryProps) {
 }
 
 export default function RootLayout() {
-  return <RiseAppearanceProvider><ThemedRootLayout /></RiseAppearanceProvider>;
+  return <RiseAppearanceProvider><MotionPolicyProvider><ThemedRootLayout /></MotionPolicyProvider></RiseAppearanceProvider>;
 }
 
 function ThemedRootLayout() {
+  const motion = useMotionPolicy();
   const { theme } = useRiseAppearance();
   const pathname = usePathname();
   const [memberLocked, setMemberLocked] = useState<boolean | null>(null);
@@ -85,22 +89,26 @@ function ThemedRootLayout() {
     // Aggregate foreground time locally and sync every five minutes instead of
     // writing one analytics row per minute. Backgrounding still flushes the
     // partial session, so measured time remains accurate with far less load.
-    const interval = setInterval(recordElapsed, ANALYTICS_FLUSH_INTERVAL_MS);
-    const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "active") { activeSince = Date.now(); void getUsageAnalyticsConsent().catch(() => undefined); void flushCloudSyncQueue().catch(() => undefined); return; }
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const startTimer = () => { clearInterval(interval); interval = setInterval(recordElapsed, ANALYTICS_FLUSH_INTERVAL_MS); };
+    if (AppState.currentState === "active") startTimer();
+    const unsubscribeActivity = subscribeAppActivity((state) => {
+      if (state === "active") { startTimer(); activeSince = Date.now(); void getUsageAnalyticsConsent().catch(() => undefined); void flushCloudSyncQueue().catch(() => undefined); return; }
+      clearInterval(interval);
       recordElapsed();
       activeSince = 0;
     });
-    return () => { clearInterval(interval); subscription.remove(); };
+    return () => { clearInterval(interval); unsubscribeActivity(); };
   }, []);
   return (<View style={{ flex: 1, backgroundColor: theme.background }}>
+    <PrivacyProtection />
     <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
-    {showMemberHeader && memberLocked === false && !["/account", "/onboarding", "/quick-start", "/tour", "/"].includes(pathname) ? <AppPageHeader /> : null}
+    {showMemberHeader && memberLocked === false && !["/account", "/onboarding", "/quick-start", "/tour", "/", "/privacy", "/terms", "/privacy-choices", "/cookies", "/accessibility", "/help", "/support", "/legal", "/recover", "/verify-email"].includes(pathname) ? <AppPageHeader /> : null}
     <Stack
       unstable_screenErrorBoundary={ScreenErrorBoundary}
       screenOptions={{
         headerShown: false,
-        animation: "default",
+        animation: motion.reduce ? "none" : "slide_from_right",
         contentStyle: { backgroundColor: theme.background },
       }}
     >

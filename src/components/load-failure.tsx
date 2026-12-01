@@ -1,5 +1,6 @@
 import React from "react";
-import {ActivityIndicator, Pressable, StyleSheet, Text, View} from "react-native";
+import { LoadingSkeleton } from "./motion";
+import {Pressable, StyleSheet, Text, View} from "react-native";
 import {router} from "expo-router";
 import {useRiseAppearance} from "../services/appearance";
 
@@ -13,8 +14,8 @@ export function LoadFailure({title = "Your saved work needs another try", onRetr
 }
 
 export function LoadPending() {
-  const {theme}=useRiseAppearance();
-  return <View style={[styles.page,{backgroundColor:theme.background}]}><ActivityIndicator color={theme.accent} /><Text accessibilityLiveRegion="polite" style={[styles.body,{color:theme.muted,textAlign:"center"}]}>Opening your saved work…</Text></View>;
+  const { theme } = useRiseAppearance();
+  return <View style={[styles.page, { backgroundColor: theme.background }]}><LoadingSkeleton /></View>;
 }
 
 const styles=StyleSheet.create({
