@@ -112,3 +112,39 @@ test("unknown or prototype-like lesson topics fall back to the general lesson wi
     assert.match(quiz[0].question, /explanation/);
   }
 });
+
+
+test("basketball and barbering get their own short lessons and quizzes",()=>{
+  for(const [goal,focusSkill,title] of [["basketball","Ball Handling","Control before speed"],["barbering","Fades","Map the fade before cutting"]]){
+    const lesson=missionLesson({goal,focusSkill});
+    assert.equal(lesson.title,title);
+    const quiz=missionLessonQuiz(goal,focusSkill);
+    assert.equal(quiz.length,3);
+    assert.ok(quiz.every(q=>q.options.every(o=>o.length<=100)));
+  }
+});
+
+test("guided plans add four steps without rewriting old mission identities or increasing time",()=>{
+  const profile={...fallbackProfile,availableTime:"10 minutes",selectedGoals:["basketball"],customGoal:"Improve basketball"};
+  const legacy=createSevenDayPlan(profile),guided=createSevenDayPlan({...profile,dailyFlowVersion:1});
+  assert.ok(legacy.every(m=>m.steps.length===2));
+  assert.ok(guided.every(m=>m.steps.length===4 && m.duration<=10));
+  assert.ok(guided.every((m,i)=>m.id!==legacy[i].id));
+  assert.equal(JSON.stringify(createSevenDayPlan(profile)),JSON.stringify(legacy));
+});
+
+
+test("custom basketball tasks have basketball-specific guide and demonstration links",()=>{
+ const plan=createSevenDayPlan({...fallbackProfile,selectedGoals:["custom-life"],customGoal:"Get better at basketball",weeklySkill:"Ball Handling",focusSkills:["Ball Handling"],goalLibraryVersion:2,dailyFlowVersion:1});
+ assert.ok(plan.every(m=>new URL(m.guideUrl).hostname==="www.usab.com"));
+ assert.ok(plan.every(m=>m.resourceUrl==="https://www.youtube.com/watch?v=QVCFpcjxArY"));
+ const fades=createSevenDayPlan({...fallbackProfile,selectedGoals:["barbering"],weeklySkill:"Fades",focusSkills:["Fades"],dailyFlowVersion:1});
+ assert.match(fades[0].steps[1],/label each zone/i);
+ assert.match(fades[0].steps[2],/drawing or mannequin/i);
+});
+
+
+test("custom basketball footwork keeps its lesson topic with a direct video link",()=>{
+ const plan=createSevenDayPlan({...fallbackProfile,selectedGoals:["custom-life"],customGoal:"Improve basketball",weeklySkill:"Footwork",focusSkills:["Footwork"],goalLibraryVersion:2,dailyFlowVersion:1});
+ for(const mission of plan)assert.equal(missionLesson(mission).title,"Control before speed");
+});

@@ -15,9 +15,9 @@ export type ProofReview = {
   checks: { id: string; label: string; passed: boolean; detail: string }[];
 };
 
-export function isProofUriReused(records: { missionId: string; proof?: { uri?: string } }[], uri: string, missionId: string): boolean {
+export function isProofUriReused(records: { missionId: string; proof?: { uri?: string; sourceUri?: string } }[], uri: string, missionId: string): boolean {
   const normalized = uri.trim();
-  return Boolean(normalized) && records.some((record) => record.missionId !== missionId && record.proof?.uri?.trim() === normalized);
+  return Boolean(normalized) && records.some((record) => record.missionId !== missionId && (record.proof?.uri?.trim() === normalized || record.proof?.sourceUri?.trim() === normalized));
 }
 
 const stopWords = new Set([

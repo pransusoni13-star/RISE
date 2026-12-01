@@ -2,6 +2,16 @@ import type { CycleQuestion } from "./cycleQuiz";
 
 type Check = [prompt: string, correct: string, alternative: string, alternative: string, explanation: string];
 const checks: Record<string, Check[]> = {
+  "Control before speed": [
+    ["What should you compare in two stationary dribble attempts?", "Losses of control under similar conditions", "Only how fast you moved", "Only the ball's color", "A consistent setup and a count of control losses give you an observable result."],
+    ["You lose the ball repeatedly when speeding up. What next?", "Return to a comfortable, controlled pace", "Move faster to finish sooner", "Change the ball and drill at the same time", "The exercise prioritizes control before speed."],
+    ["Which comparison changes fewer conditions?", "Repeat 30 seconds with the same hand and setup", "Use a different hand, ball and time limit", "Compare your best moment with a professional clip", "Keeping conditions similar makes the practice easier to compare."],
+  ],
+  "Map the fade before cutting": [
+    ["What is a useful first result for planning a fade?", "A drawing with the height and transition zones labelled", "An unplanned cut on another person", "A photo of unopened tools", "A labelled map makes the intended transitions clear before using tools."],
+    ["A transition is missing from your drawing. What next?", "Correct the map before cutting", "Cut first and work out the plan later", "Move every guideline higher", "Planning practice lets you identify a gap without cutting hair."],
+    ["What should you review before using equipment?", "Sanitation and tool safety from the linked guide", "Only the finished style photo", "Only how quickly someone else works", "The lesson puts sanitation and safe tool use before speed or a finished style."],
+  ],
   "Make the result testable": [
     ["A price function takes price and quantity. Which test checks its result?", "Price 4 and quantity 3 return 12", "The function has a descriptive filename", "The code uses the fewest lines", "An expected output lets you compare what the function actually returns."],
     ["Which second test checks a different kind of case?", "A negative quantity produces a clear error", "Price 4 and quantity 3 again", "The same case with a different function name", "A failure case checks how the function handles an invalid input."],

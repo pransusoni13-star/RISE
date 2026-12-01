@@ -34,6 +34,7 @@ import { completeMission } from "../services/missionCompletion";
 import { recordProgressEvent } from "../services/auth";
 import { useRiseAppearance } from "../services/appearance";
 import { LoadFailure, LoadPending } from "../components/load-failure";
+import { EvidencePreview } from "../components/evidence-preview";
 import { PracticeResultForm } from "../components/practice-result-form";
 import { missionQuizParams } from "../services/missionLesson";
 import { ActionInstruction } from "../components/action-instruction";
@@ -221,6 +222,13 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
     lock.current = true;
     setSaving(true);
     try {
+      if (mission.dailyFlowVersion === 1) {
+        await saveDraft();
+        if (record?.status === "proof_submitted" && record.proof?.review?.passed)
+          router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), dailyMissionId: mission.id } } as never);
+        else router.push({ pathname: "/proof", params: { missionId: mission.id, task: mission.title, goal: mission.goal, skillId: mission.skillId, reflection: note, missionContext: `${mission.title} ${mission.focusSkill} ${mission.successCriteria}` } } as never);
+        return;
+      }
       const result = await completeMission(mission.id, note);
       setEarned(result.xp);
       setRecord(await missionRepository.get(mission.id));
@@ -290,6 +298,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
   };
   const openGuide = async () => {
     try {
+      await saveDraft();
       const url = mission.guideUrl || mission.resourceUrl;
       if (new URL(url).protocol !== "https:") throw new Error();
       await Linking.openURL(url);
@@ -329,6 +338,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         <Text style={[styles.successBody, { color: theme.muted }]}>
           {mission.title}
         </Text>
+        {record.proof?.uri && (record.proof.type === "photo" || record.proof.type === "video") ? <EvidencePreview key={record.proof.uri} uri={record.proof.uri} type={record.proof.type} description={record.proof.description} /> : null}
         {record.reflection ? (
           <View
             style={[
@@ -341,7 +351,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             </Text>
           </View>
         ) : null}
-        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: missionQuizParams(mission) } as never)} style={[styles.primary, { backgroundColor: theme.accent, marginTop: 20 }]}>
+        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), ...(mission.dailyFlowVersion === 1 ? { dailyMissionId: mission.id } : {}) } } as never)} style={[styles.primary, { backgroundColor: theme.accent, marginTop: 20 }]}>
           <Text style={[styles.primaryText, { color: theme.accentInk }]}>Next: mission quiz</Text>
         </Pressable>
         <Text style={[styles.small, { color: theme.muted }]}>Optional · check what you learned</Text>
@@ -498,7 +508,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         <Text style={[styles.eyebrow, { color: theme.muted }]}>
           {ready
             ? "READY TO SAVE"
-            : `STEP ${current + 1} OF ${mission.steps.length}`}
+            : `STEP ${current + 1} OF ${mission.steps.length}${mission.dailyFlowVersion === 1 ? ` · ${["Learn", "Practise", "Review", "Summary"][current]}` : ""}`}
         </Text>
         <Text
           accessibilityRole="header"
@@ -518,13 +528,13 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             ]}
           >
             <Text style={[styles.cardTitle, { color: theme.text }]}>
-              Summary (optional)
+              {mission.dailyFlowVersion === 1 ? "Your summary" : "Summary (optional)"}
             </Text>
             <Text style={[styles.small, { color: theme.muted }]}>
-              A result, a lesson, or your next idea. You can leave this blank.
+              {mission.dailyFlowVersion === 1 ? "Write 2–3 sentences about your attempt, result and next improvement. Add your photo or video on the next screen." : "A result, a lesson, or your next idea. You can leave this blank."}
             </Text>
             <TextInput
-              accessibilityLabel="Optional note about my task"
+              accessibilityLabel={mission.dailyFlowVersion === 1 ? "Mission summary" : "Optional note about my task"}
               value={note}
               onChangeText={changeNote}
               editable={!saving}
@@ -576,6 +586,11 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               text={mission.steps[current]}
               style={{ ...styles.instruction, color: theme.text }}
             />
+            <View style={{ marginTop: 12, borderTopWidth: 1, borderTopColor: theme.border, paddingTop: 8 }}>
+              <Text style={[styles.small, { color: theme.muted }]}>Resources for this step</Text>
+              <Pressable accessibilityRole="link" onPress={() => void openGuide()} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>{mission.guideLabel || "Watch a relevant demonstration"} ↗</Text></Pressable>
+              {mission.guideUrl ? <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(mission.resourceUrl).catch(() => Alert.alert("Couldn’t open video", "Check your connection and try again."))} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>Video demonstration ↗</Text></Pressable> : null}
+            </View>
             <Text style={[styles.small, { color: theme.muted }]}>
               Use the help below if you get stuck.
             </Text>
@@ -739,14 +754,14 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             {saving
               ? "Saving…"
               : ready || current === mission.steps.length - 1
-                ? "Save completed mission"
+                ? mission.dailyFlowVersion === 1 ? record?.status === "proof_submitted" ? "Finish daily quiz" : "Next: summary & evidence" : "Save completed mission"
                 : "I did this step  →"}
           </Text>
         </Pressable>
         <Text
           style={[styles.small, { color: theme.muted, textAlign: "center" }]}
         >
-          Save only after doing the step. No photo or written report required.
+          {mission.dailyFlowVersion === 1 ? "Four steps → summary & media → daily quiz. Your next mission opens after passing and the daily wait." : "Save only after doing the step. No photo or written report required."}
         </Text>
       </View>
     </KeyboardAvoidingView>

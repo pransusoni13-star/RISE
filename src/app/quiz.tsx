@@ -1,14 +1,17 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 
+import { submitDailyMissionQuiz } from "../services/missionCompletion";
+import { LoadFailure, LoadPending } from "../components/load-failure";
+import type { PersonalizedMission } from "../services/missionPlanner";
 import { CycleQuestion, getCycleQuestions, getQuizRank, QuizLearningContext } from "../services/cycleQuiz";
 import { addSkillXP, addXP, getNextRecommendation } from "../services/progressEngine";
 import { progressRepository } from "../services/progressRepository";
 import { createSevenDayPlan, loadProfile, updateProfile } from "../services/personalization";
 import { missionRepository } from "../services/missionRepository";
 import { recordProgressEvent } from "../services/auth";
-import { missionLessonQuiz } from "../services/missionLesson";
+import { missionLessonQuiz, missionQuizParams } from "../services/missionLesson";
 import { useRiseAppearance } from "../services/appearance";
 
 type QuizResult = {
@@ -67,11 +70,24 @@ export default function QuizScreen() {
     reflectionPrompt: routeString(params.reflectionPrompt),
   }), [params.focusSkill, params.missionSteps, params.missionTitle, params.reflectionPrompt, params.successCriteria, params.task, skillId]);
 
+  const dailyMissionId = routeString(params.dailyMissionId);
+  const [dailyMission, setDailyMission] = useState<PersonalizedMission | null>(null);
+  const [dailyError, setDailyError] = useState(false);
+  useEffect(() => {
+    if (!dailyMissionId) return;
+    let active = true;
+    void loadProfile().then(profile => {
+      const mission = createSevenDayPlan(profile).find(m => m.id === dailyMissionId && m.dailyFlowVersion === 1);
+      if (!mission) throw new Error("Mission changed");
+      if (active) setDailyMission(mission);
+    }).catch(() => { if (active) setDailyError(true); });
+    return () => { active = false; };
+  }, [dailyMissionId]);
   const questions = useMemo<CycleQuestion[]>(
-    () => !cycleGate && (params.lessonVersion === "1" || params.lessonVersion === "2")
+    () => dailyMission ? (() => { const p = missionQuizParams(dailyMission); return missionLessonQuiz(p.goal, p.focusSkill, p.lessonSeed, p.lessonTopic); })() : !cycleGate && (params.lessonVersion === "1" || params.lessonVersion === "2")
       ? missionLessonQuiz(primaryGoal, learningContext.focusSkill || skillId, routeString(params.lessonSeed, `${primaryGoal}:${skillId}`), routeString(params.lessonTopic) || undefined)
       : getCycleQuestions(primaryGoal, `${primaryGoal} ${selectedGoals}`, learningContext),
-    [learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, params.lessonSeed, params.lessonTopic, skillId],
+    [dailyMission, learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, params.lessonSeed, params.lessonTopic, skillId],
   );
 
   const submitting = useRef(false);
@@ -108,12 +124,13 @@ export default function QuizScreen() {
     finalAnswers[currentQuestion] = selectedAnswer;
     const finalScore = score + (selectedAnswer === questionItem.answer ? 1 : 0);
     const percentage = Math.round((finalScore / questions.length) * 100);
-    const passed = !cycleGate || percentage >= 80;
-    const earnedXP = cycleGate ? (passed ? 100 : 0) : Math.round(PRACTICE_REWARD * (percentage / 100));
+    const passed = (!cycleGate && !dailyMissionId) || percentage >= 80;
+    const earnedXP = cycleGate ? (passed ? 100 : 0) : dailyMissionId && !passed ? 0 : Math.round(PRACTICE_REWARD * (percentage / 100));
     const earnedCoins = earnedXP > 0 ? Math.max(5, Math.round(earnedXP / 5)) : 0;
     const masteryRank = getQuizRank(percentage);
 
     try {
+      const dailyResult = dailyMissionId ? await submitDailyMissionQuiz(dailyMissionId, finalAnswers) : null;
       if (cycleGate) {
         const profile = await loadProfile();
         const plan = createSevenDayPlan(profile);
@@ -130,10 +147,10 @@ export default function QuizScreen() {
       let alreadyRewarded = false;
       const progress = await progressRepository.update(current => {
         let progress = current;
-        const source = cycleGate ? `cycle-quiz:${cycleId}` : `practice-quiz:${primaryGoal}:${skillId}`;
+        const source = cycleGate ? `cycle-quiz:${cycleId}` : dailyMissionId ? `daily-quiz:${dailyMissionId}` : `practice-quiz:${primaryGoal}:${skillId}`;
         alreadyRewarded = progress.events.some((event) => event.type === "quiz" && event.metadata?.source === source && event.amount > 0);
 
-        if (!alreadyRewarded && (!cycleGate || passed)) {
+        if (!alreadyRewarded && ((!cycleGate && !dailyMissionId) || passed)) {
           progress = addXP(progress, earnedXP, "quiz", cycleGate ? `Rank trial passed — ${percentage}%` : `Mastery check — ${percentage}%`, cycleGate ? 50 : earnedCoins, {
             skillId,
             goal: primaryGoal,
@@ -178,7 +195,7 @@ export default function QuizScreen() {
       setQuizResult({
         score: finalScore,
         percentage,
-        earnedXP: alreadyRewarded ? 0 : earnedXP,
+        earnedXP: (alreadyRewarded ? 0 : earnedXP) + (dailyResult?.xp || 0),
         skillId,
         goal: primaryGoal,
         passed,
@@ -217,6 +234,9 @@ export default function QuizScreen() {
     setQuizResult(null);
   };
 
+  if (dailyMissionId && dailyError) return <LoadFailure title="Open your current quiz from Today" />;
+  if (dailyMissionId && !dailyMission) return <LoadPending />;
+
   if (finished && quizResult) {
     const rank = getQuizRank(quizResult.percentage);
     const missed = questions.map((item, index) => ({ item, answer: quizResult.answers[index] })).filter(({ item, answer }) => answer !== item.answer);
@@ -239,7 +259,7 @@ export default function QuizScreen() {
 
         <View style={[styles.rankTrack, { backgroundColor: theme.surfaceStrong }]}><View style={[styles.rankFill, { backgroundColor: theme.accent, width: `${quizResult.percentage}%` as `${number}%` }]} /></View>
         </> : null}
-        <Text style={[styles.rewardText, { color: theme.text }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Result saved · reward already claimed" : cycleGate ? `${requiredCorrect} correct answers are needed to unlock the next cycle` : "Your result is saved. Review the explanations below."}</Text>
+        <Text style={[styles.rewardText, { color: theme.text }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Result saved · reward already claimed" : (cycleGate || dailyMissionId) ? `${requiredCorrect} correct answers are needed to finish this quiz` : "Your result is saved. Review the explanations below."}</Text>
 
         {quizResult.badge ? <View style={[styles.badgeCard, { backgroundColor: theme.surfaceStrong }]}><Text style={[styles.eyebrow, { color: theme.accent }]}>NEW RISE BADGE</Text><Text style={[styles.badgeTitle, { color: theme.text }]}>{quizResult.badge}</Text></View> : null}
 
@@ -265,7 +285,7 @@ export default function QuizScreen() {
         </> : null}
 
         <Pressable accessibilityRole="button" style={({ pressed }) => [styles.primaryButton, { backgroundColor: theme.accent }, pressed && styles.pressed]} onPress={async () => {
-          if (cycleGate && !quizResult.passed) return resetTrial();
+          if ((cycleGate || dailyMissionId) && !quizResult.passed) return resetTrial();
           if (cycleGate) {
             const profile = await loadProfile();
             const goals = profile.selectedGoals.length ? profile.selectedGoals : [primaryGoal, "personal"];
@@ -273,7 +293,7 @@ export default function QuizScreen() {
             return;
           }
           router.replace("/(tabs)/today" as never);
-        }}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{cycleGate && !quizResult.passed ? "Train again" : cycleGate ? "Choose my next skills" : "Back to today’s mission"}</Text></Pressable>
+        }}><Text style={[styles.primaryButtonText, { color: theme.accentInk }]}>{(cycleGate || dailyMissionId) && !quizResult.passed ? "Review and retry" : cycleGate ? "Choose my next skills" : "Back to today’s mission"}</Text></Pressable>
 
         {!cycleGate && missed.length ? <Pressable accessibilityRole="button" style={({ pressed }) => [styles.secondaryButton, { borderColor: theme.border }, pressed && styles.pressed]} onPress={resetTrial}><Text style={[styles.secondaryButtonText, { color: theme.text }]}>Retry quiz</Text></Pressable> : null}
         <Pressable accessibilityRole="button" style={({ pressed }) => [styles.textButton, pressed && styles.pressed]} onPress={() => router.push({ pathname: "/progress-screen", params: { goal: primaryGoal, goals: selectedGoals } } as any)}><Text style={[styles.textButtonText, { color: theme.accent }]}>View my progress</Text></Pressable>
@@ -287,7 +307,7 @@ export default function QuizScreen() {
 
   return (
     <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <Text style={[styles.eyebrow, { color: theme.accent }]}>{cycleGate ? "CYCLE QUIZ" : "MISSION QUIZ"}</Text>
+      <Text style={[styles.eyebrow, { color: theme.accent }]}>{cycleGate ? "CYCLE QUIZ" : dailyMissionId ? "DAILY QUIZ · REQUIRED" : "MISSION QUIZ"}</Text>
       <Text style={[styles.title, { color: theme.text }]}>Check what you learned.</Text>
       <Text style={[styles.subtitle, { color: theme.muted }]}>{questions.length} questions · answers explained</Text>
 

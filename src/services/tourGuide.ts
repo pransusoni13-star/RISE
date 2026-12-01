@@ -30,9 +30,9 @@ export const TOUR_STEPS: TourStep[] = [
   {
     eyebrow: "STEP 3 · PROVE",
     title: "Do a little. Save your win.",
-    description: "Follow the practice steps. Save an optional summary or photo, then try the quiz.",
+    description: "Follow the practice steps. Save a summary and photo or video, then pass the daily quiz.",
     previewTitle: "COMPLETE THE MISSION",
-    previewRows: ["Complete the practice steps", "Add a summary, photo or video if useful", "Save, then take the mission quiz"],
+    previewRows: ["Complete the practice steps", "Save your summary and a photo or video", "Pass the quiz to complete the mission"],
     destination: "Your current task",
     destinationRoute: "/(tabs)/today",
   },

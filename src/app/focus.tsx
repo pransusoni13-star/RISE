@@ -92,6 +92,7 @@ export default function FocusScreen() {
         practiceCycle: 1,
         roadmapStage: 1,
         goalLibraryVersion: 2,
+        dailyFlowVersion: 1,
         practiceMode: undefined,
         practiceReason: undefined,
         practiceAction: undefined,

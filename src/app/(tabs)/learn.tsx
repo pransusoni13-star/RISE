@@ -85,8 +85,8 @@ export default function LearnTabScreen() {
       <View style={styles.actionGap}><RiseButton variant="secondary" label="Explore practice projects" onPress={() => router.push("/(tabs)/projects" as never)} /></View>
     </View> : null}
     <Text style={[styles.sourceCaution, { color: theme.muted }]}>External results are not RISE endorsements. Check the source.</Text>
-    <Pressable accessibilityRole="button" style={({ pressed }) => [styles.quizButton, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]} onPress={() => router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), goals: JSON.stringify(profile.selectedGoals) } } as any)}>
-      <View><RiseEyebrow>MISSION QUIZ</RiseEyebrow><Text style={[styles.quizTitle, { color: theme.text }]}>Check what I learned</Text><Text style={[styles.quizHelp, { color: theme.muted }]}>Optional · answers explained</Text></View><Text style={[styles.quizArrow, { color: theme.accent }]}>→</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled: mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed }} disabled={mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed} style={({ pressed }) => [styles.quizButton, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]} onPress={() => router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), ...(mission.dailyFlowVersion === 1 ? { dailyMissionId: mission.id } : {}), goals: JSON.stringify(profile.selectedGoals) } } as any)}>
+      <View><RiseEyebrow>MISSION QUIZ</RiseEyebrow><Text style={[styles.quizTitle, { color: theme.text }]}>Check what I learned</Text><Text style={[styles.quizHelp, { color: theme.muted }]}>{mission.dailyFlowVersion === 1 ? records[mission.id]?.proof?.review?.passed ? "Required · answers explained" : "Save your summary and media first" : "Optional · answers explained"}</Text></View><Text style={[styles.quizArrow, { color: theme.accent }]}>→</Text>
     </Pressable>
   </ScrollView>;
 }

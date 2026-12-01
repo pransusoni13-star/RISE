@@ -1,8 +1,16 @@
 # RISE App Store release readiness
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
-## Current result — Build 33
+## Current result — Build 34
+
+Version 1.0.1 (34) built and uploaded after the owner-authorized November 30 quota-reset attempt. Apple reports VALID, internal IN_BETA_TESTING and external WAITING_FOR_BETA_REVIEW. Public-group assignment is confirmed; public availability of 34 still awaits Apple. See [Build 34 receipts](TESTFLIGHT_BUILD_34.md).
+
+The exact built commit passed CI, including 141 app tests, type/lint/dependency/export checks and security/backend jobs. Actual artifact version, runtime and native-video symbol presence were inspected. This is not phone usability, camera/player, VoiceOver, interrupted-save or exhaustive security verification. New native video is isolated under runtime/app version 1.0.1; no OTA is sent to Build 33.
+
+Public App Store submission has not been performed. The version-1.0.1 listing/build selection and exact-build screenshots/QA remain; the Apple address-verification browser handoff is still pending. Hosting settings remain unverified through the connected Render workspace. No perfect quality or retention claim follows from automated checks.
+
+## Historical result — Build 33
 
 Version 1.0.0 (33) is built and uploaded. Apple's API reports VALID and IN_BETA_TESTING internally and externally; assignment to RISE Public Beta was read back. See [Build 33 receipts](TESTFLIGHT_BUILD_33.md) and [the changes](BUILD_33_GUIDED_PRACTICE.md).
 

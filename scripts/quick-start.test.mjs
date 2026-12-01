@@ -253,7 +253,7 @@ test("an unfamiliar goal can use a concrete personal practice brief without exce
     ...fallbackProfile,
     ...quickStartProfile("custom", 5, "Beyblade", undefined, { noTools: true }),
   });
-  assert.match(noTools[0].steps[0], /safe alternative/);
+  assert.match(noTools[0].steps[1], /safe alternative/);
 });
 
 test("new cycles use a clear feedback majority and leave ties unspecified", () => {

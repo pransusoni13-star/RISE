@@ -3,10 +3,10 @@ import type { RiseAppearanceMode, RiseTheme } from "./appearance";
 export const themes: Record<RiseAppearanceMode, RiseTheme> = {
   dark: {
     mode: "dark",
-    background: "#090909",
-    surface: "#121212",
-    surfaceStrong: "#1B1E1C",
-    border: "#303531",
+    background: "#050B08",
+    surface: "#0A1A13",
+    surfaceStrong: "#10281D",
+    border: "#315544",
     controlBorder: "#6B7B70",
     text: "#F8FBF9",
     muted: "#A1ADA6",

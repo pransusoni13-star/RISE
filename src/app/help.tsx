@@ -11,7 +11,7 @@ const resources = [
   },
   {
     title: "Fix photo or camera access",
-    text: "You can finish with a written result without any media permission. To attach media instead, open your phone Settings, choose RISE, then review Photos, Camera, and Microphone access.",
+    text: "Guided missions require a summary and one photo, screenshot or video. Choose an existing file, or open phone Settings → RISE to review Photos, Camera and Microphone access. Older saved plans may still allow a written result.",
   },
   {
     title: "A mission feels unsafe",

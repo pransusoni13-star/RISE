@@ -150,10 +150,10 @@ test('unreadable profile and reward markers cannot be replaced by defaults durin
   assert.equal(h.data.get('RISE_REWARD_REDEMPTIONS'),'{broken');
 });
 
-async function taskHarness() {
+async function taskHarness(guided = false) {
   const h=harness();
   await h.load('consentRepository').consentRepository.save();
-  const profile=await h.load('personalization').updateProfile(h.load('quickStart').quickStartProfile('study',5));
+  const profile=await h.load('personalization').updateProfile({...h.load('quickStart').quickStartProfile('study',5), dailyFlowVersion: guided ? 1 : undefined});
   const plan=h.load('missionPlanner').createSevenDayPlan(profile);
   return {...h,plan,missions:h.load('missionRepository').missionRepository,completion:h.load('missionCompletion'),engine:h.load('progressEngine')};
 }
@@ -179,7 +179,7 @@ test('feedback read failures and malformed history cannot erase earlier notes',a
   assert.equal((await repo.list())[0].deliveryStatus,'received');
 });
 
-test('a task completes without a required note or media and repeated taps cannot repeat rewards',async()=>{
+test('an existing legacy task completes without a required note or media and repeated taps cannot repeat rewards',async()=>{
   const h=await taskHarness(), mission=h.plan[0];
   await h.missions.patch(mission.id,{completedSteps:mission.steps.map((_,index)=>index),status:'proof_required'});
   const results=await Promise.all(Array.from({length:3},()=>h.completion.completeMission(mission.id,'')));
@@ -230,4 +230,51 @@ test('numeric observations stay local, require completion and cannot grant more 
   h.setLocked(true);
   await assert.rejects(h.completion.saveMissionMeasurement(mission.id,'4','answers','higher'),/owns/);
   assert.equal((await h.missions.get(mission.id)).measurement.value,3);
+});
+
+
+test('guided completion requires steps, a summary, media and a passed canonical quiz before rewarding', async()=>{
+  const h=await taskHarness(true), mission=h.plan[0];
+  assert.equal(mission.steps.length,4);
+  const input={asset:{type:'photo',uri:'file:///guided-proof.jpg',fileSize:20000,width:800,height:600,mimeType:'image/jpeg',fileName:'guided-proof.jpg'},reflection:'I practised recall with my notes closed and checked the missing ideas. Next time I will explain the weakest idea again before checking.',description:`My ${mission.focusSkill} practice shows the result of today's ${mission.title} task and one specific improvement.`,matchesMission:true,ownsWork:true};
+  await assert.rejects(h.completion.submitMissionEvidence(mission.id,input),/four steps/);
+  await h.missions.patch(mission.id,{completedSteps:[0,1,2,3],status:'proof_required'});
+  await assert.rejects(h.completion.completeMission(mission.id,input.reflection),/summary and photo/);
+  await assert.rejects(h.completion.submitMissionEvidence(mission.id,{...input,asset:{...input.asset,type:'text'}}),/photo or video/);
+  await assert.rejects(h.completion.submitMissionEvidence(mission.id,{...input,reflection:'Done.'}));
+  await h.completion.submitMissionEvidence(mission.id,input);
+  assert.equal((await h.missions.get(mission.id)).status,'proof_submitted');
+  assert.equal((await h.engine.progressRepository.load()).totalXP,0);
+  await assert.rejects(h.completion.completeMission(mission.id,input.reflection),/summary and photo/);
+  const params=h.load('missionLesson').missionQuizParams(mission);
+  const questions=h.load('missionLesson').missionLessonQuiz(params.goal,params.focusSkill,params.lessonSeed,params.lessonTopic);
+  await assert.rejects(h.completion.submitDailyMissionQuiz(mission.id,[99]),/each question/);
+  const failed=await h.completion.submitDailyMissionQuiz(mission.id,questions.map(q=>(q.answer+1)%q.options.length));
+  assert.equal(failed.passed,false);assert.equal(failed.xp,0);
+  assert.equal((await h.missions.get(mission.id)).status,'proof_submitted');
+  const answers=questions.map(q=>q.answer);
+  const results=await Promise.all([h.completion.submitDailyMissionQuiz(mission.id,answers),h.completion.submitDailyMissionQuiz(mission.id,answers)]);
+  assert.equal(results.reduce((sum,r)=>sum+r.xp,0),mission.reward);
+  const saved=await h.missions.get(mission.id);
+  assert.equal(saved.status,'completed');assert.equal(saved.dailyQuiz.passed,true);
+  assert.equal(saved.proof.type,'photo');assert.equal(saved.proof.uri,input.asset.uri);
+  assert.equal((await h.engine.progressRepository.load()).totalXP,mission.reward);
+});
+
+test('guided quiz cannot complete another day or skip saved evidence, consent, or account ownership', async()=>{
+  const h=await taskHarness(true), mission=h.plan[0];
+  await assert.rejects(h.completion.submitDailyMissionQuiz(mission.id,[0,1,2]),/summary and media/);
+  await h.missions.patch(h.plan[1].id,{completedSteps:[0,1,2,3]});
+  const input={asset:{type:'photo',uri:'file:///other-day.jpg',fileSize:20000,width:800,height:600},reflection:'I tested one idea and wrote down the result from this practice. Next time I will correct the weakest part and compare my attempts.',description:'This photo shows my recall practice result and the idea I need to review.',matchesMission:true,ownsWork:true};
+  await assert.rejects(h.completion.submitMissionEvidence(h.plan[1].id,input),/next day/);
+  h.setLocked(true);await assert.rejects(h.completion.submitDailyMissionQuiz(mission.id,[0,1,2]),/account that owns/);
+  h.setLocked(false);h.data.delete('RISE_CONSENT');await assert.rejects(h.completion.submitDailyMissionQuiz(mission.id,[0,1,2]),/privacy/);
+});
+
+test('unreadable saved daily quiz metadata is preserved for recovery',async()=>{
+  const h=harness(), repo=h.load('missionRepository').missionRepository;
+  const raw=JSON.stringify({one:{missionId:'one',status:'proof_submitted',completedSteps:[0],dailyQuiz:{score:99,total:3,passed:true,submittedAt:new Date().toISOString()}}});
+  h.data.set('RISE_MISSION_RECORDS',raw);
+  await assert.rejects(repo.patch('two',{status:'in_progress'}));
+  assert.equal(h.data.get('RISE_MISSION_RECORDS'),raw);
 });

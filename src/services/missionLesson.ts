@@ -4,8 +4,20 @@ import type { PersonalizedMission } from "./missionPlanner";
 export type MissionLesson = { title: string; idea: string; example: string; recall: string };
 
 /** Small offline lessons. Domain examples are teaching examples, not reported user results. */
-export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl">>): MissionLesson {
+export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl" | "guideUrl">>): MissionLesson {
   const context = `${mission.goal} ${mission.focusSkill}`.toLowerCase();
+  if (/basketball|ball[- ]handling|dribbl|usab\.com/i.test(`${context} ${mission.resourceUrl || ""} ${mission.guideUrl || ""}`)) return {
+    title: "Control before speed",
+    idea: "Practise a stationary dribble in a clear area. Use a comfortable stance and controlled bounces before trying to go faster. Count losses of control so you have something to compare.",
+    example: "Dribble for 30 seconds with the same hand and conditions. Record three losses of control, repeat, then compare control rather than how quickly you moved.",
+    recall: "What stayed the same, and how many times did you lose control?",
+  };
+  if (/barber|\bfades\b|clipper control/i.test(`${context} ${mission.resourceUrl || ""}`)) return {
+    title: "Map the fade before cutting",
+    idea: "Choose a fade height, then mark the planned transition zones on a drawing or mannequin. Study the linked sanitation and tool-safety guide before using equipment; a drawing is enough for planning practice.",
+    example: "Draw a side view and label the fade height and each planned guard transition. Check for a missing transition before doing any cutting.",
+    recall: "Where is each transition, and what will you check before using tools?",
+  };
   if (/\bbeyblade\b/i.test(`${context} ${mission.resourceUrl || ""}`)) return {
     title: "Compare a repeatable launch",
     idea: "Keep the Beyblade, launcher and enclosed stadium the same. Change one safe variable and record each result before drawing a conclusion.",

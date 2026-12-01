@@ -2,6 +2,7 @@ import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,7 +11,7 @@ import {
 } from "react-native";
 
 import { RiseButton, RiseCard, RiseEyebrow } from "../../components/rise-ui";
-import { getCurrentUser, RiseUser } from "../../services/auth";
+import { getCachedCurrentUser, RiseUser } from "../../services/auth";
 import { getAvailableMissionDay } from "../../services/dayUnlock";
 import {
   missionRepository,
@@ -52,7 +53,7 @@ export default function TodayTabScreen() {
       setLoadError("");
       void Promise.all([
         loadProfile(),
-        getCurrentUser().catch(() => null),
+        getCachedCurrentUser().catch(() => null),
         missionRepository.list(),
       ])
         .then(([storedProfile, storedUser, storedRecords]) => {
@@ -280,7 +281,7 @@ export default function TodayTabScreen() {
                   : todayComplete
                     ? "View completed mission"
                     : hasStarted
-                      ? "Continue mission"
+                      ? todayMission.dailyFlowVersion === 1 && todayRecord?.status === "proof_submitted" ? "Finish daily quiz" : "Continue mission"
                       : "Start today’s mission"
             }
             disabled={renewing}
@@ -315,7 +316,7 @@ export default function TodayTabScreen() {
               ? "Saved. Your next mission opens tomorrow."
               : hasStarted
                 ? "Your last step is saved. Start from there."
-                : "Learn first, or start with step one."}
+                : todayMission.dailyFlowVersion === 1 ? "Four steps · summary & media · daily quiz" : "Learn first, or start with step one."}
         </Text>
         {cycleComplete ? (
           <View style={styles.primaryAction}>
@@ -328,6 +329,22 @@ export default function TodayTabScreen() {
           </View>
         ) : null}
       </RiseCard>
+      {profile.dailyFlowVersion !== 1 ? <View style={{ marginTop: 12 }}>
+        <RiseButton variant="secondary" label="Use four-step missions" disabled={renewing || (hasStarted && !todayComplete)} onPress={() => Alert.alert("Start guided practice?", "Your completed work stays in Progress. This starts a fresh four-step cycle for the same goal, with a summary, photo or video, and a daily quiz.", [
+          { text: "Keep this plan", style: "cancel" },
+          { text: "Start guided cycle", onPress: () => { void (async () => {
+            if (renewLock.current) return;
+            renewLock.current = true; setRenewing(true);
+            try {
+              const current = await loadProfile();
+              if (current.skillStartDate !== profile.skillStartDate) throw new Error("Your plan changed. Reopen Today.");
+              setProfile(await updateProfile({ dailyFlowVersion: 1, goalLibraryVersion: 2, skillStartDate: new Date().toISOString(), practiceCycle: (current.practiceCycle || 1) + 1 }));
+            } catch (error) { Alert.alert("Couldn’t switch plans", error instanceof Error ? error.message : "Your saved work is still here."); }
+            finally { renewLock.current = false; setRenewing(false); }
+          })(); } },
+        ])} />
+        {hasStarted && !todayComplete ? <Text style={[styles.cycleHelp, { color: theme.muted }]}>Finish your saved task first, then switch without losing its work.</Text> : null}
+      </View> : null}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
         {[["/(tabs)/learn", "Guide & quiz"], ["/tour", "How to use RISE"]].map(([route, label]) => (
           <Pressable key={route} accessibilityRole="button" onPress={() => router.push(route as never)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12, borderWidth: 1, borderColor: theme.controlBorder, borderRadius: 12 }}>
