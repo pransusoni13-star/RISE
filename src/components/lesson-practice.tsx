@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
 import { MotionAccordion } from "./motion";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -9,18 +10,18 @@ export function LessonPractice({ lesson, finishLine, practiceFocus }: { lesson: 
   const { theme } = useRiseAppearance();
   const [revealed, setRevealed] = useState(false);
   return <View style={[styles.lesson, { borderColor: theme.border }]}>
-    <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>{lesson.title}</Text>
-    <Text style={[styles.body, { color: theme.text }]}>{lesson.idea}</Text>
+    <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>{formatCanadianCopy(lesson.title)}</Text>
+    <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(lesson.idea)}</Text>
     <View style={[styles.recall, { borderColor: theme.border }]}>
-      <Text style={[styles.label, { color: theme.accent }]}>{practiceFocus.title}</Text>
-      <Text style={[styles.body, { color: theme.text }]}>{practiceFocus.task}</Text>
-      <Text style={[styles.body, { color: theme.muted }]}>{practiceFocus.prompt}</Text>
+      <Text style={[styles.label, { color: theme.accent }]}>{formatCanadianCopy(practiceFocus.title)}</Text>
+      <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(practiceFocus.task)}</Text>
+      <Text style={[styles.body, { color: theme.muted }]}>{formatCanadianCopy(practiceFocus.prompt)}</Text>
     </View>
     <View style={[styles.recall, { borderColor: theme.border }]}>
       <Text style={[styles.label, { color: theme.accent }]}>Try from memory</Text>
-      <Text style={[styles.body, { color: theme.text }]}>{lesson.recall}</Text>
+      <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(lesson.recall)}</Text>
       <MotionAccordion label="Compare with an example" open={revealed} onToggle={() => setRevealed(value => !value)}>
-        <Text style={[styles.example, { color: theme.muted }]}>{lesson.example}</Text>
+        <Text style={[styles.example, { color: theme.muted }]}>{formatCanadianCopy(lesson.example)}</Text>
         <Text style={[styles.example, { color: theme.text }]}>What would you change in your own attempt?</Text>
       </MotionAccordion>
     </View>

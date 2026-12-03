@@ -93,3 +93,11 @@ test('partially failed ordinary deletion cannot remove the account ownership mar
  }});
  await assert.rejects(exports.deleteAllRiseData(),/partial/);assert.equal(records.get('RISE_LOCAL_OWNER'),'alice');assert.equal(records.get('OTHER_APP'),'untouched');
 });
+
+test('abandoned media cleanup preserves saved proof and the original gallery file',async()=>{
+ const h=harness(), saved=await h.media.retainMissionMedia(asset);
+ assert.equal(await h.media.discardUnreferencedMissionMedia(saved.asset.uri,[saved.asset.uri]),false);assert.equal(h.files.has(saved.asset.uri),true);
+ assert.equal(await h.media.discardUnreferencedMissionMedia(asset.uri,[]),false);
+ assert.equal(await h.media.discardUnreferencedMissionMedia('file:///documents/unrelated.txt',[]),false);
+ assert.equal(await h.media.discardUnreferencedMissionMedia(saved.asset.uri,[]),true);assert.equal(h.files.has(saved.asset.uri),false);assert.equal(h.files.has(asset.uri),true);
+});

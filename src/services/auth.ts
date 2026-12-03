@@ -504,9 +504,9 @@ export async function setUsageAnalyticsConsent(optIn: boolean): Promise<boolean>
 const FALLBACK_SKILLS: PopularSkill[] = [
   { slug: "react-native", name: "React Native", category: "Career", description: "Build useful mobile apps with guided practice.", default_goal: "software-engineer", popularity_rank: 1 },
   { slug: "youtube-storytelling", name: "YouTube Storytelling", category: "Creator", description: "Create stronger hooks, stories, and retention.", default_goal: "youtube", popularity_rank: 2 },
-  { slug: "barbering-fades", name: "Barbering Fades", category: "Trade", description: "Practice consultation, blending, and finish quality.", default_goal: "barbering", popularity_rank: 3 },
+  { slug: "barbering-fades", name: "Barbering Fades", category: "Trade", description: "Practise consultation, blending, and finish quality.", default_goal: "barbering", popularity_rank: 3 },
   { slug: "strength-basics", name: "Strength Basics", category: "Fitness", description: "Build safe form, recovery, and progression.", default_goal: "fitness", popularity_rank: 4 },
-  { slug: "graphic-design", name: "Graphic Design", category: "Creative", description: "Learn hierarchy, type, color, layout, and critique.", default_goal: "graphic-design", popularity_rank: 5 },
+  { slug: "graphic-design", name: "Graphic Design", category: "Creative", description: "Learn hierarchy, type, colour, layout, and critique.", default_goal: "graphic-design", popularity_rank: 5 },
   { slug: "focus-habits", name: "Focus & Habits", category: "Personal", description: "Create a repeatable system for attention and follow-through.", default_goal: "personal", popularity_rank: 6 },
 ];
 

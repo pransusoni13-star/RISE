@@ -58,3 +58,10 @@ test('written results complete without media permission but still require a conc
   }
   assert.equal(reviewProof({...written,evidenceType:'media'}).passed, false);
 });
+
+test('proof matching accepts common Canadian and American spelling equivalents',()=>{
+ for(const [context,word]of [['colour','color'],['behaviour','behavior'],['centre','center'],['practise','practice']]){
+  const review=reviewProof({evidenceType:'text',reflection:'I tested three options and recorded their visible differences. I will compare the next attempt using the same conditions.',proofDescription:`I tested the ${word} using three options and saved the comparison for my next attempt.`,missionContext:context,matchesMission:true,ownsWork:true});
+  assert.equal(review.checks.find(check=>check.id==='match').passed,true,context);
+ }
+});

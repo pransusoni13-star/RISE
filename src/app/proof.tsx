@@ -1,4 +1,5 @@
-import { retainDraftMissionMedia } from "../services/draftMedia";
+import { formatCanadianCopy } from "../services/canadianEnglish";
+import { discardDraftMissionMedia, retainDraftMissionMedia } from "../services/draftMedia";
 import { getFormDraftGeneration } from "../services/formDrafts";
 import { useFormDraft } from "../services/useFormDraft";
 import { DraftStatus } from "../components/draft-status";
@@ -47,6 +48,8 @@ function ProofContent() {
   const insets = useSafeAreaInsets();
   const { theme } = useRiseAppearance();
   const styles = useMemo(() => createStyles(theme), [theme]);
+  const formActive = useRef(true);
+  useEffect(() => { formActive.current = true; return () => { formActive.current = false; }; }, []);
   const pickerSession = useRef(capturePrivateDataSession());
   const pickerEpoch = useRef(getFormDraftGeneration());
   const params = useLocalSearchParams();
@@ -101,6 +104,7 @@ function ProofContent() {
   const [recordReady, setRecordReady] = useState(false);
   const [recordLoadError, setRecordLoadError] = useState("");
   const submitLock = useRef(false);
+  const pickerLock = useRef(false);
   const feedbackLock = useRef(false);
 
   const refreshNextMission = async (currentMissionId: string) => {
@@ -209,16 +213,32 @@ function ProofContent() {
     }
 
     try {
+      const previousUri = assetUri;
       const retained = await retainDraftMissionMedia(details, pickerSession.current, pickerEpoch.current);
+      if (!formActive.current) { await retained.discard(); return; }
       await draft.update({ proofType: type, uri: retained.asset.uri, asset: JSON.stringify(retained.asset), sourceUri: details.uri });
+      if (previousUri && previousUri !== retained.asset.uri) {
+        await missionRepository.list().then(records => discardDraftMissionMedia(previousUri, [retained.asset.uri, ...records.flatMap(record => record.proof?.uri ? [record.proof.uri] : [])], pickerSession.current, pickerEpoch.current)).catch(() => undefined);
+      }
     } catch {
       setPickerError("Attachment not saved. Check free device storage, then retry. Your typed draft has not been cleared.");
     }
   };
 
+  const removeSelectedAsset = async () => {
+    if (submitLock.current || pickerLock.current || submitted) return;
+    pickerLock.current = true; setPickerBusy(true);
+    const previousUri = assetUri;
+    try {
+      await draft.update({ proofType: "", uri: "", asset: "", matches: false, owns: false, sourceUri: "" });
+      await missionRepository.list().then(records => discardDraftMissionMedia(previousUri, records.flatMap(record => record.proof?.uri ? [record.proof.uri] : []), pickerSession.current, pickerEpoch.current)).catch(() => undefined);
+    } catch { setPickerError("The change was not saved. Your earlier attachment remains on this device; try again."); }
+    finally { pickerLock.current = false; setPickerBusy(false); }
+  };
+
   const attachFromLibrary = async () => {
-    if (saving || submitted || pickerBusy) return;
-    setPickerBusy(true);
+    if (submitLock.current || submitted || pickerLock.current) return;
+    pickerLock.current = true; setPickerBusy(true);
     setPickerError("");
     try {
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -246,13 +266,13 @@ function ProofContent() {
       setPickerError("Your library did not open. Reload RISE and check photo permission.");
       Alert.alert("Attachment did not open", "Reload RISE and try again. If access was denied, enable Photos in your phone Settings.");
     } finally {
-      setPickerBusy(false);
+      pickerLock.current = false; setPickerBusy(false);
     }
   };
 
   const captureProof = async (type: "photo" | "video") => {
-    if (saving || submitted || pickerBusy) return;
-    setPickerBusy(true);
+    if (submitLock.current || submitted || pickerLock.current) return;
+    pickerLock.current = true; setPickerBusy(true);
     setPickerError("");
     try {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
@@ -278,7 +298,7 @@ function ProofContent() {
       setPickerError("The camera did not open. Reload RISE and check camera permission.");
       Alert.alert("Camera did not open", "Reload RISE and try again. You can also attach a saved screenshot or video.");
     } finally {
-      setPickerBusy(false);
+      pickerLock.current = false; setPickerBusy(false);
     }
   };
 
@@ -321,7 +341,7 @@ function ProofContent() {
       return;
     }
 
-    if (!recordReady || saving || submitted || submitLock.current) {
+    if (!recordReady || saving || submitted || submitLock.current || pickerLock.current) {
       return;
     }
 
@@ -467,7 +487,7 @@ function ProofContent() {
           </Text>
 
           <Text style={[styles.successSubtitle, { color: theme.muted }]}>
-            {taskTitle} completed.
+            {formatCanadianCopy(taskTitle)} completed.
           </Text>
 
           {earnedXP > 0 ? (
@@ -682,7 +702,7 @@ function ProofContent() {
           </Text>
 
           <Text style={[styles.taskTitle, { color: theme.text }]}>
-            {taskTitle}
+            {formatCanadianCopy(taskTitle)}
           </Text>
         </View>
 
@@ -799,7 +819,7 @@ function ProofContent() {
                 : "Screenshot or photo selected"}
             </Text>
             <EvidencePreview key={assetUri} uri={assetUri} type={proofType === "video" ? "video" : "photo"} description={resultDescription} onUnavailable={() => { setAssetDetails(null); setPickerError("This attachment could not be opened. Choose another downloaded file."); }} />
-            <Pressable accessibilityRole="button" accessibilityLabel="Remove or replace proof attachment" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => { setProofType(null); setAssetUri(""); setAssetDetails(null); setMatchesMission(false); setOwnsWork(false); }}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Remove or replace proof attachment" style={{ minHeight: 44, justifyContent: "center" }} disabled={saving || pickerBusy} onPress={() => void removeSelectedAsset()}>
               <Text style={styles.replaceText}>Remove or replace</Text>
             </Pressable>
           </View>
@@ -809,7 +829,7 @@ function ProofContent() {
           <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
           <Text style={styles.reviewEyebrow}>YOUR RESULT</Text>
           <Text style={[styles.reviewTitle, { color: theme.text }]}>{singleSummary ? "One summary of your practice" : "What does your attachment show?"}</Text>
-          <Text style={[styles.reviewText, { color: theme.muted }]}>Name the attempt, a result you observed, and how it connects to “{taskTitle}.” Include a count, time or concrete change when useful.</Text>
+          <Text style={[styles.reviewText, { color: theme.muted }]}>Name the attempt, a result you observed, and how it connects to “{formatCanadianCopy(taskTitle)}.” Include a count, time or concrete change when useful.</Text>
           <TextInput
             accessibilityLabel={singleSummary ? "Mission summary: attempt, result and next change" : "Describe how your attachment shows the mission result"}
             value={resultDescription}

@@ -4,12 +4,12 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { readFileSync } from 'node:fs';
 function harness(os='ios', mediaMock) {
- const data=new Map(), secure=new Map(), modules=new Map(); let owner='alice', session=0, locked=false, failWrite=false;
- const storage={getItem:async k=>data.get(k)??null,setItem:async(k,v)=>{if(failWrite)throw Error('storage full');data.set(k,v);},removeItem:async k=>data.delete(k),getAllKeys:async()=>[...data.keys()],multiGet:async keys=>keys.map(k=>[k,data.get(k)??null])};
+ const data=new Map(), secure=new Map(), modules=new Map(), batchSizes=[]; let readHold=null; let owner='alice', session=0, locked=false, failWrite=false;
+ const storage={getItem:async k=>{const raw=data.get(k)??null;if(readHold?.key===k){readHold.started();await readHold.gate;}return raw;},setItem:async(k,v)=>{if(failWrite)throw Error('storage full');data.set(k,v);},removeItem:async k=>data.delete(k),getAllKeys:async()=>[...data.keys()],multiGet:async keys=>{batchSizes.push(keys.length);return keys.map(k=>[k,data.get(k)??null]);}};
  const auth={isMemberDataLocked:async()=>locked,capturePrivateDataSession:()=>session,isPrivateDataSessionCurrent:s=>s===session,getCachedCurrentUser:async()=>({id:owner})};
  const safe={WHEN_UNLOCKED_THIS_DEVICE_ONLY:'device-only',getItemAsync:async k=>secure.get(k)??null,setItemAsync:async(k,v,options)=>{assert.equal(options.keychainAccessible,'device-only');if(failWrite)throw Error('storage full');secure.set(k,v);},deleteItemAsync:async k=>secure.delete(k)};
  function load(name){if(modules.has(name))return modules.get(name);const exports={};modules.set(name,exports);vm.runInNewContext(ts.transpileModule(readFileSync(new URL(`../src/services/${name}.ts`,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:dep=>{if(dep==='@react-native-async-storage/async-storage')return {__esModule:true,default:storage};if(dep==='./auth')return auth;if(dep==='./missionMedia' && mediaMock)return mediaMock;if(dep==='react-native')return {Platform:{OS:os}};if(dep==='expo-secure-store')return safe;assert.match(dep,/^\.\/[\w]+$/);return load(dep.slice(2));}});return exports;}
- return {data,secure,load,changeOwner:next=>{owner=next;session++;},lock:()=>{locked=true;},fail:value=>{failWrite=value;}};
+ return {data,secure,load,batchSizes,holdRead:(key,gate,started)=>{readHold={key,gate,started};},changeOwner:next=>{owner=next;session++;},lock:()=>{locked=true;},fail:value=>{failWrite=value;}};
 }
 const fields={note:'first',checked:false,count:1};
 test('saved draft edits recover and remain owned by their account',async()=>{
@@ -65,4 +65,22 @@ test('deletion drains a picker copy and discards a file that finishes after dele
 test('overlapping deletion pauses cannot reopen saving early or resurrect resume metadata',async()=>{
  const h=harness(), service=h.load('formDrafts'), repo=service.formDrafts;await repo.save('feedback',fields,{pathname:'/feedback'});const key=[...h.data.keys()][0], raw=h.data.get(key);
  const first=await service.pauseFormDraftWrites(), second=await service.pauseFormDraftWrites();first();first();await assert.rejects(repo.save('feedback',fields),/deletion/);await repo.suspendResume('feedback');assert.equal(h.data.get(key),raw);second();await repo.save('feedback',fields);assert.equal(h.data.size,1);
+});
+
+test('resume recovery reads bounded batches and preserves oversized or unreadable entries',async()=>{
+ const h=harness(), repo=h.load('formDrafts').formDrafts;
+ for(let i=0;i<100;i++)h.data.set(`RISE_FORM_DRAFT:alice:task${i}`,JSON.stringify({version:1,updatedAt:i,resume:{pathname:'/proof',params:{missionId:`m${i}`}},fields}));
+ const oversized='x'.repeat(25000);h.data.set('RISE_FORM_DRAFT:alice:large',oversized);h.data.set('RISE_FORM_DRAFT:alice:broken','{bad');
+ assert.equal((await repo.latestResume()).params.missionId,'m99');assert.ok(h.batchSizes.length>=7);assert.ok(h.batchSizes.every(size=>size<=16));assert.equal(h.data.get('RISE_FORM_DRAFT:alice:large'),oversized);
+ await assert.rejects(repo.load('large',fields),/too large/);
+});
+test('an asynchronous draft read cannot restore data after explicit deletion',async()=>{
+ const h=harness(), service=h.load('formDrafts'), repo=service.formDrafts;await repo.save('feedback',fields);const key=[...h.data.keys()][0];let release,started;
+ const gate=new Promise(resolve=>{release=resolve;}),entered=new Promise(resolve=>{started=resolve;});h.holdRead(key,gate,started);
+ const pending=repo.load('feedback',fields);await entered;const resume=await service.pauseFormDraftWrites();h.data.clear();resume();release();await assert.rejects(pending,/data changed/);
+});
+test('abandoned-media cleanup rejects stale accounts and deletion epochs',async()=>{
+ let deleted=0;const h=harness('ios',{discardUnreferencedMissionMedia:async()=>{deleted++;return true;}}), service=h.load('formDrafts'), media=h.load('draftMedia');
+ h.changeOwner('bob');assert.equal(await media.discardDraftMissionMedia('file:///private/old.jpg',[],0,0),false);
+ const resume=await service.pauseFormDraftWrites();assert.equal(await media.discardDraftMissionMedia('file:///private/old.jpg',[],1,0),false);resume();assert.equal(deleted,0);
 });

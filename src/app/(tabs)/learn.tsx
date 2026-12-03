@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../../services/canadianEnglish";
 import { LoadPending } from "../../components/load-failure";
 import { MotionAccordion } from "../../components/motion";
 import { useResumeRevision } from "../../services/useAppActivity";
@@ -67,8 +68,8 @@ export default function LearnTabScreen() {
 
   return <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <RiseEyebrow>{`DAY ${mission.day} · ${mission.duration} MIN`}</RiseEyebrow>
-    <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{mission.focusSkill}</Text>
-    <Text style={[styles.subtitle, { color: theme.muted }]}>{mission.title}</Text>
+    <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{formatCanadianCopy(mission.focusSkill)}</Text>
+    <Text style={[styles.subtitle, { color: theme.muted }]}>{formatCanadianCopy(mission.title)}</Text>
     <LessonPractice key={mission.id} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} />
     <RiseButton label={records[mission.id]?.status === "completed" ? "View completed mission" : "Next: practise this"} onPress={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
     <View style={styles.learningHeader}>

@@ -1,3 +1,5 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
+import { formDrafts } from "../services/formDrafts";
 import { useFormDraft } from "../services/useFormDraft";
 import { DraftStatus } from "../components/draft-status";
 import { createQuizAttemptId, quizDraftKey, readQuizDraft } from "../services/quizDraft";
@@ -205,6 +207,7 @@ export default function QuizScreen() {
         answers: finalAnswers,
       });
       setRecommendation(nextRecommendation);
+      if (dailyMissionId && dailyResult?.passed) await formDrafts.remove(`proof:${dailyMissionId}`).catch(() => undefined);
       await draft.clear().catch(() => undefined);
       setFinished(true);
     } catch {
@@ -269,18 +272,18 @@ export default function QuizScreen() {
         {missed.map(({ item, answer }, index) => (
           <View key={item.question} style={[styles.reviewCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
             <Text style={[styles.reviewNumber, { color: theme.accent }]}>REVIEW {index + 1}</Text>
-            <Text style={[styles.reviewQuestion, { color: theme.text }]}>{item.question}</Text>
-            <Text style={[styles.reviewAnswer, { color: theme.muted }]}>Your answer: {typeof answer === "number" ? item.options[answer] : "No answer"}</Text>
-            <Text style={[styles.reviewCorrect, { color: theme.text }]}>Best answer: {item.options[item.answer]}</Text>
-            <Text style={[styles.reviewWhy, { color: theme.muted }]}>{item.explanation}</Text>
+            <Text style={[styles.reviewQuestion, { color: theme.text }]}>{formatCanadianCopy(item.question)}</Text>
+            <Text style={[styles.reviewAnswer, { color: theme.muted }]}>Your answer: {formatCanadianCopy(typeof answer === "number" ? item.options[answer] : "No answer")}</Text>
+            <Text style={[styles.reviewCorrect, { color: theme.text }]}>Best answer: {formatCanadianCopy(item.options[item.answer])}</Text>
+            <Text style={[styles.reviewWhy, { color: theme.muted }]}>{formatCanadianCopy(item.explanation)}</Text>
           </View>
         ))}
 
         {cycleGate ? <>
         <View style={[styles.nextCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.eyebrow, { color: theme.accent }]}>NEXT TRAINING MOVE</Text>
-          <Text style={[styles.nextTitle, { color: theme.text }]}>{recommendation?.title ?? "Apply what you learned"}</Text>
-          <Text style={[styles.nextText, { color: theme.muted }]}>{recommendation?.description ?? "Use the review above in one focused attempt."}</Text>
+          <Text style={[styles.nextTitle, { color: theme.text }]}>{formatCanadianCopy(recommendation?.title ?? "Apply what you learned")}</Text>
+          <Text style={[styles.nextText, { color: theme.muted }]}>{formatCanadianCopy(recommendation?.description ?? "Use the review above in one focused attempt.")}</Text>
         </View>
 
         </> : null}
@@ -322,7 +325,7 @@ export default function QuizScreen() {
 
       <View style={[styles.questionCard, { backgroundColor: theme.surface, borderColor: selectedAnswer === null ? theme.border : isCorrect ? theme.accent : theme.border }]}>
         <Text style={[styles.focusLabel, { color: theme.accent }]}>{questionItem.focus.toUpperCase()}</Text>
-        <Text style={[styles.question, { color: theme.text }]}>{questionItem.question}</Text>
+        <Text style={[styles.question, { color: theme.text }]}>{formatCanadianCopy(questionItem.question)}</Text>
         <View style={styles.options}>
           {questionItem.options.map((option, index) => {
             const selected = selectedAnswer === index;
@@ -344,7 +347,7 @@ export default function QuizScreen() {
                 ]}
               >
                 <View style={[styles.optionKey, { borderColor: revealed && correct ? theme.accent : theme.border }]}><Text style={[styles.optionKeyText, { color: revealed && correct ? theme.accent : theme.muted }]}>{String.fromCharCode(65 + index)}</Text></View>
-                <Text style={[styles.optionText, { color: revealed && correct ? theme.text : theme.muted }, selected && { color: theme.text }]}>{option}</Text>
+                <Text style={[styles.optionText, { color: revealed && correct ? theme.text : theme.muted }, selected && { color: theme.text }]}>{formatCanadianCopy(option)}</Text>
               </Pressable>
             );
           })}
@@ -353,8 +356,8 @@ export default function QuizScreen() {
         {selectedAnswer !== null ? (
           <View accessibilityRole="alert" style={[styles.coachNote, { backgroundColor: theme.surfaceStrong, borderColor: isCorrect ? theme.accent : theme.border }]}>
             <Text style={[styles.coachLabel, { color: isCorrect ? theme.accent : theme.text }]}>{isCorrect ? "MASTERED" : "TRAINING NOTE"}</Text>
-            {!isCorrect ? <Text style={[styles.correctLine, { color: theme.text }]}>Best answer: {questionItem.options[questionItem.answer]}</Text> : null}
-            <Text style={[styles.coachText, { color: theme.muted }]}>{questionItem.explanation}</Text>
+            {!isCorrect ? <Text style={[styles.correctLine, { color: theme.text }]}>Best answer: {formatCanadianCopy(questionItem.options[questionItem.answer])}</Text> : null}
+            <Text style={[styles.coachText, { color: theme.muted }]}>{formatCanadianCopy(questionItem.explanation)}</Text>
           </View>
         ) : null}
       </View>

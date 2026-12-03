@@ -98,11 +98,17 @@ export function reflectionQuality(value: string) {
   };
 }
 
+function normalizeProofTerms(value: string): string {
+  return value.toLowerCase().replace(/\bcolors?\b/g, word => word === "color" ? "colour" : "colours")
+    .replace(/\bbehaviors?\b/g, word => word === "behavior" ? "behaviour" : "behaviours")
+    .replace(/\bcenters?\b/g, word => word === "center" ? "centre" : "centres")
+    .replace(/\bpractise\b/g, "practice");
+}
+
 function missionKeywords(context: string): string[] {
   return Array.from(
     new Set(
-      context
-        .toLowerCase()
+      normalizeProofTerms(context)
         .replace(/[^a-z0-9\s-]/g, " ")
         .split(/\s+/)
         .filter((word) => word.length >= 4 && !stopWords.has(word))
@@ -122,7 +128,7 @@ export function reviewProof(input: {
   const reflection = reflectionQuality(input.reflection);
   const descriptionWords = input.proofDescription.trim().split(/\s+/).filter(Boolean);
   const keywords = missionKeywords(input.missionContext);
-  const description = input.proofDescription.toLowerCase();
+  const description = normalizeProofTerms(input.proofDescription);
   const matchedKeywords = keywords.filter((keyword) => description.includes(keyword));
   const asset = input.asset;
   const assetRestriction = asset ? validateProofAsset(asset) : null;

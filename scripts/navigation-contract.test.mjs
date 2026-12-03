@@ -32,15 +32,15 @@ function routeFile(route) {
 }
 
 test("every persistent header button points to a real screen", () => {
-  assert.deepEqual(APP_HEADER_ACTIONS.map((action) => action.label), ["Plan", "Settings"]);
+  assert.deepEqual(APP_HEADER_ACTIONS.map((action) => action.label), ["Tour", "Plan", "Settings"]);
   for (const action of APP_HEADER_ACTIONS) {
     assert.equal(existsSync(routeFile(action.route)), true, `${action.label} route is missing: ${action.route}`);
   }
 });
 
 test("member navigation is described as Settings, never Menu", () => {
-  const tourSource = readFileSync(join(appRoot, "tour.tsx"), "utf8");
-  assert.match(tourSource, /Replay this optional tour from Settings\./);
+  const tourSource = readFileSync(join(process.cwd(), "src", "components", "tour-slides.tsx"), "utf8");
+  assert.match(tourSource, /Replay from the Tour button or Settings\./);
   assert.doesNotMatch(tourSource, /always in Menu/i);
 });
 
@@ -74,3 +74,11 @@ test("finishing the cycle leads to the gated cycle quiz", () => {
   }
 });
 
+
+test('static tour help remains outside the private-route gate and the header stays available',()=>{
+ const root=readFileSync(join(appRoot,'_layout.tsx'),'utf8');
+ const start=root.indexOf('<Stack.Protected');const tour=root.indexOf('<Stack.Screen name="tour"');
+ assert.ok(tour>=0&&tour<start,'Signed-out people must be able to open static help');
+ assert.match(root,/pathname !== "\/tour" \? <AppPageHeader/);
+ assert.match(root,/<SafeAreaProvider style=\{\{ flex: 1 \}\}>/);
+});

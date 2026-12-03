@@ -208,7 +208,7 @@ export default function SettingsScreen() {
     <Row title="Feedback & Improvements" text="Send a private bug report, idea, or confusing moment to RISE" onPress={() => router.push("/feedback" as any)} />
     <Row title="Invite Someone to RISE" text="Share only the public RISE page—never your goal, proof, or progress" onPress={() => void inviteSomeone()} />
     <Row title="Export My RISE Data" text="Review or save a portable copy through an app you choose" onPress={() => void exportLocalData()} />
-    <Row title="Help Center" text="Proof, safety, privacy, and trusted resources" onPress={() => router.push("/help" as any)} />
+    <Row title="Help Centre" text="Proof, safety, privacy, and trusted resources" onPress={() => router.push("/help" as any)} />
     <Row title="Privacy Policy" text="What RISE collects, why, providers, retention, and your rights" onPress={() => router.push("/privacy" as any)} />
     <Row title="Privacy Choices" text="Export, delete, opt out, permissions, and privacy support" onPress={() => router.push("/privacy-choices" as any)} />
     <Row title="Terms of Use" text="Service rules, ownership, acceptable use, and limits" onPress={() => router.push("/terms" as any)} />

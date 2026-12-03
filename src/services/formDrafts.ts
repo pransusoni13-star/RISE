@@ -38,11 +38,13 @@ function tracked<T>(operation: Promise<T>) {
 }
 export const formDrafts = {
   async load<T extends DraftFields>(name: string, defaults: T): Promise<T | null> {
+    const capturedGeneration = generation;
     const session = capturePrivateDataSession();
     const owner = await scope();
     const raw = await AsyncStorage.getItem(storageKey(owner, name));
-    if (!isPrivateDataSessionCurrent(session) || owner !== await scope()) throw new Error("Draft owner changed.");
+    if (capturedGeneration !== generation || !isPrivateDataSessionCurrent(session) || owner !== await scope()) throw new Error("Draft owner or data changed.");
     if (raw === null) return null;
+    if (raw.length > 24000) throw new Error("Saved draft is too large to open safely. It has not been replaced.");
     const saved = JSON.parse(raw);
     if (saved?.version !== 1 || !validateDraftFields(saved.fields, defaults)) throw new Error("Saved draft could not be read. It has not been replaced.");
     return saved.fields as T;
@@ -65,20 +67,32 @@ export const formDrafts = {
     }));
   },
   async latestResume(): Promise<DraftResume | null> {
+    const capturedGeneration = generation;
     const session = capturePrivateDataSession(), owner = await scope();
     const prefix = `RISE_FORM_DRAFT:${encodeURIComponent(owner)}:`;
     const keys = (await AsyncStorage.getAllKeys()).filter(key => key.startsWith(prefix));
-    const entries = await AsyncStorage.multiGet(keys);
-    if (!isPrivateDataSessionCurrent(session) || owner !== await scope()) throw new Error("Draft owner changed.");
-    const candidates = entries.flatMap(([, raw]) => { try { const saved = JSON.parse(raw || "null"); return saved?.version === 1 && Number.isFinite(saved.updatedAt) && validDraftResume(saved.resume) ? [saved] : []; } catch { return []; } });
-    return candidates.sort((a, b) => b.updatedAt - a.updatedAt)[0]?.resume || null;
+    let latest: { updatedAt: number; resume: DraftResume } | null = null;
+    for (let offset = 0; offset < keys.length; offset += 16) {
+      if (capturedGeneration !== generation || !isPrivateDataSessionCurrent(session)) throw new Error("Draft owner or data changed.");
+      const entries = await AsyncStorage.multiGet(keys.slice(offset, offset + 16));
+      for (const [, raw] of entries) {
+        if (!raw || raw.length > 24000) continue;
+        try {
+          const saved = JSON.parse(raw);
+          if (saved?.version === 1 && Number.isFinite(saved.updatedAt) && validDraftResume(saved.resume) && (!latest || saved.updatedAt > latest.updatedAt)) latest = { updatedAt: saved.updatedAt, resume: saved.resume };
+        } catch { /* Keep unreadable drafts available for export/recovery. */ }
+      }
+    }
+    if (capturedGeneration !== generation || !isPrivateDataSessionCurrent(session) || owner !== await scope()) throw new Error("Draft owner or data changed.");
+    return latest?.resume || null;
   },
+
   suspendResume(name: string, expectedGeneration = generation) {
     const session = capturePrivateDataSession();
     return tracked(queue(async () => {
       if (!canWriteFormDraft(expectedGeneration)) return;
       const key = storageKey(await scope(), name), raw = await AsyncStorage.getItem(key);
-      if (!raw || !canWriteFormDraft(expectedGeneration) || !isPrivateDataSessionCurrent(session)) return;
+      if (!raw || raw.length > 24000 || !canWriteFormDraft(expectedGeneration) || !isPrivateDataSessionCurrent(session)) return;
       const saved = JSON.parse(raw);
       if (saved?.version !== 1) return;
       delete saved.resume;
