@@ -1,6 +1,6 @@
 # App Store readiness: Rize 1.0.2 (38)
 
-Verified 3 December 2026. The editable App Store version now targets **1.0.2 / Build 38**, replacing the older version 1.0 / Build 27 selection. App Review has not been submitted. The remaining local submission-gate failures concern missing current screenshots.
+Verified 3 December 2026. The editable App Store version now targets **1.0.2 / Build 38**, replacing the older version 1.0 / Build 27 selection. App Review has not been submitted. Current screenshots remain missing. The subsequent visual-practice update also needs a brief iPhone layout, large-text and VoiceOver recheck before submission.
 
 ## Completed and verified
 
@@ -16,7 +16,7 @@ Verified 3 December 2026. The editable App Store version now targets **1.0.2 / B
 | Content rights | USES_THIRD_PARTY_CONTENT saved/read back using the owner's prior confirmation; no independent legal clearance claimed |
 | Distribution | Canada only, new territories disabled; Canadian customer price 0.0 |
 | Categories/rating | Education / Productivity; existing 13+ rating override retained |
-| Device QA | Owner explicitly reported all listed Build 38 checks passed on 3 December; recorded as owner attestation |
+| Device QA | Owner explicitly reported all listed Build 38 checks passed on 3 December before the visual-practice revision; recorded as owner attestation |
 | Prior confirmations | Existing privacy, Free Apps Agreement, content-rights and two-provider email confirmations retained with their original provenance |
 
 The name/brand distinction is disclosed to review: the listing is now Rize, while Build 38 still displays RISE inside its existing binary. No new native binary was built for these metadata changes. Its original code/CI/artifact receipts remain in [PR 54](https://github.com/pransusoni13-star/RISE/pull/54).
@@ -33,4 +33,4 @@ The automated App Store configuration checks pass. The final submission gate cur
 
 One current screenshot in the required class satisfies the minimum image count. Today, an action step, a completed mission, Learn and Progress are recommended to represent the app more fully. Keep original capture dimensions and avoid personal data. See [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).
 
-After the owner supplies current captures: validate provenance/size/opacity/content, upload them, update the local manifest truthfully, rerun the release gate and complete App Review submission if Apple reports no further blockers. Older confirmations are not described as new independent tests; live provider configuration and universal legal/security claims remain unverified.
+After the visual revision passes its brief device check and the owner supplies current captures: validate provenance/size/opacity/content, upload them, update the local manifest truthfully, rerun the release gate and complete App Review submission if Apple reports no further blockers. Older confirmations are not described as new independent tests; live provider configuration and universal legal/security claims remain unverified.

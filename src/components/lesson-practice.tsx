@@ -4,14 +4,23 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useRiseAppearance } from "../services/appearance";
 import type { missionPracticeFocus, MissionLesson } from "../services/missionLesson";
+import { visualLesson } from "../services/practiceEngagement";
+import { LessonPicture } from "./practice-visuals";
 
 /** Mounted with the mission ID as its key so each new lesson starts unrevealed. */
 export function LessonPractice({ lesson, finishLine, practiceFocus }: { lesson: MissionLesson; finishLine: string; practiceFocus: ReturnType<typeof missionPracticeFocus> }) {
   const { theme } = useRiseAppearance();
   const [revealed, setRevealed] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const picture = visualLesson(lesson.title);
   return <View style={[styles.lesson, { borderColor: theme.border }]}>
     <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>{formatCanadianCopy(lesson.title)}</Text>
-    <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(lesson.idea)}</Text>
+    {picture ? <>
+      <LessonPicture model={picture} />
+      <MotionAccordion label="Read the short guide" open={guideOpen} onToggle={() => setGuideOpen(value => !value)}>
+        <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(lesson.idea)}</Text>
+      </MotionAccordion>
+    </> : <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(lesson.idea)}</Text>}
     <View style={[styles.recall, { borderColor: theme.border }]}>
       <Text style={[styles.label, { color: theme.accent }]}>{formatCanadianCopy(practiceFocus.title)}</Text>
       <Text style={[styles.body, { color: theme.text }]}>{formatCanadianCopy(practiceFocus.task)}</Text>
