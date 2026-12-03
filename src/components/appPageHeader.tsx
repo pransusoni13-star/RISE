@@ -9,13 +9,18 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRiseAppearance } from "../services/appearance";
-import { APP_HEADER_ACTIONS } from "../services/appNavigation";
+import { APP_HEADER_ACTIONS, TOUR_ACTION } from "../services/appNavigation";
 
-export function AppPageHeader() {
+export function AppPageHeader({ minimal = false }: { minimal?: boolean }) {
   const { theme } = useRiseAppearance();
   const pathname = usePathname();
   const { width, fontScale } = useWindowDimensions();
   const stacked = width < 350 || fontScale > 1.3;
+  if (minimal) return <SafeAreaView edges={["top"]} style={{ backgroundColor: theme.background }}>
+    <View style={[styles.header, { minHeight: 44, justifyContent: "flex-end" }]}>
+      <HeaderButton {...TOUR_ACTION} active={false} />
+    </View>
+  </SafeAreaView>;
   return (
     <SafeAreaView
       edges={["top"]}
@@ -90,7 +95,10 @@ function HeaderButton({
       accessibilityState={{ selected: active }}
       hitSlop={6}
       onPress={() => {
-        if (!active) router.push(route as never);
+        if (!active) {
+          if (route === TOUR_ACTION.route) router.push(route as never);
+          else router.navigate(route as never);
+        }
       }}
       style={({ pressed }) => [
         styles.button,
@@ -131,6 +139,7 @@ const styles = StyleSheet.create({
   actions: {
     flex: 1,
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "flex-end",
     gap: 4,
   },
@@ -143,6 +152,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: { fontSize: 12, fontWeight: "900", letterSpacing: 0.2 },
+  buttonText: { fontSize: 12, fontWeight: "600" },
   pressed: { opacity: 0.72 },
 });

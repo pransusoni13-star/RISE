@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -7,7 +7,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { consentRepository } from "../services/consentRepository";
 import { draftResumeRoute } from "../services/draftResume";
@@ -24,7 +24,8 @@ export default function EntryScreen() {
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
+    void attempt;
     let active = true;
     void warmAccountService();
     void Promise.all([hasSavedProfile(), consentRepository.hasCurrentConsent(), hasCompletedRequiredTour()])
@@ -44,7 +45,7 @@ export default function EntryScreen() {
     return () => {
       active = false;
     };
-  }, [attempt]);
+  }, [attempt]));
   if (error)
     return (
       <LoadFailure

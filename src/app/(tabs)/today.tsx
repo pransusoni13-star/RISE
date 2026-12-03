@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../../services/canadianEnglish";
 import { LoadPending } from "../../components/load-failure";
 import { useResumeRevision } from "../../services/useAppActivity";
 import { router, useFocusEffect } from "expo-router";
@@ -275,7 +276,7 @@ export default function TodayTabScreen() {
           </View>
         </View>
         <Text style={[styles.missionTitle, { color: theme.text }]}>
-          {todayMission?.title || "Try one small practice task"}
+          {formatCanadianCopy(todayMission?.title || "Try one small practice task")}
         </Text>
         <Text
           style={[styles.missionSummary, { color: theme.muted }]}
@@ -284,7 +285,7 @@ export default function TodayTabScreen() {
           {todayComplete
             ? todayRecord?.proof?.description ||
               "Your task is saved on this device."
-            : missionSummary}
+            : formatCanadianCopy(missionSummary)}
         </Text>
         <MissionReceipt mission={todayMission} record={todayRecord} />
         <View style={styles.primaryAction}>
@@ -411,7 +412,7 @@ export default function TodayTabScreen() {
             NEXT MISSION · TOMORROW
           </Text>
           <Text style={[styles.tomorrowTitle, { color: theme.text }]}>
-            {plan[availableDay].title}
+            {formatCanadianCopy(plan[availableDay].title)}
           </Text>
           <Text style={[styles.cycleHelp, { color: theme.muted }]}>
             Opens tomorrow. Your completed mission stays available above.

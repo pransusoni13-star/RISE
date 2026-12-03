@@ -1,3 +1,4 @@
+import { createLatestMutationQueue } from "./latestMutations";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, AppState } from "react-native";
 import { useNavigation } from "expo-router";
@@ -15,6 +16,10 @@ export function useFormDraft<T extends DraftFields>(name: string, defaults: T, r
   useEffect(() => { resumeRef.current = resume; }, [resume]);
   const [value, setValue] = useState(initial);
   const current = useRef(initial);
+  const [runLatest] = useState(() => createLatestMutationQueue());
+  const observed = useRef<Promise<void> | null>(null);
+  const targetName = useRef("");
+  const hydratedName = useRef("");
   const [loadedName, setLoadedName] = useState("");
   const [ready, setReady] = useState(false);
   const [hadSaved, setHadSaved] = useState(false);
@@ -22,7 +27,6 @@ export function useFormDraft<T extends DraftFields>(name: string, defaults: T, r
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const mounted = useRef(true);
-  const revision = useRef(0);
   const tail = useRef<Promise<unknown>>(Promise.resolve());
   const navigation = useNavigation();
   const session = useRef(capturePrivateDataSession());
@@ -34,18 +38,26 @@ export function useFormDraft<T extends DraftFields>(name: string, defaults: T, r
     let active = true; epoch.current = getFormDraftGeneration();
     void store.load(name, initial).then(saved => {
       if (!active) return;
-      current.current = saved || initial; setValue(current.current); setLoadError(false); setHadSaved(Boolean(saved)); setLoadedName(name); setReady(true); setStatus("saved");
+      current.current = saved || initial; hydratedName.current = name; setValue(current.current); setLoadError(false); setHadSaved(Boolean(saved)); setLoadedName(name); setReady(true); setStatus("saved");
     }).catch(() => { if (active) setLoadError(true); });
     return () => { active = false; };
   }, [name, initial, attempt, store]);
   const persist = useCallback((fields: MutableFields<T>) => {
-    const id = ++revision.current; setStatus("saving");
-    const operation = isPrivateDataSessionCurrent(session.current) ? store.save(name, fields, resumeRef.current, epoch.current) : Promise.reject(new Error("Draft account changed."));
+    setStatus("saving"); targetName.current = name;
+    const resumeSnapshot = resumeRef.current, writeEpoch = epoch.current;
+    const operation = runLatest(() => {
+      if (!isPrivateDataSessionCurrent(session.current)) return Promise.reject(new Error("Draft account changed."));
+      return store.save(name, fields, resumeSnapshot, writeEpoch);
+    });
     tail.current = operation;
-    void operation.then(() => { if (mounted.current && id === revision.current) { setStatus("saved"); setHadSaved(true); } })
-      .catch(() => { if (mounted.current && id === revision.current) setStatus("failed"); });
+    if (observed.current !== operation) {
+      observed.current = operation;
+      void operation.then(() => {
+        if (mounted.current && observed.current === operation && targetName.current === hydratedName.current) { setStatus("saved"); setHadSaved(true); }
+      }).catch(() => { if (mounted.current && observed.current === operation && targetName.current === hydratedName.current) setStatus("failed"); });
+    }
     return operation;
-  }, [name, store]);
+  }, [name, store, runLatest]);
   const update = (fields: Partial<MutableFields<T>>) => {
     if (!mounted.current || !ready || loadedName !== name || !isPrivateDataSessionCurrent(session.current)) return Promise.reject(new Error("Wait for the saved draft to open."));
     current.current = { ...current.current, ...fields }; setValue(current.current);
@@ -66,7 +78,7 @@ export function useFormDraft<T extends DraftFields>(name: string, defaults: T, r
   useEffect(() => () => { if (AppState.currentState === "active") void store.suspendResume(name, epoch.current).catch(() => undefined); }, [name, store]);
   const clear = async () => {
     await store.remove(name);
-    revision.current += 1; current.current = initial; setValue(initial); setStatus("saved"); setHadSaved(false);
+    observed.current = null; current.current = initial; setValue(initial); setStatus("saved"); setHadSaved(false);
     tail.current = Promise.resolve();
   };
   return { value, ready: ready && loadedName === name, hadSaved, status, loadError, update, flush, clear, finish: () => store.suspendResume(name, epoch.current),

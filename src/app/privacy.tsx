@@ -46,7 +46,7 @@ export default function PrivacyScreen() {
         RISE requests photo, camera, microphone, or notification access only when you use a related feature. You can deny or change these permissions in device settings. Notifications are optional on-device reminders and are not guaranteed to arrive.
       </Section>
       <Section title="Service providers and external links">
-        Render hosts the account API; a configured PostgreSQL database stores account records; Resend or a configured authenticated SMTP provider delivers transactional account and feedback email; Vercel hosts the public website; Expo/EAS provides app builds and updates; and Apple provides TestFlight and App Store distribution. These providers may process service data and technical records in countries outside your province or country under their own infrastructure and contractual safeguards. YouTube, Google Maps, and other resources open outside RISE and follow their own privacy policies. RISE does not sell personal information, share it for cross-context behavioral advertising, or use an advertising SDK in this release.
+        Render hosts the account API; a configured PostgreSQL database stores account records; Resend or a configured authenticated SMTP provider delivers transactional account and feedback email; Vercel hosts the public website; Expo/EAS provides app builds and updates; and Apple provides TestFlight and App Store distribution. These providers may process service data and technical records in countries outside your province or country under their own infrastructure and contractual safeguards. YouTube, Google Maps, and other resources open outside RISE and follow their own privacy policies. RISE does not sell personal information, share it for cross-context behavioural advertising, or use an advertising SDK in this release.
       </Section>
       <Section title="Security and retention">
         RISE uses short-lived access tokens, revocable refresh sessions, protected password hashes, input limits, and encrypted HTTPS connections in production. No service can promise absolute security. Account, progress, and submitted feedback records are kept while the account is active. Verification links expire after 24 hours, password-reset links after 30 minutes, access tokens within 15 minutes, and refresh sessions after the configured period of no more than 90 days. In-app account deletion removes the active account and associated active-service records. Infrastructure logs and encrypted backups may remain until each provider’s normal retention cycle completes. A limited record may be retained only where required for security or law.
@@ -77,7 +77,7 @@ export default function PrivacyScreen() {
         <Text style={[styles.secondaryText, { color: theme.text }]}>Read the Terms of Use</Text>
       </Pressable>
       <Pressable accessibilityRole="link" onPress={() => router.push("/support" as never)} style={[styles.secondaryButton, { borderColor: theme.controlBorder }]}>
-        <Text style={[styles.secondaryText, { color: theme.text }]}>Open Support Center</Text>
+        <Text style={[styles.secondaryText, { color: theme.text }]}>Open Support Centre</Text>
       </Pressable>
     </ScrollView></SafeAreaView>
   );

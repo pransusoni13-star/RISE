@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
 import { subscribeAppActivity } from "../services/appActivity";
 import React, {
   useCallback,
@@ -331,7 +332,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           Mission complete.
         </Text>
         <Text style={[styles.successBody, { color: theme.muted }]}>
-          {mission.title}
+          {formatCanadianCopy(mission.title)}
         </Text>
         {record.proof?.uri && (record.proof.type === "photo" || record.proof.type === "video") ? <EvidencePreview key={record.proof.uri} uri={record.proof.uri} type={record.proof.type} description={record.proof.description} /> : null}
         {record.reflection ? (
@@ -514,10 +515,10 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           accessibilityRole="header"
           style={[styles.title, { color: theme.text }]}
         >
-          {ready ? mission.dailyFlowVersion === 1 ? "Show your work" : "Save your mission" : mission.title}
+          {formatCanadianCopy(ready ? mission.dailyFlowVersion === 1 ? "Show your work" : "Save your mission" : mission.title)}
         </Text>
         <Text style={[styles.taskName, { color: theme.muted }]}>
-          {mission.focusSkill} · {mission.duration} min
+          {formatCanadianCopy(mission.focusSkill)} · {mission.duration} min
         </Text>
         {!ready ? <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/learn" as never)} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>Read the lesson & see an example →</Text></Pressable> : null}
         {ready ? (
@@ -588,7 +589,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
             />
             <View style={{ marginTop: 12, borderTopWidth: 1, borderTopColor: theme.border, paddingTop: 8 }}>
               <Text style={[styles.small, { color: theme.muted }]}>Resources for this step</Text>
-              <Pressable accessibilityRole="link" onPress={() => void openGuide()} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>{mission.guideLabel || "Watch a relevant demonstration"} ↗</Text></Pressable>
+              <Pressable accessibilityRole="link" onPress={() => void openGuide()} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>{formatCanadianCopy(mission.guideLabel || "Watch a relevant demonstration")} ↗</Text></Pressable>
               {mission.guideUrl ? <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(mission.resourceUrl).catch(() => Alert.alert("Couldn’t open video", "Check your connection and try again."))} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>Video demonstration ↗</Text></Pressable> : null}
             </View>
             <Text style={[styles.small, { color: theme.muted }]}>
@@ -646,13 +647,13 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               What you’re aiming for
             </Text>
             <Text style={[styles.body, { color: theme.muted }]}>
-              {mission.successCriteria}
+              {formatCanadianCopy(mission.successCriteria)}
             </Text>
             <Text style={[styles.body, { color: theme.muted }]}>
-              {mission.ifStuck}
+              {formatCanadianCopy(mission.ifStuck)}
             </Text>
             <Text style={[styles.body, { color: theme.muted }]}>
-              {mission.safetyNote}
+              {formatCanadianCopy(mission.safetyNote)}
             </Text>
             <Pressable
               accessibilityRole="link"
@@ -660,7 +661,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
               style={styles.textButton}
             >
               <Text style={[styles.link, { color: theme.accent }]}>
-                {mission.guideLabel || "Open an optional learning search"} ↗
+                {formatCanadianCopy(mission.guideLabel || "Open an optional learning search")} ↗
               </Text>
             </Pressable>
             {mission.steps.map((step, index) => (
@@ -679,7 +680,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
                   {done.has(index) ? "✓" : "○"}
                 </Text>
                 <Text style={[styles.small, { color: theme.text, flex: 1 }]}>
-                  {step}
+                  {formatCanadianCopy(step)}
                 </Text>
               </Pressable>
             ))}
@@ -687,7 +688,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
         ) : null}
         {ready ? <MissionReceipt mission={mission} record={record} /> : null}
         <Text style={[styles.safety, { color: theme.muted }]}>
-          {mission.safetyNote}
+          {formatCanadianCopy(mission.safetyNote)}
         </Text>
         {mission.dailyFlowVersion !== 1 && (ready || current === mission.steps.length - 1) ? (
           <Pressable

@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
 import {useLocalDay} from "../services/useLocalDay";
 import React, { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -129,9 +130,9 @@ export default function PlanScreen() {
             <View style={[styles.dayCircle, { backgroundColor: available ? theme.surfaceStrong : theme.background }]}><Text style={[styles.dayText, { color: available ? theme.accent : theme.muted }]}>{completed ? "✓" : mission.day}</Text></View>
             <View style={styles.cardBody}>
               <Text style={[styles.cardMeta, { color: available ? theme.accent : theme.muted }]}>DAY {mission.day} • {mission.duration} MIN • {stateLabel}</Text>
-              <Text style={[styles.cardTitle, { color: theme.text }]}>{mission.title}</Text>
-              {available ? <Text style={[styles.skillLabel, { color: theme.text, backgroundColor: theme.surfaceStrong }]}>{mission.focusSkill}</Text> : null}
-              {active || completed ? <Text style={[styles.cardDescription, { color: theme.muted }]} numberOfLines={2}>{mission.description}</Text> : null}
+              <Text style={[styles.cardTitle, { color: theme.text }]}>{formatCanadianCopy(mission.title)}</Text>
+              {available ? <Text style={[styles.skillLabel, { color: theme.text, backgroundColor: theme.surfaceStrong }]}>{formatCanadianCopy(mission.focusSkill)}</Text> : null}
+              {active || completed ? <Text style={[styles.cardDescription, { color: theme.muted }]} numberOfLines={2}>{formatCanadianCopy(mission.description)}</Text> : null}
               <Text style={[styles.connection, { color: theme.muted }]}>{completed ? "Saved in your progress" : active ? "Your one mission for today" : available ? "Ready when you are" : waitDays === 1 ? "Opens tomorrow after today is complete" : `Opens in ${waitDays} days after earlier missions`}</Text>
             </View>
             <Text style={[styles.arrow, { color: available ? theme.accent : theme.muted }]}>{available ? "›" : "•"}</Text>

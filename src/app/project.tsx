@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
 import { useFormDraft } from "../services/useFormDraft";
 import { DraftStatus } from "../components/draft-status";
 import { LoadFailure, LoadPending } from "../components/load-failure";
@@ -402,7 +403,7 @@ const projectLibrary: Record<string, Record<Difficulty, Project>> = {
         "Design the system",
         "Build the hardware",
         "Program the system",
-        "Test autonomous behavior",
+        "Test autonomous behaviour",
       ],
       proof: ["Working system", "Video", "CAD", "Code"],
       reward: 500,
@@ -702,7 +703,7 @@ export default function ProjectScreen() {
               style={[styles.ideaCard, { backgroundColor: theme.surface, borderColor: theme.border }, selected && styles.ideaCardSelected]}
             >
               <View style={[styles.ideaNumber, selected && styles.ideaNumberSelected]}><Text style={[styles.ideaNumberText, selected && styles.ideaNumberTextSelected]}>{selected ? "✓" : index + 1}</Text></View>
-              <Text style={[styles.ideaText, { color: theme.text }, selected && styles.ideaTextSelected]}>{idea}</Text>
+              <Text style={[styles.ideaText, { color: theme.text }, selected && styles.ideaTextSelected]}>{formatCanadianCopy(idea)}</Text>
             </Pressable>;
           })}
         </View>
@@ -721,11 +722,11 @@ export default function ProjectScreen() {
           </View>
 
           <Text style={[styles.projectTitle, { color: theme.text }]}>
-            {project.title}
+            {formatCanadianCopy(project.title)}
           </Text>
 
           <Text style={[styles.projectDescription, { color: theme.muted }]}>
-            {project.description}
+            {formatCanadianCopy(project.description)}
           </Text>
 
           <View style={styles.infoRow}>
@@ -738,7 +739,7 @@ export default function ProjectScreen() {
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>SKILLS</Text>
             <Text style={styles.infoValue}>
-              {project.skills.join(" • ")}
+              {formatCanadianCopy(project.skills.join(" • "))}
             </Text>
           </View>
         </View>
@@ -748,9 +749,9 @@ export default function ProjectScreen() {
         </Text>
 
         {project.requirements.map((requirement, index) => (
-          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: checkedRequirements.includes(index) }} accessibilityLabel={requirement}
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: checkedRequirements.includes(index) }} accessibilityLabel={formatCanadianCopy(requirement)}
             onPress={() => setCheckedRequirements(previous => previous.includes(index) ? previous.filter(value => value !== index) : [...previous, index])}
-            style={styles.requirement} key={requirement}>
+            style={styles.requirement} key={formatCanadianCopy(requirement)}>
             <View style={styles.number}>
               <Text style={styles.numberText}>
                 {checkedRequirements.includes(index) ? "✓" : index + 1}
@@ -758,7 +759,7 @@ export default function ProjectScreen() {
             </View>
 
             <Text style={[styles.requirementText, { color: theme.text }]}>
-              {requirement}
+              {formatCanadianCopy(requirement)}
             </Text>
           </Pressable>
         ))}

@@ -28,3 +28,18 @@ export async function deleteRetainedMissionMedia() {
   const folder = evidenceFolder();
   if (folder.exists) await folder.delete();
 }
+
+/** Remove an abandoned private copy, never a gallery file or recorded proof. */
+export async function discardUnreferencedMissionMedia(uri: string, referencedUris: readonly string[]) {
+  if (Platform.OS === "web" || !uri || referencedUris.includes(uri)) return false;
+  const folder = new URL(`${evidenceFolder().uri.replace(/\/$/, "")}/`);
+  let candidate: URL;
+  try { candidate = new URL(uri); } catch { return false; }
+  if (candidate.protocol !== "file:" || candidate.hostname !== folder.hostname || !candidate.pathname.startsWith(folder.pathname)) return false;
+  const relative = candidate.pathname.slice(folder.pathname.length);
+  if (!/^[a-z0-9-]+\.(?:jpe?g|png|webp|heic|heif|mp4|mov|webm|m4v)$/i.test(relative)) return false;
+  const file = new File(uri);
+  if (!file.exists) return false;
+  await file.delete();
+  return true;
+}

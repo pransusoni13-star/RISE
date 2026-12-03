@@ -11,6 +11,7 @@ import { initializeReminderNavigation } from "../services/reminders";
 import { RiseAppearanceProvider, useRiseAppearance } from "../services/appearance";
 import { hasSavedProfile } from "../services/personalization";
 import { AppPageHeader } from "../components/appPageHeader";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const ANALYTICS_FLUSH_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -103,7 +104,9 @@ function ThemedRootLayout() {
   return (<View style={{ flex: 1, backgroundColor: theme.background }}>
     <PrivacyProtection />
     <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
-    {showMemberHeader && memberLocked === false && !["/account", "/onboarding", "/quick-start", "/tour", "/", "/privacy", "/terms", "/privacy-choices", "/cookies", "/accessibility", "/help", "/support", "/legal", "/recover", "/verify-email"].includes(pathname) ? <AppPageHeader /> : null}
+    {pathname !== "/tour" ? <AppPageHeader minimal={!(showMemberHeader && memberLocked === false && !["/account", "/onboarding", "/quick-start", "/", "/privacy", "/terms", "/privacy-choices", "/cookies", "/accessibility", "/help", "/support", "/legal", "/recover", "/verify-email"].includes(pathname))} /> : null}
+    {/* Re-measure content below the fixed header instead of adding the notch twice. */}
+    <SafeAreaProvider style={{ flex: 1 }}>
     <Stack
       unstable_screenErrorBoundary={ScreenErrorBoundary}
       screenOptions={{
@@ -123,6 +126,7 @@ function ThemedRootLayout() {
       <Stack.Screen name="terms" />
       <Stack.Screen name="help" />
       <Stack.Screen name="support" />
+      <Stack.Screen name="tour" />
       <Stack.Protected guard={memberLocked !== true}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(tabs)" />
@@ -132,7 +136,6 @@ function ThemedRootLayout() {
         <Stack.Screen name="account-progress" />
         <Stack.Screen name="goals" />
         <Stack.Screen name="focus" />
-        <Stack.Screen name="tour" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="feedback" />
         <Stack.Screen name="rewards" />
@@ -151,7 +154,8 @@ function ThemedRootLayout() {
         <Stack.Screen name="explore" />
       </Stack.Protected>
     </Stack>
-    {memberLocked === null ? <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.background, alignItems: "center", justifyContent: "center" }]} accessibilityViewIsModal><ActivityIndicator color={theme.accent} accessibilityLabel="Opening your private space" /></View> : null}
+    {memberLocked === null && pathname !== "/tour" ? <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.background, alignItems: "center", justifyContent: "center" }]} accessibilityViewIsModal><ActivityIndicator color={theme.accent} accessibilityLabel="Opening your private space" /></View> : null}
+    </SafeAreaProvider>
   </View>);
 }
 

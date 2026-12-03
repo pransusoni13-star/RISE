@@ -1,3 +1,4 @@
+import { formatCanadianCopy, formatCanadianDate } from "../../services/canadianEnglish";
 import { LoadFailure, LoadPending } from "../../components/load-failure";
 import React, { useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -190,7 +191,7 @@ export default function ProgressTabScreen() {
           {record.measurement ? <Text selectable style={[styles.listSubtitle,{color:theme.text}]}>Saved observation: {record.measurement.value} {record.measurement.unit}</Text>:null}
           {record.proof?.description ? <Text selectable style={[styles.listSubtitle, { color: theme.text }]}>{record.proof.description}</Text> : null}
           {record.reflection && record.reflection !== record.proof?.description ? <Text selectable style={[styles.listSubtitle, { color: theme.muted }]}>{record.reflection}</Text> : null}
-          <Text style={[styles.listSubtitle, { color: theme.muted }]}>{record.proof?.type === "text" ? "Written result" : "Practice result"} · {record.completedAt && !Number.isNaN(Date.parse(record.completedAt)) ? new Date(record.completedAt).toLocaleDateString() : "Saved on this device"}</Text>
+          <Text style={[styles.listSubtitle, { color: theme.muted }]}>{record.proof?.type === "text" ? "Written result" : "Practice result"} · {record.completedAt && !Number.isNaN(Date.parse(record.completedAt)) ? formatCanadianDate(new Date(record.completedAt)) : "Saved on this device"}</Text>
         </View></View>) : <Text style={[styles.emptyState, { color: theme.muted }]}>Your first saved result will appear here. Start small: one attempt, one observation, one next step.</Text>}
         {completedRecords.length > 3 ? <Pressable accessibilityRole="button" accessibilityState={{ expanded: showResults }} onPress={() => setShowResults(value => !value)} style={[styles.moreButton, { borderColor: theme.border }]}><Text style={[styles.moreButtonText, { color: theme.text }]}>{showResults ? "Show fewer results" : "See recent results"}</Text></Pressable> : null}
       </View>
@@ -228,7 +229,7 @@ export default function ProgressTabScreen() {
           milestones.map((milestone) => (
             <View key={milestone.title} style={[styles.listItem, { backgroundColor: theme.surfaceStrong }]}> 
               <View style={styles.listTextWrap}>
-                <Text style={[styles.listTitle, { color: theme.text }]}>{milestone.title}</Text>
+                <Text style={[styles.listTitle, { color: theme.text }]}>{formatCanadianCopy(milestone.title)}</Text>
                 <Text style={[styles.listSubtitle, { color: theme.muted }]}>Target: {milestone.requirement}</Text>
               </View>
             </View>

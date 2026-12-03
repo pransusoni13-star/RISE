@@ -1,3 +1,4 @@
+import { formatCanadianCopy } from "../services/canadianEnglish";
 import React, {
   useEffect,
   useMemo,
@@ -1082,7 +1083,7 @@ export default function DailyScreen() {
 
                 "learning",
 
-                `Daily Task: ${task.task}`,
+                `Daily Task: ${formatCanadianCopy(task.task)}`,
 
                 task.coins,
 
@@ -1420,12 +1421,12 @@ export default function DailyScreen() {
 
               <Text style={styles.selectedTitle}>
                 {selectedTask.emoji || "⚡"}{" "}
-                {selectedTask.title ||
-                  "Your Mission"}
+                {formatCanadianCopy(selectedTask.title ||
+                  "Your Mission")}
               </Text>
 
               <Text style={styles.selectedDescription}>
-                {selectedTask.task}
+                {formatCanadianCopy(selectedTask.task)}
               </Text>
 
               {selectedTask.duration && (
@@ -1491,11 +1492,11 @@ export default function DailyScreen() {
                         styles.completedTaskTitle,
                     ]}
                   >
-                    {task.emoji} {task.title}
+                    {task.emoji} {formatCanadianCopy(task.title)}
                   </Text>
 
                   <Text style={styles.taskDescription}>
-                    {task.task}
+                    {formatCanadianCopy(task.task)}
                   </Text>
 
                   <View style={styles.taskMeta}>

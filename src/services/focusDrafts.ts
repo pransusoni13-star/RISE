@@ -9,10 +9,12 @@ const write = async (value: string) => { if (Platform.OS === "web") webDraft = v
 export async function deleteFocusDraft() { webDraft = null; if (Platform.OS !== "web") await SecureStore.deleteItemAsync(KEY); }
 export const focusDrafts = {
   async load<T extends DraftFields>(name: string, defaults: T): Promise<T | null> {
+    const epoch = getFormDraftGeneration();
     const session = capturePrivateDataSession(), owner = await getFormDraftOwner();
     const raw = await read();
-    if (!isPrivateDataSessionCurrent(session)) throw new Error("Draft account changed.");
+    if (epoch !== getFormDraftGeneration() || !isPrivateDataSessionCurrent(session)) throw new Error("Draft account or data changed.");
     if (!raw) return null;
+    if (raw.length > 6000) throw new Error("Protected draft is too large to open safely.");
     const saved = JSON.parse(raw);
     if (saved?.owner !== owner || saved?.name !== name) return null;
     if (saved.version !== 1 || !validateDraftFields(saved.fields, defaults)) throw new Error("Protected draft could not be read.");
