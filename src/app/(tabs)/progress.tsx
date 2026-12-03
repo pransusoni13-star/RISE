@@ -1,7 +1,7 @@
 import { formatCanadianCopy, formatCanadianDate } from "../../services/canadianEnglish";
 import { LoadFailure, LoadPending } from "../../components/load-failure";
 import React, { useMemo, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useFocusEffect } from "expo-router";
 
 import {
@@ -21,9 +21,12 @@ import { missionRepository, MissionRecord } from "../../services/missionReposito
 import { useRiseAppearance } from "../../services/appearance";
 import { summarizeMeasurements, practiceContextKey } from "../../services/practiceResults";
 import {PracticeRoadmap} from "../../components/practice-roadmap";
+import { PracticeArt } from "../../components/practice-visuals";
+import { rewardPresentation } from "../../services/practiceEngagement";
 
 export default function ProgressTabScreen() {
   const { theme } = useRiseAppearance();
+  const { fontScale } = useWindowDimensions();
   const [progress, setProgress] = useState<RISEProgress>(createDefaultProgress());
   const [redeemed, setRedeemed] = useState<string[]>([]);
   const [profile, setProfile] = useState<RiseProfile | null>(null);
@@ -154,18 +157,22 @@ export default function ProgressTabScreen() {
 
       <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}> 
         <View style={styles.rewardHeader}>
-          <Text style={[styles.sectionTitle, { color: theme.accent }]}>REWARDS</Text>
+          <Text style={[styles.sectionTitle, { color: theme.accent }]}>Badge collection</Text>
           <Text style={[styles.coinBalance, { color: theme.text }]}>{progress.coins} coins</Text>
         </View>
         <Text style={[styles.rewardIntro, { color: theme.muted }]}>Real work earns coins. Changing your plan will not erase them.</Text>
         {(showRewards ? COIN_REWARDS : COIN_REWARDS.slice(0, 2)).map((reward) => {
           const unlocked = redeemed.includes(reward.id);
           const canAfford = progress.coins >= reward.cost;
+          const presentation = rewardPresentation(reward.id);
           return (
-            <View key={reward.id} style={[styles.rewardCard, { backgroundColor: theme.surfaceStrong }]}> 
-              <View style={styles.rewardBody}>
-                <Text style={[styles.rewardTitle, { color: theme.text }]}>{reward.title}</Text>
-                <Text style={[styles.rewardDescription, { color: theme.muted }]} numberOfLines={1}>{reward.description}</Text>
+            <View key={reward.id} style={[styles.rewardCard, { backgroundColor: theme.surfaceStrong }, fontScale > 1.3 && { flexDirection: "column", alignItems: "stretch" }]}>
+              <View style={[styles.rewardBody, { flex: fontScale > 1.3 ? 0 : 1, flexDirection: "row", alignItems: "center", gap: 10, minWidth: 0 }]}>
+                <PracticeArt kind={presentation.artwork} size={60} muted={!unlocked} />
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={[styles.rewardTitle, { color: theme.text }]}>{reward.title}</Text>
+                  <Text style={[styles.rewardDescription, { color: theme.muted }]}>{presentation.caption}</Text>
+                </View>
               </View>
               <Pressable
                 accessibilityRole="button"
@@ -186,7 +193,9 @@ export default function ProgressTabScreen() {
       <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
         <Text style={[styles.sectionTitle, { color: theme.accent }]}>WHAT YOU ACTUALLY DID</Text>
         <Text style={[styles.listSubtitle, { color: theme.muted }]}>Compare your attempts and lessons. XP reflects participation, not measured mastery.</Text>
-        {recentResults.length ? recentResults.map(record => <View key={record.missionId} style={[styles.listItem, { backgroundColor: theme.surfaceStrong }]}><View style={styles.listTextWrap}>
+        {recentResults.length ? recentResults.map(record => <View key={record.missionId} style={[styles.listItem, { backgroundColor: theme.surfaceStrong }]}>
+          {fontScale <= 1.3 && record.proof?.type === "photo" && record.proof.uri ? <View style={{ marginRight: 10 }}><PracticeArt kind="camera" photoUri={record.proof.uri} size={72} /></View> : null}
+          <View style={styles.listTextWrap}>
           <Text style={[styles.listTitle, { color: theme.text }]}>{record.chosenResult || "Completed practice"}</Text>
           {record.measurement ? <Text selectable style={[styles.listSubtitle,{color:theme.text}]}>Saved observation: {record.measurement.value} {record.measurement.unit}</Text>:null}
           {record.proof?.description ? <Text selectable style={[styles.listSubtitle, { color: theme.text }]}>{record.proof.description}</Text> : null}

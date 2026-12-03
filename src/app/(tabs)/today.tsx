@@ -35,6 +35,7 @@ import {
 import { missionNextAction } from "../../services/missionReadiness";
 import { missionQuizParams } from "../../services/missionLesson";
 import {nextPracticeFocus} from "../../services/practiceRoadmap";
+import { MissionVisualHeader, PracticePath } from "../../components/practice-visuals";
 
 export default function TodayTabScreen() {
   useLocalDay();
@@ -131,9 +132,6 @@ export default function TodayTabScreen() {
   const missionSummary = (
     (todayMission?.steps[todayMission.dailyFlowVersion === 1 ? 1 : 0] || todayMission?.description) || "Your next focused step is ready."
   ).split(/(?<=[.!?])\s+/)[0];
-  const cycleProgress = plan.length
-    ? Math.round((completedDays.length / plan.length) * 100)
-    : 0;
   const cycleComplete = plan.length > 0 && completedDays.length === plan.length;
   const lastCompletedAt = records[plan[plan.length - 1]?.id]?.completedAt;
   const canRenew = cycleComplete && canStartNextCycle(lastCompletedAt);
@@ -275,9 +273,7 @@ export default function TodayTabScreen() {
             </Text>
           </View>
         </View>
-        <Text style={[styles.missionTitle, { color: theme.text }]}>
-          {formatCanadianCopy(todayMission?.title || "Try one small practice task")}
-        </Text>
+        <MissionVisualHeader title={formatCanadianCopy(todayMission.title)} context={`${todayMission.goal} ${todayMission.focusSkill}`} seed={todayMission.id} completed={todayComplete} photoUri={todayComplete && todayRecord?.proof?.type === "photo" ? todayRecord.proof.uri : undefined} />
         <Text
           style={[styles.missionSummary, { color: theme.muted }]}
           numberOfLines={3}
@@ -379,28 +375,7 @@ export default function TodayTabScreen() {
           {completedDays.length} / {plan.length} tasks
         </Text>
       </View>
-      <View
-        accessibilityRole="progressbar"
-        accessibilityLabel="Tasks saved this cycle"
-        accessibilityValue={{
-          min: 0,
-          max: plan.length,
-          now: completedDays.length,
-        }}
-        style={[styles.cycleTrack, { backgroundColor: theme.surfaceStrong }]}
-      >
-        <View
-          style={[
-            styles.cycleFill,
-            { backgroundColor: theme.accent, width: `${cycleProgress}%` },
-          ]}
-        />
-      </View>
-      <Text style={[styles.cycleHelp, { color: theme.muted }]}>
-        {completedDays.length
-          ? `${completedDays.length} mission${completedDays.length === 1 ? "" : "s"} saved. Progress you can come back to.`
-          : "Your first mission starts here."}
-      </Text>
+      <PracticePath completed={completedDays.length} total={plan.length} />
       {todayComplete && !cycleComplete && plan[availableDay] ? (
         <View
           style={[
@@ -480,12 +455,6 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   taskGlyph: { fontSize: 30, fontWeight: "500" },
-  missionTitle: {
-    fontSize: 23,
-    lineHeight: 29,
-    fontWeight: "700",
-    letterSpacing: -0.7,
-  },
   missionSummary: { fontSize: 15, lineHeight: 22, marginTop: 10 },
   primaryAction: { marginTop: 16 },
   progressNote: {
@@ -503,8 +472,6 @@ const styles = StyleSheet.create({
   },
   cycleTitle: { fontSize: 17, fontWeight: "700" },
   cycleLabel: { fontSize: 12 },
-  cycleTrack: { height: 7, borderRadius: 8, overflow: "hidden" },
-  cycleFill: { height: "100%", borderRadius: 8 },
   cycleHelp: { fontSize: 13, lineHeight: 20, marginTop: 10 },
   tomorrow: { padding: 16, borderRadius: 10, borderWidth: 1, marginTop: 26 },
   tomorrowLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 1.2 },

@@ -17,7 +17,7 @@ export const COIN_REWARDS: CoinReward[] = [
   {
     id: "reset-break",
     emoji: "☕",
-    title: "10-minute reset",
+    title: "Reset badge",
     description: "A small celebration of your effort. Rest is always free—this badge is just a reminder to take it.",
     cost: 25,
   },
@@ -31,7 +31,7 @@ export const COIN_REWARDS: CoinReward[] = [
   {
     id: "builder-title",
     emoji: "🏆",
-    title: "1% Builder title",
+    title: "Practice Builder badge",
     description: "A keepsake badge for consistent practice. Your value is bigger than any score or title.",
     cost: 100,
   },

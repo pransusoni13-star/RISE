@@ -39,9 +39,9 @@ export const TOUR_STEPS: TourStep[] = [
   {
     eyebrow: "STEP 4 · PROGRESS",
     title: "Your work stays here.",
-    description: "Progress keeps your completed work, streak, XP, and next milestone visible.",
+    description: "Keep your completed work, practice milestones and earned badges together.",
     previewTitle: "KNOW WHAT CHANGED",
-    previewRows: ["Review XP and streak", "See completed missions", "Return tomorrow for the next day"],
+    previewRows: ["See saved missions and practice milestones", "Find earned badges in your collection", "Return tomorrow for the next mission"],
     destination: "Progress tab",
     destinationRoute: "/(tabs)/progress",
   },

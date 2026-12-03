@@ -4,7 +4,7 @@ Updated 3 December 2026. App Store Connect now selects processed Build 38 for ve
 
 ## Owner action still needed
 
-**Provide original screenshots from TestFlight 1.0.2 (38).** The existing listing image is the older Build 24 welcome screen. It has not been relabelled as Build 38.
+**Check the new visual update briefly on TestFlight 1.0.2 (38), then provide original screenshots.** Confirm the illustrated lesson panels fit, large text and VoiceOver remain usable, saved-photo fallbacks work, and existing mission/reward progress is retained. The earlier device QA confirmation predates this visual revision. The existing listing image is the older Build 24 welcome screen. It has not been relabelled as Build 38.
 
 Recommended captures: Today with a sample mission, an action step, a completed mission, Learn and Progress. Keep original iPhone resolution and avoid personal email, private reflections and notifications. The owner's iPhone 16 can supply the required Dynamic Island medium images. Apple accepts 1179 x 2556 or 1206 x 2622 portrait pixels for that class; use the phone's actual capture size rather than resizing. Apple requires at least one screenshot for the required class; the fuller set is a presentation recommendation.
 
@@ -17,7 +17,7 @@ The local pending manifest is `app-store/screenshots/build-38/manifest.json`. It
 - Existing Free Apps Agreement and EU-distribution confirmations are retained from the earlier release work. Canada-only availability was checked again; no new trader declaration was invented.
 - Optional accessibility nutrition-label claims remain unasserted. Passing the reported checks is not a certification of every Apple accessibility criterion.
 
-## Agent follow-through when screenshots arrive
+## Agent follow-through when visual QA and screenshots arrive
 
 Verify exact-build provenance, dimensions, opacity and content; upload the current set; update the manifest truthfully; rerun the submission gate; and complete App Review submission if Apple reports no further blocking items. No password or API key needs to be sent in chat.
 

@@ -1,4 +1,6 @@
 import { formatCanadianCopy } from "../services/canadianEnglish";
+import { PracticeArt } from "../components/practice-visuals";
+import { MotionEntrance } from "../components/motion";
 import { formDrafts } from "../services/formDrafts";
 import { useFormDraft } from "../services/useFormDraft";
 import { DraftStatus } from "../components/draft-status";
@@ -247,8 +249,8 @@ export default function QuizScreen() {
 
     return (
       <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.resultContent} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.eyebrow, { color: theme.accent }]}>QUIZ COMPLETE</Text>
-        <Text style={[styles.resultTitle, { color: theme.text }]}>{cycleGate ? rank.name : "Quiz complete"}</Text>
+        <Text style={[styles.eyebrow, { color: theme.accent }]}>{quizResult.passed ? "QUIZ COMPLETE" : "REVIEW YOUR ANSWERS"}</Text>
+        <Text style={[styles.resultTitle, { color: theme.text }]}>{quizResult.passed ? cycleGate ? rank.name : "Quiz complete" : "Learn from this attempt"}</Text>
         <Text style={[styles.resultSubtitle, { color: theme.muted }]}>{quizResult.score} of {questions.length} correct · {quizResult.percentage}%</Text>
 
         {cycleGate ? <>
@@ -263,7 +265,15 @@ export default function QuizScreen() {
 
         <View style={[styles.rankTrack, { backgroundColor: theme.surfaceStrong }]}><View style={[styles.rankFill, { backgroundColor: theme.accent, width: `${quizResult.percentage}%` as `${number}%` }]} /></View>
         </> : null}
-        <Text style={[styles.rewardText, { color: theme.text }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Result saved · reward already claimed" : (cycleGate || dailyMissionId) ? `${requiredCorrect} correct answers are needed to finish this quiz` : "Your result is saved. Review the explanations below."}</Text>
+        <MotionEntrance>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 14 }}>
+            {quizResult.passed ? <PracticeArt kind="trophy" size={84} /> : null}
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[styles.rewardText, { color: theme.text, marginTop: 0 }]}>{quizResult.passed ? quizResult.earnedXP > 0 ? `+${quizResult.earnedXP} XP earned` : "Result saved · reward already claimed" : (cycleGate || dailyMissionId) ? `${requiredCorrect} correct answers are needed to finish this quiz` : "Your result is saved. Review the explanations below."}</Text>
+              {quizResult.passed ? <Text style={{ color: theme.muted, fontSize: 13, lineHeight: 20, marginTop: 6 }}>Keep what you learned for your next attempt.</Text> : null}
+            </View>
+          </View>
+        </MotionEntrance>
 
         {quizResult.badge ? <View style={[styles.badgeCard, { backgroundColor: theme.surfaceStrong }]}><Text style={[styles.eyebrow, { color: theme.accent }]}>NEW RISE BADGE</Text><Text style={[styles.badgeTitle, { color: theme.text }]}>{quizResult.badge}</Text></View> : null}
 
