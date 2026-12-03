@@ -76,7 +76,9 @@ export default function SettingsScreen() {
         setUpdateMessage("The newest update is downloaded and ready.");
         Alert.alert("RISE update ready", "Restart now to use the newest update. Your saved plan and progress will stay in place.", [
           { text: "Later", style: "cancel" },
-          { text: "Restart RISE", onPress: () => void applyDownloadedRiseUpdate() },
+          { text: "Restart RISE", onPress: () => {
+            void applyDownloadedRiseUpdate().catch(() => Alert.alert("Couldn’t restart RISE", "Your current version is still open. Close and reopen RISE to apply the downloaded update."));
+          } },
         ]);
       }
     } catch {
