@@ -1,4 +1,6 @@
-RISE 1.0.2 (38) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
+Listing rename: Rize is the new App Store name for RISE. Build 38 still displays RISE inside the installed app; it is the same app and account service.
+
+Rize: Daily Skill Missions 1.0.2 (38) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
 
 Review path:
 1. Use the demo credentials provided separately in Review Information. New users create an account, select a goal and 5, 10 or 20 minutes, then see an optional replayable tour.

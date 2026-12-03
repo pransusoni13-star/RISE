@@ -1,12 +1,26 @@
-# Remaining owner actions for Build 34
+# Remaining release actions for Build 38
 
-Build 34 is VALID and Testing internally. It is assigned to RISE Public Beta but external access is WAITING_FOR_BETA_REVIEW. It contains compact styling, clear daily missions, account-first setup, the restored tour, four guided steps, required summary/media, a required daily quiz, relevant learning links and native photo/video preview. Projects, Progress, existing milestones and saved work remain available. Receipts are in TESTFLIGHT_BUILD_34.md. Build 27 remains the last verified App Store version selection; Store metadata/build selection still needs updating to version 1.0.1. Public App Review has not been submitted. Supplied identity and contact details are already recorded.
+Updated 3 December 2026. App Store Connect now selects processed Build 38 for version 1.0.2. The Canadian English listing is **Rize: Daily Skill Missions**. Its description, promotional copy, keywords, support/marketing URLs, privacy URLs, reviewer contact, verified demo credentials and review notes were saved and read back through Apple's API. Categories are Education and Productivity. Canada-only availability and a Canadian customer price of 0.0 were verified. The content-rights declaration was saved using the owner's earlier confirmation. App Store status remains PREPARE_FOR_SUBMISSION; public App Review has not been submitted.
 
-1. **Test the exact final build on an iPhone, upgrading without uninstalling.** Check retained plan/progress, new-user account setup, the tour, lessons/examples and video access, the custom Beyblade goal, all time choices, a complete four-step task with required summary and media, failed/passed daily quiz gates, native video playback, retained evidence after restart, deletion, and rewards without duplicates, sign-out/account switching, offline edits then reconnect, export and deletion with a disposable account, permission/notification behavior, VoiceOver and large text. Earlier-build testing does not establish Build 34 behavior.
-2. **Capture original Build 34 screenshots.** Show Today with a sample mission, one action step, the completed-mission screen, Learn and Progress. Confirm TestFlight shows 1.0.1 (34). Avoid personal email, private notes and notifications. The supplied older welcome screenshot remains a historical reference.
-3. **Finish Apple's business-address verification and return browser control.** The supplied postal correction was prepared but its save is not confirmed. Complete the trusted-device verification and confirm the saved address. No need to resend contact details or passwords.
-4. **Review access:** the TestFlight demo login was repaired and verified through the backend API on November 29. Its credentials are saved in TestFlight Review Information. The agent must align the separate App Store Review Information when preparing Store submission; no password needs to be sent in chat. Exact-build account UI remains part of phone QA.
+## Owner action still needed
 
-Owner reports on November 27 already cover content rights, two-provider email delivery, and operator MFA/backup work. These are attestations, without an implied independent provider/restore retest. Do not repeat those questions.
+**Provide original screenshots from TestFlight 1.0.2 (38).** The existing listing image is the older Build 24 welcome screen. It has not been relabelled as Build 38.
 
-Agent follow-through after browser control returns: select the final build for the App Store version, save the updated listing and reviewer notes, verify the content-rights answer, upload exact-build screenshots, and rerun the submission gate. These are agent tasks. Public App Review remains gated by truthful device results, screenshots and reviewer access. Optional accessibility labels must not claim untested support. Canada-only availability and the active Free Apps Agreement were already checked.
+Recommended captures: Today with a sample mission, an action step, a completed mission, Learn and Progress. Keep original iPhone resolution and avoid personal email, private reflections and notifications. The owner's iPhone 16 can supply the required Dynamic Island medium images. Apple accepts 1179 x 2556 or 1206 x 2622 portrait pixels for that class; use the phone's actual capture size rather than resizing. Apple requires at least one screenshot for the required class; the fuller set is a presentation recommendation.
+
+The local pending manifest is `app-store/screenshots/build-38/manifest.json`. Its exact-build confirmation remains false until the files and their provenance are verified. The historical Build 24 manifest and image are preserved.
+
+## Confirmations already recorded
+
+- On 3 December, the owner confirmed all listed Build 38 checks passed: retained progress after updating, a complete mission with attachment and quiz, offline/reconnect, permissions/reminders, large text and VoiceOver. This is owner-reported device QA, not agent-operated iPhone testing.
+- Prior owner confirmations for content rights, two-provider email, privacy forms and operator MFA/backup work remain recorded. No repeated confirmation or new independent provider/restore test is implied.
+- Existing Free Apps Agreement and EU-distribution confirmations are retained from the earlier release work. Canada-only availability was checked again; no new trader declaration was invented.
+- Optional accessibility nutrition-label claims remain unasserted. Passing the reported checks is not a certification of every Apple accessibility criterion.
+
+## Agent follow-through when screenshots arrive
+
+Verify exact-build provenance, dimensions, opacity and content; upload the current set; update the manifest truthfully; rerun the submission gate; and complete App Review submission if Apple reports no further blocking items. No password or API key needs to be sent in chat.
+
+The listing rename is explained in review notes: Build 38 still displays RISE inside the installed binary. Its native branding has not been retroactively changed. Live RISE provider settings remain outside the connected Render workspace and are not certified by this release checklist.
+
+Apple references: [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [submit an app](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app).
