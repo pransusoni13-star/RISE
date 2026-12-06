@@ -2,6 +2,7 @@ import { formatCanadianCopy } from "../../services/canadianEnglish";
 import { LoadPending } from "../../components/load-failure";
 import { MotionAccordion } from "../../components/motion";
 import { useResumeRevision } from "../../services/useAppActivity";
+import { selectTeachingReview, teachingLesson } from "../../services/guidedTeaching";
 import { LessonPractice } from "../../components/lesson-practice";
 import {useLocalDay} from "../../services/useLocalDay";
 import React, { useCallback, useMemo, useState } from "react";
@@ -48,6 +49,8 @@ export default function LearnTabScreen() {
   const completedDays = plan.filter((item) => records[item.id]?.status === "completed").map((item) => item.day);
   const mission = plan[getAvailableMissionDay(profile?.skillStartDate, plan.length, completedDays) - 1] || plan[0];
   const lesson = mission ? missionLesson(mission) : null;
+  const previous = mission ? selectTeachingReview(mission, plan, records) : undefined;
+  const review = previous ? { day: previous.day, id: previous.id, question: teachingLesson(missionLesson(previous), previous.day, previous.id).challenge, reflection: records[previous.id]?.reflection, photoUri: records[previous.id]?.proof?.type === "photo" ? records[previous.id].proof?.uri : undefined } : undefined;
   const guides = useMemo(() => mission ? rankedGuides(mission) : [], [mission]);
   const isSpiritual = Boolean(mission?.sourceNote);
   const faithSource = isSpiritual ? spiritualResource(profile?.spiritualTradition) : undefined;
@@ -70,8 +73,7 @@ export default function LearnTabScreen() {
     <RiseEyebrow>{`DAY ${mission.day} · ${mission.duration} MIN`}</RiseEyebrow>
     <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{formatCanadianCopy(mission.focusSkill)}</Text>
     <Text style={[styles.subtitle, { color: theme.muted }]}>{formatCanadianCopy(mission.title)}</Text>
-    <LessonPractice key={mission.id} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} />
-    <RiseButton label={records[mission.id]?.status === "completed" ? "View completed mission" : "Next: practise this"} onPress={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
+    <LessonPractice key={mission.id} missionId={mission.id} day={mission.day} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} review={review} needsSupport={profile.lastDifficultyFeedback === "too_hard" || profile.lastBlocker === "instructions"} taskLabel={records[mission.id]?.status === "completed" ? "View completed mission" : "Start today’s task"} onPractise={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
     <View style={styles.learningHeader}>
       <View style={styles.learningHeaderCopy}><RiseEyebrow>RESOURCES</RiseEyebrow><Text style={[styles.learningHeaderText, { color: theme.muted }]}>Read or watch, then return to practise.</Text></View>
     </View>

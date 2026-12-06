@@ -21,9 +21,9 @@ export const TOUR_STEPS: TourStep[] = [
   {
     eyebrow: "STEP 2 · LEARN",
     title: "Learn only what helps.",
-    description: "Read the short lesson and example. Open a guide or video when you need it.",
+    description: "See an example, predict, then practise. Use hints or revisit an earlier idea.",
     previewTitle: "BUILD THE SKILL",
-    previewRows: ["Read the lesson and example", "Open a course or Watch and learn", "Find practice projects in Projects & more"],
+    previewRows: ["Try an example and get explained feedback", "Use hints or revisit an earlier idea", "Open courses, videos and practice projects"],
     destination: "Learn tab",
     destinationRoute: "/(tabs)/learn",
   },
