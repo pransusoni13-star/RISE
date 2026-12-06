@@ -69,3 +69,13 @@ function validAttempt(value: TeachingAttempt, optionCount: number) {
 export function validTeachingDraft(value: typeof teachingDefaults, question: CycleQuestion, reviewOptionCount = 3) {
   return Number.isInteger(value.stage) && value.stage >= 0 && value.stage <= 2 && validAttempt(value, question.options.length) && (value.stage !== 2 || (value.checked && value.selected === question.answer)) && validAttempt({ selected: value.reviewSelected, checked: value.reviewChecked, hint: value.reviewHint, attempts: value.reviewAttempts }, reviewOptionCount);
 }
+
+/** Preserve other in-flight review edits when only one answer or hint changes. */
+export function reviewTeachingPatch(fields: Partial<TeachingAttempt>) {
+  const patch: Partial<typeof teachingDefaults> = {};
+  if (fields.selected !== undefined) patch.reviewSelected = fields.selected;
+  if (fields.checked !== undefined) patch.reviewChecked = fields.checked;
+  if (fields.hint !== undefined) patch.reviewHint = fields.hint;
+  if (fields.attempts !== undefined) patch.reviewAttempts = fields.attempts;
+  return patch;
+}

@@ -10,7 +10,7 @@ function moduleAt(path, imports) {
  return exports;
 }
 const teaching = moduleAt("../src/services/guidedTeaching.ts", { "./lessonChecks": { lessonChecks } });
-const { teachingLesson, teachingFeedback, selectTeachingReview, teachingDefaults, validTeachingDraft } = teaching;
+const { teachingLesson, teachingFeedback, selectTeachingReview, teachingDefaults, validTeachingDraft, reviewTeachingPatch } = teaching;
 const lesson = title => ({ title, idea: "A guide", example: "An existing worked example", recall: "Explain it" });
 const titles = ["Make the result testable", "Recall before you reread", "Change one thing in the frame"];
 test("three supported paths each provide seven different worked examples and valid explained checks", () => {
@@ -61,6 +61,8 @@ test("spaced review uses only completed, earlier work from the same goal and ski
 test("saved state validates answer bounds, hint limits and completed practice semantics", () => {
  const q = teachingLesson(lesson(titles[0]), 1, "q").challenge;
  assert.equal(validTeachingDraft(teachingDefaults, q), true);
+ assert.deepEqual(Object.keys(reviewTeachingPatch({ hint: 1 })), ["reviewHint"]);
+ const reset = reviewTeachingPatch({ selected: -1, checked: false }); assert.equal(reset.reviewChecked, false); assert.equal(reset.reviewSelected, -1); assert.equal(Object.hasOwn(reset, "reviewHint"), false);
  for (const patch of [{ stage: 3 }, { hint: 3 }, { selected: 3 }, { checked: true }, { attempts: -1 }, { reviewSelected: 4 }, { reviewChecked: true }, { stage: 2 }]) assert.equal(validTeachingDraft({ ...teachingDefaults, ...patch }, q), false);
  assert.equal(validTeachingDraft({ ...teachingDefaults, stage: 2, checked: true, selected: q.answer, attempts: 1 }, q), true);
 });
