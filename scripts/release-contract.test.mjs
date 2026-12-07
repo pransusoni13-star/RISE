@@ -15,14 +15,14 @@ test("the app and API require the same release contract", () => {
   assert.equal(clientVersion, serverVersion);
 });
 
-test("the safely patchable node-forge advisory stays overridden", () => {
+test("the safely patchable dependency advisories stay overridden", () => {
   const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   assert.equal(packageJson.overrides?.["node-forge"], "1.4.4");
-  assert.equal(packageJson.overrides?.["cross-spawn"], "7.1.0");
+  assert.equal(packageJson.overrides?.["cross-spawn"], "7.1.1");
   assert.equal(packageJson.overrides?.["ws@^7.0.0"], "7.5.14");
   assert.equal(packageJson.overrides?.["terser"], "5.51.3");
   assert.equal(packageJson.overrides?.["decode-uri-component"], "0.5.1");
-  assert.equal(packageJson.overrides?.["@expo/fingerprint"]?.minimatch, "11.0.8");
+  assert.equal(packageJson.overrides?.["@expo/fingerprint"]?.minimatch, "11.0.10");
 });
 
 test("public App Store release has an automated legal and service gate", () => {
