@@ -1,6 +1,8 @@
 """Free campaign pages and original downloadable materials. No subscriber database."""
 import html
 import json
+import zipfile
+from pathlib import Path
 from urllib.parse import urlencode
 
 DAYS = [
@@ -28,6 +30,8 @@ def generate_campaign(write, page, origin, beta, email):
     routes = []
     def publish(slug, title, description, body):
         path = '/' + slug
+        if slug == 'launch-kit':
+            body = body.replace('<section>', '<p><a class="button" href="/growth-assets/rize-free-launch-kit.zip" download>Download the free launch kit (ZIP)</a></p><section>', 1)
         write(slug + '.html', page(path, title, description, body))
         routes.append(path)
 
@@ -51,5 +55,11 @@ def generate_campaign(write, page, origin, beta, email):
     write('growth-assets/creator-brief.txt', 'RIZE: UNPAID CREATOR BRIEF\n\nAudience: people who want a manageable study, coding or photography practice session.\nOne useful lesson, one genuine attempt, one correction.\n\n30-second script:\n0-5: I read this twice, but can I explain it without looking?\n5-12: Close the source and explain one idea. Show the real attempt.\n12-22: Compare against the source. Name one gap and correct it.\n22-30: I am trying Rize, a public iPhone beta for guided practice. Try the free challenge and tell me which instruction was unclear.\n\nRecord only work you own and people who separately agree. Disclose a collaboration or benefit where applicable. Keep criticism independent. No paid promotion or positive-review requirement.\n\nBeta: ' + beta + '\nChallenge: ' + origin + '/challenge\nContact: ' + email + '\n')
     write('growth-assets/club-facilitator.txt', 'RIZE: VOLUNTARY PRACTICE CLUB\n\nInitial organised pilot: adults, voluntary participation, no roster uploaded.\n20-minute agenda: 2 choose a finish line; 10 practise; 5 optional discussion; 3 choose the next attempt.\nUse a trusted source and keep work private. Ask before taking any photo or recording.\n\nOpening: Today we will try one small task. You can stop or skip sharing at any point. No one must publish a result or join a mailing list.\n\nClosing questions:\nWhat instruction was unclear?\nWhat did you try?\nWhat one thing would you change?\nWould you voluntarily do another session next week?\n\nDo not treat attendance, points or completion as proof of learning.\n' + origin + '/community\n')
     write('growth-assets/study-challenge-explainer.vtt', 'WEBVTT\n\n00:00.000 --> 00:04.000\nChoose one small idea from a source you trust.\n\n00:04.000 --> 00:08.000\nClose the notes. Explain it in your own words.\n\n00:08.000 --> 00:12.000\nCheck one gap against your source. Correct it and try again.\n\n00:12.000 --> 00:16.000\nTry the free seven-day challenge. No app or email signup required.\n')
+    asset_dir = Path(__file__).resolve().parents[1] / 'public/growth-assets'
+    allowed = ['seven-day-study.txt', 'study-practice-card.txt', 'coding-practice-card.txt', 'photography-practice-card.txt', 'creator-brief.txt', 'club-facilitator.txt', 'study-challenge-explainer.mp4', 'study-challenge-explainer.vtt'] + [f'practice-{n}.{ext}' for n in [1, 3, 7] for ext in ['png', 'svg']] + [f'social-study-{n}.png' for n in range(1, 5)]
+    with zipfile.ZipFile(asset_dir / 'rize-free-launch-kit.zip', 'w') as bundle:
+        for filename in allowed:
+            item = zipfile.ZipInfo(filename, date_time=(2026, 12, 8, 0, 0, 0))
+            bundle.writestr(item, (asset_dir / filename).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     publish('launch-kit', 'Rize launch resources', 'Public beta links, a creator brief and free practice resources for introducing Rize accurately.', '<p class="eyebrow">Public beta launch resources</p><h1>Introduce Rize.<br>Show something useful.</h1><p class="lede">Use a real demonstration and a clear invitation. Rize is a public iPhone beta, not an announced public App Store release.</p><section><h2>A short challenge explainer</h2><video controls playsinline muted preload="none" width="360" style="max-width:100%;height:auto" poster="/growth-assets/social-study-1.png" aria-label="Sixteen-second silent explainer of the free study challenge"><source src="/growth-assets/study-challenge-explainer.mp4" type="video/mp4"><track kind="captions" src="/growth-assets/study-challenge-explainer.vtt" srclang="en" label="English" default></video><p>Transcript: choose one idea from a trusted source; close the notes and explain; check a gap and retry; choose the next attempt. This original motion graphic illustrates the web challenge and contains no iPhone app footage.</p><p><a href="/growth-assets/study-challenge-explainer.mp4" download>Download the video (MP4)</a></p></section><section><h2>Start here</h2><ul><li><a href="/challenge">Seven-day study challenge</a></li><li><a href="/resources">Free worksheets</a></li><li><a href="/creators">Creator demonstration brief</a></li><li><a href="/partners">Group pilot outline</a></li><li><a href="/press">Press release and factsheet</a></li><li><a href="/share-progress">Optional sharing cards</a></li></ul><p>These materials contain no verified user testimonials or promised results. TestFlight feedback is welcome; reviews and endorsements are never required.</p></section>')
     return routes

@@ -1,6 +1,7 @@
 """Check the public content contract without starting a server or browser."""
 import json
 import unittest
+import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -70,6 +71,20 @@ class SiteTests(unittest.TestCase):
         result = generate_site.page('/x', '<bad>', '"quoted"', '<h1>Test</h1>', {'name':'</script><script>alert(1)</script>'})
         self.assertIn('&lt;bad&gt;', result)
         self.assertNotIn('</script><script>', result)
+
+    def test_launch_bundle_contains_public_assets_only(self):
+        with zipfile.ZipFile(PUBLIC / 'growth-assets/rize-free-launch-kit.zip') as bundle:
+            self.assertGreaterEqual(len(bundle.namelist()), 10)
+            self.assertTrue(all('/' not in name and '\\' not in name for name in bundle.namelist()))
+            self.assertTrue(all(Path(name).suffix in {'.txt', '.svg', '.png', '.mp4', '.vtt'} for name in bundle.namelist()))
+            self.assertLess(sum(info.file_size for info in bundle.infolist()), 10_000_000)
+
+    def test_idea_bank_is_unique_and_explicit_about_execution(self):
+        bank = json.loads((ROOT / 'marketing/ideas-1040.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(bank['ideas']), 1040)
+        self.assertEqual(len({idea['id'] for idea in bank['ideas']}), 1040)
+        self.assertTrue(all(idea['costBudget'] == 0 for idea in bank['ideas']))
+        self.assertTrue(all(idea['status'] in {'draft_not_executed', 'asset_prepared', 'sent', 'published', 'blocked'} for idea in bank['ideas']))
 
 
 if __name__ == '__main__':

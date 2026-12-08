@@ -19,6 +19,9 @@ research-and-measurement.txt contain the prepared campaign operations.
 The email sequence is NOT activated: it requires explicit subscription,
 verified sender identification and a tested unsubscribe/suppression flow.
 New native sharing UI is source preparation until a later app release.
+free-marketing-status.txt records all 25 items, actual outreach and blockers.
+ideas-1040.json and its compact text index contain 1,040 draft topic-format
+variations, NOT executed campaigns. Rebuild with build-idea-bank.py.
 No automatic publishing to other people's blogs or fabricated endorsements.
 Weekly publishing is a Codex scheduled task, requiring this device and working
 account access. Editorial pitches are separate, individually tailored messages.

@@ -18,6 +18,9 @@ e = html.escape
 
 def page(path, title, description, body, structured=None):
     data = json.dumps(structured or {}, ensure_ascii=False).replace('<', '\\u003c')
+    if path in {'/about-rize', '/challenge', '/study', '/coding', '/photography'}:
+        early_beta = f'<p><a class="button" href="{BETA}">Try Rize on iPhone</a><br><span class="byline">Free public beta · requires Apple TestFlight</span></p>'
+        body = body.replace('<section>', early_beta + '<section>', 1)
     return f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | Rize</title><meta name="description" content="{e(description, quote=True)}">

@@ -78,3 +78,4 @@ SECURITY_AUDIT_*.md
 # Unused local SDK development-install scratch; only pinned runtime is shipped.
 /vendor/crossindie-react-native/
 /marketing/private/
+/marketing/

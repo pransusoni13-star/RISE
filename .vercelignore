@@ -15,6 +15,7 @@ CODEX_MASTER_HANDOFF_PROMPT.md
 SECURITY_AUDIT_2026-11-27.md
 vendor/crossindie-react-native
 marketing/private
+marketing
 app-store
 *.ipa
 *.p8
