@@ -1,0 +1,92 @@
+RIZE: FREE LAUNCH AND OUTREACH COPY
+==================================
+Availability: public iPhone beta on TestFlight. Never describe this as a public
+App Store launch until Apple's actual listing is available. No paid campaign.
+
+PRODUCT HUNT
+Name: Rize
+Tagline: Turn a skill goal into a useful daily practice session
+Description:
+Rize helps you choose a small task, learn from an example, practise, and review
+the result. Short guided missions include resources, a reflection, photo or
+video evidence and a quiz. Try the public iPhone beta through TestFlight, or
+start our free seven-day study challenge on the web.
+Product link: https://rise-daily-skill-missions.vercel.app/about-rize
+Pricing: Free in the current beta. No paid launch offer or discount code.
+Suggested tags: Education, Productivity, iOS (choose available tags on the site).
+Maker: Aayush Soni. Do not invent other makers or endorsements.
+First comment:
+Hi, I'm Aayush, the developer of Rize in Brampton, Ontario. A list of tasks can
+tell you what to finish without helping you learn from the attempt. I'm building
+Rize around a smaller loop: inspect an example, try it, compare the result and
+choose one adjustment. The iPhone app is a public TestFlight beta. There is also
+a free study challenge you can try without an account. I'd especially like to
+hear: which instruction made you stop and wonder what to do next?
+Gallery: use genuine app captures, or clearly labelled web-challenge captures.
+Do not submit concept cards as iPhone screenshots. Product Hunt account access
+and actual submission are separate from this prepared copy. Ask for feedback,
+not upvotes. Official guide:
+https://help.producthunt.com/en/articles/17834537-4-build-your-product-page
+
+TESTFLIGHT COMMUNITY POST
+Title: Rize: Daily Skill Missions
+Body:
+I'm the developer of Rize, a public iPhone beta for short guided skill practice.
+Choose a goal and 5, 10 or 20 minutes. Learn from an example, try a task, save a
+reflection with photo or video evidence, and answer a quiz. Current interactive
+examples include studying, beginner coding and photography.
+I'd appreciate testing of the first mission: was the next action clear, and
+did the example help? Please avoid posting private goals or identifiable work.
+TestFlight: https://testflight.apple.com/join/gwYy6GNr
+Before posting: check the live community rules, account eligibility, flair and
+earlier submissions. Do not cross-post the same promotion across many groups.
+
+LOCAL EDITORIAL ANGLE
+Subject: Brampton developer opens Rize practice-app beta and free study challenge
+The local story is Aayush Soni building and testing an independent iPhone app
+in Brampton. The useful public resource is a free seven-day study challenge
+that works without an app or email signup. No founder age, funding, launch date,
+traction or measured learning gains are asserted.
+Press: https://rise-daily-skill-missions.vercel.app/press
+Challenge: https://rise-daily-skill-missions.vercel.app/challenge
+
+CREATOR / NEWSLETTER / PODCAST PITCH
+I built Rize, an independent public iPhone beta for guided skill practice. One
+useful angle for your audience could be a real ten-minute attempt: close the
+notes, explain an idea, check a gap and retry. The free web challenge works
+without an app or signup. Would you consider an unpaid, independently reviewed
+demonstration or discussion if the topic fits? No positive review is expected.
+Customise with a specific recent relevant piece; never pretend familiarity.
+Skip channels that accept only paid placements or prohibit this kind of pitch.
+
+TUTOR / CLUB / COACH PILOT
+Offer: a voluntary, no-cost seven-day practice trial for adult participants.
+Begin with one organiser, one narrow goal and the public worksheet. No uploaded
+roster, grades or shared evidence required. Ask whether instructions were clear,
+the attempt was useful, and people would voluntarily return next week.
+Do not promise live coaching, a scheduled appearance or an organisational
+partnership until the owner and organiser agree.
+Outline: https://rise-daily-skill-missions.vercel.app/partners
+
+APPLE EDITORIAL NOMINATION DRAFT
+App: Rize: Daily Skill Missions (Apple app ID 6817547191)
+Developer: Aayush Soni, Brampton, Ontario, Canada
+Story: connect short daily practice with examples, reflection and an actual
+attempt, rather than task completion alone. The app includes guided study,
+coding and photography examples, explanations and retries, and saved results.
+Availability: currently public TestFlight beta. Verify current store status.
+Assets: real exact-build screenshots and a short genuine demo; app icon and
+factsheet already published. No awards, testimonials or growth claims.
+Missing factual submission field: owner-confirmed public launch or enhancement
+date, if required by Apple's current form. Do not invent a date just to submit.
+https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/
+
+STORE PAGE VARIANTS (DRAFTS, NOT PUBLISHED METADATA)
+Study: headline 'Study one idea. Check what stuck.' Show recall, hint and retry.
+Coding: headline 'Predict it. Try it. Fix one mismatch.' Show a worked example.
+Photography: headline 'Two frames. One deliberate change.' Show a framing task.
+Use the same genuine app and no promised grades, employment or mastery.
+Store keyword candidates: study,practice,skills,learning,focus,goals,missions
+Screenshots: Today / example / practice steps / quiz explanation / progress.
+App previews: record actual interactions on the submitted release build.
+Custom pages require store access, acceptable assets and Apple's review.

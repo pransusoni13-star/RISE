@@ -68,6 +68,7 @@ jobs:
       - run: npm run check
       - run: npm run test:logic
       - run: node --experimental-strip-types --test scripts/cross-promotion.test.mjs
+      - run: node --experimental-strip-types --test scripts/practice-sharing.test.mjs
       - run: npm run security:audit
       - run: npx expo export --platform ios --output-dir dist-ios
       - uses: actions/setup-python@v7

@@ -6,6 +6,7 @@ import re
 import shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from campaign_site import generate_campaign
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -26,7 +27,7 @@ def page(path, title, description, body, structured=None):
 <meta property="og:title" content="{e(title, quote=True)}"><meta property="og:description" content="{e(description, quote=True)}">
 <meta property="og:url" content="{ORIGIN}{path}"><meta property="og:image" content="{ORIGIN}/press-assets/rize-icon.png">
 <meta name="twitter:card" content="summary"><script type="application/ld+json">{data}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main"><a class="brand" href="/about-rize">Rize<span>Daily skill missions</span></a><div><a href="/blog">Journal</a><a href="/press">Press</a><a href="/support">Support</a></div></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main"><a class="brand" href="/about-rize">Rize<span>Daily skill missions</span></a><div><a href="/challenge">Free challenge</a><a href="/resources">Resources</a><a href="/blog">Journal</a><a href="/press">Press</a></div></nav></header>
 <main id="main">{body}<aside class="cta"><h2>Make one useful attempt today.</h2><p>Try guided missions in the public iPhone beta. TestFlight is required; this is not a public App Store release.</p><a class="button" href="{BETA}">Join the iPhone beta <span aria-hidden="true">↗</span></a></aside></main>
 <footer><p>Rize: Daily Skill Missions · Aayush Soni · Brampton, Ontario, Canada</p><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies &amp; storage</a><a href="mailto:{EMAIL}">Contact</a><a href="/blog/feed.xml">RSS</a></nav></footer></body></html>'''
 
@@ -94,7 +95,8 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
     paragraphs = ''.join(f'<p>{e(p)}</p>' for p in release.split('\n\n')[2:])
     press = f'''<p class="eyebrow">Press room · Public beta</p><h1>Small missions.<br>Something to learn from.</h1><p class="lede">Rize: Daily Skill Missions helps people move from a broad goal to a short, guided practice session.</p><div class="facts"><img src="/press-assets/rize-icon.png" width="96" height="96" alt="Rize app icon"><p>Independent developer: Aayush Soni<br>Brampton, Ontario, Canada<br>Public iPhone beta: 1.0.2 (40)</p></div><section><h2>Brampton developer opens public iPhone beta of Rize: Daily Skill Missions</h2><p class="byline">December 8, 2026</p>{paragraphs}</section><section><h2>Press assets</h2><ul><li><a href="/press-assets/press-release.txt">Press release (plain text)</a></li><li><a href="/press-assets/factsheet.txt">Product factsheet (plain text)</a></li><li><a href="/press-assets/rize-icon.png">App icon (PNG)</a></li></ul><p>The icon may be used to identify Rize in editorial coverage. It is not a screenshot. Current iPhone screenshots are not included; contact the developer for verified captures.</p></section><section><h2>For editors</h2><p>Rize is a beta, not an announced public App Store launch. We do not claim verified user growth, measured retention or guaranteed skill improvement. Coverage and opinions remain yours.</p><p>Contact <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></section>'''
     write('press.html', page('/press', 'Rize press room and public beta', 'Press release, developer details and original brand assets for Rize: Daily Skill Missions, an independent iPhone public beta.', press))
-    urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts]
+    campaign_routes = generate_campaign(write, page, ORIGIN, BETA, EMAIL)
+    urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts] + campaign_routes
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)
     sitemap = ET.Element('{' + ns + '}urlset')

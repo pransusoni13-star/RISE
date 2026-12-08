@@ -1,0 +1,53 @@
+RIZE: EARLY USER RESEARCH AND FREE CAMPAIGN MEASUREMENT
+====================================================
+Recruit willing adult participants for the initial organised pilot. Do not
+add every tester to marketing email. No rewards for reviews or endorsements.
+
+15-MINUTE WALKTHROUGH
+0-2: explain this is a beta test, not a test of the participant. Ask permission
+before recording; declining recording must be fine.
+2-5: ask them to find their first task without help. Note where they hesitate.
+5-10: ask them to use an example and describe the next action in their words.
+10-13: ask what they learned, what was unclear and what they would change.
+13-15: ask whether they would voluntarily return next week and why.
+Do not imply a hypothetical yes is actual retention. Let them delete local work.
+
+GENUINE USER STORY WORKFLOW
+Ask separately whether a participant wants to tell their story. Show the exact
+quote and any image before requesting publication permission. Record the scope
+of permission, preferred attribution and withdrawal contact. Do not require a
+testimonial to keep using the app. Do not invent stories while waiting.
+
+CREATOR-COLLABORATION RESEARCH
+Look for recent relevant teaching, an audience that actually practises the
+skill, clear contact instructions and a plausible unpaid editorial fit.
+One individual message per relevant contact. No scraped bulk contact lists.
+Skip contacts prohibiting pitches and channels requiring a paid placement.
+Do not represent an introduction as an agreed partnership.
+
+METRICS
+Track weekly, using aggregate counts only where lawfully collected:
+1. Landing-page visits (if available without new tracking)
+2. Public beta joins / installs (Apple reports, not guessed from link clicks)
+3. First mission starts and completions (consented analytics population)
+4. Participants returning for a real session the following week
+5. Voluntary usefulness answers and specific points of confusion
+An invite-share event is not an install. An install is not a returning user.
+Do not extrapolate opt-in analytics results to every user without qualification.
+
+CAMPAIGN LOG COLUMNS
+date,channel,source_url,message_or_post,recipient_or_group,status,reply,
+explicit_permission,next_action,cost,verified_install_count,return_count
+Keep contact records private. Record null for unknown counts, not zero.
+
+FREE SEARCH WORK
+Maintain useful internal links, canonical pages, descriptive titles, semantic
+headings, alt text, a sitemap and RSS. Verify public pages return 200 and match
+their metadata. Search Console ownership verification requires authorised
+account access; do not claim indexing or rankings before evidence exists.
+Avoid duplicate keyword landing pages and fabricated comparison claims.
+
+PAID EXPERIMENTS
+Excluded by the user's instruction. No Apple Ads, boosted posts, paid creator
+fees, paid directories, sponsorships, purchased email lists or paid PR wires.
+CrossIndie remains disabled until actual store availability and approval.

@@ -9,6 +9,16 @@ canonical metadata, Article schema, sitemap and RSS with:
 Validate with:
   backend/.venv/Scripts/python.exe -X utf8 marketing/test_site.py
 Generated output is committed. Keep the Expo app's root page intact.
+campaign_site.py generates the free challenge, three skill landing pages,
+resources, optional sharing cards and partner/creator/community pages.
+The worksheets and SVG originals regenerate with the site; rendered PNG/MP4
+assets are committed. render-media.cjs accepts locally installed Resvg and
+FFmpeg paths to reproduce these original graphics without app dependencies.
+launch-copy.txt, content-calendar.txt, email-sequence.json and
+research-and-measurement.txt contain the prepared campaign operations.
+The email sequence is NOT activated: it requires explicit subscription,
+verified sender identification and a tested unsubscribe/suppression flow.
+New native sharing UI is source preparation until a later app release.
 No automatic publishing to other people's blogs or fabricated endorsements.
 Weekly publishing is a Codex scheduled task, requiring this device and working
 account access. Editorial pitches are separate, individually tailored messages.

@@ -32,9 +32,12 @@ class Document(HTMLParser):
 
 
 class SiteTests(unittest.TestCase):
-    def test_generated_pages_and_internal_links(self):
+    @classmethod
+    def setUpClass(cls):
         generate_site.generate()
-        pages = [PUBLIC / 'about-rize.html', PUBLIC / 'press.html', PUBLIC / 'blog.html', *sorted((PUBLIC / 'blog').glob('*.html'))]
+
+    def test_generated_pages_and_internal_links(self):
+        pages = [*sorted(PUBLIC.glob('*.html')), *sorted((PUBLIC / 'blog').glob('*.html'))]
         self.assertGreaterEqual(len(pages), 6)
         app_routes = {'/support', '/privacy', '/terms', '/cookies'}
         for path in pages:
@@ -60,6 +63,8 @@ class SiteTests(unittest.TestCase):
         sitemap_urls = {n.text for n in sitemap.findall('.//{*}loc')}
         self.assertTrue(urls.issubset(sitemap_urls))
         self.assertNotIn(generate_site.ORIGIN + '/settings', sitemap_urls)
+        self.assertIn(generate_site.ORIGIN + '/challenge', sitemap_urls)
+        self.assertIn(generate_site.ORIGIN + '/resources', sitemap_urls)
 
     def test_untrusted_text_is_escaped(self):
         result = generate_site.page('/x', '<bad>', '"quoted"', '<h1>Test</h1>', {'name':'</script><script>alert(1)</script>'})
