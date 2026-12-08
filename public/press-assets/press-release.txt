@@ -1,0 +1,15 @@
+Brampton developer opens public iPhone beta of Rize: Daily Skill Missions
+
+Brampton, Ontario, Canada — December 8, 2026
+
+Independent developer Aayush Soni is inviting iPhone users to test Rize: Daily Skill Missions, an app that turns skill goals into short guided practice sessions. Rize is currently a public beta distributed through Apple TestFlight, rather than a public App Store release.
+
+Users choose a goal and a 5, 10 or 20-minute session. Guided missions connect learning resources with a practical attempt, a summary, photo or video evidence, and a quiz. Saved progress and milestones connect daily sessions to a longer goal.
+
+The current beta includes interactive examples for studying, beginner coding and photography. Hints, explanations and retries help users examine a mistake before making another attempt. These features are designed to support practice; Rize does not claim independently measured learning gains, guaranteed results or mastery of every skill.
+
+The developer welcomes feedback on the clarity of missions, accessibility and the usefulness of the practice examples. Journalists can request further information or arrange their own testing. No endorsement or positive review is required.
+
+TestFlight: https://testflight.apple.com/join/gwYy6GNr
+Press: https://rise-daily-skill-missions.vercel.app/press
+Contact: Aayush Soni, rise.app13@gmail.com

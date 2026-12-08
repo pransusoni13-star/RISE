@@ -1,3 +1,4 @@
+import { configuredPromotionAppId } from "../services/crossPromotion";
 import React, { useEffect, useState } from "react";
 import { Alert, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -191,6 +192,7 @@ export default function SettingsScreen() {
     } } as any)} />
 
     <Text style={[styles.section, { color: theme.muted }]}>HELP & CONTROL</Text>
+    {configuredPromotionAppId ? <Row title="Discover other apps" text="Optional partner advertisements, loaded only when you choose" onPress={() => router.push("/discover" as never)} /> : null}
     <Row title="Take the RISE Tour" text="See where everything is and jump directly to each feature" onPress={() => router.push("/tour" as any)} />
     <View style={[styles.planCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
       <Text style={[styles.cardTitle, { color: theme.text }]}>Daily check-in</Text>

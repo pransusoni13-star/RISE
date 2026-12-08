@@ -70,3 +70,7 @@ app-store/screenshots/manifest.json
 
 # Local release verification exports
 /dist-release-*/
+
+# Unused local SDK development-install scratch; only pinned runtime is shipped.
+/vendor/crossindie-react-native/
+/marketing/private/

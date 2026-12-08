@@ -137,6 +137,7 @@ function ThemedRootLayout() {
         <Stack.Screen name="goals" />
         <Stack.Screen name="focus" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="discover" />
         <Stack.Screen name="feedback" />
         <Stack.Screen name="rewards" />
         <Stack.Screen name="schedule" />

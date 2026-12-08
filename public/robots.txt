@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /recover
+Disallow: /verify-email
+Disallow: /settings
+Disallow: /discover
+Sitemap: https://rise-daily-skill-missions.vercel.app/sitemap.xml

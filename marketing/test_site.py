@@ -1,0 +1,71 @@
+"""Check the public content contract without starting a server or browser."""
+import json
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree as ET
+import importlib.util
+
+spec = importlib.util.spec_from_file_location('generate_site', Path(__file__).with_name('generate-site.py'))
+generate_site = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generate_site)
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'public'
+
+
+class Document(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.headings = 0
+        self.links = []
+        self.canonical = []
+        self.scripts = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'h1': self.headings += 1
+        if tag == 'a': self.links.append(attrs.get('href', ''))
+        if tag == 'link' and attrs.get('rel') == 'canonical': self.canonical.append(attrs.get('href'))
+        if tag == 'script': self.scripts.append(attrs)
+
+
+class SiteTests(unittest.TestCase):
+    def test_generated_pages_and_internal_links(self):
+        generate_site.generate()
+        pages = [PUBLIC / 'about-rize.html', PUBLIC / 'press.html', PUBLIC / 'blog.html', *sorted((PUBLIC / 'blog').glob('*.html'))]
+        self.assertGreaterEqual(len(pages), 6)
+        app_routes = {'/support', '/privacy', '/terms', '/cookies'}
+        for path in pages:
+            text = path.read_text(encoding='utf-8')
+            doc = Document(text)
+            self.assertEqual(doc.headings, 1, str(path))
+            route = '/' + path.relative_to(PUBLIC).as_posix().removesuffix('.html')
+            self.assertEqual(doc.canonical, [generate_site.ORIGIN + route])
+            self.assertIn('lang="en-CA"', text)
+            self.assertIn('TestFlight', text)
+            self.assertTrue(all(s.get('type') == 'application/ld+json' and 'src' not in s for s in doc.scripts))
+            for link in doc.links:
+                if link.startswith('/') and link not in app_routes:
+                    target = PUBLIC / link.lstrip('/')
+                    self.assertTrue(target.is_file() or target.with_suffix('.html').is_file(), link)
+
+    def test_feed_and_sitemap_cover_every_article(self):
+        posts = json.loads((ROOT / 'marketing/posts.json').read_text(encoding='utf-8'))
+        rss = ET.parse(PUBLIC / 'blog/feed.xml')
+        urls = {n.text for n in rss.findall('./channel/item/link')}
+        self.assertEqual(urls, {generate_site.ORIGIN + '/blog/' + p['slug'] for p in posts})
+        sitemap = ET.parse(PUBLIC / 'sitemap.xml')
+        sitemap_urls = {n.text for n in sitemap.findall('.//{*}loc')}
+        self.assertTrue(urls.issubset(sitemap_urls))
+        self.assertNotIn(generate_site.ORIGIN + '/settings', sitemap_urls)
+
+    def test_untrusted_text_is_escaped(self):
+        result = generate_site.page('/x', '<bad>', '"quoted"', '<h1>Test</h1>', {'name':'</script><script>alert(1)</script>'})
+        self.assertIn('&lt;bad&gt;', result)
+        self.assertNotIn('</script><script>', result)
+
+
+if __name__ == '__main__':
+    unittest.main()
