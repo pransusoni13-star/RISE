@@ -5,6 +5,6 @@ const expoConfig = require("eslint-config-expo/flat");
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ["dist/**", "dist-*/**", ".expo*/**", ".pytest_cache/**", "backend/.venv/**"],
+    ignores: ["dist/**", "dist-*/**", ".expo*/**", ".pytest_cache/**", "backend/.venv/**", "vendor/**"],
   }
 ]);

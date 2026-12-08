@@ -1,0 +1,19 @@
+{
+  "upstream": "https://github.com/Cross-Indie/sdks",
+  "commit": "09df07c208f9aebabde3055c2e82e9bf2090498c",
+  "directory": "react-native",
+  "license": "MIT",
+  "runtimeFilesUnmodified": true,
+  "installation": "Imported prebuilt runtime directly; no vendor development dependencies are installed.",
+  "sha256": {
+    "package.json": "1dc2af12c8de30c70359432512caded61df29c7369d3923f6047f689efc4274d",
+    "README.md": "3daaf2601dd4148ae667cadcb09bd3719f976932a188fab25661c613f6e5934b",
+    "LICENSE": "9e8d58cc6272ac1b5ec2e92629081ad5ad8bab2a5d36b6e5851888fdc5145a93",
+    "lib/index.js": "6c85e031aa892311cc6901c745307c5257a96f9ad15594503e6cc53ef270a7f4",
+    "lib/index.d.ts": "19aa304fa19d8f53694bb0fbcd5bce6deefa322786ecb26f5fefe2e4593ccd1b",
+    "lib/core.js": "16fc054ccfc9fc269e7a5abe7005e64ca5237d79065e814b3e0d78ea3fa44348",
+    "lib/core.d.ts": "ec2a5f7abb6233a6218bf188e2dc52770b760d7ba17fbff060c5639878e1d18f",
+    "lib/CrossIndieBanner.js": "b7049cd9defb81c04448ca3fd03eb920cff6dbbdab5c57b771103f0e26b34d32",
+    "lib/CrossIndieBanner.d.ts": "75239bff76aa29c40dba5c6ba4b341ac446652f4bd29b4336483b2d08a8d3cb7"
+  }
+}

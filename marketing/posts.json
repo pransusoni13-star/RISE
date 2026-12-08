@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "ten-minute-skill-practice",
+    "title": "How to turn ten minutes into useful skill practice",
+    "description": "Choose one observable result, try a small task, compare the outcome and decide what to practise next.",
+    "published": "2026-12-08",
+    "sections": [
+      {"heading": "Choose a result you can inspect", "paragraphs": ["A broad goal such as getting better at coding or photography can be difficult to act on today. Start by naming one result you can inspect at the end of a short session. That might be a button that changes a counter, two photographs with different framing, or an explanation you can give without your notes.", "Keep the result small enough to attempt with the tools and time you actually have. The point is to create something you can learn from, including an incomplete or unsuccessful attempt."]},
+      {"heading": "Use a simple ten-minute loop", "list": ["Minutes 1–2: choose one small task and inspect a relevant example.", "Minutes 3–6: make one attempt. Keep the conditions simple and safe.", "Minutes 7–8: compare the result with your intended finish line.", "Minutes 9–10: write one observation and choose a single adjustment."], "paragraphs": ["This time split is a practical starting point, not a proven optimum. If setup takes longer, make the attempt smaller. A short preparation session can still be useful when you identify exactly what is missing."]},
+      {"heading": "Separate effort from evidence", "paragraphs": ["Showing up matters, but time spent and points earned do not establish that a skill improved. Look for an observable difference: a test that now passes, an explanation with a corrected detail, or a clearer subject in a photograph.", "Keep an earlier attempt when it is safe and appropriate. Comparing two results is often more informative than relying on how productive the session felt. Avoid sharing private or identifiable work just to create a record."]},
+      {"heading": "Make the next session easier to start", "paragraphs": ["End with a specific next action rather than another broad goal. For example: test the counter after two presses, explain the missing part of the idea, or move the camera to remove one background distraction.", "Rize: Daily Skill Missions is being developed around this small-practice approach. Its public iPhone beta offers guided missions, learning examples and saved results. It does not independently verify every skill or guarantee improvement."]}
+    ],
+    "sources": []
+  },
+  {
+    "slug": "active-recall-without-long-study-sessions",
+    "title": "A simple active-recall session: read, cover, explain, check",
+    "description": "Try a short recall exercise that reveals gaps in understanding without turning your notes into another long to-do list.",
+    "published": "2026-12-08",
+    "sections": [
+      {"heading": "Pick one idea, not an entire chapter", "paragraphs": ["Choose a small concept from a reliable source you already use. Read enough to understand its main point, then close or cover the source. Explain the idea in your own words, aloud or in writing.", "For example, after studying evaporation, explain how a liquid changes into a gas. The goal is to produce an explanation from memory rather than copy a sentence that remains visible."]},
+      {"heading": "Check a specific gap", "paragraphs": ["Reopen the source and compare it with your explanation. Did you reverse a relationship, omit an important condition or use a word you cannot explain? Choose one gap to correct.", "Correct that detail and make another attempt with the source covered. Correcting a particular error gives the retry a purpose. Rereading can support this process, but feeling that a page is familiar is different from producing the answer without it."]},
+      {"heading": "Revisit the idea later", "paragraphs": ["On a later session, try recalling the idea before opening the source. After checking it, apply it to a slightly different example or explain why one condition matters.", "The Institute of Education Sciences practice guide recommends quizzing to support learning and spacing learning over time. That guidance supports the general approach; it does not establish a particular result for Rize or an exact schedule that suits every learner."]},
+      {"heading": "Keep the session light", "list": ["Use one small idea and one meaningful question.", "Ask for a hint when you are stuck, then check the full explanation.", "Correct a specific gap and make a fresh attempt.", "Save a short observation instead of rewriting all your notes."], "paragraphs": ["Rize’s public iPhone beta includes a cover-and-recall example and explained practice questions. You can try the example, use a hint and move on to your actual study task. Progress still depends on the quality of practice and the accuracy of your sources."]}
+    ],
+    "sources": [{"label": "IES: Organizing Instruction and Study to Improve Student Learning", "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/1"}]
+  },
+  {
+    "slug": "beginner-coding-input-output-tests",
+    "title": "Beginner coding practice: test a normal case and an edge case",
+    "description": "Make a small coding exercise easier to understand by writing inputs and expected results before changing the code.",
+    "published": "2026-12-08",
+    "sections": [
+      {"heading": "State the behaviour first", "paragraphs": ["A small coding exercise becomes easier to inspect when you can name its input and expected output. Consider a total-price function: price 4 and quantity 3 should produce 12. Quantity zero should produce zero. A negative quantity should produce a clear error.", "These expectations are examples rather than universal business rules. Decide which inputs are valid for your feature and write that rule down before implementing it."]},
+      {"heading": "Try a small implementation", "paragraphs": ["This JavaScript example accepts a finite, non-negative price and an integer, non-negative quantity. It rejects invalid values instead of silently turning them into a different purchase."], "code": "function total(price, quantity) {\n  if (!Number.isFinite(price) || price < 0 ||\n      !Number.isInteger(quantity) || quantity < 0) {\n    throw new Error(\"Use a non-negative price and whole quantity.\");\n  }\n  return price * quantity;\n}\n\ntotal(4, 3);  // 12\ntotal(4, 0);  // 0\n// total(4, -1) throws an error.", "list": ["Run a normal case and compare it with your expectation.", "Try zero or another boundary value relevant to your feature.", "Try an invalid input and inspect how failure is handled."]},
+      {"heading": "Change one suspected cause", "paragraphs": ["When a result differs from the expectation, keep the exact case that revealed it. Describe the expected and actual output, change one suspected cause, then rerun the same case.", "A passing example does not prove that the entire program is correct or secure. It gives you evidence about that particular case. For real payment calculations, consider currency rounding and minor-unit rules rather than assuming ordinary floating-point multiplication is sufficient."]},
+      {"heading": "Carry the idea into your own project", "paragraphs": ["Choose one interaction and predict its result. For a counter, decide what two button presses should do. For a form, decide how a missing or invalid value should be handled. Then test the result rather than judging only the appearance of the screen.", "Rize’s public iPhone beta includes worked coding examples, a bounded counter demonstration and prediction questions with explanations. Those examples support practice; they do not execute or review arbitrary user code."]}
+    ],
+    "sources": []
+  }
+]
