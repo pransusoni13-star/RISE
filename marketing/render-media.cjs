@@ -7,8 +7,9 @@ const { spawnSync } = require('node:child_process');
 const { Resvg } = require(process.argv[2]);
 const ffmpeg = process.argv[3];
 if (!ffmpeg || !path.isAbsolute(ffmpeg)) throw Error('Pass an absolute encoder path');
-const output = path.resolve(__dirname, '../public/growth-assets');
-const scratch = path.resolve(__dirname, '../.pytest_cache/release-audit/growth-media-frames');
+const scriptDirectory = path.dirname(path.resolve(process.argv[1]));
+const output = path.resolve(scriptDirectory, '../public/growth-assets');
+const scratch = path.resolve(scriptDirectory, '../.pytest_cache/release-audit/growth-media-frames');
 fs.mkdirSync(scratch, {recursive:true});
 const fonts = ['C:/Windows/Fonts/arial.ttf','C:/Windows/Fonts/arialbd.ttf'].filter(fs.existsSync);
 function png(svg) { return new Resvg(svg, {font:{fontFiles:fonts,loadSystemFonts:true}}).render().asPng(); }
