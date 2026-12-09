@@ -62,4 +62,9 @@ total(4, -1) → expected rejection</code></pre><p>If your function adds price a
     series += '</ol></section>'
     series += '<section><h2>Share a public link</h2><p>Download a QR graphic for the <a href="/growth-assets/qr-challenge.svg" download>free challenge</a>, <a href="/growth-assets/qr-examples.svg" download>worked examples</a> or <a href="/growth-assets/qr-testflight.svg" download>TestFlight invitation</a>. Include the destination in your caption. These codes contain only public URLs, with no user identifier.</p></section>'
     write('launch-kit.html', text.replace('<aside class="cta">',series+'<aside class="cta">',1))
+    for name in ['resources','partners','community','creators','workshop','launch-kit']:
+        target = public / (name+'.html')
+        text = target.read_text(encoding='utf-8')
+        links = '<section><h2>Ready-to-use organiser kits</h2><p><a href="/organiser-kits">Free tutor, club and creator downloads</a>, with printable handouts, facilitator cards and HTML alternatives. No event or partnership is implied.</p></section>'
+        write(name+'.html',text.replace('<aside class="cta">',links+'<aside class="cta">',1))
     return routes

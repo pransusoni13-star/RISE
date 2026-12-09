@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from campaign_site import generate_campaign
 from learning_resources import generate_learning_resources
+from organiser_kits import generate_organiser_kits
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -101,6 +102,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
     write('press.html', page('/press', 'Rize press room and public beta', 'Press release, developer details and original brand assets for Rize: Daily Skill Missions, an independent iPhone public beta.', press))
     campaign_routes = generate_campaign(write, page, ORIGIN, BETA, EMAIL)
     campaign_routes += generate_learning_resources(write, page, ORIGIN, BETA, EMAIL)
+    campaign_routes += generate_organiser_kits(write, page)
     urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts] + campaign_routes
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)

@@ -94,3 +94,13 @@ Tapscape editors: support@tapscape.com
 BetaKit uses its pitch form; prepare a Canadian indie story rather than guessing
 an email address: https://betakit.com/contact-us/
 No paid reviews, guaranteed coverage, invented metrics or fabricated founder quotes.
+
+Printable organiser resources
+----------------------------
+/organiser-kits provides tutor, club and creator ZIPs, four PDFs (six pages),
+and HTML alternatives. These resources do not establish a partnership or event.
+Rebuild PDFs explicitly with marketing/build-organiser-kits.py (reportlab and
+pypdf required). Static public copies are committed; local renders are ignored.
+Review every rendered page after changing PDF content.
+marketing/build-full-register.py produces the complete 75-action / 1,040-concept
+status list from the current ledgers. It does not mark drafts as distributed.

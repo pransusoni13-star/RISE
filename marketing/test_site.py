@@ -124,5 +124,17 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(len([n for n in names if n.endswith('.png')]),156)
 
 
+    def test_organiser_downloads_only_include_intended_public_resources(self):
+        for audience in ['tutor','club','creator']:
+            worksheet = 'photography-practice-card.txt' if audience == 'creator' else 'study-practice-card.txt'
+            with zipfile.ZipFile(PUBLIC / f'growth-assets/rize-{audience}-kit.zip') as bundle:
+                self.assertEqual(set(bundle.namelist()), {f'rize-{audience}-kit.pdf','rize-workshop-cards.pdf',worksheet,'qr-examples.svg','README.txt'})
+                for name in [f'rize-{audience}-kit.pdf','rize-workshop-cards.pdf']:
+                    self.assertTrue(bundle.read(name).startswith(b'%PDF-'))
+                self.assertNotIn('Washburn',bundle.read('README.txt').decode('utf-8'))
+        self.assertIn('href="/workshop">web workshop guide',(PUBLIC / 'organiser-kits.html').read_text(encoding='utf-8'))
+        self.assertIn('No event or partnership', (PUBLIC / 'resources.html').read_text(encoding='utf-8'))
+
+
 if __name__ == '__main__':
     unittest.main()

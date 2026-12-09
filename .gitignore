@@ -79,3 +79,7 @@ app-store/screenshots/manifest.json
 /marketing/campaign-pack/RIZE-*.txt
 /marketing/campaign-pack/card-*.svg
 /marketing/campaign-pack/card-*.png
+
+# Local PDF exports and visual inspection intermediates; public copies are tracked.
+/output/pdf/
+/tmp/pdfs/

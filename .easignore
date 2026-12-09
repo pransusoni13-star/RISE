@@ -79,3 +79,5 @@ SECURITY_AUDIT_*.md
 /vendor/crossindie-react-native/
 /marketing/private/
 /marketing/
+/output/
+/tmp/pdfs/

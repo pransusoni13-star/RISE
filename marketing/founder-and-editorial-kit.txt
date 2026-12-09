@@ -17,7 +17,7 @@ independently measured learning gains, retention or broad skill mastery.
 EDITORIAL FAQ
 What is available? Public TestFlight beta and separate free web resources.
 Is it a public App Store launch? Not at the last verified availability check.
-What is the latest confirmed binary? 1.0.2 (40); check TestFlight before printing.
+What is the latest confirmed binary? 1.0.2 (41); check TestFlight before printing.
 Which examples? Studying, beginner coding and photography.
 What evidence of effectiveness? No independently measured gains announced.
 How many users? No current verified count is provided for publication.

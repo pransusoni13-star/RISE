@@ -21,3 +21,5 @@ app-store
 *.p8
 *.p12
 *.mobileprovision
+/output/
+/tmp/pdfs/
