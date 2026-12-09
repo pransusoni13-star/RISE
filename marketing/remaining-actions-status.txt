@@ -17,7 +17,8 @@ MATERIALS AND OWNED CONTENT
 09 Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
 10 Positioning statement: founder-and-editorial-kit.txt.
 11 Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.
-12 Build announcement: not published as a new build; /updates describes web work.
+12 Build announcement: /updates now announces verified public TestFlight Build 41
+   separately from the earlier website resources. No public App Store launch claimed.
 13 Education editorial angles: founder kit and newsletter draft variations.
 14 Photography angles: founder kit and photography draft variations.
 15 Programming angles: founder kit and coding draft variations.
@@ -101,7 +102,7 @@ FOUR ADDED EXECUTION TASKS
 74 Search notifications: IndexNow received nine changed URLs (HTTP 202);
    ownership-key validation pending. This does not confirm indexing or ranking.
 75 Archive and delivery: local campaign ZIP includes materials and graphics;
-   public practice ZIP contains only the 52 original worksheets.
+   separate public ZIPs contain 52 worksheets and original practice graphics.
 
 Totals: ten initial individual email contacts across the campaign, one confirmed
 BetaKit editorial form, one creator form with unconfirmed delivery, and two

@@ -2,8 +2,8 @@
   "updated": "2026-12-09",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
-    "prepared": 12,
-    "delivered": 26,
+    "prepared": 11,
+    "delivered": 27,
     "partial": 10,
     "needs_external_input_or_evidence": 27
   },
@@ -83,8 +83,8 @@
     },
     {
       "id": 12,
-      "action": "Build announcement: not published as a new build; /updates describes web work.",
-      "status": "prepared",
+      "action": "Build announcement: /updates now announces verified public TestFlight Build 41 separately from the earlier website resources. No public App Store launch claimed.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
@@ -461,7 +461,7 @@
     },
     {
       "id": 75,
-      "action": "Archive and delivery: local campaign ZIP includes materials and graphics; public practice ZIP contains only the 52 original worksheets.",
+      "action": "Archive and delivery: local campaign ZIP includes materials and graphics; separate public ZIPs contain 52 worksheets and original practice graphics.",
       "status": "delivered",
       "costCommitted": 0
     }
