@@ -58,10 +58,10 @@ THE ORIGINAL 25 ITEMS
     prepared. No session date or owner appearance has been promised.
 20. Founder networks: no-cost enquiries sent to Brampton Entrepreneur Centre
     and Sheridan EDGE's partnership contact. No paid programme joined.
-21. App Store presentation: clearer description and focused keywords prepared.
-    Remote save is UNCONFIRMED: the API attempt timed out, and a fresh read
-    requested Apple authentication. Inspect the current draft before retrying.
-    No public release, build selection or App Review submission was made here.
+21. App Store presentation: clearer description and focused keywords saved and
+    verified on the editable 1.0.2 en-CA draft on December 9. The earlier timeout
+    was resolved by a fresh read, guarded update and successful readback.
+    This metadata update did not select a build or submit public App Review.
 22. Apple featuring: nomination narrative prepared. An actual release/enhancement
     date and genuine release-build assets are still needed for submission.
 23. Custom product pages: three audience-specific concepts prepared. Actual
@@ -117,3 +117,6 @@ AppAddict received a tenth individually tailored initial email enquiry.
 Sheridan EDGE requested more detail and received a voluntary adult-pilot
 clarification. No agreement is confirmed. Tapscape offered paid guest posting;
 the offer was declined. No paid marketing was ordered or purchased.
+The App Store draft description/keyword update is now verified complete.
+The public library additionally offers the original 52 graphics in 156 image
+variants as an ungated download. The 1,040-material working pack stays separate.

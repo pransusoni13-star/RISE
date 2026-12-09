@@ -42,6 +42,8 @@ submitted December 9; Google's live diagnostic can reach it, while the initial
 sitemap report has not yet confirmed successful processing. No rankings claimed.
 The December 9 overview-page indexing request hit Google's daily quota and was
 not accepted. Do not mark the page indexed or repeatedly retry the request.
+The owned editable 1.0.2 en-CA App Store description and keywords were saved and
+verified by fresh API readback on December 9. No public release was submitted.
 Weekly publishing is a Codex scheduled task, requiring this device and working
 account access. Editorial pitches are separate, individually tailored messages.
 

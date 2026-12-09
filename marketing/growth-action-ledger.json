@@ -3,9 +3,9 @@
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
     "prepared": 12,
-    "delivered": 25,
+    "delivered": 26,
     "partial": 10,
-    "needs_external_input_or_evidence": 28
+    "needs_external_input_or_evidence": 27
   },
   "conceptMaterials": 1040,
   "conceptsDistributed": 0,
@@ -359,8 +359,8 @@
     },
     {
       "id": 58,
-      "action": "Apple metadata: earlier save unconfirmed; fresh Apple access/readback needed.",
-      "status": "needs_external_input_or_evidence",
+      "action": "Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and verified by fresh Apple API readback on December 9. Build selection and App Review submission were not changed by the metadata update.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {

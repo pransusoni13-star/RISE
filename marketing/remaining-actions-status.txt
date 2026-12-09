@@ -74,7 +74,9 @@ EXTERNAL DEPENDENCIES
 55 Guest article: accepting editor and original accepted contribution needed.
 56 Journalist requests: a real relevant current request still needed.
 57 Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.
-58 Apple metadata: earlier save unconfirmed; fresh Apple access/readback needed.
+58 Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and
+   verified by fresh Apple API readback on December 9. Build selection and App
+   Review submission were not changed by the metadata update.
 59 Apple nomination: real release date and verified release assets needed.
 60 Apple assets/custom pages: eligible app state, screenshots and Apple access.
 61 CrossIndie: public listing, publisher approval and release checks needed.
