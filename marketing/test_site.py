@@ -97,6 +97,12 @@ class SiteTests(unittest.TestCase):
                 text = bundle.read(name).decode('utf-8')
                 self.assertIn('My actual attempt:', text)
                 self.assertNotIn('Washburn', text)
+        with zipfile.ZipFile(PUBLIC / 'growth-assets/practice-graphics-52.zip') as bundle:
+            self.assertEqual(len(bundle.namelist()),209)
+            for name in bundle.namelist():
+                self.assertRegex(name,r'^(README\.txt|card-\d{2}\.svg|card-\d{2}-(square|portrait|landscape)\.png)$')
+            self.assertNotIn('manifest.json',bundle.namelist())
+            self.assertFalse(any(name.startswith('RIZE-') for name in bundle.namelist()))
         urls = {n.text for n in ET.parse(PUBLIC / 'sitemap.xml').findall('.//{*}loc')}
         for route in ['start','beta-questions','examples','practice-library','workshop','updates']:
             self.assertIn(generate_site.ORIGIN + '/' + route, urls)
