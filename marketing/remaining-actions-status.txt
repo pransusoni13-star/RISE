@@ -1,0 +1,101 @@
+RIZE FREE MARKETING: EXECUTION STATUS
+====================================
+December 8, 2026. No paid placement or upgrade purchased.
+This tracks 75 actions, including four added execution tasks. It does not
+claim the preceding chat listed exactly 75 distinct actions.
+
+MATERIALS AND OWNED CONTENT
+01 Strongest concepts into materials: all 1,040 now have format-specific drafts.
+02 Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
+03 Coding graphics: included in 104 rendered square/portrait PNGs.
+04 Photography graphics: included in 104 rendered square/portrait PNGs.
+05 Graphic variants: square and portrait made; landscape variant outstanding.
+06 TestFlight install guide: generated at /start; verify deployment receipt.
+07 First-session guide: /start and /examples describe the practice sequence.
+08 Prospective tester troubleshooting: /start and /beta-questions.
+09 Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
+10 Positioning statement: founder-and-editorial-kit.txt.
+11 Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.
+12 Build announcement: not published as a new build; /updates describes web work.
+13 Education editorial angles: founder kit and newsletter draft variations.
+14 Photography angles: founder kit and photography draft variations.
+15 Programming angles: founder kit and coding draft variations.
+16 Journalist research: additional official review route found at iPhone Life.
+17 Creator research: earlier photographer enquiries sent; no agreement yet.
+18 Newsletter research: draft copy exists; more verified suitable contacts needed.
+19 Podcast research: segment outlines exist; suitable host/availability needed.
+20 Local organisations: BEC, EDGE and SSU enquiries already sent.
+21 Free directories: PH/Departures/Airport/Betabound blockers remain recorded.
+22 Relevant additional pitch: iPhone Life review request confirmed sent.
+23 Reply review: one BEC automated acknowledgement; no matching editorial replies
+   in the targeted December 8 inbox search. Not a partnership or acceptance.
+24 Follow-ups: template prepared; none sent repeatedly on the same day.
+25 Private contact tracker: existing private ledgers updated; no bulk sending.
+26 Public changelog: /updates generated; no invented binary release.
+27 Walkthrough articles: /examples contains three original worked exercises.
+28 Mistake guides: /examples has explicit mistakes and bounded corrections.
+29 Downloadable templates: 52 original worksheets in a public ZIP.
+30 Printable sheets: 52 plain-text worksheets; users may print them themselves.
+31 QR versions: generated separately when the local QR tool is available.
+32 Audience kits: tutor/club/creator bundles outlined in founder kit.
+33 Workshop: public /workshop has a 20-minute facilitator script; slide deck
+   not created and no live event is booked.
+34 Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
+35 Landing clarity: new start/examples routes linked from resources/launch kit.
+36 Link/accessibility audit: generated-page contracts pass; visual browser check
+   and real assistive-technology testing are distinct from these checks.
+37 Results review: reply search checked; installs/retention require actual data.
+38 Improve using feedback: no new participant feedback invented to justify edits.
+
+EXTERNAL DEPENDENCIES
+39 Reddit: prepared post, account login and current rules required.
+40 Product Hunt: security verification; no external launch claimed.
+41 Departures: security verification; no listing claimed.
+42 Airport: owner's disabled form; no paid upgrade purchased.
+43 Betabound: 403; no restriction bypass attempted.
+44 Search Console: ownership/account access still needed.
+45 Bing Webmaster Tools: account connection not done; IndexNow separate below.
+46 Social publishing: signed-in authorised social profiles still needed.
+47 iPhone demonstrations: genuine current-build footage still needed.
+48 Founder recordings: genuine founder attempts/voice/appearance still needed.
+49 Tester walkthrough: willing adult participant still needed.
+50 Club/tutor pilot: organiser agreement still needed.
+51 Live Q&A: founder availability and participants still needed.
+52 User stories: actual participant words and publication permission needed.
+53 Creator demonstration: creator agreement and real recording needed.
+54 Newsletter exchange: suitable partner agreement needed.
+55 Guest article: accepting editor and original accepted contribution needed.
+56 Journalist requests: a real relevant current request still needed.
+57 Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.
+58 Apple metadata: earlier save unconfirmed; fresh Apple access/readback needed.
+59 Apple nomination: real release date and verified release assets needed.
+60 Apple assets/custom pages: eligible app state, screenshots and Apple access.
+61 CrossIndie: public listing, publisher approval and release checks needed.
+
+ADDITIONAL FORMATS
+62 Fix-one-mistake clinic: worked examples and scripts made; no live clinic held.
+63 Community-selected missions: requires real participant votes; not fabricated.
+64 Creator-designed week: creator agreement and authored lesson required.
+65 Club challenge: organiser guide exists; no club participation claimed.
+66 Improvement diary: /updates records verified website changes.
+67 Practice-result gallery: actual permissioned learner examples required.
+68 Helpful community answers: actual relevant questions/account/rules required.
+69 Example library: /examples and /practice-library generated.
+70 Teach-a-friend challenge: existing invitation and challenge resources; no
+   forced invites, prizes or public evidence required for web practice.
+71 Anonymous tester findings: collect real consented observations first.
+
+FOUR ADDED EXECUTION TASKS
+72 Complete concept-material library: 1,040 local drafts/scripts/workflows plus
+   manifest and offline index. Preparation is not external execution.
+73 Render artwork: 52 original SVGs; 104 square/portrait PNGs; local ZIP.
+74 Search notifications: ownership file prepared; IndexNow submission status
+   belongs in the verified deployment/submission receipt, not assumed here.
+75 Archive and delivery: local campaign ZIP includes materials and graphics;
+   public practice ZIP contains only the 52 original worksheets.
+
+Authoritative per-concept status: campaign-pack/manifest.json.
+Actual email/form evidence: private ledgers (not deployed or committed).
+Public site generation does not establish a successful production deployment;
+read the deployment receipt before describing a newly generated page as live.
+No native iPhone build or subscriber campaign has been launched by this work.

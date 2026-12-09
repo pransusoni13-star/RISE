@@ -86,6 +86,34 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(all(idea['costBudget'] == 0 for idea in bank['ideas']))
         self.assertTrue(all(idea['status'] in {'draft_not_executed', 'asset_prepared', 'sent', 'published', 'blocked'} for idea in bank['ideas']))
 
+    def test_practice_download_is_complete_and_contains_no_private_files(self):
+        with zipfile.ZipFile(PUBLIC / 'growth-assets/practice-prompts-52.zip') as bundle:
+            self.assertEqual(len(bundle.namelist()), 52)
+            for name in bundle.namelist():
+                self.assertRegex(name, r'^(study|coding|photography)-\d{2}\.txt$')
+                text = bundle.read(name).decode('utf-8')
+                self.assertIn('My actual attempt:', text)
+                self.assertNotIn('Washburn', text)
+        urls = {n.text for n in ET.parse(PUBLIC / 'sitemap.xml').findall('.//{*}loc')}
+        for route in ['start','beta-questions','examples','practice-library','workshop','updates']:
+            self.assertIn(generate_site.ORIGIN + '/' + route, urls)
+
+    def test_campaign_pack_never_misrepresents_preparation_as_distribution(self):
+        folder = ROOT / 'marketing/campaign-pack'
+        manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(manifest['entries']),1040)
+        with zipfile.ZipFile(folder / 'rize-campaign-materials.zip') as bundle:
+            names = set(bundle.namelist())
+            for row in manifest['entries']:
+                self.assertEqual(row['status'],'prepared_not_distributed')
+                self.assertIsNone(row['distributionEvidence'])
+                self.assertIn(row['file'], names)
+                text = bundle.read(row['file']).decode('utf-8')
+                self.assertIn('prepared_not_distributed',text)
+                self.assertNotIn('Washburn',text)
+            self.assertTrue(all('/' not in n and '\\' not in n for n in names))
+            self.assertEqual(len([n for n in names if n.endswith('.png')]),104)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -23,6 +23,16 @@ free-marketing-status.txt records all 25 items, actual outreach and blockers.
 ideas-1040.json and its compact text index contain 1,040 draft topic-format
 variations, NOT executed campaigns. Rebuild with build-idea-bank.py.
 No automatic publishing to other people's blogs or fabricated endorsements.
+build-campaign-pack.py expands every concept into a local text material,
+production script, editorial outline or permission workflow. It also produces
+52 original SVG cards. render-campaign-cards.cjs renders 104 PNG variants with
+the existing local Resvg tool; rerun the pack generator to include them in its
+ZIP. campaign-pack/index.html is an offline browseable index; manifest.json
+explicitly keeps every concept prepared_not_distributed, with no fake evidence.
+learning_resources.py adds the worked examples, 52-prompt library, workshop,
+installation guide, beta FAQ and website update log to the public site.
+render-challenge-series.cjs makes seven original silent video cards and captions.
+remaining-actions-status.txt tracks all 75 concrete follow-through actions.
 Weekly publishing is a Codex scheduled task, requiring this device and working
 account access. Editorial pitches are separate, individually tailored messages.
 

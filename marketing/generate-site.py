@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from campaign_site import generate_campaign
+from learning_resources import generate_learning_resources
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -99,6 +100,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
     press = f'''<p class="eyebrow">Press room · Public beta</p><h1>Small missions.<br>Something to learn from.</h1><p class="lede">Rize: Daily Skill Missions helps people move from a broad goal to a short, guided practice session.</p><div class="facts"><img src="/press-assets/rize-icon.png" width="96" height="96" alt="Rize app icon"><p>Independent developer: Aayush Soni<br>Brampton, Ontario, Canada<br>Public iPhone beta: 1.0.2 (40)</p></div><section><h2>Brampton developer opens public iPhone beta of Rize: Daily Skill Missions</h2><p class="byline">December 8, 2026</p>{paragraphs}</section><section><h2>Press assets</h2><ul><li><a href="/press-assets/press-release.txt">Press release (plain text)</a></li><li><a href="/press-assets/factsheet.txt">Product factsheet (plain text)</a></li><li><a href="/press-assets/rize-icon.png">App icon (PNG)</a></li></ul><p>The icon may be used to identify Rize in editorial coverage. It is not a screenshot. Current iPhone screenshots are not included; contact the developer for verified captures.</p></section><section><h2>For editors</h2><p>Rize is a beta, not an announced public App Store launch. We do not claim verified user growth, measured retention or guaranteed skill improvement. Coverage and opinions remain yours.</p><p>Contact <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></section>'''
     write('press.html', page('/press', 'Rize press room and public beta', 'Press release, developer details and original brand assets for Rize: Daily Skill Missions, an independent iPhone public beta.', press))
     campaign_routes = generate_campaign(write, page, ORIGIN, BETA, EMAIL)
+    campaign_routes += generate_learning_resources(write, page, ORIGIN, BETA, EMAIL)
     urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts] + campaign_routes
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)
