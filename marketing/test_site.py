@@ -43,6 +43,9 @@ class SiteTests(unittest.TestCase):
         app_routes = {'/support', '/privacy', '/terms', '/cookies'}
         for path in pages:
             text = path.read_text(encoding='utf-8')
+            if path.name == 'google69a6f842f046c779.html':
+                self.assertEqual(text.strip(), 'google-site-verification: google69a6f842f046c779.html')
+                continue  # Google's exact ownership file is plain text, not a marketing document.
             doc = Document(text)
             self.assertEqual(doc.headings, 1, str(path))
             route = '/' + path.relative_to(PUBLIC).as_posix().removesuffix('.html')
