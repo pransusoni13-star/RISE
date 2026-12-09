@@ -1,0 +1,27 @@
+RIZE BUILD 41 — RELEASE STATUS
+December 9, 2026
+
+Version: 1.0.2 (41), bundle com.riseapp13.riseapp.
+Exact binary source: 71939e7248e8ddf37ebb68df9509ce888f5620a8.
+EAS build: 47b31b59-5dca-4f83-bcf4-15a3e694fc96, FINISHED.
+Artifact SHA256:
+d068780c1d1f8fc7ad3bce981a349bab51b8c80ccf73d22706b03673800547a4
+
+Uploaded through Apple's documented Build Upload API after confirming the
+queued EAS submission was cancelled and no duplicate Apple upload existed.
+Apple upload a1853a36-56da-4cfb-8f33-ed0f7ca15914 completed successfully.
+Build processing is VALID, not expired. At 22:23 UTC December 9, internal and
+external beta states are IN_BETA_TESTING. Existing public beta group assignment
+and enabled invitation were confirmed. Testing and review notes were saved;
+the protected review account login was verified without changing its credentials.
+Public invitation: https://testflight.apple.com/join/gwYy6GNr
+
+Validation: full CI passed on the exact binary source. IPA metadata and privacy
+manifest inspection passed. Artifact secret-scan findings were reviewed as
+known signing digests and a known native-library string; no unresolved finding.
+This does not establish physical iPhone QA or real-user retention for Build 41.
+
+Native changes: optional count-only progress sharing with message preview;
+clearer friend invitations. CrossIndie remains disabled. See build-41-test-notes.txt.
+The 1,040 campaign materials and web resources are separate marketing assets.
+No public App Store review submission or paid marketing was made here.

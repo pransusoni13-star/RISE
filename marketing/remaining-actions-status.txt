@@ -110,6 +110,7 @@ communications, not ten confirmed placements, partnerships or new downloads.
 
 Authoritative per-concept status: campaign-pack/manifest.json.
 Actual email/form evidence: private ledgers (not deployed or committed).
-The December 8 resource deployment and Google ownership follow-up are live.
-Source commit da34d91 passed all PR checks; no paid service was purchased.
-No native iPhone build or subscriber campaign has been launched by this work.
+The resources, Google ownership file and public graphics ZIP are live.
+Build 41 source 71939e7 passed all PR checks and was uploaded to Apple.
+See app-store/build-41-release-status.txt for verified tester availability.
+No paid service was purchased and no subscriber campaign was activated.

@@ -79,8 +79,10 @@ Before activation:
    in the intended release. Validate an actual release before distributing it.
    Do not generate impressions in automated tests or use test traffic for credits.
 
-Known release boundary: Build 40 is already in TestFlight. This work does not
-upload a new iOS build or activate ads in Build 40.
+Release boundary: Build 41 was compiled from commit 71939e7 and uploaded to
+Apple on December 9. Apple processing and tester availability are checked
+separately; see app-store/build-41-release-status.txt for the latest verified
+state. CrossIndie remains disabled. Website assets are separate from the binary.
 
 Verified editorial submission sources (December 8, 2026):
 9to5Mac Indie App Spotlight: michaelb@9to5mac.com
