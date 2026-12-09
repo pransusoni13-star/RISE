@@ -25,7 +25,7 @@ variations, NOT executed campaigns. Rebuild with build-idea-bank.py.
 No automatic publishing to other people's blogs or fabricated endorsements.
 build-campaign-pack.py expands every concept into a local text material,
 production script, editorial outline or permission workflow. It also produces
-52 original SVG cards. render-campaign-cards.cjs renders 104 PNG variants with
+52 original SVG cards. render-campaign-cards.cjs renders 156 PNG variants with
 the existing local Resvg tool; rerun the pack generator to include them in its
 ZIP. campaign-pack/index.html is an offline browseable index; manifest.json
 explicitly keeps every concept prepared_not_distributed, with no fake evidence.
@@ -33,6 +33,15 @@ learning_resources.py adds the worked examples, 52-prompt library, workshop,
 installation guide, beta FAQ and website update log to the public site.
 render-challenge-series.cjs makes seven original silent video cards and captions.
 remaining-actions-status.txt tracks all 75 concrete follow-through actions.
+growth-action-ledger.json gives explicit delivered/prepared/partial/dependency
+counts. The campaign pack is a material library, not 1,040 published campaigns.
+submit-indexnow.py sends only the nine explicitly listed changed public pages,
+only with --submit, after checking the live ownership file and each page.
+Google ownership is now verified as rise.app13@gmail.com. The sitemap was
+submitted December 9; Google's live diagnostic can reach it, while the initial
+sitemap report has not yet confirmed successful processing. No rankings claimed.
+The December 9 overview-page indexing request hit Google's daily quota and was
+not accepted. Do not mark the page indexed or repeatedly retry the request.
 Weekly publishing is a Codex scheduled task, requiring this device and working
 account access. Editorial pitches are separate, individually tailored messages.
 

@@ -1,0 +1,23 @@
+"""Summarise the finite 75-action record, without conflating assets with campaigns."""
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+delivered = {2,3,4,5,6,7,8,16,17,20,22,23,25,26,27,28,29,30,31,35,66,69,73,74,75}
+prepared = {1,9,10,11,12,13,14,15,24,32,34,72}
+partial = {18,19,21,33,36,37,44,62,65,70}
+assert not (delivered & prepared or delivered & partial or prepared & partial)
+entries=[]
+for line in (ROOT / 'remaining-actions-status.txt').read_text(encoding='utf-8').splitlines():
+    match=re.match(r'^(\d{2}) (.+)',line)
+    if match:
+        number=int(match[1])
+        entries.append({'id':number,'action':match[2],'status':'delivered' if number in delivered else 'prepared' if number in prepared else 'partial' if number in partial else 'needs_external_input_or_evidence','costCommitted':0})
+    elif line.startswith('   ') and entries:
+        entries[-1]['action']+=' '+line.strip()
+assert [entry['id'] for entry in entries] == list(range(1,76))
+data={'updated':'2026-12-09','scope':'75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.','counts':dict(Counter(entry['status'] for entry in entries)),'conceptMaterials':1040,'conceptsDistributed':0,'newOutreachContacts':10,'confirmedEditorialForms':1,'unconfirmedCreatorForms':1,'replyMessagesSentAfterInitialOutreach':2,'paidMarketingPurchased':False,'actions':entries}
+(ROOT / 'growth-action-ledger.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(data['counts']))

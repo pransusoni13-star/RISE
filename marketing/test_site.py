@@ -115,7 +115,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('prepared_not_distributed',text)
                 self.assertNotIn('Washburn',text)
             self.assertTrue(all('/' not in n and '\\' not in n for n in names))
-            self.assertEqual(len([n for n in names if n.endswith('.png')]),104)
+            self.assertEqual(len([n for n in names if n.endswith('.png')]),156)
 
 
 if __name__ == '__main__':

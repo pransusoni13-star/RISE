@@ -105,3 +105,15 @@ RISE Gmail, making nine confirmed email sends across the campaign. One BEC
 automatic acknowledgement was visible in a targeted reply search; no editorial
 acceptance or new partner agreement was shown. Full action-level status is in
 remaining-actions-status.txt, including outstanding account/participant steps.
+
+DECEMBER 9 UPDATE
+Google Search Console ownership verified as RISE Gmail. Sitemap submission
+accepted, but the initial report says Couldn't fetch. Google's live diagnostic
+says the sitemap URL is available to Google; indexing is not confirmed.
+IndexNow received nine changed-page URLs (202), with key validation pending.
+Artwork now includes 156 square/portrait/landscape PNGs. All 1,040 materials
+remain prepared rather than externally distributed campaigns.
+AppAddict received a tenth individually tailored initial email enquiry.
+Sheridan EDGE requested more detail and received a voluntary adult-pilot
+clarification. No agreement is confirmed. Tapscape offered paid guest posting;
+the offer was declined. No paid marketing was ordered or purchased.

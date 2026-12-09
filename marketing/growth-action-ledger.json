@@ -1,0 +1,469 @@
+{
+  "updated": "2026-12-09",
+  "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
+  "counts": {
+    "prepared": 12,
+    "delivered": 25,
+    "partial": 10,
+    "needs_external_input_or_evidence": 28
+  },
+  "conceptMaterials": 1040,
+  "conceptsDistributed": 0,
+  "newOutreachContacts": 10,
+  "confirmedEditorialForms": 1,
+  "unconfirmedCreatorForms": 1,
+  "replyMessagesSentAfterInitialOutreach": 2,
+  "paidMarketingPurchased": false,
+  "actions": [
+    {
+      "id": 1,
+      "action": "Strongest concepts into materials: all 1,040 now have format-specific drafts.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 2,
+      "action": "Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 3,
+      "action": "Coding graphics: included in the original campaign artwork library.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 4,
+      "action": "Photography graphics: included in the original campaign artwork library.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 5,
+      "action": "Graphic variants: square, portrait and landscape; final archive count is checked by the campaign pack test before delivery.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 6,
+      "action": "TestFlight install guide: /start is live and returns HTTP 200.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 7,
+      "action": "First-session guide: /start and /examples describe the practice sequence.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 8,
+      "action": "Prospective tester troubleshooting: /start and /beta-questions.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 9,
+      "action": "Founder story: founder-and-editorial-kit.txt, factual introduction prepared.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 10,
+      "action": "Positioning statement: founder-and-editorial-kit.txt.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 11,
+      "action": "Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 12,
+      "action": "Build announcement: not published as a new build; /updates describes web work.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 13,
+      "action": "Education editorial angles: founder kit and newsletter draft variations.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 14,
+      "action": "Photography angles: founder kit and photography draft variations.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 15,
+      "action": "Programming angles: founder kit and coding draft variations.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 16,
+      "action": "Journalist research: additional official review route found at iPhone Life.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 17,
+      "action": "Creator research: earlier photographer enquiries sent; no agreement yet.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 18,
+      "action": "Newsletter research: draft copy exists; more verified suitable contacts needed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 19,
+      "action": "Podcast research: segment outlines exist; suitable host/availability needed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 20,
+      "action": "Local organisations: BEC, EDGE and SSU enquiries already sent.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 21,
+      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 22,
+      "action": "Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 23,
+      "action": "Reply review: Sheridan EDGE requested clarification on December 9; a specific voluntary adult-pilot proposal was sent in reply. No agreement is confirmed. Tapscape offered paid guest posting; it was declined with no spend authorised.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 24,
+      "action": "Follow-ups: template prepared; none sent repeatedly on the same day.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 25,
+      "action": "Private contact tracker: existing private ledgers updated; no bulk sending.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 26,
+      "action": "Public changelog: /updates generated; no invented binary release.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 27,
+      "action": "Walkthrough articles: /examples contains three original worked exercises.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 28,
+      "action": "Mistake guides: /examples has explicit mistakes and bounded corrections.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 29,
+      "action": "Downloadable templates: 52 original worksheets in a public ZIP.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 30,
+      "action": "Printable sheets: 52 plain-text worksheets; users may print them themselves.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 31,
+      "action": "QR versions: three public-link SVGs live in the launch kit; no user identifiers.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 32,
+      "action": "Audience kits: tutor/club/creator bundles outlined in founder kit.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 33,
+      "action": "Workshop: public /workshop has a 20-minute facilitator script; slide deck not created and no live event is booked.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 34,
+      "action": "Ambassador brief: founder kit; no ambassador appointed or recruitment reward.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 35,
+      "action": "Landing clarity: new start/examples routes linked from resources/launch kit.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 36,
+      "action": "Link/accessibility audit: generated-page contracts pass; visual browser check and real assistive-technology testing are distinct from these checks.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 37,
+      "action": "Results review: reply search checked; installs/retention require actual data.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 38,
+      "action": "Improve using feedback: no new participant feedback invented to justify edits.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 39,
+      "action": "Reddit: prepared post, account login and current rules required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 40,
+      "action": "Product Hunt: security verification; no external launch claimed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 41,
+      "action": "Departures: security verification; no listing claimed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 42,
+      "action": "Airport: owner's disabled form; no paid upgrade purchased.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 43,
+      "action": "Betabound: 403; no restriction bypass attempted.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 44,
+      "action": "Search Console: RISE Google account ownership verified on December 9. Sitemap submission confirmed; its report initially says Couldn't fetch. Google's live inspection says the sitemap URL is available to Google. Processing/indexing remain unconfirmed; no ranking or traffic claim is made. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 45,
+      "action": "Bing Webmaster Tools: account connection not done; IndexNow separate below.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 46,
+      "action": "Social publishing: signed-in authorised social profiles still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 47,
+      "action": "iPhone demonstrations: genuine current-build footage still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 48,
+      "action": "Founder recordings: genuine founder attempts/voice/appearance still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 49,
+      "action": "Tester walkthrough: willing adult participant still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 50,
+      "action": "Club/tutor pilot: organiser agreement still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 51,
+      "action": "Live Q&A: founder availability and participants still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 52,
+      "action": "User stories: actual participant words and publication permission needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 53,
+      "action": "Creator demonstration: creator agreement and real recording needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 54,
+      "action": "Newsletter exchange: suitable partner agreement needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 55,
+      "action": "Guest article: accepting editor and original accepted contribution needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 56,
+      "action": "Journalist requests: a real relevant current request still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 57,
+      "action": "Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 58,
+      "action": "Apple metadata: earlier save unconfirmed; fresh Apple access/readback needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 59,
+      "action": "Apple nomination: real release date and verified release assets needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 60,
+      "action": "Apple assets/custom pages: eligible app state, screenshots and Apple access.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 61,
+      "action": "CrossIndie: public listing, publisher approval and release checks needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 62,
+      "action": "Fix-one-mistake clinic: worked examples and scripts made; no live clinic held.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 63,
+      "action": "Community-selected missions: requires real participant votes; not fabricated.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 64,
+      "action": "Creator-designed week: creator agreement and authored lesson required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 65,
+      "action": "Club challenge: organiser guide exists; no club participation claimed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 66,
+      "action": "Improvement diary: /updates records verified website changes.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 67,
+      "action": "Practice-result gallery: actual permissioned learner examples required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 68,
+      "action": "Helpful community answers: actual relevant questions/account/rules required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 69,
+      "action": "Example library: /examples and /practice-library generated.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 70,
+      "action": "Teach-a-friend challenge: existing invitation and challenge resources; no forced invites, prizes or public evidence required for web practice.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 71,
+      "action": "Anonymous tester findings: collect real consented observations first.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 72,
+      "action": "Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 73,
+      "action": "Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 74,
+      "action": "Search notifications: IndexNow received nine changed URLs (HTTP 202); ownership-key validation pending. This does not confirm indexing or ranking.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 75,
+      "action": "Archive and delivery: local campaign ZIP includes materials and graphics; public practice ZIP contains only the 52 original worksheets.",
+      "status": "delivered",
+      "costCommitted": 0
+    }
+  ]
+}
