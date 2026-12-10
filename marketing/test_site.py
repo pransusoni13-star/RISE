@@ -72,6 +72,22 @@ class SiteTests(unittest.TestCase):
         self.assertIn(generate_site.ORIGIN + '/challenge', sitemap_urls)
         self.assertIn(generate_site.ORIGIN + '/resources', sitemap_urls)
 
+    def test_teaching_video_bundle_matches_public_sources(self):
+        manifest = json.loads((PUBLIC / 'growth-assets/teaching-videos-manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(manifest['videos']), 3)
+        allowed = {'teaching-videos-manifest.json', 'teaching-videos-README.txt'}
+        for video in manifest['videos']:
+            self.assertEqual(video['status'], 'prepared_not_socially_published')
+            self.assertEqual(video['durationSeconds'], 20)
+            allowed.update(video['files'])
+            captions = (PUBLIC / 'growth-assets' / (video['stem'] + '.vtt')).read_text(encoding='utf-8')
+            self.assertIn('00:16.000 --> 00:20.000', captions)
+        with zipfile.ZipFile(PUBLIC / 'growth-assets/rize-teaching-videos.zip') as bundle:
+            self.assertEqual(set(bundle.namelist()), allowed)
+            for name in allowed:
+                self.assertNotIn('/', name)
+                self.assertEqual(bundle.read(name), (PUBLIC / 'growth-assets' / name).read_bytes())
+
     def test_untrusted_text_is_escaped(self):
         result = generate_site.page('/x', '<bad>', '"quoted"', '<h1>Test</h1>', {'name':'</script><script>alert(1)</script>'})
         self.assertIn('&lt;bad&gt;', result)

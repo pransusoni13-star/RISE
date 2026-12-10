@@ -1,0 +1,58 @@
+{
+  "originalIllustrations": true,
+  "appFootage": false,
+  "userOutcomes": false,
+  "videos": [
+    {
+      "stem": "lesson-study-condition",
+      "title": "Keep the missing condition",
+      "durationSeconds": 20,
+      "width": 1080,
+      "height": 1920,
+      "framesPerSecond": 24,
+      "audio": "none",
+      "status": "prepared_not_socially_published",
+      "files": [
+        "lesson-study-condition.mp4",
+        "lesson-study-condition.png",
+        "lesson-study-condition.svg",
+        "lesson-study-condition.vtt",
+        "lesson-study-condition.txt"
+      ]
+    },
+    {
+      "stem": "lesson-coding-predict",
+      "title": "Predict before Run",
+      "durationSeconds": 20,
+      "width": 1080,
+      "height": 1920,
+      "framesPerSecond": 24,
+      "audio": "none",
+      "status": "prepared_not_socially_published",
+      "files": [
+        "lesson-coding-predict.mp4",
+        "lesson-coding-predict.png",
+        "lesson-coding-predict.svg",
+        "lesson-coding-predict.vtt",
+        "lesson-coding-predict.txt"
+      ]
+    },
+    {
+      "stem": "lesson-photo-framing",
+      "title": "One framing change",
+      "durationSeconds": 20,
+      "width": 1080,
+      "height": 1920,
+      "framesPerSecond": 24,
+      "audio": "none",
+      "status": "prepared_not_socially_published",
+      "files": [
+        "lesson-photo-framing.mp4",
+        "lesson-photo-framing.png",
+        "lesson-photo-framing.svg",
+        "lesson-photo-framing.vtt",
+        "lesson-photo-framing.txt"
+      ]
+    }
+  ]
+}

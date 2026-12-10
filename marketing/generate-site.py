@@ -10,6 +10,7 @@ from campaign_site import generate_campaign
 from learning_resources import generate_learning_resources
 from organiser_kits import generate_organiser_kits
 from acquisition_resources import generate_acquisition_resources
+from video_resources import generate_video_resources
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -105,6 +106,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
     campaign_routes += generate_learning_resources(write, page, ORIGIN, BETA, EMAIL)
     campaign_routes += generate_organiser_kits(write, page)
     campaign_routes += generate_acquisition_resources(write, page, ORIGIN, BETA, EMAIL)
+    campaign_routes += generate_video_resources(write, page, BETA)
     urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts] + campaign_routes
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)

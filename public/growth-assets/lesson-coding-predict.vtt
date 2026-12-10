@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:04.000
+Before Run: what is the result? The function should multiply. Predict total(4, 3).
+
+00:04.000 --> 00:08.000
+This version returns 7. It adds instead of multiplying. Compare actual with expected.
+
+00:08.000 --> 00:12.000
+Change the operation. Multiply, then rerun the case. Check the result.
+
+00:12.000 --> 00:16.000
+One pass is not the finish. Now test quantity 0. Then test invalid inputs separately.
+
+00:16.000 --> 00:20.000
+Make one useful attempt. Free iPhone beta. TestFlight + app account required.
