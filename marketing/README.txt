@@ -127,3 +127,12 @@ contacts and uses no tracking/storage. Run node --test marketing/test-invite.cjs
 for share/copy error, cancellation and pending-action checks.
 marketing-framework-application.txt links the public source frameworks and
 distinguishes our original adaptations from proprietary training or endorsement.
+
+Revenue readiness
+-----------------
+revenue-path.txt separates the owner's monthly sales target from the current
+free beta, with verified audience facts, illustrative purchase arithmetic,
+customer discovery questions and prerequisites before a paid offer can launch.
+sales-discovery-record.json is an empty record template, not a customer list.
+Keep any completed participant notes under ignored marketing/private only.
+No checkout, customer subscription or price change was enabled by this work.
