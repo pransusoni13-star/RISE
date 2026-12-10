@@ -1,10 +1,17 @@
 RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK
-Updated December 9, 2026 (Toronto). No paid marketing purchased.
+Updated December 10, 2026 (Toronto). No paid marketing purchased.
 
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
 THIS ROUND
+- Submitted Betabound’s free beta announcement; Thanks for submitting the form. confirmed receipt. Review pending.
+- Sent two individually reviewed free editorial enquiries: iDB and MobileSyrup. Both Gmail sends confirmed.
+- Refreshed Apple tester roster: 27 unique installed testers on December 10. The 100-tester target is unmet.
+- Reviewed new mail: no new partnership acceptance; paid-placement enquiry closure respected.
+- The Useful Apps $0 listing is prepared with newsletter unchecked; protected CAPTCHA requires a human click.
+
+PREVIOUS HELP-FIRST ROUND
 - Published an original help-first community conversation: goal, obstacle, small attempt and observation.
 - Three live resources match source c571eb5; full CI passed and the public guide/link were checked in the browser.
 - Sent a tailored free-resource contribution enquiry to HelpBnk from RISE Gmail; Message sent confirmed.
@@ -28,7 +35,7 @@ PREVIOUS ROUND
 - Nine content/archive tests and full CI passed on install-page source 5c82fc9.
 - TikTok remains logged out; its terms-approval question is pending. No new social post or bio edit was made.
 
-ALL CONFIRMED INITIAL EMAIL OUTREACH - 12 CONTACTS
+ALL CONFIRMED INITIAL EMAIL OUTREACH - 14 CONTACTS
 1. 9to5Mac / Indie App Spotlight: independent editorial consideration.
 2. MacStories / John Voorhees: independent editorial consideration.
 3. Tapscape: editorial consideration; later paid offer declined.
@@ -41,10 +48,13 @@ ALL CONFIRMED INITIAL EMAIL OUTREACH - 12 CONTACTS
 10. AppAddict: independent TestFlight review enquiry.
 11. Brampton Focus / Don McLeod: unpaid local community-story enquiry.
 12. HelpBnk / official enquiry contact: free practical-resource contribution and posting-rule enquiry.
+13. iDownloadBlog / news-tip route: independent iPhone beta editorial consideration.
+14. MobileSyrup / Jonathan Lamont: independent Canadian developer-story consideration.
 No acceptance, positive opinion, placement, pilot or resulting install is inferred from sending.
 
 FORMS AND REPLIES
 - BetaKit editorial form: receipt confirmed.
+- Betabound beta announcement: receipt confirmed December 10; review pending, no public post claimed.
 - Shutter Bug Academy form: submitted once; no delivery confirmation observed. Kept separate from confirmed sends.
 - Sheridan EDGE clarification reply: sent a specific voluntary adult-pilot proposal; no agreement confirmed.
 - Tapscape/WebOrange reply: declined paid guest posting; no money committed.

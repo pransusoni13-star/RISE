@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
     "delivered": 38,
-    "partial": 10,
+    "partial": 11,
     "prepared": 1,
-    "needs_external_input_or_evidence": 26
+    "needs_external_input_or_evidence": 25
   },
   "conceptMaterials": 1140,
   "conceptsDistributed": 0,
   "publicDirectoryListings": 1,
   "verifiedDeveloperListings": 1,
-  "newOutreachContacts": 12,
-  "confirmedEditorialForms": 1,
+  "newOutreachContacts": 14,
+  "confirmedEditorialForms": 2,
   "unconfirmedCreatorForms": 1,
   "replyMessagesSentAfterInitialOutreach": 2,
   "paidMarketingPurchased": false,
@@ -235,7 +235,7 @@
     },
     {
       "id": 37,
-      "action": "Results review: fresh Apple roster shows 27 unique installed testers on December 9. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
+      "action": "Results review: fresh Apple roster shows 27 unique installed testers on December 10 (fresh Apple roster). Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -271,8 +271,8 @@
     },
     {
       "id": 43,
-      "action": "Betabound: 403; no restriction bypass attempted.",
-      "status": "needs_external_input_or_evidence",
+      "action": "Betabound: free announcement form accessible December 10 and submitted once. Thanks for submitting the form. confirmed receipt. Editorial review pending. No public listing or resulting installs claimed.",
+      "status": "partial",
       "costCommitted": 0
     },
     {
