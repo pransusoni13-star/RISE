@@ -52,7 +52,9 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(doc.canonical, [generate_site.ORIGIN + route])
             self.assertIn('lang="en-CA"', text)
             self.assertIn('TestFlight', text)
-            self.assertTrue(all(s.get('type') == 'application/ld+json' and 'src' not in s for s in doc.scripts))
+            executable = [s for s in doc.scripts if s.get('type') != 'application/ld+json']
+            self.assertEqual(executable, [{'src': '/press-assets/invite.js', 'defer': None}] if route == '/invite' else [])
+            self.assertTrue(all('src' not in s for s in doc.scripts if s.get('type') == 'application/ld+json'))
             for link in doc.links:
                 if link.startswith('/') and link not in app_routes:
                     target = PUBLIC / link.lstrip('/')
