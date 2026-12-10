@@ -104,3 +104,17 @@ pypdf required). Static public copies are committed; local renders are ignored.
 Review every rendered page after changing PDF content.
 marketing/build-full-register.py produces the complete 75-action / 1,040-concept
 status list from the current ledgers. It does not mark drafts as distributed.
+
+Expanded campaign library
+-------------------------
+marketing/build-campaign-extension.py preserves the original 1,040 pack and
+adds 100 materials (five distinct practice topics in twenty formats). The
+campaign-pack-1140 folder contains the combined manifest, offline index and ZIP.
+The full register now lists all 1,140 concepts. These remain prepared materials,
+not 1,140 externally executed campaigns or acquisition channels.
+
+CodeWing's free public Rize listing is published with verified developer
+ownership, website, public TestFlight link and factual feature descriptions:
+https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+Its temporary Apple ownership marker was removed after verification, and the
+original beta description was restored. No Plus or sponsorship option selected.

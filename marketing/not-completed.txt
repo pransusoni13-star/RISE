@@ -1,7 +1,7 @@
 RIZE MARKETING - NOT FULLY COMPLETED
 Updated December 9, 2026.
 44 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
-All 1,040 concept materials exist; external distribution of those concepts is not claimed.
+All 1,140 concept materials exist; external distribution of those concepts is not claimed.
 Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
 
 09 [prepared] Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
@@ -20,7 +20,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
 
-21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing accepts free TestFlight submissions. Rize link validated; the owner approved its free account terms, but Google requires a passkey. Not submitted.
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions
 
 24 [prepared] Follow-ups: template prepared; none sent repeatedly on the same day.
 

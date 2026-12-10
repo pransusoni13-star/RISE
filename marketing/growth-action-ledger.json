@@ -7,8 +7,10 @@
     "partial": 9,
     "needs_external_input_or_evidence": 27
   },
-  "conceptMaterials": 1040,
+  "conceptMaterials": 1140,
   "conceptsDistributed": 0,
+  "publicDirectoryListings": 1,
+  "verifiedDeveloperListings": 1,
   "newOutreachContacts": 10,
   "confirmedEditorialForms": 1,
   "unconfirmedCreatorForms": 1,
@@ -17,7 +19,7 @@
   "actions": [
     {
       "id": 1,
-      "action": "Strongest concepts into materials: creation delivered; all 1,040 have drafts. This completes the material-creation action, not external distribution.",
+      "action": "Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.",
       "status": "delivered",
       "costCommitted": 0
     },
@@ -137,7 +139,7 @@
     },
     {
       "id": 21,
-      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing accepts free TestFlight submissions. Rize link validated; the owner approved its free account terms, but Google requires a passkey. Not submitted.",
+      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions",
       "status": "partial",
       "costCommitted": 0
     },
@@ -443,7 +445,7 @@
     },
     {
       "id": 72,
-      "action": "Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status.",
+      "action": "Complete concept-material library: 1,140 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status. Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional materials (five new topics in twenty formats), not 100 new acquisition channels.",
       "status": "delivered",
       "costCommitted": 0
     },

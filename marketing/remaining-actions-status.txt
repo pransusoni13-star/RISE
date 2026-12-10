@@ -5,7 +5,7 @@ This tracks 75 actions, including four added execution tasks. It does not
 claim the preceding chat listed exactly 75 distinct actions.
 
 MATERIALS AND OWNED CONTENT
-01 Strongest concepts into materials: creation delivered; all 1,040 have drafts.
+01 Strongest concepts into materials: creation delivered; all 1,140 have drafts.
    This completes the material-creation action, not external distribution.
 02 Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
 03 Coding graphics: included in the original campaign artwork library.
@@ -29,8 +29,9 @@ MATERIALS AND OWNED CONTENT
 19 Podcast research: segment outlines exist; suitable host/availability needed.
 20 Local organisations: BEC, EDGE and SSU enquiries already sent.
 21 Free directories: PH/Departures/Airport/Betabound blockers remain recorded.
-   CodeWing accepts free TestFlight submissions. Rize link validated; the owner
-   approved its free account terms, but Google requires a passkey. Not submitted.
+   CodeWing listing is now live, with verified developer ownership, six factual
+   features, the public TestFlight link and website saved. No paid option bought.
+   https://www.codewing.app/platforms/ios/rize-daily-skill-missions
 22 Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.
 23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
    voluntary adult-pilot proposal was sent in reply. No agreement is confirmed.
@@ -102,9 +103,11 @@ ADDITIONAL FORMATS
 71 Anonymous tester findings: collect real consented observations first.
 
 FOUR ADDED EXECUTION TASKS
-72 Complete concept-material library: 1,040 local drafts/scripts/workflows plus
+72 Complete concept-material library: 1,140 local drafts/scripts/workflows plus
    manifest and offline index. Preparation is not external execution.
    Library delivery is complete; each concept retains its undistributed status.
+   Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional
+   materials (five new topics in twenty formats), not 100 new acquisition channels.
 73 Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
 74 Search notifications: IndexNow received nine changed URLs (HTTP 202);
    ownership-key validation pending. This does not confirm indexing or ranking.

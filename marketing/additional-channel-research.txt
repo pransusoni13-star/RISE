@@ -37,11 +37,16 @@ No article was bought, ordered, or supplied for the paid offer.
 CodeWing: https://www.codewing.app/submit
 Official listing instructions explicitly offer free public TestFlight listings.
 Rize's invitation validated as open, with the correct name and Education
-category. A factual description was prepared. The owner approved a free account
-and its terms on December 9. Google sign-in using rise.app13@gmail.com reached
-the passkey verification screen; no account creation or listing submission is
-confirmed. Never claim the listing is live until its public page is verified.
-Paid Plus and sponsorship options were not selected.
+category. The owner approved a free account and its terms on December 9.
+After Google verification was completed and sign-in restarted, the listing was
+submitted. CodeWing confirmed It's live. Developer ownership was verified using
+a temporary public marker in the owned app's TestFlight description; the marker
+was then removed and the original description restored by API readback.
+The public page shows Aayush Soni, Verified developer, six factual features,
+the website link and open beta status. It contains no invented app screenshots.
+https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+Paid Plus and sponsorship options were not selected. Views, joins and installs
+from this new listing are not established by completing it.
 
 TikTok: https://www.tiktok.com/@rise.app13
 Public RISE profile inspected on December 9. The browser is logged out, so no

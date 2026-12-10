@@ -1,14 +1,14 @@
 RIZE FREE MARKETING - COMPLETE REGISTER
 Updated December 9, 2026. No paid marketing purchased.
 
-Two different inventories follow: 75 execution actions and 1,040 topic-format concepts.
-These are not 1,115 independent acquisition channels. Prepared is not published.
+Two different inventories follow: 75 execution actions and 1,140 topic-format concepts.
+These are not 1,215 independent acquisition channels. Prepared is not published.
 Read the status and prerequisite for each item before calling it complete.
 
 PART A - ALL 75 EXECUTION ACTIONS
 Counts: {"delivered": 31, "prepared": 8, "partial": 9, "needs_external_input_or_evidence": 27}
 
-01 [delivered] Strongest concepts into materials: creation delivered; all 1,040 have drafts. This completes the material-creation action, not external distribution.
+01 [delivered] Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.
 
 02 [delivered] Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
 
@@ -48,7 +48,7 @@ Counts: {"delivered": 31, "prepared": 8, "partial": 9, "needs_external_input_or_
 
 20 [delivered] Local organisations: BEC, EDGE and SSU enquiries already sent.
 
-21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing accepts free TestFlight submissions. Rize link validated; the owner approved its free account terms, but Google requires a passkey. Not submitted.
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions
 
 22 [delivered] Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.
 
@@ -150,7 +150,7 @@ Counts: {"delivered": 31, "prepared": 8, "partial": 9, "needs_external_input_or_
 
 71 [needs_external_input_or_evidence] Anonymous tester findings: collect real consented observations first.
 
-72 [delivered] Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status.
+72 [delivered] Complete concept-material library: 1,140 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status. Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional materials (five new topics in twenty formats), not 100 new acquisition channels.
 
 73 [delivered] Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
 
@@ -158,8 +158,8 @@ Counts: {"delivered": 31, "prepared": 8, "partial": 9, "needs_external_input_or_
 
 75 [delivered] Archive and delivery: local campaign ZIP includes materials and graphics; separate public ZIPs contain 52 worksheets and original practice graphics.
 
-PART B - ALL 1,040 TOPIC-FORMAT CONCEPTS
-The local campaign-pack/index.html links to each material. No external campaign is inferred from creating its draft.
+PART B - ALL 1,140 TOPIC-FORMAT CONCEPTS
+The local campaign-pack-1140/index.html contains each material. No external campaign is inferred from creating its draft.
 
 RIZE-0001 | study | Rereading without recalling | short_clip
 Status: prepared_not_distributed | Material: RIZE-0001.txt
@@ -4319,5 +4319,405 @@ Needed before distribution: organiser review before distribution
 
 RIZE-1040 | photography | An imperfect first frame | permissioned_story
 Status: prepared_not_distributed | Material: RIZE-1040.txt
+Needed before distribution: a real willing participant and recorded publication permission
+
+RIZE-1041 | study | Separate evidence from a conclusion | short_clip
+Status: prepared_not_distributed | Material: RIZE-1041.txt
+Needed before distribution: genuine footage and a signed-in social account
+
+RIZE-1042 | study | Separate evidence from a conclusion | worked_demo
+Status: prepared_not_distributed | Material: RIZE-1042.txt
+Needed before distribution: genuine footage and publication access
+
+RIZE-1043 | study | Separate evidence from a conclusion | carousel
+Status: prepared_not_distributed | Material: RIZE-1043.txt
+Needed before distribution: original examples and a signed-in social account
+
+RIZE-1044 | study | Separate evidence from a conclusion | single_card
+Status: prepared_not_distributed | Material: RIZE-1044.txt
+Needed before distribution: reviewed artwork and publication access
+
+RIZE-1045 | study | Separate evidence from a conclusion | worksheet
+Status: prepared_not_distributed | Material: RIZE-1045.txt
+Needed before distribution: editorial review before adding it to the resource library
+
+RIZE-1046 | study | Separate evidence from a conclusion | club_session
+Status: prepared_not_distributed | Material: RIZE-1046.txt
+Needed before distribution: organiser agreement and an available facilitator
+
+RIZE-1047 | study | Separate evidence from a conclusion | creator_lesson
+Status: prepared_not_distributed | Material: RIZE-1047.txt
+Needed before distribution: verified contact fit, recipient rules and creator agreement
+
+RIZE-1048 | study | Separate evidence from a conclusion | tutor_pilot
+Status: prepared_not_distributed | Material: RIZE-1048.txt
+Needed before distribution: tutor agreement and adult participant choice
+
+RIZE-1049 | study | Separate evidence from a conclusion | newsletter_tip
+Status: prepared_not_distributed | Material: RIZE-1049.txt
+Needed before distribution: verified free submission route and editorial acceptance
+
+RIZE-1050 | study | Separate evidence from a conclusion | podcast_demo
+Status: prepared_not_distributed | Material: RIZE-1050.txt
+Needed before distribution: a relevant show accepting pitches and founder availability
+
+RIZE-1051 | study | Separate evidence from a conclusion | community_reply
+Status: prepared_not_distributed | Material: RIZE-1051.txt
+Needed before distribution: an actual relevant question, logged-in account and current community rules
+
+RIZE-1052 | study | Separate evidence from a conclusion | live_walkthrough
+Status: prepared_not_distributed | Material: RIZE-1052.txt
+Needed before distribution: confirmed date, facilitator and voluntary participants
+
+RIZE-1053 | study | Separate evidence from a conclusion | before_after
+Status: prepared_not_distributed | Material: RIZE-1053.txt
+Needed before distribution: genuine owned attempts and separate consent for identifiable people
+
+RIZE-1054 | study | Separate evidence from a conclusion | myth_check
+Status: prepared_not_distributed | Material: RIZE-1054.txt
+Needed before distribution: source verification and editorial review
+
+RIZE-1055 | study | Separate evidence from a conclusion | two_question
+Status: prepared_not_distributed | Material: RIZE-1055.txt
+Needed before distribution: accurate answers and a free publication route
+
+RIZE-1056 | study | Separate evidence from a conclusion | founder_diary
+Status: prepared_not_distributed | Material: RIZE-1056.txt
+Needed before distribution: founder footage and publication access
+
+RIZE-1057 | study | Separate evidence from a conclusion | followup_article
+Status: prepared_not_distributed | Material: RIZE-1057.txt
+Needed before distribution: editorial review; publish selectively rather than mass-generating SEO pages
+
+RIZE-1058 | study | Separate evidence from a conclusion | accessibility_demo
+Status: prepared_not_distributed | Material: RIZE-1058.txt
+Needed before distribution: real testing and no unverified accessibility claims
+
+RIZE-1059 | study | Separate evidence from a conclusion | group_handout
+Status: prepared_not_distributed | Material: RIZE-1059.txt
+Needed before distribution: organiser review before distribution
+
+RIZE-1060 | study | Separate evidence from a conclusion | permissioned_story
+Status: prepared_not_distributed | Material: RIZE-1060.txt
+Needed before distribution: a real willing participant and recorded publication permission
+
+RIZE-1061 | study | Use and remove a memory cue | short_clip
+Status: prepared_not_distributed | Material: RIZE-1061.txt
+Needed before distribution: genuine footage and a signed-in social account
+
+RIZE-1062 | study | Use and remove a memory cue | worked_demo
+Status: prepared_not_distributed | Material: RIZE-1062.txt
+Needed before distribution: genuine footage and publication access
+
+RIZE-1063 | study | Use and remove a memory cue | carousel
+Status: prepared_not_distributed | Material: RIZE-1063.txt
+Needed before distribution: original examples and a signed-in social account
+
+RIZE-1064 | study | Use and remove a memory cue | single_card
+Status: prepared_not_distributed | Material: RIZE-1064.txt
+Needed before distribution: reviewed artwork and publication access
+
+RIZE-1065 | study | Use and remove a memory cue | worksheet
+Status: prepared_not_distributed | Material: RIZE-1065.txt
+Needed before distribution: editorial review before adding it to the resource library
+
+RIZE-1066 | study | Use and remove a memory cue | club_session
+Status: prepared_not_distributed | Material: RIZE-1066.txt
+Needed before distribution: organiser agreement and an available facilitator
+
+RIZE-1067 | study | Use and remove a memory cue | creator_lesson
+Status: prepared_not_distributed | Material: RIZE-1067.txt
+Needed before distribution: verified contact fit, recipient rules and creator agreement
+
+RIZE-1068 | study | Use and remove a memory cue | tutor_pilot
+Status: prepared_not_distributed | Material: RIZE-1068.txt
+Needed before distribution: tutor agreement and adult participant choice
+
+RIZE-1069 | study | Use and remove a memory cue | newsletter_tip
+Status: prepared_not_distributed | Material: RIZE-1069.txt
+Needed before distribution: verified free submission route and editorial acceptance
+
+RIZE-1070 | study | Use and remove a memory cue | podcast_demo
+Status: prepared_not_distributed | Material: RIZE-1070.txt
+Needed before distribution: a relevant show accepting pitches and founder availability
+
+RIZE-1071 | study | Use and remove a memory cue | community_reply
+Status: prepared_not_distributed | Material: RIZE-1071.txt
+Needed before distribution: an actual relevant question, logged-in account and current community rules
+
+RIZE-1072 | study | Use and remove a memory cue | live_walkthrough
+Status: prepared_not_distributed | Material: RIZE-1072.txt
+Needed before distribution: confirmed date, facilitator and voluntary participants
+
+RIZE-1073 | study | Use and remove a memory cue | before_after
+Status: prepared_not_distributed | Material: RIZE-1073.txt
+Needed before distribution: genuine owned attempts and separate consent for identifiable people
+
+RIZE-1074 | study | Use and remove a memory cue | myth_check
+Status: prepared_not_distributed | Material: RIZE-1074.txt
+Needed before distribution: source verification and editorial review
+
+RIZE-1075 | study | Use and remove a memory cue | two_question
+Status: prepared_not_distributed | Material: RIZE-1075.txt
+Needed before distribution: accurate answers and a free publication route
+
+RIZE-1076 | study | Use and remove a memory cue | founder_diary
+Status: prepared_not_distributed | Material: RIZE-1076.txt
+Needed before distribution: founder footage and publication access
+
+RIZE-1077 | study | Use and remove a memory cue | followup_article
+Status: prepared_not_distributed | Material: RIZE-1077.txt
+Needed before distribution: editorial review; publish selectively rather than mass-generating SEO pages
+
+RIZE-1078 | study | Use and remove a memory cue | accessibility_demo
+Status: prepared_not_distributed | Material: RIZE-1078.txt
+Needed before distribution: real testing and no unverified accessibility claims
+
+RIZE-1079 | study | Use and remove a memory cue | group_handout
+Status: prepared_not_distributed | Material: RIZE-1079.txt
+Needed before distribution: organiser review before distribution
+
+RIZE-1080 | study | Use and remove a memory cue | permissioned_story
+Status: prepared_not_distributed | Material: RIZE-1080.txt
+Needed before distribution: a real willing participant and recorded publication permission
+
+RIZE-1081 | coding | A timestamp with a stated zone | short_clip
+Status: prepared_not_distributed | Material: RIZE-1081.txt
+Needed before distribution: genuine footage and a signed-in social account
+
+RIZE-1082 | coding | A timestamp with a stated zone | worked_demo
+Status: prepared_not_distributed | Material: RIZE-1082.txt
+Needed before distribution: genuine footage and publication access
+
+RIZE-1083 | coding | A timestamp with a stated zone | carousel
+Status: prepared_not_distributed | Material: RIZE-1083.txt
+Needed before distribution: original examples and a signed-in social account
+
+RIZE-1084 | coding | A timestamp with a stated zone | single_card
+Status: prepared_not_distributed | Material: RIZE-1084.txt
+Needed before distribution: reviewed artwork and publication access
+
+RIZE-1085 | coding | A timestamp with a stated zone | worksheet
+Status: prepared_not_distributed | Material: RIZE-1085.txt
+Needed before distribution: editorial review before adding it to the resource library
+
+RIZE-1086 | coding | A timestamp with a stated zone | club_session
+Status: prepared_not_distributed | Material: RIZE-1086.txt
+Needed before distribution: organiser agreement and an available facilitator
+
+RIZE-1087 | coding | A timestamp with a stated zone | creator_lesson
+Status: prepared_not_distributed | Material: RIZE-1087.txt
+Needed before distribution: verified contact fit, recipient rules and creator agreement
+
+RIZE-1088 | coding | A timestamp with a stated zone | tutor_pilot
+Status: prepared_not_distributed | Material: RIZE-1088.txt
+Needed before distribution: tutor agreement and adult participant choice
+
+RIZE-1089 | coding | A timestamp with a stated zone | newsletter_tip
+Status: prepared_not_distributed | Material: RIZE-1089.txt
+Needed before distribution: verified free submission route and editorial acceptance
+
+RIZE-1090 | coding | A timestamp with a stated zone | podcast_demo
+Status: prepared_not_distributed | Material: RIZE-1090.txt
+Needed before distribution: a relevant show accepting pitches and founder availability
+
+RIZE-1091 | coding | A timestamp with a stated zone | community_reply
+Status: prepared_not_distributed | Material: RIZE-1091.txt
+Needed before distribution: an actual relevant question, logged-in account and current community rules
+
+RIZE-1092 | coding | A timestamp with a stated zone | live_walkthrough
+Status: prepared_not_distributed | Material: RIZE-1092.txt
+Needed before distribution: confirmed date, facilitator and voluntary participants
+
+RIZE-1093 | coding | A timestamp with a stated zone | before_after
+Status: prepared_not_distributed | Material: RIZE-1093.txt
+Needed before distribution: genuine owned attempts and separate consent for identifiable people
+
+RIZE-1094 | coding | A timestamp with a stated zone | myth_check
+Status: prepared_not_distributed | Material: RIZE-1094.txt
+Needed before distribution: source verification and editorial review
+
+RIZE-1095 | coding | A timestamp with a stated zone | two_question
+Status: prepared_not_distributed | Material: RIZE-1095.txt
+Needed before distribution: accurate answers and a free publication route
+
+RIZE-1096 | coding | A timestamp with a stated zone | founder_diary
+Status: prepared_not_distributed | Material: RIZE-1096.txt
+Needed before distribution: founder footage and publication access
+
+RIZE-1097 | coding | A timestamp with a stated zone | followup_article
+Status: prepared_not_distributed | Material: RIZE-1097.txt
+Needed before distribution: editorial review; publish selectively rather than mass-generating SEO pages
+
+RIZE-1098 | coding | A timestamp with a stated zone | accessibility_demo
+Status: prepared_not_distributed | Material: RIZE-1098.txt
+Needed before distribution: real testing and no unverified accessibility claims
+
+RIZE-1099 | coding | A timestamp with a stated zone | group_handout
+Status: prepared_not_distributed | Material: RIZE-1099.txt
+Needed before distribution: organiser review before distribution
+
+RIZE-1100 | coding | A timestamp with a stated zone | permissioned_story
+Status: prepared_not_distributed | Material: RIZE-1100.txt
+Needed before distribution: a real willing participant and recorded publication permission
+
+RIZE-1101 | coding | One intent after a repeated press | short_clip
+Status: prepared_not_distributed | Material: RIZE-1101.txt
+Needed before distribution: genuine footage and a signed-in social account
+
+RIZE-1102 | coding | One intent after a repeated press | worked_demo
+Status: prepared_not_distributed | Material: RIZE-1102.txt
+Needed before distribution: genuine footage and publication access
+
+RIZE-1103 | coding | One intent after a repeated press | carousel
+Status: prepared_not_distributed | Material: RIZE-1103.txt
+Needed before distribution: original examples and a signed-in social account
+
+RIZE-1104 | coding | One intent after a repeated press | single_card
+Status: prepared_not_distributed | Material: RIZE-1104.txt
+Needed before distribution: reviewed artwork and publication access
+
+RIZE-1105 | coding | One intent after a repeated press | worksheet
+Status: prepared_not_distributed | Material: RIZE-1105.txt
+Needed before distribution: editorial review before adding it to the resource library
+
+RIZE-1106 | coding | One intent after a repeated press | club_session
+Status: prepared_not_distributed | Material: RIZE-1106.txt
+Needed before distribution: organiser agreement and an available facilitator
+
+RIZE-1107 | coding | One intent after a repeated press | creator_lesson
+Status: prepared_not_distributed | Material: RIZE-1107.txt
+Needed before distribution: verified contact fit, recipient rules and creator agreement
+
+RIZE-1108 | coding | One intent after a repeated press | tutor_pilot
+Status: prepared_not_distributed | Material: RIZE-1108.txt
+Needed before distribution: tutor agreement and adult participant choice
+
+RIZE-1109 | coding | One intent after a repeated press | newsletter_tip
+Status: prepared_not_distributed | Material: RIZE-1109.txt
+Needed before distribution: verified free submission route and editorial acceptance
+
+RIZE-1110 | coding | One intent after a repeated press | podcast_demo
+Status: prepared_not_distributed | Material: RIZE-1110.txt
+Needed before distribution: a relevant show accepting pitches and founder availability
+
+RIZE-1111 | coding | One intent after a repeated press | community_reply
+Status: prepared_not_distributed | Material: RIZE-1111.txt
+Needed before distribution: an actual relevant question, logged-in account and current community rules
+
+RIZE-1112 | coding | One intent after a repeated press | live_walkthrough
+Status: prepared_not_distributed | Material: RIZE-1112.txt
+Needed before distribution: confirmed date, facilitator and voluntary participants
+
+RIZE-1113 | coding | One intent after a repeated press | before_after
+Status: prepared_not_distributed | Material: RIZE-1113.txt
+Needed before distribution: genuine owned attempts and separate consent for identifiable people
+
+RIZE-1114 | coding | One intent after a repeated press | myth_check
+Status: prepared_not_distributed | Material: RIZE-1114.txt
+Needed before distribution: source verification and editorial review
+
+RIZE-1115 | coding | One intent after a repeated press | two_question
+Status: prepared_not_distributed | Material: RIZE-1115.txt
+Needed before distribution: accurate answers and a free publication route
+
+RIZE-1116 | coding | One intent after a repeated press | founder_diary
+Status: prepared_not_distributed | Material: RIZE-1116.txt
+Needed before distribution: founder footage and publication access
+
+RIZE-1117 | coding | One intent after a repeated press | followup_article
+Status: prepared_not_distributed | Material: RIZE-1117.txt
+Needed before distribution: editorial review; publish selectively rather than mass-generating SEO pages
+
+RIZE-1118 | coding | One intent after a repeated press | accessibility_demo
+Status: prepared_not_distributed | Material: RIZE-1118.txt
+Needed before distribution: real testing and no unverified accessibility claims
+
+RIZE-1119 | coding | One intent after a repeated press | group_handout
+Status: prepared_not_distributed | Material: RIZE-1119.txt
+Needed before distribution: organiser review before distribution
+
+RIZE-1120 | coding | One intent after a repeated press | permissioned_story
+Status: prepared_not_distributed | Material: RIZE-1120.txt
+Needed before distribution: a real willing participant and recorded publication permission
+
+RIZE-1121 | photography | Choose a deliberate horizon | short_clip
+Status: prepared_not_distributed | Material: RIZE-1121.txt
+Needed before distribution: genuine footage and a signed-in social account
+
+RIZE-1122 | photography | Choose a deliberate horizon | worked_demo
+Status: prepared_not_distributed | Material: RIZE-1122.txt
+Needed before distribution: genuine footage and publication access
+
+RIZE-1123 | photography | Choose a deliberate horizon | carousel
+Status: prepared_not_distributed | Material: RIZE-1123.txt
+Needed before distribution: original examples and a signed-in social account
+
+RIZE-1124 | photography | Choose a deliberate horizon | single_card
+Status: prepared_not_distributed | Material: RIZE-1124.txt
+Needed before distribution: reviewed artwork and publication access
+
+RIZE-1125 | photography | Choose a deliberate horizon | worksheet
+Status: prepared_not_distributed | Material: RIZE-1125.txt
+Needed before distribution: editorial review before adding it to the resource library
+
+RIZE-1126 | photography | Choose a deliberate horizon | club_session
+Status: prepared_not_distributed | Material: RIZE-1126.txt
+Needed before distribution: organiser agreement and an available facilitator
+
+RIZE-1127 | photography | Choose a deliberate horizon | creator_lesson
+Status: prepared_not_distributed | Material: RIZE-1127.txt
+Needed before distribution: verified contact fit, recipient rules and creator agreement
+
+RIZE-1128 | photography | Choose a deliberate horizon | tutor_pilot
+Status: prepared_not_distributed | Material: RIZE-1128.txt
+Needed before distribution: tutor agreement and adult participant choice
+
+RIZE-1129 | photography | Choose a deliberate horizon | newsletter_tip
+Status: prepared_not_distributed | Material: RIZE-1129.txt
+Needed before distribution: verified free submission route and editorial acceptance
+
+RIZE-1130 | photography | Choose a deliberate horizon | podcast_demo
+Status: prepared_not_distributed | Material: RIZE-1130.txt
+Needed before distribution: a relevant show accepting pitches and founder availability
+
+RIZE-1131 | photography | Choose a deliberate horizon | community_reply
+Status: prepared_not_distributed | Material: RIZE-1131.txt
+Needed before distribution: an actual relevant question, logged-in account and current community rules
+
+RIZE-1132 | photography | Choose a deliberate horizon | live_walkthrough
+Status: prepared_not_distributed | Material: RIZE-1132.txt
+Needed before distribution: confirmed date, facilitator and voluntary participants
+
+RIZE-1133 | photography | Choose a deliberate horizon | before_after
+Status: prepared_not_distributed | Material: RIZE-1133.txt
+Needed before distribution: genuine owned attempts and separate consent for identifiable people
+
+RIZE-1134 | photography | Choose a deliberate horizon | myth_check
+Status: prepared_not_distributed | Material: RIZE-1134.txt
+Needed before distribution: source verification and editorial review
+
+RIZE-1135 | photography | Choose a deliberate horizon | two_question
+Status: prepared_not_distributed | Material: RIZE-1135.txt
+Needed before distribution: accurate answers and a free publication route
+
+RIZE-1136 | photography | Choose a deliberate horizon | founder_diary
+Status: prepared_not_distributed | Material: RIZE-1136.txt
+Needed before distribution: founder footage and publication access
+
+RIZE-1137 | photography | Choose a deliberate horizon | followup_article
+Status: prepared_not_distributed | Material: RIZE-1137.txt
+Needed before distribution: editorial review; publish selectively rather than mass-generating SEO pages
+
+RIZE-1138 | photography | Choose a deliberate horizon | accessibility_demo
+Status: prepared_not_distributed | Material: RIZE-1138.txt
+Needed before distribution: real testing and no unverified accessibility claims
+
+RIZE-1139 | photography | Choose a deliberate horizon | group_handout
+Status: prepared_not_distributed | Material: RIZE-1139.txt
+Needed before distribution: organiser review before distribution
+
+RIZE-1140 | photography | Choose a deliberate horizon | permissioned_story
+Status: prepared_not_distributed | Material: RIZE-1140.txt
 Needed before distribution: a real willing participant and recorded publication permission
 

@@ -135,6 +135,26 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/workshop">web workshop guide',(PUBLIC / 'organiser-kits.html').read_text(encoding='utf-8'))
         self.assertIn('No event or partnership', (PUBLIC / 'resources.html').read_text(encoding='utf-8'))
 
+    def test_expanded_pack_preserves_originals_and_labels_all_materials(self):
+        folder = ROOT / 'marketing/campaign-pack-1140'
+        manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
+        entries = manifest['entries']
+        self.assertEqual(len(entries),1140)
+        self.assertEqual(len({r['id'] for r in entries}),1140)
+        self.assertEqual(len({(r['track'],r['topic'],r['format']) for r in entries}),1140)
+        with zipfile.ZipFile(folder / 'rize-campaign-materials-1140.zip') as expanded, zipfile.ZipFile(ROOT / 'marketing/campaign-pack/rize-campaign-materials.zip') as original:
+            self.assertTrue(all('/' not in n and '\\' not in n for n in expanded.namelist()))
+            for row in entries:
+                self.assertEqual(row['status'],'prepared_not_distributed')
+                self.assertIsNone(row['distributionEvidence'])
+                data = expanded.read(row['file'])
+                self.assertIn(b'prepared_not_distributed',data)
+                if row['file'] in original.namelist():
+                    self.assertEqual(data,original.read(row['file']))
+                else:
+                    self.assertNotIn(b'Washburn',data)
+            self.assertIn('1,140',expanded.read('index.html').decode('utf-8'))
+
 
 if __name__ == '__main__':
     unittest.main()
