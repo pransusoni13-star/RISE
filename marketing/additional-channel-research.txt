@@ -33,3 +33,23 @@ Rize has not claimed that status and no application was submitted under it.
 Tapscape: initial editorial enquiry received a paid guest-posting offer.
 Declined by reply on December 9 under the owner's free-only instruction.
 No article was bought, ordered, or supplied for the paid offer.
+
+CodeWing: https://www.codewing.app/submit
+Official listing instructions explicitly offer free public TestFlight listings.
+Rize's invitation validated as open, with the correct name and Education
+category. A factual description was prepared. The owner approved a free account
+and its terms on December 9. Google sign-in using rise.app13@gmail.com reached
+the passkey verification screen; no account creation or listing submission is
+confirmed. Never claim the listing is live until its public page is verified.
+Paid Plus and sponsorship options were not selected.
+
+TikTok: https://www.tiktok.com/@rise.app13
+Public RISE profile inspected on December 9. The browser is logged out, so no
+profile edit or publication was made. Existing public posts are not campaign
+work completed by this agent, and follower/like counts are not app installs.
+
+Google Search Console: https://search.google.com/search-console
+Owned RISE-account sitemap report now shows Success, last read December 9,
+with 22 discovered pages. This supersedes the earlier fetch warning. Discovery
+does not prove indexing, search traffic or installation conversion. No repeated
+index request or quota workaround was attempted.

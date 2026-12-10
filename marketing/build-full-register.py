@@ -21,3 +21,11 @@ for row in manifest['entries']:
 assert len(ledger['actions'])==75 and len(manifest['entries'])==1040
 (ROOT/'full-marketing-register.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print('Listed all 75 execution actions and all 1,040 concepts.')
+remaining=[row for row in ledger['actions'] if row['status']!='delivered']
+pending=['RIZE MARKETING - NOT FULLY COMPLETED','Updated December 9, 2026.',
+         f'{len(remaining)} of the 75 tracked execution actions remain prepared, partial or dependent on external input.',
+         'All 1,040 concept materials exist; external distribution of those concepts is not claimed.',
+         'Build 41 is already available in public TestFlight. Website resource changes do not require another binary.','']
+for row in remaining:
+    pending += [f"{row['id']:02} [{row['status']}] {row['action']}",'']
+(ROOT/'not-completed.txt').write_text('\n'.join(pending)+'\n',encoding='utf-8')

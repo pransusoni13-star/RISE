@@ -2,9 +2,9 @@
   "updated": "2026-12-09",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
-    "prepared": 11,
-    "delivered": 27,
-    "partial": 10,
+    "prepared": 10,
+    "delivered": 29,
+    "partial": 9,
     "needs_external_input_or_evidence": 27
   },
   "conceptMaterials": 1040,
@@ -137,7 +137,7 @@
     },
     {
       "id": 21,
-      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded.",
+      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing accepts free TestFlight submissions. Rize link validated; the owner approved its free account terms, but Google requires a passkey. Not submitted.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -203,13 +203,13 @@
     },
     {
       "id": 32,
-      "action": "Audience kits: tutor/club/creator bundles outlined in founder kit.",
-      "status": "prepared",
+      "action": "Audience kits: /organiser-kits is published with tutor, club and creator ZIPs, four PDFs (six reviewed pages), facilitator cards and HTML alternatives. All seven live downloads match the reviewed local bytes. No partner agreement implied.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 33,
-      "action": "Workshop: public /workshop has a 20-minute facilitator script; slide deck not created and no live event is booked.",
+      "action": "Workshop: /workshop has a 20-minute script; three printable facilitator cards are published with the organiser kits. No live event or participant is booked.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -275,8 +275,8 @@
     },
     {
       "id": 44,
-      "action": "Search Console: RISE Google account ownership verified on December 9. Sitemap submission confirmed; its report initially says Couldn't fetch. Google's live inspection says the sitemap URL is available to Google. Processing/indexing remain unconfirmed; no ranking or traffic claim is made. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.",
-      "status": "partial",
+      "action": "Search Console: RISE Google account ownership verified on December 9. Its sitemap report now says Success and shows 22 discovered pages. This resolves the earlier Couldn't fetch status; discovery does not establish indexing, ranking or traffic. The new organiser page awaits its own later crawl. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "id": 46,
-      "action": "Social publishing: signed-in authorised social profiles still needed.",
+      "action": "Social publishing: signed-in authorised social profiles still needed. The public @rise.app13 TikTok profile was checked; the browser shows Log in.",
       "status": "needs_external_input_or_evidence",
       "costCommitted": 0
     },

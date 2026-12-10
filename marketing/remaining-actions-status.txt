@@ -28,6 +28,8 @@ MATERIALS AND OWNED CONTENT
 19 Podcast research: segment outlines exist; suitable host/availability needed.
 20 Local organisations: BEC, EDGE and SSU enquiries already sent.
 21 Free directories: PH/Departures/Airport/Betabound blockers remain recorded.
+   CodeWing accepts free TestFlight submissions. Rize link validated; the owner
+   approved its free account terms, but Google requires a passkey. Not submitted.
 22 Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.
 23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
    voluntary adult-pilot proposal was sent in reply. No agreement is confirmed.
@@ -40,9 +42,11 @@ MATERIALS AND OWNED CONTENT
 29 Downloadable templates: 52 original worksheets in a public ZIP.
 30 Printable sheets: 52 plain-text worksheets; users may print them themselves.
 31 QR versions: three public-link SVGs live in the launch kit; no user identifiers.
-32 Audience kits: tutor/club/creator bundles outlined in founder kit.
-33 Workshop: public /workshop has a 20-minute facilitator script; slide deck
-   not created and no live event is booked.
+32 Audience kits: /organiser-kits is published with tutor, club and creator ZIPs,
+   four PDFs (six reviewed pages), facilitator cards and HTML alternatives.
+   All seven live downloads match the reviewed local bytes. No partner agreement implied.
+33 Workshop: /workshop has a 20-minute script; three printable facilitator cards
+   are published with the organiser kits. No live event or participant is booked.
 34 Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
 35 Landing clarity: new start/examples routes linked from resources/launch kit.
 36 Link/accessibility audit: generated-page contracts pass; visual browser check
@@ -56,14 +60,15 @@ EXTERNAL DEPENDENCIES
 41 Departures: security verification; no listing claimed.
 42 Airport: owner's disabled form; no paid upgrade purchased.
 43 Betabound: 403; no restriction bypass attempted.
-44 Search Console: RISE Google account ownership verified on December 9. Sitemap
-   submission confirmed; its report initially says Couldn't fetch. Google's live
-   inspection says the sitemap URL is available to Google. Processing/indexing
-   remain unconfirmed; no ranking or traffic claim is made.
+44 Search Console: RISE Google account ownership verified on December 9. Its
+   sitemap report now says Success and shows 22 discovered pages. This resolves
+   the earlier Couldn't fetch status; discovery does not establish indexing,
+   ranking or traffic. The new organiser page awaits its own later crawl.
    A separate overview-page indexing request was refused with Quota Exceeded;
    no indexing request was accepted and no quota bypass was attempted.
 45 Bing Webmaster Tools: account connection not done; IndexNow separate below.
-46 Social publishing: signed-in authorised social profiles still needed.
+46 Social publishing: signed-in authorised social profiles still needed. The
+   public @rise.app13 TikTok profile was checked; the browser shows Log in.
 47 iPhone demonstrations: genuine current-build footage still needed.
 48 Founder recordings: genuine founder attempts/voice/appearance still needed.
 49 Tester walkthrough: willing adult participant still needed.
