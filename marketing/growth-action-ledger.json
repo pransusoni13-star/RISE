@@ -4,14 +4,14 @@
   "counts": {
     "delivered": 31,
     "prepared": 8,
-    "partial": 9,
-    "needs_external_input_or_evidence": 27
+    "partial": 10,
+    "needs_external_input_or_evidence": 26
   },
   "conceptMaterials": 1140,
   "conceptsDistributed": 0,
   "publicDirectoryListings": 1,
   "verifiedDeveloperListings": 1,
-  "newOutreachContacts": 10,
+  "newOutreachContacts": 11,
   "confirmedEditorialForms": 1,
   "unconfirmedCreatorForms": 1,
   "replyMessagesSentAfterInitialOutreach": 2,
@@ -133,7 +133,7 @@
     },
     {
       "id": 20,
-      "action": "Local organisations: BEC, EDGE and SSU enquiries already sent.",
+      "action": "Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.",
       "status": "delivered",
       "costCommitted": 0
     },
@@ -145,7 +145,7 @@
     },
     {
       "id": 22,
-      "action": "Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.",
+      "action": "Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries sent. No editorial acceptance or coverage is claimed.",
       "status": "delivered",
       "costCommitted": 0
     },
@@ -223,26 +223,26 @@
     },
     {
       "id": 35,
-      "action": "Landing clarity: new start/examples routes linked from resources/launch kit.",
+      "action": "Landing clarity: start/examples linked from resources/launch kit. /start now prioritises direct TestFlight installation over the separate web challenge, with three installation steps and an account-requirement explanation.",
       "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 36,
-      "action": "Link/accessibility audit: generated-page contracts pass; visual browser check and real assistive-technology testing are distinct from these checks.",
+      "action": "Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.",
       "status": "partial",
       "costCommitted": 0
     },
     {
       "id": 37,
-      "action": "Results review: reply search checked; installs/retention require actual data.",
+      "action": "Results review: fresh Apple roster shows 27 unique installed testers on December 9. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
       "status": "partial",
       "costCommitted": 0
     },
     {
       "id": 38,
-      "action": "Improve using feedback: no new participant feedback invented to justify edits.",
-      "status": "needs_external_input_or_evidence",
+      "action": "Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.",
+      "status": "partial",
       "costCommitted": 0
     },
     {

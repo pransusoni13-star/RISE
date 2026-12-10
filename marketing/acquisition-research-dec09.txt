@@ -1,0 +1,51 @@
+ADDITIONAL ACQUISITION ROUTES CHECKED - DECEMBER 9, 2026
+No paid plan, paid placement or new account agreement was accepted.
+
+Brampton Focus - https://bramptonfocus.ca/contact/
+The official page publishes Don McLeod's contact. A tailored, unpaid local
+community-story pitch was sent from RISE Gmail, after an exact duplicate search.
+Message sent was confirmed. No editorial response or coverage yet.
+
+Indie App Catalog - https://indieappcatalog.com/testflight/submit
+Accepts public TestFlight betas, but a new entry requires 1-3 app screenshots.
+Current verified native screenshots are unavailable in this workspace. Original
+teaching cards and website captures were not passed off as native app screenshots.
+
+Tech Productivity - https://techproductivity.co/submit
+Accepts tools and mobile apps via the curator's X/Bluesky messages on Mondays
+and Tuesdays. December 9 is Wednesday; no message sent outside the listed route.
+There is no signed-in RISE X/Bluesky account available here.
+
+AppleVis - https://www.applevis.com/contact
+Its contact page explicitly excludes marketing/commercial proposals. No pitch
+was sent there, and no accessibility certification for Rize was claimed.
+
+Appedus - https://appedus.com/submit-app-for-review/
+The current free-review rules require the app to be live on the App Store.
+Rize's TestFlight beta does not establish that eligibility. No submission made.
+
+BetaList - https://betalist.com/submissions/new
+The current submission flow describes a review/payment plan choice before
+publication. No paid plan or account was created under the free-only scope.
+
+NextRankHQ - https://nextrankhq.com/contact
+Current official contact page promotes paid studio/SEO packages. An older search
+snippet suggesting a free editorial route was not treated as current evidence.
+No paid enquiry, package or distribution order was made.
+
+148Apps - https://www.148apps.com/about/submit-app-review/
+The editorial submission link from its advertising page returned 404 in the
+browser. Its advertising-only address was not used for an editorial pitch.
+
+AppAdvice, iMore, insauga and MobileSyrup
+No current suitable submission route was verified in this research pass. No
+email address was guessed and no submission or coverage is claimed.
+
+CONVERSION FINDINGS
+The public @rise.app13 TikTok bio points to Instagram. The previous /start page
+prioritised a separate web challenge before installation. These are possible
+detours, not a measured explanation for the 27-testers total.
+The owned start page now prioritises a direct invitation and three install steps.
+The social bio was not edited: TikTok remains logged out and terms approval is
+pending. Its current login country default does not establish the owner's region.
+No video-to-install attribution or conversion uplift has been measured.

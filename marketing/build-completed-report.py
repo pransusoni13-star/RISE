@@ -1,0 +1,75 @@
+"""Human-readable delivery history, separate from prepared campaign concepts."""
+import json
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT=Path(__file__).resolve().parent
+ledger=json.loads((ROOT/'growth-action-ledger.json').read_text(encoding='utf-8'))
+lines=['RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK','Updated December 9, 2026 (Toronto). No paid marketing purchased.','',
+ 'These records distinguish published resources, sent enquiries and prepared materials.',
+ 'They do not establish coverage, partnerships, attributed installs or retention gains.','',
+ 'THIS ROUND',
+ '- Published a revised /start page with direct TestFlight installation as its first main action.',
+ '- Replaced five installation instructions with three grouped steps; made the app-account requirement explicit.',
+ '- Visually checked the live page at 393 x 852. Its install button is above the fold and reaches the correct Rize invitation.',
+ '- Sent a tailored unpaid local-story enquiry to Brampton Focus from RISE Gmail after an exact duplicate check.',
+ '- Refreshed the Apple tester roster: 27 unique installed testers, not a count of users online or retained users.',
+ '- Nine content/archive tests and full CI passed on install-page source 5c82fc9.',
+ '- TikTok remains logged out; its terms-approval question is pending. No new social post or bio edit was made.','',
+ 'ALL CONFIRMED INITIAL EMAIL OUTREACH - 11 CONTACTS',
+ '1. 9to5Mac / Indie App Spotlight: independent editorial consideration.',
+ '2. MacStories / John Voorhees: independent editorial consideration.',
+ '3. Tapscape: editorial consideration; later paid offer declined.',
+ '4. Bramptonist: local founder/community story.',
+ '5. Brampton Entrepreneur Centre: free local support enquiry.',
+ '6. Sheridan EDGE / Firuzan Mistry: voluntary community practice pilot enquiry.',
+ '7. Sheridan Student Union / Mehak Tariq: relevant adult club enquiry.',
+ '8. Bisakha Datta: unpaid photography mini-lesson enquiry.',
+ '9. iPhone Life: independent app review enquiry.',
+ '10. AppAddict: independent TestFlight review enquiry.',
+ '11. Brampton Focus / Don McLeod: unpaid local community-story enquiry.',
+ 'No acceptance, positive opinion, placement, pilot or resulting install is inferred from sending.','',
+ 'FORMS AND REPLIES',
+ '- BetaKit editorial form: receipt confirmed.',
+ '- Shutter Bug Academy form: submitted once; no delivery confirmation observed. Kept separate from confirmed sends.',
+ '- Sheridan EDGE clarification reply: sent a specific voluntary adult-pilot proposal; no agreement confirmed.',
+ '- Tapscape/WebOrange reply: declined paid guest posting; no money committed.',
+ '- Private duplicate/contact/suppression records maintained. No same-day repeated follow-up or bulk email campaign.','',
+ 'DISCOVERY, SEARCH AND STORE PREPARATION',
+ '- CodeWing: public listing published, developer ownership verified, correct developer name, six features and website/TestFlight links saved.',
+ '  https://www.codewing.app/platforms/ios/rize-daily-skill-missions',
+ '- Temporary Apple ownership code removed; original beta description restored by readback.',
+ '- Google Search Console: RISE-account ownership verified; sitemap report showed Success and 22 discovered pages.',
+ '- The newer organiser page is in the website sitemap. Google discovery does not prove indexing or traffic.',
+ '- IndexNow: nine changed URLs accepted with HTTP 202; indexing was not confirmed.',
+ '- Published canonical metadata, sitemap, robots instructions and article RSS.',
+ '- App Store Connect: draft en-CA description and keywords saved and verified. This was not a public App Store review submission.',
+ '- GitHub repository About description, homepage and relevant topics updated; source work is reviewable in PR 64.','',
+ 'APP SHARING AND TESTFLIGHT',
+ '- Build 41 released to internal and public TestFlight groups with verified testing/review notes.',
+ '- Optional count-only progress sharing has a preview and excludes private goals, evidence, account identifiers and notes.',
+ '- Friend invitations explain TestFlight. CrossIndie remains off pending a public App Store listing and provider approval.',
+ '  https://testflight.apple.com/join/gwYy6GNr','',
+ 'PUBLISHED OWNED PAGES - COMPLETE SITEMAP INVENTORY']
+urls=[n.text for n in ET.parse(ROOT.parent/'public/sitemap.xml').findall('.//{*}loc')]
+lines += urls
+lines += ['', 'PUBLISHED RESOURCE FILES - COMPLETE GROWTH-ASSET INVENTORY']
+lines += ['https://rise-daily-skill-missions.vercel.app/growth-assets/'+p.name for p in sorted((ROOT.parent/'public/growth-assets').iterdir()) if p.is_file()]
+lines += ['', 'PREPARED MATERIAL LIBRARY - NOT EXTERNAL PUBLICATION',
+ '- Original 1,040 topic-format materials preserved; 100 additions bring the combined library to 1,140.',
+ '- Combined ZIP and offline searchable index: campaign-pack-1140/.',
+ '- Includes copy, handouts, production scripts, article outlines and participant-permission workflows.',
+ '- 52 original SVG practice graphics and 156 PNG variants exist; these are teaching artwork, not iPhone screenshots.',
+ '- Seven original silent challenge videos, captions and a separate challenge explainer are published as downloads.',
+ '- 52 text worksheets, four printable PDFs (six reviewed pages), three audience ZIPs and three QR destinations are published.',
+ '- Founder/editorial brief, ambassador outline, follow-up template and audience-specific angles are prepared.',
+ '- Filming, social publication, source verification, recipient fit and participant permission remain required where specified.',
+ '- Existing TikTok videos made by the owner are not counted as campaigns published by this agent.','',
+ 'ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER']
+for row in ledger['actions']:
+    if row['status']=='delivered': lines += [f"{row['id']:02}. {row['action']}"]
+lines += ['', 'Full remaining list: not-completed.txt.',
+          'Full 75-action and 1,140-concept register: full-marketing-register.txt.',
+          'No claim that every free website or possible tactic worldwide has been exhausted.']
+(ROOT/'completed-marketing.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+print(f'Wrote delivery history with {len(urls)} public pages and 11 initial email contacts.')

@@ -27,12 +27,14 @@ MATERIALS AND OWNED CONTENT
 17 Creator research: earlier photographer enquiries sent; no agreement yet.
 18 Newsletter research: draft copy exists; more verified suitable contacts needed.
 19 Podcast research: segment outlines exist; suitable host/availability needed.
-20 Local organisations: BEC, EDGE and SSU enquiries already sent.
+20 Local organisations: BEC, EDGE and SSU enquiries already sent. A separate
+   tailored unpaid community-story pitch to Brampton Focus was sent December 9.
 21 Free directories: PH/Departures/Airport/Betabound blockers remain recorded.
    CodeWing listing is now live, with verified developer ownership, six factual
    features, the public TestFlight link and website saved. No paid option bought.
    https://www.codewing.app/platforms/ios/rize-daily-skill-missions
-22 Relevant additional pitches: iPhone Life and AppAddict review enquiries sent.
+22 Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries
+   sent. No editorial acceptance or coverage is claimed.
 23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
    voluntary adult-pilot proposal was sent in reply. No agreement is confirmed.
    Tapscape offered paid guest posting; it was declined with no spend authorised.
@@ -50,11 +52,19 @@ MATERIALS AND OWNED CONTENT
 33 Workshop: /workshop has a 20-minute script; three printable facilitator cards
    are published with the organiser kits. No live event or participant is booked.
 34 Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
-35 Landing clarity: new start/examples routes linked from resources/launch kit.
-36 Link/accessibility audit: generated-page contracts pass; visual browser check
-   and real assistive-technology testing are distinct from these checks.
-37 Results review: reply search checked; installs/retention require actual data.
-38 Improve using feedback: no new participant feedback invented to justify edits.
+35 Landing clarity: start/examples linked from resources/launch kit. /start now
+   prioritises direct TestFlight installation over the separate web challenge,
+   with three installation steps and an account-requirement explanation.
+36 Link/accessibility audit: generated-page contracts pass. The live /start page
+   was visually checked at 393 x 852; the install button is above the fold and
+   opens Apple's correct Rize invitation. This is browser QA, not device or
+   assistive-technology certification.
+37 Results review: fresh Apple roster shows 27 unique installed testers on
+   December 9. Video views, unique visitors, installs and retention are different
+   measures; no attributable campaign conversion rate is available.
+38 Improve using feedback: founder reports video attention without enough installs.
+   Observed funnel detours informed the install-page update. Its effect has not
+   been measured; no participant result or conversion gain is invented.
 
 EXTERNAL DEPENDENCIES
 39 Reddit: prepared post, account login and current rules required.
@@ -114,7 +124,7 @@ FOUR ADDED EXECUTION TASKS
 75 Archive and delivery: local campaign ZIP includes materials and graphics;
    separate public ZIPs contain 52 worksheets and original practice graphics.
 
-Totals: ten initial individual email contacts across the campaign, one confirmed
+Totals: eleven initial individual email contacts across the campaign, one confirmed
 BetaKit editorial form, one creator form with unconfirmed delivery, and two
 subsequent replies (a pilot clarification and a paid-offer decline). These are
 communications, not ten confirmed placements, partnerships or new downloads.

@@ -28,11 +28,11 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 34 [prepared] Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
 
-36 [partial] Link/accessibility audit: generated-page contracts pass; visual browser check and real assistive-technology testing are distinct from these checks.
+36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
 
-37 [partial] Results review: reply search checked; installs/retention require actual data.
+37 [partial] Results review: fresh Apple roster shows 27 unique installed testers on December 9. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
 
-38 [needs_external_input_or_evidence] Improve using feedback: no new participant feedback invented to justify edits.
+38 [partial] Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.
 
 39 [needs_external_input_or_evidence] Reddit: prepared post, account login and current rules required.
 
