@@ -145,3 +145,11 @@ and assets matched local bytes. Mobile browser layout and copy tested.
 Native share unavailable in this browser; fallback recovered. Six share logic
 tests include cancellation and denial. Physical iPhone sharing not verified.
 No new pitch or social post sent in this round; existing requests remain pending.
+
+HELP-FIRST COMMUNITY FOLLOW-THROUGH — December 9
+/community now includes goal/obstacle/attempt questions and a free conversation
+card at /growth-assets/first-step-conversation.txt. The host guide includes the
+same approach. All three live resources match source c571eb5; full CI passed.
+A tailored HelpBnk enquiry was sent from RISE Gmail after a domain-wide duplicate
+check. Message sent was confirmed. No reply, permission, partnership, community
+post, funding or resulting install is claimed. Initial contact total is now 12.
