@@ -20,3 +20,10 @@ Printable kits: https://rise-daily-skill-missions.vercel.app/organiser-kits
 Optional beta test: https://rise-daily-skill-missions.vercel.app/beta-session
 Contact for a proposed pilot: rise.app13@gmail.com
 Request agreement before naming any group as a partner.
+
+HELP-FIRST CONVERSATION
+Ask what the person wants to work towards, what is blocking their next attempt,
+and what small result they could inspect today. Listen before recommending an
+app. Offer an existing worksheet or example if it fits; an installation is not
+required. Let them decide whether to try again or invite someone else.
+Conversation card: https://rise-daily-skill-missions.vercel.app/growth-assets/first-step-conversation.txt

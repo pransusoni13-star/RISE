@@ -21,6 +21,16 @@ answers to concerns. The beta session asks what was clear, useful or confusing.
 The host guide asks for organiser agreement and allows people to decline.
 We have not accessed or implemented every proprietary course or sales script.
 
+Simon Squibb / HelpBnk and practical help:
+https://www.simonsquibb.com/helpbnk
+https://www.simonsquibb.com/about
+His public materials describe free practical support, community and starting
+with action. Our original application is a goal/obstacle/attempt conversation,
+a free worksheet, an example before signup and an optional invitation afterwards.
+This is our adaptation, not his proprietary formula or an endorsed programme.
+The public /community page and first-step-conversation.txt deliver this activity.
+We do not promise funding, mentorship access, promotion or an introduction.
+
 DELIVERABLES
 /invite: fixed preview, optional user-initiated share, copy and email/text drafts.
 No contact upload, automatic sending, analytics, cookies or new backend.

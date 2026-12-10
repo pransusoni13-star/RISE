@@ -72,11 +72,51 @@ Optional beta test: {origin}/beta-session
 Contact for a proposed pilot: {email}
 Request agreement before naming any group as a partner.
 '''
+    host += f'''
+HELP-FIRST CONVERSATION
+Ask what the person wants to work towards, what is blocking their next attempt,
+and what small result they could inspect today. Listen before recommending an
+app. Offer an existing worksheet or example if it fits; an installation is not
+required. Let them decide whether to try again or invite someone else.
+Conversation card: {origin}/growth-assets/first-step-conversation.txt
+'''
     write('growth-assets/community-host-brief.txt', host)
+    write('growth-assets/first-step-conversation.txt', f'''RIZE — A FIRST-STEP CONVERSATION
+An original free activity for willing adult participants. Keep this card private
+unless you choose to share it. No account, purchase or public post required.
+
+ASK, THEN LISTEN
+1. What would you like to get better at, and why does it matter to you?
+2. What is making the next attempt difficult right now?
+3. What small thing could you try and inspect today?
+
+CHOOSE ONE OBSERVABLE STEP
+Study: choose a short source, close it, explain one idea, then check a gap.
+Coding: predict one toy function's output, run it, compare and change one thing.
+Photography: take two safe frames with one deliberate change; compare the result.
+Worked examples: {origin}/examples
+
+MY PLAN
+My goal: ____________________
+The obstacle: ____________________
+One small attempt: ____________________
+How I will inspect it: ____________________
+What happened: ____________________
+One adjustment I choose: ____________________
+
+HELP WITHOUT AN OBLIGATION
+Offer a relevant example, explain an instruction or help inspect a result only
+if invited. Say when the goal is outside your expertise. Do not turn medical,
+legal, financial or dangerous tasks into an improvised practice challenge.
+Do not ask for passwords, private files, a review or an installation in exchange.
+Ask separately before photographing, recording, quoting or publishing a story.
+An app invitation is optional after the exercise: {origin}/invite
+No outcome, partnership or participant story is implied by this activity.
+''')
     # Add small contextual links to existing pages rather than a second navigation system.
     additions = {
         'press': '<section><h2>A concise editorial brief</h2><p><a href="/press-assets/editorial-brief.txt">Founder introduction, product FAQ and three story angles (text)</a>. Independent coverage is welcome; no endorsement is implied.</p></section>',
-        'community': '<section><h2>Host one useful session</h2><p><a href="/growth-assets/community-host-brief.txt">Read the voluntary community host guide</a>, then agree a session with your organiser. <a href="/invite">Invite a friend</a>.</p></section>',
+        'community': '<section><h2>Help someone take a first step</h2><p>Ask what they want to improve, what is blocking them and what they could try today. Listen before suggesting an app.</p><ol><li>Choose a small action together.</li><li>Offer a relevant <a href="/examples">free worked example</a>.</li><li>Inspect the attempt and let them choose an adjustment.</li></ol><p><a href="/growth-assets/first-step-conversation.txt">Download the first-step conversation card</a>. No signup or installation required. Ask separately before recording or sharing anyone’s story.</p></section><section><h2>Host one useful session</h2><p><a href="/growth-assets/community-host-brief.txt">Read the voluntary community host guide</a>, then agree a session with your organiser. <a href="/invite">Invite a friend</a>.</p></section>',
         'start': '<section><h2>Make the beta useful</h2><p><a href="/beta-session">Try one mission and report one confusing step</a>. Already found it useful? <a href="/invite">Preview an invitation for a friend</a>.</p></section>',
         'share-progress': '<section><h2>Prefer a simple invitation?</h2><p><a href="/invite">Preview and share the public beta link</a>. No progress details required.</p></section>',
         'organiser-kits': '<section><h2>Before inviting a group</h2><p><a href="/growth-assets/community-host-brief.txt">Use the voluntary host guide</a>. Organiser agreement comes first.</p></section>',
