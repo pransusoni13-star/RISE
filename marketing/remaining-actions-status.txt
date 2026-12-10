@@ -169,3 +169,14 @@ Apple roster at 2026-12-10T20:41:41.839Z: 27 unique installed testers.
 100-tester target remains unmet; 73 additional testers would be needed.
 Canadian public App Store lookup returned resultCount 0 and listing HTTP 404.
 CrossIndie remains off; the standing availability check remains appropriate.
+
+THREE NEW VISUAL LESSONS — December 10
+/videos publishes study, coding and photography lessons, with a seventeen-file
+ZIP, captions, transcripts, post copy, posters and SVG poster sources.
+Three MP4s: 20 seconds each, 1080x1920, 24fps, silent; all decoded successfully.
+All fifteen scenes visually reviewed; ten content tests and video-source CI
+passed. Native Build 41 unchanged. No third-party social post claimed.
+The original 1,140 materials remain prepared_not_distributed; their complete
+format breakdown is in completed-marketing.txt and every individual item is
+in full-marketing-register.txt and campaign-pack-1140/index.html.
+Manual CAPTCHA handoff remains pending; no browser control used during it.

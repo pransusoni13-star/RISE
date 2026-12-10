@@ -1,5 +1,6 @@
 """Human-readable delivery history, separate from prepared campaign concepts."""
 import json
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -8,7 +9,15 @@ ledger=json.loads((ROOT/'growth-action-ledger.json').read_text(encoding='utf-8')
 lines=['RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK','Updated December 10, 2026 (Toronto). No paid marketing purchased.','',
  'These records distinguish published resources, sent enquiries and prepared materials.',
  'They do not establish coverage, partnerships, attributed installs or retention gains.','',
- 'THIS ROUND',
+ 'THIS ROUND - THREE NEW VISUAL LESSONS',
+ '- Published /videos and a seventeen-file ZIP: three 20-second vertical lessons, posters, SVG poster sources, captions and post copy/transcripts.',
+ '- Study: keep the condition. Coding: predict, compare and rerun. Photography: inspect a background overlap and compare frames.',
+ '- Each final MP4 is 1080 x 1920 at 24 fps, silent, and passed a full playback decode.',
+ '- All fifteen scenes visually reviewed; one cramped label corrected before publication.',
+ '- Ten site/content/archive checks and full CI passed on video source 9d01ec6.',
+ '- Twenty-three live public pages/assets matched the reviewed local bytes, including all three MP4s and the ZIP.',
+ '- Published resources remain separate from social distribution. No new email or social post sent in this round.',
+ '', 'PREVIOUS FREE OUTREACH ROUND',
  '- Submitted Betabound’s free beta announcement; Thanks for submitting the form. confirmed receipt. Review pending.',
  '- Sent two individually reviewed free editorial enquiries: iDB and MobileSyrup. Both Gmail sends confirmed.',
  '- Refreshed Apple tester roster: 27 unique installed testers on December 10. The 100-tester target is unmet.',
@@ -83,12 +92,19 @@ lines += ['', 'PREPARED MATERIAL LIBRARY - NOT EXTERNAL PUBLICATION',
  '- Combined ZIP and offline searchable index: campaign-pack-1140/.',
  '- Includes copy, handouts, production scripts, article outlines and participant-permission workflows.',
  '- 52 original SVG practice graphics and 156 PNG variants exist; these are teaching artwork, not iPhone screenshots.',
- '- Seven original silent challenge videos, captions and a separate challenge explainer are published as downloads.',
+ '- Eleven videos published as downloads: seven challenge cards, one 16-second explainer and three new 20-second visual lessons.',
  '- 52 text worksheets, four printable PDFs (six reviewed pages), three audience ZIPs and three QR destinations are published.',
  '- Founder/editorial brief, three story angles and the voluntary host guide are published. Follow-up template remains prepared.',
  '- Filming, social publication, source verification, recipient fit and participant permission remain required where specified.',
- '- Existing TikTok videos made by the owner are not counted as campaigns published by this agent.','',
- 'ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER']
+ '- Existing TikTok videos made by the owner are not counted as campaigns published by this agent.']
+manifest=json.loads((ROOT/'campaign-pack-1140/manifest.json').read_text(encoding='utf-8'))
+formats=Counter(row['format'] for row in manifest['entries'])
+lines += ['', 'ALL 1,140 MATERIALS - FORMAT INVENTORY',
+          '57 track/topics x 20 formats. Every individual material is listed in full-marketing-register.txt.',
+          'These counts describe prepared materials, not published campaigns.']
+for name,count in sorted(formats.items()):
+    lines += [f'{name}: {count}']
+lines += ['', 'ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER']
 for row in ledger['actions']:
     if row['status']=='delivered': lines += [f"{row['id']:02}. {row['action']}"]
 lines += ['', 'Full remaining list: not-completed.txt.',

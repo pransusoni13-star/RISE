@@ -37,9 +37,9 @@ growth-action-ledger.json gives explicit delivered/prepared/partial/dependency
 counts. The campaign pack is a material library, not 1,040 published campaigns.
 submit-indexnow.py sends only the nine explicitly listed changed public pages,
 only with --submit, after checking the live ownership file and each page.
-Google ownership is now verified as rise.app13@gmail.com. The sitemap was
-submitted December 9; Google's live diagnostic can reach it, while the initial
-sitemap report has not yet confirmed successful processing. No rankings claimed.
+Google ownership is verified as rise.app13@gmail.com. The sitemap was
+submitted December 9; its report subsequently showed Success and 22 discovered
+pages. Newly added pages may await discovery. No indexing or rankings claimed.
 The December 9 overview-page indexing request hit Google's daily quota and was
 not accepted. Do not mark the page indexed or repeatedly retry the request.
 The owned editable 1.0.2 en-CA App Store description and keywords were saved and
@@ -136,3 +136,14 @@ customer discovery questions and prerequisites before a paid offer can launch.
 sales-discovery-record.json is an empty record template, not a customer list.
 Keep any completed participant notes under ignored marketing/private only.
 No checkout, customer subscription or price change was enabled by this work.
+
+New visual lessons
+------------------
+render-teaching-videos.cjs renders three original twenty-second vertical lessons
+with local Resvg and FFmpeg tools. No paid API, stock footage or borrowed music.
+The renderer takes absolute local module/encoder paths; tools stay in ignored
+scratch and do not become app dependencies. All five scenes per lesson must be
+visually reviewed, and each MP4 fully decoded after a render change.
+video_resources.py publishes /videos, caption/transcript downloads and a strict
+seventeen-file ZIP. These are illustrated exercises, not native app recordings.
+Third-party social publishing remains separate from owned-site publication.
