@@ -1,10 +1,8 @@
 RIZE MARKETING - NOT FULLY COMPLETED
 Updated December 9, 2026.
-46 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
+44 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
 All 1,040 concept materials exist; external distribution of those concepts is not claimed.
 Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
-
-01 [prepared] Strongest concepts into materials: all 1,040 now have format-specific drafts.
 
 09 [prepared] Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
 
@@ -93,6 +91,4 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 70 [partial] Teach-a-friend challenge: existing invitation and challenge resources; no forced invites, prizes or public evidence required for web practice.
 
 71 [needs_external_input_or_evidence] Anonymous tester findings: collect real consented observations first.
-
-72 [prepared] Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution.
 

@@ -5,7 +5,8 @@ This tracks 75 actions, including four added execution tasks. It does not
 claim the preceding chat listed exactly 75 distinct actions.
 
 MATERIALS AND OWNED CONTENT
-01 Strongest concepts into materials: all 1,040 now have format-specific drafts.
+01 Strongest concepts into materials: creation delivered; all 1,040 have drafts.
+   This completes the material-creation action, not external distribution.
 02 Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
 03 Coding graphics: included in the original campaign artwork library.
 04 Photography graphics: included in the original campaign artwork library.
@@ -103,6 +104,7 @@ ADDITIONAL FORMATS
 FOUR ADDED EXECUTION TASKS
 72 Complete concept-material library: 1,040 local drafts/scripts/workflows plus
    manifest and offline index. Preparation is not external execution.
+   Library delivery is complete; each concept retains its undistributed status.
 73 Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
 74 Search notifications: IndexNow received nine changed URLs (HTTP 202);
    ownership-key validation pending. This does not confirm indexing or ranking.

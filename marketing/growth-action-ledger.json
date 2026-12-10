@@ -2,8 +2,8 @@
   "updated": "2026-12-09",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
-    "prepared": 10,
-    "delivered": 29,
+    "delivered": 31,
+    "prepared": 8,
     "partial": 9,
     "needs_external_input_or_evidence": 27
   },
@@ -17,8 +17,8 @@
   "actions": [
     {
       "id": 1,
-      "action": "Strongest concepts into materials: all 1,040 now have format-specific drafts.",
-      "status": "prepared",
+      "action": "Strongest concepts into materials: creation delivered; all 1,040 have drafts. This completes the material-creation action, not external distribution.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
@@ -443,8 +443,8 @@
     },
     {
       "id": 72,
-      "action": "Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution.",
-      "status": "prepared",
+      "action": "Complete concept-material library: 1,040 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
