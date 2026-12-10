@@ -2,9 +2,9 @@
   "updated": "2026-12-09",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
-    "delivered": 31,
-    "prepared": 8,
+    "delivered": 38,
     "partial": 10,
+    "prepared": 1,
     "needs_external_input_or_evidence": 26
   },
   "conceptMaterials": 1140,
@@ -67,20 +67,20 @@
     },
     {
       "id": 9,
-      "action": "Founder story: founder-and-editorial-kit.txt, factual introduction prepared.",
-      "status": "prepared",
+      "action": "Founder story: factual introduction published in /press-assets/editorial-brief.txt.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 10,
-      "action": "Positioning statement: founder-and-editorial-kit.txt.",
-      "status": "prepared",
+      "action": "Positioning statement: purpose and process published in the public editorial brief.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 11,
-      "action": "Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.",
-      "status": "prepared",
+      "action": "Editorial FAQ: public editorial brief and beta questions published.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
@@ -91,20 +91,20 @@
     },
     {
       "id": 13,
-      "action": "Education editorial angles: founder kit and newsletter draft variations.",
-      "status": "prepared",
+      "action": "Education editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 14,
-      "action": "Photography angles: founder kit and photography draft variations.",
-      "status": "prepared",
+      "action": "Photography editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
       "id": 15,
-      "action": "Programming angles: founder kit and coding draft variations.",
-      "status": "prepared",
+      "action": "Programming editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {
@@ -217,8 +217,8 @@
     },
     {
       "id": 34,
-      "action": "Ambassador brief: founder kit; no ambassador appointed or recruitment reward.",
-      "status": "prepared",
+      "action": "Community host brief: /growth-assets/community-host-brief.txt published and linked. No ambassador appointed, session agreed or recruitment reward offered.",
+      "status": "delivered",
       "costCommitted": 0
     },
     {

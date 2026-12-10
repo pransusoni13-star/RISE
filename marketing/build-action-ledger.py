@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 delivered = {1,2,3,4,5,6,7,8,12,16,17,20,22,23,25,26,27,28,29,30,31,32,35,44,58,66,69,72,73,74,75}
-prepared = {9,10,11,13,14,15,24,34}
+delivered |= {9,10,11,13,14,15,34}
+prepared = {24}
 partial = {18,19,21,33,36,37,38,62,65,70}
 assert not (delivered & prepared or delivered & partial or prepared & partial)
 entries=[]

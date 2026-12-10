@@ -102,7 +102,7 @@ and HTML alternatives. These resources do not establish a partnership or event.
 Rebuild PDFs explicitly with marketing/build-organiser-kits.py (reportlab and
 pypdf required). Static public copies are committed; local renders are ignored.
 Review every rendered page after changing PDF content.
-marketing/build-full-register.py produces the complete 75-action / 1,040-concept
+marketing/build-full-register.py produces the complete 75-action / 1,140-concept
 status list from the current ledgers. It does not mark drafts as distributed.
 
 Expanded campaign library
@@ -118,3 +118,12 @@ ownership, website, public TestFlight link and factual feature descriptions:
 https://www.codewing.app/platforms/ios/rize-daily-skill-missions
 Its temporary Apple ownership marker was removed after verification, and the
 original beta description was restored. No Plus or sponsorship option selected.
+
+Free acquisition tools
+----------------------
+acquisition_resources.py generates /invite, /beta-session and public editorial
+and community host briefs. invite.js sends nothing automatically, collects no
+contacts and uses no tracking/storage. Run node --test marketing/test-invite.cjs
+for share/copy error, cancellation and pending-action checks.
+marketing-framework-application.txt links the public source frameworks and
+distinguishes our original adaptations from proprietary training or endorsement.

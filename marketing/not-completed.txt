@@ -1,20 +1,8 @@
 RIZE MARKETING - NOT FULLY COMPLETED
 Updated December 9, 2026.
-44 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
+37 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
 All 1,140 concept materials exist; external distribution of those concepts is not claimed.
 Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
-
-09 [prepared] Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
-
-10 [prepared] Positioning statement: founder-and-editorial-kit.txt.
-
-11 [prepared] Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.
-
-13 [prepared] Education editorial angles: founder kit and newsletter draft variations.
-
-14 [prepared] Photography angles: founder kit and photography draft variations.
-
-15 [prepared] Programming angles: founder kit and coding draft variations.
 
 18 [partial] Newsletter research: draft copy exists; more verified suitable contacts needed.
 
@@ -25,8 +13,6 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 24 [prepared] Follow-ups: template prepared; none sent repeatedly on the same day.
 
 33 [partial] Workshop: /workshop has a 20-minute script; three printable facilitator cards are published with the organiser kits. No live event or participant is booked.
-
-34 [prepared] Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
 
 36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
 

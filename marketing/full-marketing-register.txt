@@ -6,7 +6,7 @@ These are not 1,215 independent acquisition channels. Prepared is not published.
 Read the status and prerequisite for each item before calling it complete.
 
 PART A - ALL 75 EXECUTION ACTIONS
-Counts: {"delivered": 31, "prepared": 8, "partial": 10, "needs_external_input_or_evidence": 26}
+Counts: {"delivered": 38, "partial": 10, "prepared": 1, "needs_external_input_or_evidence": 26}
 
 01 [delivered] Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.
 
@@ -24,19 +24,19 @@ Counts: {"delivered": 31, "prepared": 8, "partial": 10, "needs_external_input_or
 
 08 [delivered] Prospective tester troubleshooting: /start and /beta-questions.
 
-09 [prepared] Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
+09 [delivered] Founder story: factual introduction published in /press-assets/editorial-brief.txt.
 
-10 [prepared] Positioning statement: founder-and-editorial-kit.txt.
+10 [delivered] Positioning statement: purpose and process published in the public editorial brief.
 
-11 [prepared] Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.
+11 [delivered] Editorial FAQ: public editorial brief and beta questions published.
 
 12 [delivered] Build announcement: /updates now announces verified public TestFlight Build 41 separately from the earlier website resources. No public App Store launch claimed.
 
-13 [prepared] Education editorial angles: founder kit and newsletter draft variations.
+13 [delivered] Education editorial angle: published in the public editorial brief; no coverage implied.
 
-14 [prepared] Photography angles: founder kit and photography draft variations.
+14 [delivered] Photography editorial angle: published in the public editorial brief; no coverage implied.
 
-15 [prepared] Programming angles: founder kit and coding draft variations.
+15 [delivered] Programming editorial angle: published in the public editorial brief; no coverage implied.
 
 16 [delivered] Journalist research: additional official review route found at iPhone Life.
 
@@ -74,7 +74,7 @@ Counts: {"delivered": 31, "prepared": 8, "partial": 10, "needs_external_input_or
 
 33 [partial] Workshop: /workshop has a 20-minute script; three printable facilitator cards are published with the organiser kits. No live event or participant is booked.
 
-34 [prepared] Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
+34 [delivered] Community host brief: /growth-assets/community-host-brief.txt published and linked. No ambassador appointed, session agreed or recruitment reward offered.
 
 35 [delivered] Landing clarity: start/examples linked from resources/launch kit. /start now prioritises direct TestFlight installation over the separate web challenge, with three installation steps and an account-requirement explanation.
 

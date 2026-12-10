@@ -5,6 +5,15 @@ These records distinguish published resources, sent enquiries and prepared mater
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
 THIS ROUND
+- Published /invite with a fixed preview, user-initiated sharing, copy and email/text draft alternatives.
+- Published /beta-session: one mission, three feedback questions and the direct beta invitation.
+- Published and linked an editorial brief with founder introduction, positioning, FAQ and three story angles.
+- Published a voluntary adult-community host brief; no host or partnership is claimed.
+- Eleven live pages/assets matched local bytes; both new pages visually checked at 393 x 852.
+- Copy worked live; unavailable native sharing recovered with a fallback. Six share logic tests passed.
+- Native iPhone sharing and acquisition uplift are unverified. No new outreach sent in this round.
+
+PREVIOUS ROUND
 - Published a revised /start page with direct TestFlight installation as its first main action.
 - Replaced five installation instructions with three grouped steps; made the app-account requirement explicit.
 - Visually checked the live page at 393 x 852. Its install button is above the fold and reaches the correct Rize invitation.
@@ -75,6 +84,8 @@ https://rise-daily-skill-missions.vercel.app/practice-library
 https://rise-daily-skill-missions.vercel.app/workshop
 https://rise-daily-skill-missions.vercel.app/updates
 https://rise-daily-skill-missions.vercel.app/organiser-kits
+https://rise-daily-skill-missions.vercel.app/invite
+https://rise-daily-skill-missions.vercel.app/beta-session
 
 PUBLISHED RESOURCE FILES - COMPLETE GROWTH-ASSET INVENTORY
 https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-1.mp4
@@ -107,6 +118,7 @@ https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.svg
 https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.vtt
 https://rise-daily-skill-missions.vercel.app/growth-assets/club-facilitator.txt
 https://rise-daily-skill-missions.vercel.app/growth-assets/coding-practice-card.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/community-host-brief.txt
 https://rise-daily-skill-missions.vercel.app/growth-assets/creator-brief.txt
 https://rise-daily-skill-missions.vercel.app/growth-assets/photography-practice-card.txt
 https://rise-daily-skill-missions.vercel.app/growth-assets/practice-1.png
@@ -164,7 +176,13 @@ ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER
 06. TestFlight install guide: /start is live and returns HTTP 200.
 07. First-session guide: /start and /examples describe the practice sequence.
 08. Prospective tester troubleshooting: /start and /beta-questions.
+09. Founder story: factual introduction published in /press-assets/editorial-brief.txt.
+10. Positioning statement: purpose and process published in the public editorial brief.
+11. Editorial FAQ: public editorial brief and beta questions published.
 12. Build announcement: /updates now announces verified public TestFlight Build 41 separately from the earlier website resources. No public App Store launch claimed.
+13. Education editorial angle: published in the public editorial brief; no coverage implied.
+14. Photography editorial angle: published in the public editorial brief; no coverage implied.
+15. Programming editorial angle: published in the public editorial brief; no coverage implied.
 16. Journalist research: additional official review route found at iPhone Life.
 17. Creator research: earlier photographer enquiries sent; no agreement yet.
 20. Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.
@@ -178,6 +196,7 @@ ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER
 30. Printable sheets: 52 plain-text worksheets; users may print them themselves.
 31. QR versions: three public-link SVGs live in the launch kit; no user identifiers.
 32. Audience kits: /organiser-kits is published with tutor, club and creator ZIPs, four PDFs (six reviewed pages), facilitator cards and HTML alternatives. All seven live downloads match the reviewed local bytes. No partner agreement implied.
+34. Community host brief: /growth-assets/community-host-brief.txt published and linked. No ambassador appointed, session agreed or recruitment reward offered.
 35. Landing clarity: start/examples linked from resources/launch kit. /start now prioritises direct TestFlight installation over the separate web challenge, with three installation steps and an account-requirement explanation.
 44. Search Console: RISE Google account ownership verified on December 9. Its sitemap report now says Success and shows 22 discovered pages. This resolves the earlier Couldn't fetch status; discovery does not establish indexing, ranking or traffic. The new organiser page awaits its own later crawl. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.
 58. Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and verified by fresh Apple API readback on December 9. Build selection and App Review submission were not changed by the metadata update.

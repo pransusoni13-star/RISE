@@ -15,14 +15,14 @@ MATERIALS AND OWNED CONTENT
 06 TestFlight install guide: /start is live and returns HTTP 200.
 07 First-session guide: /start and /examples describe the practice sequence.
 08 Prospective tester troubleshooting: /start and /beta-questions.
-09 Founder story: founder-and-editorial-kit.txt, factual introduction prepared.
-10 Positioning statement: founder-and-editorial-kit.txt.
-11 Editorial FAQ: founder-and-editorial-kit.txt plus public beta questions.
+09 Founder story: factual introduction published in /press-assets/editorial-brief.txt.
+10 Positioning statement: purpose and process published in the public editorial brief.
+11 Editorial FAQ: public editorial brief and beta questions published.
 12 Build announcement: /updates now announces verified public TestFlight Build 41
    separately from the earlier website resources. No public App Store launch claimed.
-13 Education editorial angles: founder kit and newsletter draft variations.
-14 Photography angles: founder kit and photography draft variations.
-15 Programming angles: founder kit and coding draft variations.
+13 Education editorial angle: published in the public editorial brief; no coverage implied.
+14 Photography editorial angle: published in the public editorial brief; no coverage implied.
+15 Programming editorial angle: published in the public editorial brief; no coverage implied.
 16 Journalist research: additional official review route found at iPhone Life.
 17 Creator research: earlier photographer enquiries sent; no agreement yet.
 18 Newsletter research: draft copy exists; more verified suitable contacts needed.
@@ -51,7 +51,8 @@ MATERIALS AND OWNED CONTENT
    All seven live downloads match the reviewed local bytes. No partner agreement implied.
 33 Workshop: /workshop has a 20-minute script; three printable facilitator cards
    are published with the organiser kits. No live event or participant is booked.
-34 Ambassador brief: founder kit; no ambassador appointed or recruitment reward.
+34 Community host brief: /growth-assets/community-host-brief.txt published and linked.
+   No ambassador appointed, session agreed or recruitment reward offered.
 35 Landing clarity: start/examples linked from resources/launch kit. /start now
    prioritises direct TestFlight installation over the separate web challenge,
    with three installation steps and an account-requirement explanation.
@@ -135,3 +136,12 @@ The resources, Google ownership file and public graphics ZIP are live.
 Build 41 source 71939e7 passed all PR checks and was uploaded to Apple.
 See app-store/build-41-release-status.txt for verified tester availability.
 No paid service was purchased and no subscriber campaign was activated.
+
+ADDITIONAL LIVE ACQUISITION TOOLS — December 9
+/invite: optional share/copy and email/text drafts with a fixed preview.
+/beta-session: one-mission request and three specific feedback questions.
+Source ccca6e2 deployed to the existing production website; eleven live pages
+and assets matched local bytes. Mobile browser layout and copy tested.
+Native share unavailable in this browser; fallback recovered. Six share logic
+tests include cancellation and denial. Physical iPhone sharing not verified.
+No new pitch or social post sent in this round; existing requests remain pending.
