@@ -48,7 +48,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 20 [delivered] Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.
 
-21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance.
 
 22 [delivered] Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries sent. No editorial acceptance or coverage is claimed.
 
@@ -98,7 +98,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
 
-46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Browser remains in the existing manual CAPTCHA handoff.
+46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved: Useful Apps shows a submission receipt. TikTok profile loaded December 11, but publishing inspection timed out; browser recovery also timed out. No social post was created or scheduled.
 
 47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
 

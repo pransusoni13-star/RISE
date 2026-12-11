@@ -8,7 +8,7 @@
   "newsletterEnrolment": false,
   "metricoolConnection": "suggested_not_connected",
   "planRequirement": "Free only; inspect actual monthly post usage and supported account types before action",
-  "manualBrowserHandoff": "Still pending at The Useful Apps CAPTCHA; no browser operations until control is returned",
+  "manualBrowserHandoff": "Earlier Useful Apps handoff resolved; submission queued. No new takeover pending.",
   "posts": [
     {
       "id": "lesson-study-condition",
@@ -66,5 +66,11 @@
     }
   ],
   "githubResourceReleaseUrl": "https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11",
-  "githubResourcePublicationVerified": true
+  "githubResourcePublicationVerified": true,
+  "lastBrowserCheck": {
+    "dateToronto": "2026-12-11",
+    "profileUrl": "https://www.tiktok.com/@rise.app13",
+    "result": "Public profile loaded; publishing inspection and subsequent browser recovery timed out. Authenticated ownership not established.",
+    "socialPostsPublished": 0
+  }
 }

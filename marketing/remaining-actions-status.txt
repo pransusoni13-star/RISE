@@ -33,6 +33,8 @@ MATERIALS AND OWNED CONTENT
    CodeWing listing is now live, with verified developer ownership, six factual
    features, the public TestFlight link and website saved. No paid option bought.
    https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+   The Useful Apps $0 submission is confirmed queued, place #347, with free
+   review shown for December 17. Not a published listing or guaranteed acceptance.
 22 Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries
    sent. No editorial acceptance or coverage is claimed.
 23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
@@ -85,7 +87,9 @@ EXTERNAL DEPENDENCIES
 46 Social publishing: RISE social access still required. Metricool’s official
    connector supports its Free plan and was suggested, but is not connected.
    Three post records are prepared, with no social publication or schedule.
-   Browser remains in the existing manual CAPTCHA handoff.
+   Earlier CAPTCHA handoff resolved: Useful Apps shows a submission receipt.
+   TikTok profile loaded December 11, but publishing inspection timed out;
+   browser recovery also timed out. No social post was created or scheduled.
 47 iPhone demonstrations: genuine current-build footage still needed.
 48 Founder recordings: genuine founder attempts/voice/appearance still needed.
 49 Tester walkthrough: willing adult participant still needed.
@@ -206,3 +210,10 @@ This is an additional resource distribution event outside the finite 75-action
 ledger, not an iOS build or App Store release. No new reach/install claim.
 TikTok/Instagram publishing and browser CAPTCHA handoff remain unresolved.
 Gmail connector still requires reauthentication; no personal sender used.
+
+CURRENT BROWSER FOLLOW-THROUGH — December 11
+The Useful Apps receipt confirms Free $0 queued review, place #347, December 17.
+See useful-apps-submission.json. Not published; acceptance is not guaranteed.
+Earlier CAPTCHA handoff resolved. No new outreach replies requiring action in
+the incoming-mail search since December 10. TikTok public profile loaded, but
+publishing inspection and recovery timed out. No new post, schedule or send.

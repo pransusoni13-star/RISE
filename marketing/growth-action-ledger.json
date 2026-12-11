@@ -140,7 +140,7 @@
     },
     {
       "id": 21,
-      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions",
+      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -290,7 +290,7 @@
     },
     {
       "id": 46,
-      "action": "Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Browser remains in the existing manual CAPTCHA handoff.",
+      "action": "Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved: Useful Apps shows a submission receipt. TikTok profile loaded December 11, but publishing inspection timed out; browser recovery also timed out. No social post was created or scheduled.",
       "status": "needs_external_input_or_evidence",
       "costCommitted": 0
     },
@@ -468,5 +468,6 @@
       "status": "delivered",
       "costCommitted": 0
     }
-  ]
+  ],
+  "confirmedQueuedDirectorySubmissions": 1
 }
