@@ -88,6 +88,26 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn('/', name)
                 self.assertEqual(bundle.read(name), (PUBLIC / 'growth-assets' / name).read_bytes())
 
+    def test_video_search_metadata_matches_public_media(self):
+        text = (PUBLIC / 'videos.html').read_text(encoding='utf-8')
+        start = text.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
+        graph = json.loads(text[start:text.index('</script>', start)])['@graph']
+        sitemap = ET.parse(PUBLIC / 'video-sitemap.xml')
+        namespace = '{http://www.google.com/schemas/sitemap-video/1.1}'
+        entries = sitemap.findall('.//' + namespace + 'video')
+        self.assertEqual(len(graph), 3)
+        self.assertEqual(len(entries), 3)
+        schema_urls = {v['contentUrl'] for v in graph}
+        xml_urls = {v.find(namespace + 'content_loc').text for v in entries}
+        self.assertEqual(schema_urls, xml_urls)
+        for video in graph:
+            self.assertEqual(video['duration'], 'PT20S')
+            self.assertNotIn('interactionStatistic', video)
+            for field in ['contentUrl', 'thumbnailUrl']:
+                self.assertTrue(video[field].startswith(generate_site.ORIGIN + '/growth-assets/'))
+                self.assertTrue((PUBLIC / video[field].removeprefix(generate_site.ORIGIN + '/')).is_file())
+        self.assertIn('Sitemap: ' + generate_site.ORIGIN + '/video-sitemap.xml', (PUBLIC / 'robots.txt').read_text(encoding='utf-8'))
+
     def test_untrusted_text_is_escaped(self):
         result = generate_site.page('/x', '<bad>', '"quoted"', '<h1>Test</h1>', {'name':'</script><script>alert(1)</script>'})
         self.assertIn('&lt;bad&gt;', result)

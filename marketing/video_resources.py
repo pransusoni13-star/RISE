@@ -3,17 +3,39 @@ import html
 import json
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 
-def generate_video_resources(write, page, beta):
+def generate_video_resources(write, page, origin, beta):
     assets = Path(__file__).resolve().parents[1] / 'public/growth-assets'
     manifest = json.loads((assets / 'teaching-videos-manifest.json').read_text(encoding='utf-8'))
     sections = []
+    structured_videos = []
+    sitemap_ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    video_ns = 'http://www.google.com/schemas/sitemap-video/1.1'
+    ET.register_namespace('video', video_ns)
+    video_sitemap = ET.Element('{' + sitemap_ns + '}urlset')
+    watch_page = ET.SubElement(video_sitemap, '{' + sitemap_ns + '}url')
+    ET.SubElement(watch_page, '{' + sitemap_ns + '}loc').text = origin + '/videos'
     names = ['teaching-videos-manifest.json']
     for video in manifest['videos']:
         stem = video['stem']
         title = html.escape(video['title'])
         transcript = (assets / (stem + '.txt')).read_text(encoding='utf-8').split('TRANSCRIPT\n', 1)[1].split('\n\nPUBLISHING', 1)[0]
+        description = f'An original twenty-second illustrated practice lesson: {video["title"]}. On-screen text and captions; no app footage or user results.'
+        structured_videos.append({
+            '@type': 'VideoObject', 'name': video['title'], 'description': description,
+            'thumbnailUrl': origin + '/growth-assets/' + stem + '.png',
+            'contentUrl': origin + '/growth-assets/' + stem + '.mp4',
+            'uploadDate': '2026-12-10', 'duration': 'PT20S', 'inLanguage': 'en-CA',
+            'transcript': transcript,
+        })
+        video_entry = ET.SubElement(watch_page, '{' + video_ns + '}video')
+        for key, value in [('thumbnail_loc', origin + '/growth-assets/' + stem + '.png'),
+                           ('title', video['title']), ('description', description),
+                           ('content_loc', origin + '/growth-assets/' + stem + '.mp4'),
+                           ('duration', '20')]:
+            ET.SubElement(video_entry, '{' + video_ns + '}' + key).text = value
         sections.append(f'''<section><h2>{title}</h2><video controls playsinline muted preload="none" width="360" style="max-width:100%;height:auto" poster="/growth-assets/{stem}.png" aria-label="Twenty-second illustrated lesson: {title}"><source src="/growth-assets/{stem}.mp4" type="video/mp4"><track kind="captions" src="/growth-assets/{stem}.vtt" srclang="en" label="English" default></video><p><a href="/growth-assets/{stem}.mp4" download>Download video (MP4)</a> · <a href="/growth-assets/{stem}.txt">Post caption and transcript</a> · <a href="/growth-assets/{stem}.vtt" download>Captions (VTT)</a></p><details><summary>Read the lesson</summary><pre style="white-space:pre-wrap">{html.escape(transcript)}</pre></details></section>''')
         names += video['files']
     readme = '''RIZE ORIGINAL TEACHING VIDEO PACK
@@ -40,7 +62,8 @@ Help: https://rise-daily-skill-missions.vercel.app/start
             info.compress_type = zipfile.ZIP_DEFLATED
             bundle.writestr(info, (assets / name).read_bytes())
     body = f'''<p class="eyebrow">Try a small lesson</p><h1>Predict.<br>Try. Review.</h1><p class="lede">Three short visual exercises for study, coding and photography. Pause whenever you want to make an attempt.</p><p><a class="button" href="{beta}">Try the free iPhone beta</a></p><p>Apple TestFlight and an app account required. <a href="/start">Installation help</a>.</p><p><a href="/growth-assets/rize-teaching-videos.zip" download>Download all three videos, captions and post copy (ZIP)</a>.</p><p>These are original teaching illustrations with on-screen text. They are silent and contain no iPhone app footage, founder recording or verified user results.</p>{''.join(sections)}<section><h2>Make your own attempt</h2><p><a href="/examples">Use the worked examples</a>, then choose one adjustment. Posting your work publicly is optional.</p></section>'''
-    write('videos.html', page('/videos', 'Three short Rize practice videos', 'Original captioned study, coding and photography illustrations with free downloads.', body))
+    write('videos.html', page('/videos', 'Three short Rize practice videos', 'Original captioned study, coding and photography illustrations with free downloads.', body, {'@context': 'https://schema.org', '@graph': structured_videos}))
+    write('video-sitemap.xml', ET.tostring(video_sitemap, encoding='unicode', xml_declaration=True))
     public = assets.parent
     for slug in ['launch-kit', 'resources', 'creators']:
         existing = (public / (slug + '.html')).read_text(encoding='utf-8')

@@ -106,7 +106,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
     campaign_routes += generate_learning_resources(write, page, ORIGIN, BETA, EMAIL)
     campaign_routes += generate_organiser_kits(write, page)
     campaign_routes += generate_acquisition_resources(write, page, ORIGIN, BETA, EMAIL)
-    campaign_routes += generate_video_resources(write, page, BETA)
+    campaign_routes += generate_video_resources(write, page, ORIGIN, BETA)
     urls = ['/about-rize', '/press', '/blog'] + ['/blog/' + p['slug'] for p in posts] + campaign_routes
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)
@@ -115,7 +115,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
         node = ET.SubElement(sitemap, '{' + ns + '}url')
         ET.SubElement(node, '{' + ns + '}loc').text = ORIGIN + path
     write('sitemap.xml', ET.tostring(sitemap, encoding='unicode', xml_declaration=True))
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /recover\nDisallow: /verify-email\nDisallow: /settings\nDisallow: /discover\nSitemap: {ORIGIN}/sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /recover\nDisallow: /verify-email\nDisallow: /settings\nDisallow: /discover\nSitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/video-sitemap.xml\n')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     for key, value in [('title', 'Rize practice journal'), ('link', ORIGIN + '/blog'), ('description', 'Short, useful skill-practice guides.'), ('language', 'en-ca')]:

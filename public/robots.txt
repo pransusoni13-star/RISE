@@ -5,3 +5,4 @@ Disallow: /verify-email
 Disallow: /settings
 Disallow: /discover
 Sitemap: https://rise-daily-skill-missions.vercel.app/sitemap.xml
+Sitemap: https://rise-daily-skill-missions.vercel.app/video-sitemap.xml
