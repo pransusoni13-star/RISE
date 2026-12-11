@@ -82,8 +82,10 @@ EXTERNAL DEPENDENCIES
    A separate overview-page indexing request was refused with Quota Exceeded;
    no indexing request was accepted and no quota bypass was attempted.
 45 Bing Webmaster Tools: account connection not done; IndexNow separate below.
-46 Social publishing: signed-in authorised social profiles still needed. The
-   public @rise.app13 TikTok profile was checked; the browser shows Log in.
+46 Social publishing: RISE social access still required. Metricool’s official
+   connector supports its Free plan and was suggested, but is not connected.
+   Three post records are prepared, with no social publication or schedule.
+   Browser remains in the existing manual CAPTCHA handoff.
 47 iPhone demonstrations: genuine current-build footage still needed.
 48 Founder recordings: genuine founder attempts/voice/appearance still needed.
 49 Tester walkthrough: willing adult participant still needed.
@@ -122,7 +124,8 @@ FOUR ADDED EXECUTION TASKS
    Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional
    materials (five new topics in twenty formats), not 100 new acquisition channels.
 73 Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
-74 Search notifications: IndexNow received nine changed URLs (HTTP 202);
+74 Search notifications: IndexNow received nine earlier changed URLs (HTTP 202)
+   and later /videos (HTTP 200);
    ownership-key validation pending. This does not confirm indexing or ranking.
 75 Archive and delivery: local campaign ZIP includes materials and graphics;
    separate public ZIPs contain 52 worksheets and original practice graphics.
@@ -180,3 +183,15 @@ The original 1,140 materials remain prepared_not_distributed; their complete
 format breakdown is in completed-marketing.txt and every individual item is
 in full-marketing-register.txt and campaign-pack-1140/index.html.
 Manual CAPTCHA handoff remains pending; no browser control used during it.
+
+VIDEO DISCOVERY AND FREE CONNECTOR ROUTE — December 10
+Three matching VideoObject records and a video sitemap published. robots.txt
+advertises the sitemap. Eleven checks and source-14cd23b CI passed; three live
+resources matched local bytes. One IndexNow notification for /videos received
+HTTP 200 after ownership verification. Receipt is not proof of indexing/ranking.
+Metricool Free connector availability verified on official documentation.
+Free supports up to twenty scheduled posts per month; actual remaining usage
+and account publishing eligibility must be checked after connection. No paid
+plan, trial, boost or newsletter enabled. Three queued drafts remain unpublished.
+Fresh Apple roster at 2026-12-11T00:55:10.238Z (December 10 Toronto): 27 installed
+unique testers, not live online users. Manual browser handoff remains pending.

@@ -20,13 +20,15 @@ def main():
     parser.add_argument('--key-file', required=True)
     parser.add_argument('--submit',action='store_true')
     parser.add_argument('--receipt',required=True)
+    parser.add_argument('--batch', choices=['campaign', 'video'], default='campaign')
     args = parser.parse_args()
     key = Path(args.key_file).read_text(encoding='utf-8').strip()
     if not re.fullmatch(r'[a-zA-Z0-9-]{8,128}',key):
         raise ValueError('Invalid ownership key')
-    payload = {'host':ORIGIN.split('//')[1],'key':key,'keyLocation':ORIGIN+'/'+key+'.txt','urlList':[ORIGIN+p for p in ROUTES]}
+    routes = ['/videos'] if args.batch == 'video' else ROUTES
+    payload = {'host':ORIGIN.split('//')[1],'key':key,'keyLocation':ORIGIN+'/'+key+'.txt','urlList':[ORIGIN+p for p in routes]}
     if not args.submit:
-        print('Dry run: nine changed public pages, no notification sent.')
+        print(f'Dry run: {len(routes)} changed public pages, no notification sent.')
         return
     with urlopen(payload['keyLocation'],timeout=20) as response:
         if response.status != 200 or response.read().decode().strip() != key:

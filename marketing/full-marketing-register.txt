@@ -98,7 +98,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
 
-46 [needs_external_input_or_evidence] Social publishing: signed-in authorised social profiles still needed. The public @rise.app13 TikTok profile was checked; the browser shows Log in.
+46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Browser remains in the existing manual CAPTCHA handoff.
 
 47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
 
@@ -154,7 +154,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 73 [delivered] Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
 
-74 [delivered] Search notifications: IndexNow received nine changed URLs (HTTP 202); ownership-key validation pending. This does not confirm indexing or ranking.
+74 [delivered] Search notifications: IndexNow received nine earlier changed URLs (HTTP 202) and later /videos (HTTP 200); ownership-key validation pending. This does not confirm indexing or ranking.
 
 75 [delivered] Archive and delivery: local campaign ZIP includes materials and graphics; separate public ZIPs contain 52 worksheets and original practice graphics.
 

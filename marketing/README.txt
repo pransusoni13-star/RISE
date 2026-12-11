@@ -147,3 +147,16 @@ visually reviewed, and each MP4 fully decoded after a render change.
 video_resources.py publishes /videos, caption/transcript downloads and a strict
 seventeen-file ZIP. These are illustrated exercises, not native app recordings.
 Third-party social publishing remains separate from owned-site publication.
+The videos page also provides VideoObject metadata and video-sitemap.xml;
+robots.txt advertises both sitemaps. These aid discovery without claiming
+Google indexing, ranking or a video-result appearance.
+submit-indexnow.py --batch video limits its opt-in notification to /videos;
+the existing campaign batch remains the default. Verify the live ownership
+file before --submit and preserve the receipt without claiming indexing.
+
+Free social publishing access
+-----------------------------
+free-social-publishing.txt records the official free connector route and the
+required account/plan checks. video-publishing-queue.json contains three original
+posts and public media URLs, with no schedule or social publication claimed.
+Use RISE-owned profiles only, never paid upgrades, boosts or a paid trial.

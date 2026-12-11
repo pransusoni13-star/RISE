@@ -289,7 +289,7 @@
     },
     {
       "id": 46,
-      "action": "Social publishing: signed-in authorised social profiles still needed. The public @rise.app13 TikTok profile was checked; the browser shows Log in.",
+      "action": "Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Browser remains in the existing manual CAPTCHA handoff.",
       "status": "needs_external_input_or_evidence",
       "costCommitted": 0
     },
@@ -457,7 +457,7 @@
     },
     {
       "id": 74,
-      "action": "Search notifications: IndexNow received nine changed URLs (HTTP 202); ownership-key validation pending. This does not confirm indexing or ranking.",
+      "action": "Search notifications: IndexNow received nine earlier changed URLs (HTTP 202) and later /videos (HTTP 200); ownership-key validation pending. This does not confirm indexing or ranking.",
       "status": "delivered",
       "costCommitted": 0
     },
