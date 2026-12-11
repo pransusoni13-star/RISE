@@ -1,6 +1,6 @@
 RIZE FREE MARKETING: EXECUTION STATUS
 ====================================
-Updated December 10, 2026. No paid placement or upgrade purchased.
+Updated December 11, 2026. No paid placement or upgrade purchased.
 This tracks 75 actions, including four added execution tasks. It does not
 claim the preceding chat listed exactly 75 distinct actions.
 
@@ -195,3 +195,14 @@ and account publishing eligibility must be checked after connection. No paid
 plan, trial, boost or newsletter enabled. Three queued drafts remain unpublished.
 Fresh Apple roster at 2026-12-11T00:55:10.238Z (December 10 Toronto): 27 installed
 unique testers, not live online users. Manual browser handoff remains pending.
+
+PUBLIC RESOURCE DISTRIBUTION — December 11
+Published the owned public GitHub learning-resource release:
+https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11
+Seven uploaded assets verified by SHA-256. Three packs contain eleven unique
+videos with captions, worksheets and original artwork; three lesson MP4s are
+also available individually. Public page returned HTTP 200 without login.
+This is an additional resource distribution event outside the finite 75-action
+ledger, not an iOS build or App Store release. No new reach/install claim.
+TikTok/Instagram publishing and browser CAPTCHA handoff remain unresolved.
+Gmail connector still requires reauthentication; no personal sender used.

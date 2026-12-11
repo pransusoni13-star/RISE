@@ -160,3 +160,12 @@ free-social-publishing.txt records the official free connector route and the
 required account/plan checks. video-publishing-queue.json contains three original
 posts and public media URLs, with no schedule or social publication claimed.
 Use RISE-owned profiles only, never paid upgrades, boosts or a paid trial.
+
+Public GitHub resource distribution
+----------------------------------
+github-resource-release.json records the public learning-resource release,
+seven uploaded asset hashes and download URLs. The packs contain eleven unique
+videos; duplicate copies inside ZIPs are not extra videos. This publication
+does not establish viewers, installs, social-network posts or an App Store launch.
+build-study-video-bundle.py --output <local-zip-path> reproduces the thirty-file
+study-series pack from a strict list of existing public assets and a README.

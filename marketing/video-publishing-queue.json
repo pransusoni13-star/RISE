@@ -64,5 +64,7 @@
       "accountRequirement": "Verify the connected profile is owned by RISE before publishing",
       "disclosureCheck": "Apply each platform’s current own-brand or synthetic/illustration disclosure rules as applicable; no real person or user result is depicted"
     }
-  ]
+  ],
+  "githubResourceReleaseUrl": "https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11",
+  "githubResourcePublicationVerified": true
 }

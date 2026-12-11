@@ -1,10 +1,19 @@
 RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK
-Updated December 10, 2026 (Toronto). No paid marketing purchased.
+Updated 2026-12-11 (Toronto). No paid marketing purchased.
 
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
-THIS ROUND - VIDEO DISCOVERY AND FREE PUBLISHING ACCESS
+THIS ROUND - PUBLIC GITHUB RESOURCE DISTRIBUTION
+- Published a clearly labelled free learning-resource release on the owned public RISE repository.
+- Uploaded seven verified assets: three individual lesson MP4s, three resource ZIPs and a README.
+- The packs contain eleven unique videos: three lessons, seven daily study cards and one explainer, plus captions, worksheets and artwork.
+- All seven uploaded asset hashes match local files; anonymous public page read returned HTTP 200.
+- This is resource publication, separate from an iOS build or App Store release; it does not establish reach or installs.
+  https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11
+- No browser use while manual CAPTCHA handoff remains pending. No new emails or TikTok/Instagram posts claimed.
+
+PREVIOUS ROUND - VIDEO DISCOVERY AND FREE PUBLISHING ACCESS
 - Published matching VideoObject metadata and a dedicated video sitemap for the three lessons; robots.txt advertises it.
 - Eleven content/search metadata checks and full CI passed on source 14cd23b. Three live resources matched local bytes.
 - Sent one IndexNow notification for /videos after ownership and availability checks; HTTP 200 confirmed receipt, not indexing.
