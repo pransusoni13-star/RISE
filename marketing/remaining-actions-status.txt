@@ -1,0 +1,230 @@
+RIZE FREE MARKETING: EXECUTION STATUS
+====================================
+Updated December 11, 2026. No paid placement or upgrade purchased.
+This tracks 75 actions, including four added execution tasks. It does not
+claim the preceding chat listed exactly 75 distinct actions.
+
+MATERIALS AND OWNED CONTENT
+01 Strongest concepts into materials: creation delivered; all 1,140 have drafts.
+   This completes the material-creation action, not external distribution.
+02 Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
+03 Coding graphics: included in the original campaign artwork library.
+04 Photography graphics: included in the original campaign artwork library.
+05 Graphic variants: square, portrait and landscape; final archive count is
+   checked by the campaign pack test before delivery.
+06 TestFlight install guide: /start is live and returns HTTP 200.
+07 First-session guide: /start and /examples describe the practice sequence.
+08 Prospective tester troubleshooting: /start and /beta-questions.
+09 Founder story: factual introduction published in /press-assets/editorial-brief.txt.
+10 Positioning statement: purpose and process published in the public editorial brief.
+11 Editorial FAQ: public editorial brief and beta questions published.
+12 Build announcement: /updates now announces verified public TestFlight Build 41
+   separately from the earlier website resources. No public App Store launch claimed.
+13 Education editorial angle: published in the public editorial brief; no coverage implied.
+14 Photography editorial angle: published in the public editorial brief; no coverage implied.
+15 Programming editorial angle: published in the public editorial brief; no coverage implied.
+16 Journalist research: additional official review route found at iPhone Life.
+17 Creator research: earlier photographer enquiries sent; no agreement yet.
+18 Newsletter research: draft copy exists; more verified suitable contacts needed.
+19 Podcast research: segment outlines exist; suitable host/availability needed.
+20 Local organisations: BEC, EDGE and SSU enquiries already sent. A separate
+   tailored unpaid community-story pitch to Brampton Focus was sent December 9.
+21 Free directories: PH/Departures/Airport/Betabound blockers remain recorded.
+   CodeWing listing is now live, with verified developer ownership, six factual
+   features, the public TestFlight link and website saved. No paid option bought.
+   https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+   The Useful Apps $0 submission is confirmed queued, place #347, with free
+   review shown for December 17. Not a published listing or guaranteed acceptance.
+   Awesome TestFlight Link issue #547 submitted December 11 after duplicate
+   checks; maintainer review pending, not yet added to directory.
+22 Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries
+   sent. No editorial acceptance or coverage is claimed.
+23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
+   voluntary adult-pilot proposal was sent in reply. No agreement is confirmed.
+   Tapscape offered paid guest posting; it was declined with no spend authorised.
+24 Follow-ups: template prepared; none sent repeatedly on the same day.
+25 Private contact tracker: existing private ledgers updated; no bulk sending.
+26 Public changelog: /updates generated; no invented binary release.
+27 Walkthrough articles: /examples contains three original worked exercises.
+28 Mistake guides: /examples has explicit mistakes and bounded corrections.
+29 Downloadable templates: 52 original worksheets in a public ZIP.
+30 Printable sheets: 52 plain-text worksheets; users may print them themselves.
+31 QR versions: three public-link SVGs live in the launch kit; no user identifiers.
+32 Audience kits: /organiser-kits is published with tutor, club and creator ZIPs,
+   four PDFs (six reviewed pages), facilitator cards and HTML alternatives.
+   All seven live downloads match the reviewed local bytes. No partner agreement implied.
+33 Workshop: /workshop has a 20-minute script; three printable facilitator cards
+   are published with the organiser kits. No live event or participant is booked.
+34 Community host brief: /growth-assets/community-host-brief.txt published and linked.
+   No ambassador appointed, session agreed or recruitment reward offered.
+35 Landing clarity: start/examples linked from resources/launch kit. /start now
+   prioritises direct TestFlight installation over the separate web challenge,
+   with three installation steps and an account-requirement explanation.
+36 Link/accessibility audit: generated-page contracts pass. The live /start page
+   was visually checked at 393 x 852; the install button is above the fold and
+   opens Apple's correct Rize invitation. This is browser QA, not device or
+   assistive-technology certification.
+37 Results review: fresh Apple roster shows 27 unique installed testers on
+   December 10 (fresh Apple roster). Video views, unique visitors, installs and retention are different
+   measures; no attributable campaign conversion rate is available.
+38 Improve using feedback: founder reports video attention without enough installs.
+   Observed funnel detours informed the install-page update. Its effect has not
+   been measured; no participant result or conversion gain is invented.
+
+EXTERNAL DEPENDENCIES
+39 Reddit: prepared post, account login and current rules required.
+40 Product Hunt: security verification; no external launch claimed.
+41 Departures: security verification; no listing claimed.
+42 Airport: owner's disabled form; no paid upgrade purchased.
+43 Betabound: free announcement form accessible December 10 and submitted once.
+   Thanks for submitting the form. confirmed receipt. Editorial review pending.
+   No public listing or resulting installs claimed.
+44 Search Console: RISE Google account ownership verified on December 9. Its
+   sitemap report now says Success and shows 22 discovered pages. This resolves
+   the earlier Couldn't fetch status; discovery does not establish indexing,
+   ranking or traffic. The new organiser page awaits its own later crawl.
+   A separate overview-page indexing request was refused with Quota Exceeded;
+   no indexing request was accepted and no quota bypass was attempted.
+45 Bing Webmaster Tools: account connection not done; IndexNow separate below.
+46 Social publishing: RISE social access still required. Metricool’s official
+   connector supports its Free plan and was suggested, but is not connected.
+   Three post records are prepared, with no social publication or schedule.
+   Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok
+   shows Log in for the RISE profile. Owner sign-in required before publishing.
+   No social post was created or scheduled.
+47 iPhone demonstrations: genuine current-build footage still needed.
+48 Founder recordings: genuine founder attempts/voice/appearance still needed.
+49 Tester walkthrough: willing adult participant still needed.
+50 Club/tutor pilot: organiser agreement still needed.
+51 Live Q&A: founder availability and participants still needed.
+52 User stories: actual participant words and publication permission needed.
+53 Creator demonstration: creator agreement and real recording needed.
+54 Newsletter exchange: suitable partner agreement needed.
+55 Guest article: accepting editor and original accepted contribution needed.
+56 Journalist requests: a real relevant current request still needed.
+57 Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.
+58 Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and
+   verified by fresh Apple API readback on December 9. Build selection and App
+   Review submission were not changed by the metadata update.
+59 Apple nomination: real release date and verified release assets needed.
+60 Apple assets/custom pages: eligible app state, screenshots and Apple access.
+61 CrossIndie: public listing, publisher approval and release checks needed.
+
+ADDITIONAL FORMATS
+62 Fix-one-mistake clinic: worked examples and scripts made; no live clinic held.
+63 Community-selected missions: requires real participant votes; not fabricated.
+64 Creator-designed week: creator agreement and authored lesson required.
+65 Club challenge: organiser guide exists; no club participation claimed.
+66 Improvement diary: /updates records verified website changes.
+67 Practice-result gallery: actual permissioned learner examples required.
+68 Helpful community answers: actual relevant questions/account/rules required.
+69 Example library: /examples and /practice-library generated.
+70 Teach-a-friend challenge: existing invitation and challenge resources; no
+   forced invites, prizes or public evidence required for web practice.
+71 Anonymous tester findings: collect real consented observations first.
+
+FOUR ADDED EXECUTION TASKS
+72 Complete concept-material library: 1,140 local drafts/scripts/workflows plus
+   manifest and offline index. Preparation is not external execution.
+   Library delivery is complete; each concept retains its undistributed status.
+   Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional
+   materials (five new topics in twenty formats), not 100 new acquisition channels.
+73 Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
+74 Search notifications: IndexNow received nine earlier changed URLs (HTTP 202)
+   and later /videos (HTTP 200);
+   ownership-key validation pending. This does not confirm indexing or ranking.
+75 Archive and delivery: local campaign ZIP includes materials and graphics;
+   separate public ZIPs contain 52 worksheets and original practice graphics.
+
+Totals: eleven initial individual email contacts across the campaign, one confirmed
+BetaKit editorial form, one creator form with unconfirmed delivery, and two
+subsequent replies (a pilot clarification and a paid-offer decline). These are
+communications, not ten confirmed placements, partnerships or new downloads.
+
+Authoritative per-concept status: campaign-pack/manifest.json.
+Actual email/form evidence: private ledgers (not deployed or committed).
+The resources, Google ownership file and public graphics ZIP are live.
+Build 41 source 71939e7 passed all PR checks and was uploaded to Apple.
+See app-store/build-41-release-status.txt for verified tester availability.
+No paid service was purchased and no subscriber campaign was activated.
+
+ADDITIONAL LIVE ACQUISITION TOOLS — December 9
+/invite: optional share/copy and email/text drafts with a fixed preview.
+/beta-session: one-mission request and three specific feedback questions.
+Source ccca6e2 deployed to the existing production website; eleven live pages
+and assets matched local bytes. Mobile browser layout and copy tested.
+Native share unavailable in this browser; fallback recovered. Six share logic
+tests include cancellation and denial. Physical iPhone sharing not verified.
+No new pitch or social post sent in this round; existing requests remain pending.
+
+HELP-FIRST COMMUNITY FOLLOW-THROUGH — December 9
+/community now includes goal/obstacle/attempt questions and a free conversation
+card at /growth-assets/first-step-conversation.txt. The host guide includes the
+same approach. All three live resources match source c571eb5; full CI passed.
+A tailored HelpBnk enquiry was sent from RISE Gmail after a domain-wide duplicate
+check. Message sent was confirmed. No reply, permission, partnership, community
+post, funding or resulting install is claimed. Initial contact total is now 12.
+
+DECEMBER 10 FREE OUTREACH AND RELEASE CHECK
+Betabound free announcement receipt confirmed; review pending.
+Individual iDB and MobileSyrup editorial enquiries sent from RISE Gmail after
+domain-wide duplicate checks. Both sends confirmed. Initial email total: 14.
+Incoming replies checked: no new partnership acceptance. Paid enquiry closed.
+The Useful Apps $0 listing prepared; newsletter unchecked, no purchase.
+CAPTCHA is inside protected closed shadow-root content; browser tool rejected
+the approved click. A human verification step is needed before submission.
+No paid or newsletter subscription was enabled.
+Apple roster at 2026-12-10T20:41:41.839Z: 27 unique installed testers.
+100-tester target remains unmet; 73 additional testers would be needed.
+Canadian public App Store lookup returned resultCount 0 and listing HTTP 404.
+CrossIndie remains off; the standing availability check remains appropriate.
+
+THREE NEW VISUAL LESSONS — December 10
+/videos publishes study, coding and photography lessons, with a seventeen-file
+ZIP, captions, transcripts, post copy, posters and SVG poster sources.
+Three MP4s: 20 seconds each, 1080x1920, 24fps, silent; all decoded successfully.
+All fifteen scenes visually reviewed; ten content tests and video-source CI
+passed. Native Build 41 unchanged. No third-party social post claimed.
+The original 1,140 materials remain prepared_not_distributed; their complete
+format breakdown is in completed-marketing.txt and every individual item is
+in full-marketing-register.txt and campaign-pack-1140/index.html.
+Manual CAPTCHA handoff remains pending; no browser control used during it.
+
+VIDEO DISCOVERY AND FREE CONNECTOR ROUTE — December 10
+Three matching VideoObject records and a video sitemap published. robots.txt
+advertises the sitemap. Eleven checks and source-14cd23b CI passed; three live
+resources matched local bytes. One IndexNow notification for /videos received
+HTTP 200 after ownership verification. Receipt is not proof of indexing/ranking.
+Metricool Free connector availability verified on official documentation.
+Free supports up to twenty scheduled posts per month; actual remaining usage
+and account publishing eligibility must be checked after connection. No paid
+plan, trial, boost or newsletter enabled. Three queued drafts remain unpublished.
+Fresh Apple roster at 2026-12-11T00:55:10.238Z (December 10 Toronto): 27 installed
+unique testers, not live online users. Manual browser handoff remains pending.
+
+PUBLIC RESOURCE DISTRIBUTION — December 11
+Published the owned public GitHub learning-resource release:
+https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11
+Seven uploaded assets verified by SHA-256. Three packs contain eleven unique
+videos with captions, worksheets and original artwork; three lesson MP4s are
+also available individually. Public page returned HTTP 200 without login.
+This is an additional resource distribution event outside the finite 75-action
+ledger, not an iOS build or App Store release. No new reach/install claim.
+TikTok/Instagram publishing and browser CAPTCHA handoff remain unresolved.
+Gmail connector still requires reauthentication; no personal sender used.
+
+CURRENT BROWSER FOLLOW-THROUGH — December 11
+The Useful Apps receipt confirms Free $0 queued review, place #347, December 17.
+See useful-apps-submission.json. Not published; acceptance is not guaranteed.
+Earlier CAPTCHA handoff resolved. No new outreach replies requiring action in
+the incoming-mail search since December 10. TikTok public profile loaded, but
+publishing inspection and recovery timed out. No new post, schedule or send.
+
+ACTIVE TESTFLIGHT DIRECTORY — December 11
+Submitted https://github.com/pluwen/awesome-testflight-link/issues/547
+The active collection invites issues. README and issue searches found no
+duplicate; current beta invitation returned HTTP 200 with correct app title.
+Readback confirms OPEN under the owner account. Inclusion/reach unconfirmed.
+Browser recovered: TikTok shows Log in; no authenticated publishing session.
+Fresh Apple roster: 27 unique installed testers at 2026-12-11T23:31:31.164Z.
+Not online users or retention evidence. No paid marketing or new email sends.

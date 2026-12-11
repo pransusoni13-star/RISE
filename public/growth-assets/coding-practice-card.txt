@@ -1,0 +1,10 @@
+MAKE ONE SMALL BEHAVIOUR WORK
+
+1. Choose one function, such as a counter or total.
+2. Write a normal input, an edge case and an invalid input, with expected results.
+3. Run the cases, fix one mismatch and rerun them.
+
+What happened? ____________________
+One adjustment: ____________________
+
+https://rise-daily-skill-missions.vercel.app/coding

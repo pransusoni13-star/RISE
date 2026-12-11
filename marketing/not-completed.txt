@@ -1,0 +1,80 @@
+RIZE MARKETING - NOT FULLY COMPLETED
+Updated 2026-12-11.
+37 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
+All 1,140 concept materials exist; external distribution of those concepts is not claimed.
+Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
+
+18 [partial] Newsletter research: draft copy exists; more verified suitable contacts needed.
+
+19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
+
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link issue #547 submitted December 11 after duplicate checks; maintainer review pending, not yet added to directory.
+
+24 [prepared] Follow-ups: template prepared; none sent repeatedly on the same day.
+
+33 [partial] Workshop: /workshop has a 20-minute script; three printable facilitator cards are published with the organiser kits. No live event or participant is booked.
+
+36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
+
+37 [partial] Results review: fresh Apple roster shows 27 unique installed testers on December 10 (fresh Apple roster). Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
+
+38 [partial] Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.
+
+39 [needs_external_input_or_evidence] Reddit: prepared post, account login and current rules required.
+
+40 [needs_external_input_or_evidence] Product Hunt: security verification; no external launch claimed.
+
+41 [needs_external_input_or_evidence] Departures: security verification; no listing claimed.
+
+42 [needs_external_input_or_evidence] Airport: owner's disabled form; no paid upgrade purchased.
+
+43 [partial] Betabound: free announcement form accessible December 10 and submitted once. Thanks for submitting the form. confirmed receipt. Editorial review pending. No public listing or resulting installs claimed.
+
+45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
+
+46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.
+
+47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
+
+48 [needs_external_input_or_evidence] Founder recordings: genuine founder attempts/voice/appearance still needed.
+
+49 [needs_external_input_or_evidence] Tester walkthrough: willing adult participant still needed.
+
+50 [needs_external_input_or_evidence] Club/tutor pilot: organiser agreement still needed.
+
+51 [needs_external_input_or_evidence] Live Q&A: founder availability and participants still needed.
+
+52 [needs_external_input_or_evidence] User stories: actual participant words and publication permission needed.
+
+53 [needs_external_input_or_evidence] Creator demonstration: creator agreement and real recording needed.
+
+54 [needs_external_input_or_evidence] Newsletter exchange: suitable partner agreement needed.
+
+55 [needs_external_input_or_evidence] Guest article: accepting editor and original accepted contribution needed.
+
+56 [needs_external_input_or_evidence] Journalist requests: a real relevant current request still needed.
+
+57 [needs_external_input_or_evidence] Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.
+
+59 [needs_external_input_or_evidence] Apple nomination: real release date and verified release assets needed.
+
+60 [needs_external_input_or_evidence] Apple assets/custom pages: eligible app state, screenshots and Apple access.
+
+61 [needs_external_input_or_evidence] CrossIndie: public listing, publisher approval and release checks needed.
+
+62 [partial] Fix-one-mistake clinic: worked examples and scripts made; no live clinic held.
+
+63 [needs_external_input_or_evidence] Community-selected missions: requires real participant votes; not fabricated.
+
+64 [needs_external_input_or_evidence] Creator-designed week: creator agreement and authored lesson required.
+
+65 [partial] Club challenge: organiser guide exists; no club participation claimed.
+
+67 [needs_external_input_or_evidence] Practice-result gallery: actual permissioned learner examples required.
+
+68 [needs_external_input_or_evidence] Helpful community answers: actual relevant questions/account/rules required.
+
+70 [partial] Teach-a-friend challenge: existing invitation and challenge resources; no forced invites, prizes or public evidence required for web practice.
+
+71 [needs_external_input_or_evidence] Anonymous tester findings: collect real consented observations first.
+

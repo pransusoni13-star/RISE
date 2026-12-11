@@ -1,0 +1,474 @@
+{
+  "updated": "2026-12-11",
+  "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
+  "counts": {
+    "delivered": 38,
+    "partial": 11,
+    "prepared": 1,
+    "needs_external_input_or_evidence": 25
+  },
+  "conceptMaterials": 1140,
+  "conceptsDistributed": 0,
+  "publicDirectoryListings": 1,
+  "verifiedDeveloperListings": 1,
+  "publicResourceReleases": 1,
+  "newOutreachContacts": 14,
+  "confirmedEditorialForms": 2,
+  "unconfirmedCreatorForms": 1,
+  "replyMessagesSentAfterInitialOutreach": 2,
+  "paidMarketingPurchased": false,
+  "actions": [
+    {
+      "id": 1,
+      "action": "Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 2,
+      "action": "Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 3,
+      "action": "Coding graphics: included in the original campaign artwork library.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 4,
+      "action": "Photography graphics: included in the original campaign artwork library.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 5,
+      "action": "Graphic variants: square, portrait and landscape; final archive count is checked by the campaign pack test before delivery.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 6,
+      "action": "TestFlight install guide: /start is live and returns HTTP 200.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 7,
+      "action": "First-session guide: /start and /examples describe the practice sequence.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 8,
+      "action": "Prospective tester troubleshooting: /start and /beta-questions.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 9,
+      "action": "Founder story: factual introduction published in /press-assets/editorial-brief.txt.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 10,
+      "action": "Positioning statement: purpose and process published in the public editorial brief.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 11,
+      "action": "Editorial FAQ: public editorial brief and beta questions published.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 12,
+      "action": "Build announcement: /updates now announces verified public TestFlight Build 41 separately from the earlier website resources. No public App Store launch claimed.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 13,
+      "action": "Education editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 14,
+      "action": "Photography editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 15,
+      "action": "Programming editorial angle: published in the public editorial brief; no coverage implied.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 16,
+      "action": "Journalist research: additional official review route found at iPhone Life.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 17,
+      "action": "Creator research: earlier photographer enquiries sent; no agreement yet.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 18,
+      "action": "Newsletter research: draft copy exists; more verified suitable contacts needed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 19,
+      "action": "Podcast research: segment outlines exist; suitable host/availability needed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 20,
+      "action": "Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 21,
+      "action": "Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link issue #547 submitted December 11 after duplicate checks; maintainer review pending, not yet added to directory.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 22,
+      "action": "Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries sent. No editorial acceptance or coverage is claimed.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 23,
+      "action": "Reply review: Sheridan EDGE requested clarification on December 9; a specific voluntary adult-pilot proposal was sent in reply. No agreement is confirmed. Tapscape offered paid guest posting; it was declined with no spend authorised.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 24,
+      "action": "Follow-ups: template prepared; none sent repeatedly on the same day.",
+      "status": "prepared",
+      "costCommitted": 0
+    },
+    {
+      "id": 25,
+      "action": "Private contact tracker: existing private ledgers updated; no bulk sending.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 26,
+      "action": "Public changelog: /updates generated; no invented binary release.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 27,
+      "action": "Walkthrough articles: /examples contains three original worked exercises.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 28,
+      "action": "Mistake guides: /examples has explicit mistakes and bounded corrections.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 29,
+      "action": "Downloadable templates: 52 original worksheets in a public ZIP.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 30,
+      "action": "Printable sheets: 52 plain-text worksheets; users may print them themselves.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 31,
+      "action": "QR versions: three public-link SVGs live in the launch kit; no user identifiers.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 32,
+      "action": "Audience kits: /organiser-kits is published with tutor, club and creator ZIPs, four PDFs (six reviewed pages), facilitator cards and HTML alternatives. All seven live downloads match the reviewed local bytes. No partner agreement implied.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 33,
+      "action": "Workshop: /workshop has a 20-minute script; three printable facilitator cards are published with the organiser kits. No live event or participant is booked.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 34,
+      "action": "Community host brief: /growth-assets/community-host-brief.txt published and linked. No ambassador appointed, session agreed or recruitment reward offered.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 35,
+      "action": "Landing clarity: start/examples linked from resources/launch kit. /start now prioritises direct TestFlight installation over the separate web challenge, with three installation steps and an account-requirement explanation.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 36,
+      "action": "Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 37,
+      "action": "Results review: fresh Apple roster shows 27 unique installed testers on December 10 (fresh Apple roster). Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 38,
+      "action": "Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 39,
+      "action": "Reddit: prepared post, account login and current rules required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 40,
+      "action": "Product Hunt: security verification; no external launch claimed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 41,
+      "action": "Departures: security verification; no listing claimed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 42,
+      "action": "Airport: owner's disabled form; no paid upgrade purchased.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 43,
+      "action": "Betabound: free announcement form accessible December 10 and submitted once. Thanks for submitting the form. confirmed receipt. Editorial review pending. No public listing or resulting installs claimed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 44,
+      "action": "Search Console: RISE Google account ownership verified on December 9. Its sitemap report now says Success and shows 22 discovered pages. This resolves the earlier Couldn't fetch status; discovery does not establish indexing, ranking or traffic. The new organiser page awaits its own later crawl. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 45,
+      "action": "Bing Webmaster Tools: account connection not done; IndexNow separate below.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 46,
+      "action": "Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 47,
+      "action": "iPhone demonstrations: genuine current-build footage still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 48,
+      "action": "Founder recordings: genuine founder attempts/voice/appearance still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 49,
+      "action": "Tester walkthrough: willing adult participant still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 50,
+      "action": "Club/tutor pilot: organiser agreement still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 51,
+      "action": "Live Q&A: founder availability and participants still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 52,
+      "action": "User stories: actual participant words and publication permission needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 53,
+      "action": "Creator demonstration: creator agreement and real recording needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 54,
+      "action": "Newsletter exchange: suitable partner agreement needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 55,
+      "action": "Guest article: accepting editor and original accepted contribution needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 56,
+      "action": "Journalist requests: a real relevant current request still needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 57,
+      "action": "Subscriber emails: explicit opt-in and tested unsubscribe/suppression needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 58,
+      "action": "Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and verified by fresh Apple API readback on December 9. Build selection and App Review submission were not changed by the metadata update.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 59,
+      "action": "Apple nomination: real release date and verified release assets needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 60,
+      "action": "Apple assets/custom pages: eligible app state, screenshots and Apple access.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 61,
+      "action": "CrossIndie: public listing, publisher approval and release checks needed.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 62,
+      "action": "Fix-one-mistake clinic: worked examples and scripts made; no live clinic held.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 63,
+      "action": "Community-selected missions: requires real participant votes; not fabricated.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 64,
+      "action": "Creator-designed week: creator agreement and authored lesson required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 65,
+      "action": "Club challenge: organiser guide exists; no club participation claimed.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 66,
+      "action": "Improvement diary: /updates records verified website changes.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 67,
+      "action": "Practice-result gallery: actual permissioned learner examples required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 68,
+      "action": "Helpful community answers: actual relevant questions/account/rules required.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 69,
+      "action": "Example library: /examples and /practice-library generated.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 70,
+      "action": "Teach-a-friend challenge: existing invitation and challenge resources; no forced invites, prizes or public evidence required for web practice.",
+      "status": "partial",
+      "costCommitted": 0
+    },
+    {
+      "id": 71,
+      "action": "Anonymous tester findings: collect real consented observations first.",
+      "status": "needs_external_input_or_evidence",
+      "costCommitted": 0
+    },
+    {
+      "id": 72,
+      "action": "Complete concept-material library: 1,140 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status. Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional materials (five new topics in twenty formats), not 100 new acquisition channels.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 73,
+      "action": "Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 74,
+      "action": "Search notifications: IndexNow received nine earlier changed URLs (HTTP 202) and later /videos (HTTP 200); ownership-key validation pending. This does not confirm indexing or ranking.",
+      "status": "delivered",
+      "costCommitted": 0
+    },
+    {
+      "id": 75,
+      "action": "Archive and delivery: local campaign ZIP includes materials and graphics; separate public ZIPs contain 52 worksheets and original practice graphics.",
+      "status": "delivered",
+      "costCommitted": 0
+    }
+  ],
+  "confirmedQueuedDirectorySubmissions": 1,
+  "confirmedDirectoryIssueSubmissions": 1
+}

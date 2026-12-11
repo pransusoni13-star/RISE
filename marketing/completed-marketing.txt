@@ -1,0 +1,315 @@
+RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK
+Updated 2026-12-11 (Toronto). No paid marketing purchased.
+
+These records distinguish published resources, sent enquiries and prepared materials.
+They do not establish coverage, partnerships, attributed installs or retention gains.
+
+THIS ROUND - ACTIVE TESTFLIGHT DIRECTORY SUBMISSION
+- Submitted a single developer-disclosed Rize entry to Awesome TestFlight Link after duplicate checks.
+- Issue #547 readback confirms OPEN; directory inclusion remains pending maintainer review.
+  https://github.com/pluwen/awesome-testflight-link/issues/547
+- Current beta invitation returned HTTP 200 with correct Rize title; no closed/full warning found.
+- Apple roster at December 11 6:31 PM Toronto: 27 unique installed testers, not online or retained users.
+- Browser recovered; RISE TikTok visibly logged out. No social publication or new email sent.
+
+PREVIOUS ROUND - FREE DIRECTORY SUBMISSION CONFIRMED
+- The Useful Apps receipt shows Rize queued at place #347, Free $0, for review December 17.
+- This is a submission receipt, not a published listing or guaranteed acceptance. No paid upgrade selected.
+- Checked incoming RISE Gmail since December 10; no new outreach reply requiring action.
+- Earlier CAPTCHA handoff resolved. TikTok public profile loaded; publishing inspection and browser recovery timed out.
+- No new social post, schedule or email send claimed. Receipt: marketing/useful-apps-submission.json.
+
+PREVIOUS ROUND - PUBLIC GITHUB RESOURCE DISTRIBUTION
+- Published a clearly labelled free learning-resource release on the owned public RISE repository.
+- Uploaded seven verified assets: three individual lesson MP4s, three resource ZIPs and a README.
+- The packs contain eleven unique videos: three lessons, seven daily study cards and one explainer, plus captions, worksheets and artwork.
+- All seven uploaded asset hashes match local files; anonymous public page read returned HTTP 200.
+- This is resource publication, separate from an iOS build or App Store release; it does not establish reach or installs.
+  https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11
+- No browser use during the then-pending handoff. No new emails or TikTok/Instagram posts claimed in that round.
+
+PREVIOUS ROUND - VIDEO DISCOVERY AND FREE PUBLISHING ACCESS
+- Published matching VideoObject metadata and a dedicated video sitemap for the three lessons; robots.txt advertises it.
+- Eleven content/search metadata checks and full CI passed on source 14cd23b. Three live resources matched local bytes.
+- Sent one IndexNow notification for /videos after ownership and availability checks; HTTP 200 confirmed receipt, not indexing.
+- Verified Metricool’s official Free connector route and suggested it. No confirmed connection, social post or schedule.
+- Prepared three vendor-neutral post records with captions and public media links; all remain unpublished.
+- Refreshed Apple roster at 7:55 PM Toronto December 10: 27 unique installed testers. No growth attribution claimed.
+- Manual CAPTCHA handoff respected; no browser use or new outreach emails in this round.
+
+PREVIOUS ROUND - THREE NEW VISUAL LESSONS
+- Published /videos and a seventeen-file ZIP: three 20-second vertical lessons, posters, SVG poster sources, captions and post copy/transcripts.
+- Study: keep the condition. Coding: predict, compare and rerun. Photography: inspect a background overlap and compare frames.
+- Each final MP4 is 1080 x 1920 at 24 fps, silent, and passed a full playback decode.
+- All fifteen scenes visually reviewed; one cramped label corrected before publication.
+- Ten site/content/archive checks and full CI passed on video source 9d01ec6.
+- Twenty-three live public pages/assets matched the reviewed local bytes, including all three MP4s and the ZIP.
+- Published resources remain separate from social distribution. No new email or social post sent in this round.
+
+PREVIOUS FREE OUTREACH ROUND
+- Submitted Betabound’s free beta announcement; Thanks for submitting the form. confirmed receipt. Review pending.
+- Sent two individually reviewed free editorial enquiries: iDB and MobileSyrup. Both Gmail sends confirmed.
+- Refreshed Apple tester roster: 27 unique installed testers on December 10. The 100-tester target is unmet.
+- Reviewed new mail: no new partnership acceptance; paid-placement enquiry closure respected.
+- The Useful Apps $0 listing is prepared with newsletter unchecked; protected CAPTCHA requires a human click.
+
+PREVIOUS HELP-FIRST ROUND
+- Published an original help-first community conversation: goal, obstacle, small attempt and observation.
+- Three live resources match source c571eb5; full CI passed and the public guide/link were checked in the browser.
+- Sent a tailored free-resource contribution enquiry to HelpBnk from RISE Gmail; Message sent confirmed.
+- HelpBnk acceptance, community publication and resulting installs are unconfirmed.
+
+PREVIOUS ACQUISITION TOOLS ROUND
+- Published /invite with a fixed preview, user-initiated sharing, copy and email/text draft alternatives.
+- Published /beta-session: one mission, three feedback questions and the direct beta invitation.
+- Published and linked an editorial brief with founder introduction, positioning, FAQ and three story angles.
+- Published a voluntary adult-community host brief; no host or partnership is claimed.
+- Eleven live pages/assets matched local bytes; both new pages visually checked at 393 x 852.
+- Copy worked live; unavailable native sharing recovered with a fallback. Six share logic tests passed.
+- Native iPhone sharing and acquisition uplift are unverified. No new outreach sent in this round.
+
+PREVIOUS ROUND
+- Published a revised /start page with direct TestFlight installation as its first main action.
+- Replaced five installation instructions with three grouped steps; made the app-account requirement explicit.
+- Visually checked the live page at 393 x 852. Its install button is above the fold and reaches the correct Rize invitation.
+- Sent a tailored unpaid local-story enquiry to Brampton Focus from RISE Gmail after an exact duplicate check.
+- Refreshed the Apple tester roster: 27 unique installed testers, not a count of users online or retained users.
+- Nine content/archive tests and full CI passed on install-page source 5c82fc9.
+- TikTok remains logged out; its terms-approval question is pending. No new social post or bio edit was made.
+
+ALL CONFIRMED INITIAL EMAIL OUTREACH - 14 CONTACTS
+1. 9to5Mac / Indie App Spotlight: independent editorial consideration.
+2. MacStories / John Voorhees: independent editorial consideration.
+3. Tapscape: editorial consideration; later paid offer declined.
+4. Bramptonist: local founder/community story.
+5. Brampton Entrepreneur Centre: free local support enquiry.
+6. Sheridan EDGE / Firuzan Mistry: voluntary community practice pilot enquiry.
+7. Sheridan Student Union / Mehak Tariq: relevant adult club enquiry.
+8. Bisakha Datta: unpaid photography mini-lesson enquiry.
+9. iPhone Life: independent app review enquiry.
+10. AppAddict: independent TestFlight review enquiry.
+11. Brampton Focus / Don McLeod: unpaid local community-story enquiry.
+12. HelpBnk / official enquiry contact: free practical-resource contribution and posting-rule enquiry.
+13. iDownloadBlog / news-tip route: independent iPhone beta editorial consideration.
+14. MobileSyrup / Jonathan Lamont: independent Canadian developer-story consideration.
+No acceptance, positive opinion, placement, pilot or resulting install is inferred from sending.
+
+FORMS AND REPLIES
+- BetaKit editorial form: receipt confirmed.
+- Betabound beta announcement: receipt confirmed December 10; review pending, no public post claimed.
+- Shutter Bug Academy form: submitted once; no delivery confirmation observed. Kept separate from confirmed sends.
+- Sheridan EDGE clarification reply: sent a specific voluntary adult-pilot proposal; no agreement confirmed.
+- Tapscape/WebOrange reply: declined paid guest posting; no money committed.
+- Private duplicate/contact/suppression records maintained. No same-day repeated follow-up or bulk email campaign.
+
+DISCOVERY, SEARCH AND STORE PREPARATION
+- CodeWing: public listing published, developer ownership verified, correct developer name, six features and website/TestFlight links saved.
+  https://www.codewing.app/platforms/ios/rize-daily-skill-missions
+- Temporary Apple ownership code removed; original beta description restored by readback.
+- Google Search Console: RISE-account ownership verified; sitemap report showed Success and 22 discovered pages.
+- The newer organiser page is in the website sitemap. Google discovery does not prove indexing or traffic.
+- IndexNow: nine earlier changed URLs accepted with HTTP 202; /videos subsequently received HTTP 200. Indexing was not confirmed.
+- Published canonical metadata, sitemap, robots instructions and article RSS.
+- App Store Connect: draft en-CA description and keywords saved and verified. This was not a public App Store review submission.
+- GitHub repository About description, homepage and relevant topics updated; source work is reviewable in PR 64.
+
+APP SHARING AND TESTFLIGHT
+- Build 41 released to internal and public TestFlight groups with verified testing/review notes.
+- Optional count-only progress sharing has a preview and excludes private goals, evidence, account identifiers and notes.
+- Friend invitations explain TestFlight. CrossIndie remains off pending a public App Store listing and provider approval.
+  https://testflight.apple.com/join/gwYy6GNr
+
+PUBLISHED OWNED PAGES - COMPLETE SITEMAP INVENTORY
+https://rise-daily-skill-missions.vercel.app/about-rize
+https://rise-daily-skill-missions.vercel.app/press
+https://rise-daily-skill-missions.vercel.app/blog
+https://rise-daily-skill-missions.vercel.app/blog/ten-minute-skill-practice
+https://rise-daily-skill-missions.vercel.app/blog/active-recall-without-long-study-sessions
+https://rise-daily-skill-missions.vercel.app/blog/beginner-coding-input-output-tests
+https://rise-daily-skill-missions.vercel.app/challenge
+https://rise-daily-skill-missions.vercel.app/study
+https://rise-daily-skill-missions.vercel.app/coding
+https://rise-daily-skill-missions.vercel.app/photography
+https://rise-daily-skill-missions.vercel.app/resources
+https://rise-daily-skill-missions.vercel.app/share-progress
+https://rise-daily-skill-missions.vercel.app/partners
+https://rise-daily-skill-missions.vercel.app/creators
+https://rise-daily-skill-missions.vercel.app/community
+https://rise-daily-skill-missions.vercel.app/launch-kit
+https://rise-daily-skill-missions.vercel.app/start
+https://rise-daily-skill-missions.vercel.app/beta-questions
+https://rise-daily-skill-missions.vercel.app/examples
+https://rise-daily-skill-missions.vercel.app/practice-library
+https://rise-daily-skill-missions.vercel.app/workshop
+https://rise-daily-skill-missions.vercel.app/updates
+https://rise-daily-skill-missions.vercel.app/organiser-kits
+https://rise-daily-skill-missions.vercel.app/invite
+https://rise-daily-skill-missions.vercel.app/beta-session
+https://rise-daily-skill-missions.vercel.app/videos
+
+PUBLISHED RESOURCE FILES - COMPLETE GROWTH-ASSET INVENTORY
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-1.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-1.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-1.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-1.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-2.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-2.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-2.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-2.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-3.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-3.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-3.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-3.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-4.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-4.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-4.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-4.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-5.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-5.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-5.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-5.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-6.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-6.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-6.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-6.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/challenge-day-7.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/club-facilitator.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/coding-practice-card.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/community-host-brief.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/creator-brief.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/first-step-conversation.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-coding-predict.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-coding-predict.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-coding-predict.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-coding-predict.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-coding-predict.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-photo-framing.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-photo-framing.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-photo-framing.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-photo-framing.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-photo-framing.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-study-condition.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-study-condition.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-study-condition.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-study-condition.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/lesson-study-condition.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/photography-practice-card.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-1.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-1.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-3.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-3.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-7.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-7.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-graphics-52.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/practice-prompts-52.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-challenge.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-challenge.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-examples.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-examples.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-testflight.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/qr-testflight.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-club-kit.pdf
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-club-kit.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-creator-kit.pdf
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-creator-kit.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-free-launch-kit.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-teaching-videos.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-tutor-kit.pdf
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-tutor-kit.zip
+https://rise-daily-skill-missions.vercel.app/growth-assets/rize-workshop-cards.pdf
+https://rise-daily-skill-missions.vercel.app/growth-assets/seven-day-study.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-1.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-1.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-2.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-2.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-3.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-3.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-4.png
+https://rise-daily-skill-missions.vercel.app/growth-assets/social-study-4.svg
+https://rise-daily-skill-missions.vercel.app/growth-assets/study-challenge-explainer.mp4
+https://rise-daily-skill-missions.vercel.app/growth-assets/study-challenge-explainer.vtt
+https://rise-daily-skill-missions.vercel.app/growth-assets/study-practice-card.txt
+https://rise-daily-skill-missions.vercel.app/growth-assets/teaching-videos-manifest.json
+https://rise-daily-skill-missions.vercel.app/growth-assets/teaching-videos-README.txt
+
+PREPARED MATERIAL LIBRARY - NOT EXTERNAL PUBLICATION
+- Original 1,040 topic-format materials preserved; 100 additions bring the combined library to 1,140.
+- Combined ZIP and offline searchable index: campaign-pack-1140/.
+- Includes copy, handouts, production scripts, article outlines and participant-permission workflows.
+- 52 original SVG practice graphics and 156 PNG variants exist; these are teaching artwork, not iPhone screenshots.
+- Eleven videos published as downloads: seven challenge cards, one 16-second explainer and three new 20-second visual lessons.
+- 52 text worksheets, four printable PDFs (six reviewed pages), three audience ZIPs and three QR destinations are published.
+- Founder/editorial brief, three story angles and the voluntary host guide are published. Follow-up template remains prepared.
+- Filming, social publication, source verification, recipient fit and participant permission remain required where specified.
+- Existing TikTok videos made by the owner are not counted as campaigns published by this agent.
+
+ALL 1,140 MATERIALS - FORMAT INVENTORY
+57 track/topics x 20 formats. Every individual material is listed in full-marketing-register.txt.
+These counts describe prepared materials, not published campaigns.
+accessibility_demo: 57
+before_after: 57
+carousel: 57
+club_session: 57
+community_reply: 57
+creator_lesson: 57
+followup_article: 57
+founder_diary: 57
+group_handout: 57
+live_walkthrough: 57
+myth_check: 57
+newsletter_tip: 57
+permissioned_story: 57
+podcast_demo: 57
+short_clip: 57
+single_card: 57
+tutor_pilot: 57
+two_question: 57
+worked_demo: 57
+worksheet: 57
+
+ALL DELIVERED ACTIONS FROM THE 75-ACTION LEDGER
+01. Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.
+02. Seven-part challenge series: seven original silent MP4/PNG/SVG/VTT sets made.
+03. Coding graphics: included in the original campaign artwork library.
+04. Photography graphics: included in the original campaign artwork library.
+05. Graphic variants: square, portrait and landscape; final archive count is checked by the campaign pack test before delivery.
+06. TestFlight install guide: /start is live and returns HTTP 200.
+07. First-session guide: /start and /examples describe the practice sequence.
+08. Prospective tester troubleshooting: /start and /beta-questions.
+09. Founder story: factual introduction published in /press-assets/editorial-brief.txt.
+10. Positioning statement: purpose and process published in the public editorial brief.
+11. Editorial FAQ: public editorial brief and beta questions published.
+12. Build announcement: /updates now announces verified public TestFlight Build 41 separately from the earlier website resources. No public App Store launch claimed.
+13. Education editorial angle: published in the public editorial brief; no coverage implied.
+14. Photography editorial angle: published in the public editorial brief; no coverage implied.
+15. Programming editorial angle: published in the public editorial brief; no coverage implied.
+16. Journalist research: additional official review route found at iPhone Life.
+17. Creator research: earlier photographer enquiries sent; no agreement yet.
+20. Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.
+22. Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries sent. No editorial acceptance or coverage is claimed.
+23. Reply review: Sheridan EDGE requested clarification on December 9; a specific voluntary adult-pilot proposal was sent in reply. No agreement is confirmed. Tapscape offered paid guest posting; it was declined with no spend authorised.
+25. Private contact tracker: existing private ledgers updated; no bulk sending.
+26. Public changelog: /updates generated; no invented binary release.
+27. Walkthrough articles: /examples contains three original worked exercises.
+28. Mistake guides: /examples has explicit mistakes and bounded corrections.
+29. Downloadable templates: 52 original worksheets in a public ZIP.
+30. Printable sheets: 52 plain-text worksheets; users may print them themselves.
+31. QR versions: three public-link SVGs live in the launch kit; no user identifiers.
+32. Audience kits: /organiser-kits is published with tutor, club and creator ZIPs, four PDFs (six reviewed pages), facilitator cards and HTML alternatives. All seven live downloads match the reviewed local bytes. No partner agreement implied.
+34. Community host brief: /growth-assets/community-host-brief.txt published and linked. No ambassador appointed, session agreed or recruitment reward offered.
+35. Landing clarity: start/examples linked from resources/launch kit. /start now prioritises direct TestFlight installation over the separate web challenge, with three installation steps and an account-requirement explanation.
+44. Search Console: RISE Google account ownership verified on December 9. Its sitemap report now says Success and shows 22 discovered pages. This resolves the earlier Couldn't fetch status; discovery does not establish indexing, ranking or traffic. The new organiser page awaits its own later crawl. A separate overview-page indexing request was refused with Quota Exceeded; no indexing request was accepted and no quota bypass was attempted.
+58. Apple metadata: owned editable 1.0.2 en-CA description and keywords saved and verified by fresh Apple API readback on December 9. Build selection and App Review submission were not changed by the metadata update.
+66. Improvement diary: /updates records verified website changes.
+69. Example library: /examples and /practice-library generated.
+72. Complete concept-material library: 1,140 local drafts/scripts/workflows plus manifest and offline index. Preparation is not external execution. Library delivery is complete; each concept retains its undistributed status. Original 1,040 pack is preserved; campaign-pack-1140 includes 100 additional materials (five new topics in twenty formats), not 100 new acquisition channels.
+73. Render artwork: 52 original SVGs, square/portrait/landscape PNGs, local ZIP.
+74. Search notifications: IndexNow received nine earlier changed URLs (HTTP 202) and later /videos (HTTP 200); ownership-key validation pending. This does not confirm indexing or ranking.
+75. Archive and delivery: local campaign ZIP includes materials and graphics; separate public ZIPs contain 52 worksheets and original practice graphics.
+
+Full remaining list: not-completed.txt.
+Full 75-action and 1,140-concept register: full-marketing-register.txt.
+No claim that every free website or possible tactic worldwide has been exhausted.

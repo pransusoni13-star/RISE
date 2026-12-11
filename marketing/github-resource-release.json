@@ -1,0 +1,62 @@
+{
+  "verifiedDateToronto": "2026-12-11",
+  "publicationType": "public_learning_resource_pack",
+  "repository": "pransusoni13-star/RISE",
+  "sourceCommit": "9d01ec642517b5235cf5696602cf485019000fc0",
+  "releaseUrl": "https://github.com/pransusoni13-star/RISE/releases/tag/teaching-resources-2026-12-11",
+  "releaseId": 478766459,
+  "publishedAt": "2026-12-11T19:55:45Z",
+  "draft": false,
+  "prerelease": true,
+  "assets": [
+    {
+      "name": "lesson-coding-predict.mp4",
+      "bytes": 1523157,
+      "digest": "sha256:fd0f6c2e3ac3659dd05022c354f0418c638499758426d1568f5fd5458eca8ee3",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/lesson-coding-predict.mp4"
+    },
+    {
+      "name": "lesson-photo-framing.mp4",
+      "bytes": 1437764,
+      "digest": "sha256:406b3d7fe1245cdd1467e6e0f69a3987d159b4f66cd4cb5d2fcfd75be6576fef",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/lesson-photo-framing.mp4"
+    },
+    {
+      "name": "lesson-study-condition.mp4",
+      "bytes": 1398728,
+      "digest": "sha256:cd0982dea4a91939bcef530906802504276355558c6f72fcd681bf9be66061bd",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/lesson-study-condition.mp4"
+    },
+    {
+      "name": "rize-free-launch-kit.zip",
+      "bytes": 388304,
+      "digest": "sha256:e11c032e444b62586912422e86e64c7f53437bbbf300f9cabf77a0ddd2937b72",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/rize-free-launch-kit.zip"
+    },
+    {
+      "name": "rize-teaching-videos.zip",
+      "bytes": 4516105,
+      "digest": "sha256:3f0aef47feaf6b733e0fc55514bea272a395c77643a086db8259714bb495dd83",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/rize-teaching-videos.zip"
+    },
+    {
+      "name": "seven-day-study-video-series.zip",
+      "bytes": 982948,
+      "digest": "sha256:14427c09019582353a5fee7e2eafa3df08e43eeacdc5ac787862cd56203d3c8c",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/seven-day-study-video-series.zip"
+    },
+    {
+      "name": "teaching-videos-README.txt",
+      "bytes": 822,
+      "digest": "sha256:9f9d1488e4025061d26373e76f1a61eac8163645cb1e3e8b99b79f94c63c3c3e",
+      "url": "https://github.com/pransusoni13-star/RISE/releases/download/teaching-resources-2026-12-11/teaching-videos-README.txt"
+    }
+  ],
+  "uniqueVideosAcrossPacks": 11,
+  "paidMarketingPurchased": false,
+  "appStoreRelease": false,
+  "externalSocialPostUrls": [],
+  "organicDownloads": null,
+  "attributedInstalls": null,
+  "verification": "All seven asset digests matched local files; anonymous public page returned HTTP 200."
+}

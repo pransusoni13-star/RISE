@@ -2,7 +2,7 @@ Rize: Daily Skill Missions
 Developer: Aayush Soni
 Location: Brampton, Ontario, Canada
 Status: public iPhone beta, TestFlight required
-Current public beta: 1.0.2 (40)
+Current public beta: 1.0.2 (41)
 TestFlight: https://testflight.apple.com/join/gwYy6GNr
 Press contact: rise.app13@gmail.com
 Website: https://rise-daily-skill-missions.vercel.app/about-rize
