@@ -15,8 +15,8 @@ CURRENT STATE
 Metricool was found and suggested, but connection is not confirmed.
 No new account, subscription, paid trial or ad boost was created by this work.
 Earlier Useful Apps CAPTCHA handoff is resolved: the free submission is queued.
-TikTok public profile loaded December 11; publishing inspection timed out and
-browser recovery failed. Authenticated ownership has not been established.
+Browser recovered December 11. The RISE TikTok profile explicitly shows Log in.
+Owner sign-in is required before publishing or saving the prepared short bio.
 Direct social publishing remains incomplete; no new manual takeover pending.
 
 READY POSTS

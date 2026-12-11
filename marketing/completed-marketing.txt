@@ -4,7 +4,15 @@ Updated 2026-12-11 (Toronto). No paid marketing purchased.
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
-THIS ROUND - FREE DIRECTORY SUBMISSION CONFIRMED
+THIS ROUND - ACTIVE TESTFLIGHT DIRECTORY SUBMISSION
+- Submitted a single developer-disclosed Rize entry to Awesome TestFlight Link after duplicate checks.
+- Issue #547 readback confirms OPEN; directory inclusion remains pending maintainer review.
+  https://github.com/pluwen/awesome-testflight-link/issues/547
+- Current beta invitation returned HTTP 200 with correct Rize title; no closed/full warning found.
+- Apple roster at December 11 6:31 PM Toronto: 27 unique installed testers, not online or retained users.
+- Browser recovered; RISE TikTok visibly logged out. No social publication or new email sent.
+
+PREVIOUS ROUND - FREE DIRECTORY SUBMISSION CONFIRMED
 - The Useful Apps receipt shows Rize queued at place #347, Free $0, for review December 17.
 - This is a submission receipt, not a published listing or guaranteed acceptance. No paid upgrade selected.
 - Checked incoming RISE Gmail since December 10; no new outreach reply requiring action.

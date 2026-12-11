@@ -35,6 +35,8 @@ MATERIALS AND OWNED CONTENT
    https://www.codewing.app/platforms/ios/rize-daily-skill-missions
    The Useful Apps $0 submission is confirmed queued, place #347, with free
    review shown for December 17. Not a published listing or guaranteed acceptance.
+   Awesome TestFlight Link issue #547 submitted December 11 after duplicate
+   checks; maintainer review pending, not yet added to directory.
 22 Relevant additional pitches: iPhone Life, AppAddict and Brampton Focus enquiries
    sent. No editorial acceptance or coverage is claimed.
 23 Reply review: Sheridan EDGE requested clarification on December 9; a specific
@@ -87,9 +89,9 @@ EXTERNAL DEPENDENCIES
 46 Social publishing: RISE social access still required. Metricool’s official
    connector supports its Free plan and was suggested, but is not connected.
    Three post records are prepared, with no social publication or schedule.
-   Earlier CAPTCHA handoff resolved: Useful Apps shows a submission receipt.
-   TikTok profile loaded December 11, but publishing inspection timed out;
-   browser recovery also timed out. No social post was created or scheduled.
+   Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok
+   shows Log in for the RISE profile. Owner sign-in required before publishing.
+   No social post was created or scheduled.
 47 iPhone demonstrations: genuine current-build footage still needed.
 48 Founder recordings: genuine founder attempts/voice/appearance still needed.
 49 Tester walkthrough: willing adult participant still needed.
@@ -217,3 +219,12 @@ See useful-apps-submission.json. Not published; acceptance is not guaranteed.
 Earlier CAPTCHA handoff resolved. No new outreach replies requiring action in
 the incoming-mail search since December 10. TikTok public profile loaded, but
 publishing inspection and recovery timed out. No new post, schedule or send.
+
+ACTIVE TESTFLIGHT DIRECTORY — December 11
+Submitted https://github.com/pluwen/awesome-testflight-link/issues/547
+The active collection invites issues. README and issue searches found no
+duplicate; current beta invitation returned HTTP 200 with correct app title.
+Readback confirms OPEN under the owner account. Inclusion/reach unconfirmed.
+Browser recovered: TikTok shows Log in; no authenticated publishing session.
+Fresh Apple roster: 27 unique installed testers at 2026-12-11T23:31:31.164Z.
+Not online users or retention evidence. No paid marketing or new email sends.

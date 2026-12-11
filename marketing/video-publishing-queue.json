@@ -70,7 +70,9 @@
   "lastBrowserCheck": {
     "dateToronto": "2026-12-11",
     "profileUrl": "https://www.tiktok.com/@rise.app13",
-    "result": "Public profile loaded; publishing inspection and subsequent browser recovery timed out. Authenticated ownership not established.",
+    "result": "Browser recovered; Log in button visible. Owner authentication required before publishing.",
     "socialPostsPublished": 0
-  }
+  },
+  "proposedBio": "Daily practice. iPhone beta: rise-daily-skill-missions.vercel.app/start",
+  "bioStatus": "prepared_not_saved"
 }

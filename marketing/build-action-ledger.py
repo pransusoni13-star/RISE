@@ -21,5 +21,6 @@ for line in (ROOT / 'remaining-actions-status.txt').read_text(encoding='utf-8').
 assert [entry['id'] for entry in entries] == list(range(1,76))
 data={'updated':'2026-12-11','scope':'75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.','counts':dict(Counter(entry['status'] for entry in entries)),'conceptMaterials':1140,'conceptsDistributed':0,'publicDirectoryListings':1,'verifiedDeveloperListings':1,'publicResourceReleases':1,'newOutreachContacts':14,'confirmedEditorialForms':2,'unconfirmedCreatorForms':1,'replyMessagesSentAfterInitialOutreach':2,'paidMarketingPurchased':False,'actions':entries}
 data['confirmedQueuedDirectorySubmissions']=1
+data['confirmedDirectoryIssueSubmissions']=1
 (ROOT / 'growth-action-ledger.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(data['counts']))

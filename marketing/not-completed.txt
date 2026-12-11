@@ -8,7 +8,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
 
-21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance.
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link issue #547 submitted December 11 after duplicate checks; maintainer review pending, not yet added to directory.
 
 24 [prepared] Follow-ups: template prepared; none sent repeatedly on the same day.
 
@@ -32,7 +32,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
 
-46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved: Useful Apps shows a submission receipt. TikTok profile loaded December 11, but publishing inspection timed out; browser recovery also timed out. No social post was created or scheduled.
+46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.
 
 47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
 
