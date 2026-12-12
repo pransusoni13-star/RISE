@@ -228,3 +228,12 @@ Readback confirms OPEN under the owner account. Inclusion/reach unconfirmed.
 Browser recovered: TikTok shows Log in; no authenticated publishing session.
 Fresh Apple roster: 27 unique installed testers at 2026-12-11T23:31:31.164Z.
 Not online users or retention evidence. No paid marketing or new email sends.
+
+DECEMBER 12 FOLLOW-THROUGH
+All twelve remaining non-social opportunities have explicit next steps and
+truthful dependencies in remaining-marketing-execution.json. A small researched
+editorial/podcast batch is prepared in targeted-outreach-dec12.txt, not sent.
+Gmail connector still requires reauthentication. Owner says browser sign-in is
+not finished; manual handoff respected. No 100-million-recipient mass campaign.
+App Store Connect now selects Build 41, review notes saved/read back and reviewer
+API login verified. Current screenshots and Build 41 iPhone QA remain pending.

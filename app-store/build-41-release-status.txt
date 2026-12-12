@@ -25,3 +25,10 @@ Native changes: optional count-only progress sharing with message preview;
 clearer friend invitations. CrossIndie remains disabled. See build-41-test-notes.txt.
 The 1,040 campaign materials and web resources are separate marketing assets.
 No public App Store review submission or paid marketing was made here.
+
+App Store preparation readback — December 12, 2026
+Build 41 is now selected for editable version 1.0.2. Updated review notes were
+saved/read back and the existing reviewer API login passed. Status remains
+PREPARE_FOR_SUBMISSION; no public review was submitted. Current screenshots and
+Build 41 physical-iPhone QA remain pending. See build-41-store-preparation.json
+and OWNER_RELEASE_ACTIONS.md. Older Build 38 QA is historical evidence only.

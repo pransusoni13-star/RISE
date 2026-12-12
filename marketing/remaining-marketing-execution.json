@@ -1,0 +1,81 @@
+{
+  "updated": "2026-12-12",
+  "maximumPaidSpend": 0,
+  "newMessagesSent": 0,
+  "newSocialPostsPublished": 0,
+  "scope": "Twelve remaining non-social opportunities; preparation is separate from acceptance, participation and publication.",
+  "actions": [
+    {
+      "opportunity": "Newsletter features",
+      "status": "researched_not_submitted",
+      "nextStepAndLimit": "Tech Productivity accepts relevant apps/articles through its curator on Mondays/Tuesdays; that contact route is social. No email guessed.",
+      "sourceOrResource": "https://techproductivity.co/submit"
+    },
+    {
+      "opportunity": "Podcast appearances",
+      "status": "application_prepared_not_submitted",
+      "nextStepAndLimit": "App Minded accepts app-builder guests. Founder must personally participate; no interview time or shipping/revenue success invented.",
+      "sourceOrResource": "https://appminded.co/guest"
+    },
+    {
+      "opportunity": "Guest articles",
+      "status": "pitch_prepared_no_editor_acceptance",
+      "nextStepAndLimit": "Offer the existing original guided-practice article/examples, disclose developer authorship and offer unpaid editorial consideration only.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/examples"
+    },
+    {
+      "opportunity": "Tutor and club pilots",
+      "status": "outreach_sent_no_agreement",
+      "nextStepAndLimit": "Prior Sheridan/SSU enquiries remain pending. Request a voluntary adult-only small pilot; do not claim a booked pilot or enrol students without an organiser.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/organiser-kits"
+    },
+    {
+      "opportunity": "Live workshop",
+      "status": "materials_published_no_event",
+      "nextStepAndLimit": "Existing 20-minute workshop and facilitator sheets are ready. Need an organiser, founder availability and willing participants; no room booking or fee commitment.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/workshop"
+    },
+    {
+      "opportunity": "Tester interviews",
+      "status": "script_ready_no_participants",
+      "nextStepAndLimit": "Use the existing discovery/session template. Ask a willing adult to try one mission; observe actual issues. No fabricated sessions or unsolicited contact with anonymous Apple testers.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/beta-session"
+    },
+    {
+      "opportunity": "User stories",
+      "status": "permission_workflow_ready_no_story",
+      "nextStepAndLimit": "Collect genuine words and separately obtain publication permission before a story, image or result is published.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/share-progress"
+    },
+    {
+      "opportunity": "Referral participation",
+      "status": "tools_published_results_unverified",
+      "nextStepAndLimit": "Invite and native count-only sharing exist. Voluntary user action only; no automatic messages, paid rewards or fabricated referrals.",
+      "sourceOrResource": "https://rise-daily-skill-missions.vercel.app/invite"
+    },
+    {
+      "opportunity": "Bing Webmaster Tools",
+      "status": "account_access_required",
+      "nextStepAndLimit": "IndexNow already received changed pages. Bing account connection remains uncompleted; no duplicate unchanged notification sent.",
+      "sourceOrResource": "https://www.bing.com/webmasters/"
+    },
+    {
+      "opportunity": "Directories",
+      "status": "mixed_published_and_pending",
+      "nextStepAndLimit": "CodeWing live; Useful Apps queued for December 17; Betabound and Awesome TestFlight issue 547 pending. Indie App Catalog requires genuine current screenshots.",
+      "sourceOrResource": "https://github.com/pluwen/awesome-testflight-link/issues/547"
+    },
+    {
+      "opportunity": "Editorial coverage",
+      "status": "14_initial_emails_sent_no_coverage",
+      "nextStepAndLimit": "Prepare a new small, relevant batch. Gmail connector requires reauthentication; user is completing browser login. No mass mail, new send or coverage claimed.",
+      "sourceOrResource": "https://www.macrumors.com/share.php"
+    },
+    {
+      "opportunity": "CrossIndie",
+      "status": "not_eligible_yet",
+      "nextStepAndLimit": "Public App Store availability and actual publisher approval required. Integration remains disabled; no paid services or test impressions.",
+      "sourceOrResource": "https://crossindie.com/ad-policy"
+    }
+  ]
+}
