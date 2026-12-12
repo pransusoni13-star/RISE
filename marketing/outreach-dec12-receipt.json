@@ -51,10 +51,14 @@
     "source": "https://appminded.co/guest",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSecgrNkYy4H_We-wZ3Vn88AZht5dAu4cYHDkVHhXuU2rJWEUg/viewform",
     "googleAccount": "rise.app13@gmail.com",
-    "status": "prepared_not_submitted",
-    "recordingAgreementAccepted": false,
+    "status": "submission_pending_human_captcha",
+    "recordingAgreementAccepted": true,
     "agreement": "App Minded and Nina Kolari have full rights to record, edit, and publish the conversation across any platform, including podcast, YouTube, clips and promotional content, without compensation.",
-    "needs": "Explicit action-time owner approval of the appearance rights agreement; owner may review optional headshot, recording-format and technical self-rating fields.",
-    "paidFeeRequested": false
+    "needs": "Complete Google image CAPTCHA in the preserved application tab, then verify the response-recorded receipt. Do not resubmit blindly.",
+    "paidFeeRequested": false,
+    "ownerApproval": "Owner replied yep on December 12 to the specific recording/publishing agreement and application approval question.",
+    "agreementSelectionVerified": true,
+    "submitAttempted": true,
+    "submissionReceiptConfirmed": false
   }
 }

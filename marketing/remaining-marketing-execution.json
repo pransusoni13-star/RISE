@@ -13,8 +13,8 @@
     },
     {
       "opportunity": "Podcast appearances",
-      "status": "application_prepared_recording_agreement_approval_required",
-      "nextStepAndLimit": "Factual answers entered under RISE Google account. Required full recording/editing/publishing rights without compensation needs explicit owner approval; no interview booked.",
+      "status": "submission_pending_human_captcha",
+      "nextStepAndLimit": "Owner approved the specific recording agreement; selected state verified. Submit opened a Google image CAPTCHA. Human verification and response-recorded receipt still required; no interview booked.",
       "sourceOrResource": "https://appminded.co/guest"
     },
     {
@@ -81,5 +81,5 @@
   "newHardBounces": 1,
   "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee.",
   "confirmedEditorialFormsThisRound": 2,
-  "podcastApplicationStatus": "prepared_in_RISE_Google_account_recording_rights_unaccepted"
+  "podcastApplicationStatus": "approved_agreement_accepted_submission_pending_human_captcha"
 }

@@ -14,7 +14,7 @@ lines=['RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK',f"Updated {ledger['up
  '- MacDailyNews: official fallback form returned Thank you for your response and the submitted details.',
  '- MacDailyNews email remains hard-bounced and suppressed; a form receipt does not undo the email failure.',
  '- Both forms used RISE contact details; no paid advertising, subscription or article acceptance.',
- '- App Minded podcast application prepared under RISE Google account, not submitted. Recording-rights agreement remains unchecked pending explicit approval.',
+ '- App Minded: owner approved recording rights; agreement selection verified. Submit opened Google image CAPTCHA. Receipt remains unconfirmed; human verification pending, no interview booked.',
  '', 'PREVIOUS ROUND - TWO INDIVIDUAL GMAIL OUTREACH ATTEMPTS',
  '- MacRumors: RISE Gmail confirmed sending at December 12 4:55 PM; reply/coverage unconfirmed.',
  '- MacDailyNews: Gmail confirmed sending at 4:57 PM, then returned a hard bounce (550 5.1.1 address not found).',
