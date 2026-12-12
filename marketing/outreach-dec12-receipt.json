@@ -25,5 +25,36 @@
       "evidence": "Gmail accepted send at 4:57 PM; Mail Delivery Subsystem then reported Address not found, remote 550 5.1.1. Do not resend.",
       "subject": "For editorial consideration: a Canadian indie iPhone practice beta"
     }
-  ]
+  ],
+  "confirmedForms": [
+    {
+      "outlet": "The Mac Observer",
+      "source": "https://www.macobserver.com/contact/",
+      "route": "General Contact us form, not Advertising",
+      "identity": "Aayush Soni / rise.app13@gmail.com",
+      "status": "submission_receipt_confirmed",
+      "evidence": "Visible status: Thank you for your message. It has been sent. Fields reset after one submit.",
+      "coverageConfirmed": false
+    },
+    {
+      "outlet": "MacDailyNews",
+      "source": "https://macdailynews.com/contact/",
+      "route": "Official fallback contact form after hard-bounced editor email",
+      "identity": "Aayush Soni / rise.app13@gmail.com",
+      "status": "submission_receipt_confirmed",
+      "evidence": "Thank you for your response, followed by submitted name, email, link and comment; contact-form-sent receipt present.",
+      "coverageConfirmed": false
+    }
+  ],
+  "podcastApplication": {
+    "provider": "App Minded",
+    "source": "https://appminded.co/guest",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSecgrNkYy4H_We-wZ3Vn88AZht5dAu4cYHDkVHhXuU2rJWEUg/viewform",
+    "googleAccount": "rise.app13@gmail.com",
+    "status": "prepared_not_submitted",
+    "recordingAgreementAccepted": false,
+    "agreement": "App Minded and Nina Kolari have full rights to record, edit, and publish the conversation across any platform, including podcast, YouTube, clips and promotional content, without compensation.",
+    "needs": "Explicit action-time owner approval of the appearance rights agreement; owner may review optional headshot, recording-format and technical self-rating fields.",
+    "paidFeeRequested": false
+  }
 }

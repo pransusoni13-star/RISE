@@ -13,8 +13,8 @@
     },
     {
       "opportunity": "Podcast appearances",
-      "status": "application_prepared_not_submitted",
-      "nextStepAndLimit": "App Minded accepts app-builder guests. Founder must personally participate; no interview time or shipping/revenue success invented.",
+      "status": "application_prepared_recording_agreement_approval_required",
+      "nextStepAndLimit": "Factual answers entered under RISE Google account. Required full recording/editing/publishing rights without compensation needs explicit owner approval; no interview booked.",
       "sourceOrResource": "https://appminded.co/guest"
     },
     {
@@ -68,7 +68,7 @@
     {
       "opportunity": "Editorial coverage",
       "status": "16_initial_email_attempts_one_known_bounce_no_coverage",
-      "nextStepAndLimit": "December 12 MacRumors send confirmed; MacDailyNews hard bounced and was suppressed. RISE browser Gmail works; connector still needs reauthentication. No mass mail or coverage claimed.",
+      "nextStepAndLimit": "Two additional editorial form receipts confirmed: Mac Observer and MacDailyNews fallback. Email count remains sixteen attempts with one known hard bounce. No article acceptance or coverage.",
       "sourceOrResource": "https://www.macrumors.com/share.php"
     },
     {
@@ -79,5 +79,7 @@
     }
   ],
   "newHardBounces": 1,
-  "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee."
+  "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee.",
+  "confirmedEditorialFormsThisRound": 2,
+  "podcastApplicationStatus": "prepared_in_RISE_Google_account_recording_rights_unaccepted"
 }

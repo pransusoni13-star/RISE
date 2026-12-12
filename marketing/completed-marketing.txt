@@ -4,7 +4,14 @@ Updated 2026-12-12 (Toronto). No paid marketing purchased.
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
-THIS ROUND - TWO INDIVIDUAL GMAIL OUTREACH ATTEMPTS
+THIS ROUND - TWO CONFIRMED FREE EDITORIAL FORMS
+- The Mac Observer: general editorial contact form returned Thank you for your message. It has been sent.
+- MacDailyNews: official fallback form returned Thank you for your response and the submitted details.
+- MacDailyNews email remains hard-bounced and suppressed; a form receipt does not undo the email failure.
+- Both forms used RISE contact details; no paid advertising, subscription or article acceptance.
+- App Minded podcast application prepared under RISE Google account, not submitted. Recording-rights agreement remains unchecked pending explicit approval.
+
+PREVIOUS ROUND - TWO INDIVIDUAL GMAIL OUTREACH ATTEMPTS
 - MacRumors: RISE Gmail confirmed sending at December 12 4:55 PM; reply/coverage unconfirmed.
 - MacDailyNews: Gmail confirmed sending at 4:57 PM, then returned a hard bounce (550 5.1.1 address not found).
 - Both addresses came from official editorial contact pages; fresh domain correspondence checks were clear.

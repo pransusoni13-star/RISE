@@ -19,7 +19,7 @@ for line in (ROOT / 'remaining-actions-status.txt').read_text(encoding='utf-8').
     elif line.startswith('   ') and entries:
         entries[-1]['action']+=' '+line.strip()
 assert [entry['id'] for entry in entries] == list(range(1,76))
-data={'updated':'2026-12-12','scope':'75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.','counts':dict(Counter(entry['status'] for entry in entries)),'conceptMaterials':1140,'conceptsDistributed':0,'publicDirectoryListings':1,'verifiedDeveloperListings':1,'publicResourceReleases':1,'newOutreachContacts':16,'confirmedEditorialForms':2,'unconfirmedCreatorForms':1,'replyMessagesSentAfterInitialOutreach':2,'paidMarketingPurchased':False,'actions':entries}
+data={'updated':'2026-12-12','scope':'75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.','counts':dict(Counter(entry['status'] for entry in entries)),'conceptMaterials':1140,'conceptsDistributed':0,'publicDirectoryListings':1,'verifiedDeveloperListings':1,'publicResourceReleases':1,'newOutreachContacts':16,'confirmedEditorialForms':4,'unconfirmedCreatorForms':1,'replyMessagesSentAfterInitialOutreach':2,'paidMarketingPurchased':False,'actions':entries}
 data['confirmedQueuedDirectorySubmissions']=1
 data['confirmedDirectoryIssueSubmissions']=1
 data['knownInitialEmailBounces']=1
