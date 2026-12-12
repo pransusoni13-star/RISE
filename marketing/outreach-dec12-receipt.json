@@ -1,0 +1,29 @@
+{
+  "dateToronto": "2026-12-12",
+  "sender": "rise.app13@gmail.com",
+  "method": "Authenticated browser Gmail, not personal mailbox or connector",
+  "costCommitted": 0,
+  "newInitialEmailAttempts": 2,
+  "knownBounces": 1,
+  "coverageConfirmed": false,
+  "socialPostsPublished": 0,
+  "duplicateCheck": "Before composing, in:anywhere {from:DOMAIN to:DOMAIN} found no correspondence for either outlet. Private ledger had no prior entry.",
+  "contacts": [
+    {
+      "to": "tips@macrumors.com",
+      "source": "https://www.macrumors.com/share.php",
+      "purpose": "Independent iPhone beta editorial consideration",
+      "status": "sent_delivery_not_independently_confirmed",
+      "evidence": "RISE Gmail Message sent plus Sent thread, December 12 4:55 PM Toronto; recipient reply not established",
+      "subject": "iPhone beta suggestion: Rize connects daily tasks to guided practice"
+    },
+    {
+      "to": "stevejackr@macdailynews.com",
+      "source": "https://macdailynews.com/contact/",
+      "purpose": "Independent Canadian iPhone app editorial consideration",
+      "status": "bounced",
+      "evidence": "Gmail accepted send at 4:57 PM; Mail Delivery Subsystem then reported Address not found, remote 550 5.1.1. Do not resend.",
+      "subject": "For editorial consideration: a Canadian indie iPhone practice beta"
+    }
+  ]
+}

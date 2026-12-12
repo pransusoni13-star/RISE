@@ -237,3 +237,10 @@ Gmail connector still requires reauthentication. Owner says browser sign-in is
 not finished; manual handoff respected. No 100-million-recipient mass campaign.
 App Store Connect now selects Build 41, review notes saved/read back and reviewer
 API login verified. Current screenshots and Build 41 iPhone QA remain pending.
+
+DECEMBER 12 INDIVIDUAL OUTREACH RECEIPTS
+MacRumors: RISE Gmail send confirmed at 4:55 PM. MacDailyNews: send accepted
+at 4:57 PM then hard bounce 550 5.1.1; address suppressed. Sixteen recorded
+initial email attempts overall, one known bounce; no coverage or inbox-delivery
+guarantee. Browser Gmail works. Instagram reports incorrect login details; no
+new social post. All 1,140 material drafts remain distinct from distribution.

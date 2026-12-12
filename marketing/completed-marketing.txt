@@ -1,10 +1,18 @@
 RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK
-Updated 2026-12-11 (Toronto). No paid marketing purchased.
+Updated 2026-12-12 (Toronto). No paid marketing purchased.
 
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
-THIS ROUND - ACTIVE TESTFLIGHT DIRECTORY SUBMISSION
+THIS ROUND - TWO INDIVIDUAL GMAIL OUTREACH ATTEMPTS
+- MacRumors: RISE Gmail confirmed sending at December 12 4:55 PM; reply/coverage unconfirmed.
+- MacDailyNews: Gmail confirmed sending at 4:57 PM, then returned a hard bounce (550 5.1.1 address not found).
+- Both addresses came from official editorial contact pages; fresh domain correspondence checks were clear.
+- The bounced address is suppressed. It is not counted as a successful delivery; no repeat or guessed-address retry.
+- Instagram reported incorrect login details. No Instagram post or billion-recipient campaign created.
+- Two-factor authentication across accounts was not independently verified.
+
+PREVIOUS ROUND - ACTIVE TESTFLIGHT DIRECTORY SUBMISSION
 - Submitted a single developer-disclosed Rize entry to Awesome TestFlight Link after duplicate checks.
 - Issue #547 readback confirms OPEN; directory inclusion remains pending maintainer review.
   https://github.com/pluwen/awesome-testflight-link/issues/547
@@ -77,7 +85,7 @@ PREVIOUS ROUND
 - Nine content/archive tests and full CI passed on install-page source 5c82fc9.
 - TikTok remains logged out; its terms-approval question is pending. No new social post or bio edit was made.
 
-ALL CONFIRMED INITIAL EMAIL OUTREACH - 14 CONTACTS
+ALL RECORDED INITIAL EMAIL ATTEMPTS - 16 CONTACTS, ONE KNOWN BOUNCE
 1. 9to5Mac / Indie App Spotlight: independent editorial consideration.
 2. MacStories / John Voorhees: independent editorial consideration.
 3. Tapscape: editorial consideration; later paid offer declined.
@@ -92,6 +100,8 @@ ALL CONFIRMED INITIAL EMAIL OUTREACH - 14 CONTACTS
 12. HelpBnk / official enquiry contact: free practical-resource contribution and posting-rule enquiry.
 13. iDownloadBlog / news-tip route: independent iPhone beta editorial consideration.
 14. MobileSyrup / Jonathan Lamont: independent Canadian developer-story consideration.
+15. MacRumors / public tip inbox: independent iPhone beta editorial consideration; send confirmed.
+16. MacDailyNews / editor: initial send confirmed, then hard bounce; address suppressed, not delivered.
 No acceptance, positive opinion, placement, pilot or resulting install is inferred from sending.
 
 FORMS AND REPLIES

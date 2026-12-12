@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
     "delivered": 38,
@@ -12,7 +12,7 @@
   "publicDirectoryListings": 1,
   "verifiedDeveloperListings": 1,
   "publicResourceReleases": 1,
-  "newOutreachContacts": 14,
+  "newOutreachContacts": 16,
   "confirmedEditorialForms": 2,
   "unconfirmedCreatorForms": 1,
   "replyMessagesSentAfterInitialOutreach": 2,
@@ -470,5 +470,7 @@
     }
   ],
   "confirmedQueuedDirectorySubmissions": 1,
-  "confirmedDirectoryIssueSubmissions": 1
+  "confirmedDirectoryIssueSubmissions": 1,
+  "knownInitialEmailBounces": 1,
+  "emailCountMeaning": "Initial individual outgoing attempts; one known hard bounce. Sent is not proof of inbox delivery or coverage."
 }

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-12",
   "maximumPaidSpend": 0,
-  "newMessagesSent": 0,
+  "newMessagesSent": 2,
   "newSocialPostsPublished": 0,
   "scope": "Twelve remaining non-social opportunities; preparation is separate from acceptance, participation and publication.",
   "actions": [
@@ -67,8 +67,8 @@
     },
     {
       "opportunity": "Editorial coverage",
-      "status": "14_initial_emails_sent_no_coverage",
-      "nextStepAndLimit": "Prepare a new small, relevant batch. Gmail connector requires reauthentication; user is completing browser login. No mass mail, new send or coverage claimed.",
+      "status": "16_initial_email_attempts_one_known_bounce_no_coverage",
+      "nextStepAndLimit": "December 12 MacRumors send confirmed; MacDailyNews hard bounced and was suppressed. RISE browser Gmail works; connector still needs reauthentication. No mass mail or coverage claimed.",
       "sourceOrResource": "https://www.macrumors.com/share.php"
     },
     {
@@ -77,5 +77,7 @@
       "nextStepAndLimit": "Public App Store availability and actual publisher approval required. Integration remains disabled; no paid services or test impressions.",
       "sourceOrResource": "https://crossindie.com/ad-policy"
     }
-  ]
+  ],
+  "newHardBounces": 1,
+  "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee."
 }
