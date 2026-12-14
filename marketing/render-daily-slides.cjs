@@ -17,14 +17,14 @@ function art(kind) {
   if (kind === 'shapes' || kind === 'answer') return `<g fill="none" stroke-width="10"><rect x="140" y="510" width="240" height="240" stroke="${white}"/><path d="M580 510H820L940 717.846H700Z" stroke="${green}"/>${kind === 'answer' ? `<path d="M140 550H180V510M340 510V550H380M380 710H340V750M180 750V710H140" stroke="${green}" stroke-width="6"/>` : ''}</g>${text(140, 850, 48, kind === 'answer' ? 'A: SQUARE' : 'A', white, 700)}${text(580, 850, 48, kind === 'answer' ? 'B: NOT A SQUARE' : 'B', green, 700)}`;
   if (kind === 'question') return `${text(130, 660, 160, '?', green, 700)}${text(330, 565, 42, 'Four equal sides.')}${text(330, 640, 42, 'Enough information?')}${text(330, 740, 32, 'Decide before you swipe.', muted)}`;
   if (kind === 'practice') return ['Cover the answer.', 'Name both rules.', 'Check what you missed.'].map((s, i) => `<circle cx="125" cy="${548 + i * 135}" r="33" fill="none" stroke="${green}" stroke-width="3"/>${text(114, 560 + i * 135, 34, i + 1, green, 700)}${text(185, 566 + i * 135, 55, s)}`).join('');
-  if (kind === 'cta') return `${text(125, 590, 62, 'Learn.', green, 700)}${text(125, 690, 62, 'Try. Review. Repeat.', white, 700)}<path d="M130 805H915M870 765L915 805L870 845" fill="none" stroke="${green}" stroke-width="6"/>`;
+  if (kind === 'cta') return ['Choose your goal.', 'Try one guided mission.', 'Check what you learnt.'].map((s, i) => `${text(92, 550 + i * 132, 34, String(i + 1).padStart(2, '0'), green, 700)}${text(175, 550 + i * 132, 53, s, white, 700)}<path d="M92 ${585 + i * 132}H960" stroke="#31463b" stroke-width="2"/>`).join('');
   throw Error('Unknown vector artwork kind.');
 }
 const frames = [];
 for (const [index, slide] of spec.slides.entries()) {
   if (!slide.alt || !slide.title?.length || slide.title.length > 2 || slide.title.some(s => s.length > 26) || !Array.isArray(slide.detail) || slide.detail.length > 3 || slide.detail.some(s => s.length > 40)) throw Error(`Slide ${index + 1}: edit copy to fit the layout and provide alt text.`);
-  for (const [format, height, shift] of [['instagram', 1350, 0], ['vertical', 1920, 230]]) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}"><rect width="1080" height="${height}" fill="${ink}"/><g font-family="Arial,sans-serif" transform="translate(0 ${shift})">${text(84, 110, 44, 'Rize', green, 700)}${text(770, 110, 32, slide.stage || 'PRACTISE', muted)}<path d="M84 155H996" stroke="#31463b" stroke-width="2"/>${slide.title.map((line, j) => text(84, 275 + 102 * j, 88, line, white, 700)).join('')}${art(slide.art)}${slide.detail.map((line, j) => text(84, 1010 + 64 * j, 44, line, j === 0 ? white : muted)).join('')}<path d="M84 1190H996" stroke="#31463b" stroke-width="2"/>${text(84, 1245, 28, 'Original lesson · not app footage', muted)}${text(930, 1245, 32, `${index + 1}/${spec.slides.length}`, green)}</g></svg>`;
+  for (const [format, height, transform] of [['instagram', 1350, 'translate(0 0)'], ['vertical', 1920, 'translate(20 260) scale(0.82)']]) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}"><rect width="1080" height="${height}" fill="${ink}"/><g font-family="Arial,sans-serif" transform="${transform}">${text(84, 110, 44, 'Rize', green, 700)}${text(770, 110, 32, slide.stage || 'PRACTISE', muted)}<path d="M84 155H996" stroke="#31463b" stroke-width="2"/>${slide.title.map((line, j) => text(84, 275 + 102 * j, 88, line, white, 700)).join('')}${art(slide.art)}${slide.detail.map((line, j) => text(84, 1010 + 64 * j, 44, line, j === 0 ? white : muted)).join('')}<path d="M84 1190H996" stroke="#31463b" stroke-width="2"/>${text(84, 1245, 28, 'Original lesson · not app footage', muted)}${text(930, 1245, 32, `${index + 1}/${spec.slides.length}`, green)}</g></svg>`;
     const stem = `${format}-${String(index + 1).padStart(2, '0')}`;
     fs.writeFileSync(path.join(folder, stem + '.svg'), svg);
     fs.writeFileSync(path.join(folder, stem + '.png'), new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng());
@@ -45,4 +45,9 @@ fs.writeFileSync(path.join(folder, 'caption.txt'), spec.caption + '\n');
 fs.writeFileSync(path.join(folder, 'alt-text.txt'), spec.slides.map((s, i) => `${i + 1}. ${s.alt}`).join('\n\n') + '\n');
 const previews = spec.slides.map((_, i) => `<image x="${i * 216}" y="0" width="216" height="270" href="data:image/png;base64,${fs.readFileSync(path.join(folder, `instagram-${String(i + 1).padStart(2, '0')}.png`)).toString('base64')}"/>`).join('');
 fs.writeFileSync(path.join(folder, 'review-sheet.png'), new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${spec.slides.length * 216}" height="270">${previews}</svg>`).render().asPng());
+// Review at an actual phone-like CSS width, not only a tiny contact sheet.
+for (let i = 0; i < spec.slides.length; i++) {
+  const png = fs.readFileSync(path.join(folder, `instagram-${String(i + 1).padStart(2, '0')}.png`));
+  fs.writeFileSync(path.join(folder, `phone-preview-${i + 1}.png`), new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="390" height="488"><image width="390" height="487.5" href="data:image/png;base64,${png.toString('base64')}"/></svg>`).render().asPng());
+}
 console.log(`Prepared ${spec.slides.length} carousel slides, vertical images, MP4, captions and alt text. Not published.`);

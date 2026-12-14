@@ -47,8 +47,8 @@
     {
       "stage": "NEXT",
       "title": [
-        "Practise one",
-        "small skill today."
+        "A goal. A mission.",
+        "A way to improve."
       ],
       "art": "cta",
       "detail": [
@@ -56,8 +56,8 @@
         "TestFlight + app account required.",
         "Install link in the caption."
       ],
-      "alt": "Learn, try, review, repeat. Try Rize’s free iPhone TestFlight beta. An app account is required. The install link is in the caption."
+      "alt": "Rize: choose your goal, try one guided mission, and check what you learnt. Free iPhone TestFlight beta; an app account is required. Install link in the caption."
     }
   ],
-  "revision": 2
+  "revision": 3
 }

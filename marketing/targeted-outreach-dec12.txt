@@ -1,5 +1,6 @@
 RIZE - TARGETED FREE OUTREACH, DECEMBER 12
-Prepared locally; none sent or submitted. No recipient list purchase or mass send.
+Historical pitch copy; final receipt status reconciled on December 14 below.
+No recipient list purchase or mass send. Do not resend these initial pitches.
 Use rise.app13@gmail.com only. Recheck mailbox history and suppression before sending.
 
 1. MACRUMORS - public newsroom email tips@macrumors.com
@@ -18,15 +19,16 @@ Install help: https://rise-daily-skill-missions.vercel.app/start
 If beta apps are not a fit for your coverage, no response is needed. No positive
 review, sponsorship, subscription or coverage commitment is requested.
 [Private sender identification/footer added only to the actual individual email.]
-Status: local draft, not a Gmail draft or sent message. Private ledgers have no
-prior matching recipient; a fresh mailbox duplicate check remains required.
+Final status: sent December 12; Gmail accepted the message and a Sent-thread
+receipt was confirmed. Inbox delivery and coverage remain unconfirmed.
 
 2. THE MAC OBSERVER - general editorial/contact form, not Advertising
 Source: https://www.macobserver.com/contact/ (checked Dec 12)
 Subject: Editorial suggestion: trying one guided practice mission in Rize
 Developer disclosure and beta/account requirements as above. Offer a concrete
 review of the first mission and independent criticism. Link /press and /start.
-Status: prepared, browser handoff blocks form submission. No address guessed.
+Final status: official general contact form submitted December 12. Visible
+receipt: Thank you for your message. It has been sent. No coverage confirmed.
 
 3. APP MINDED - guest application
 Source: https://appminded.co/guest (checked Dec 12)
@@ -38,8 +40,11 @@ Discussion: why a generic task list was insufficient; moving toward a worked
 example, attempt, evidence and quiz; simplifying the first session; lessons from
 collecting early feedback. No retention, revenue or App Store launch success
 claimed. Founder must answer personal background and availability truthfully.
-Status: application copy prepared, not submitted. No fee stated on guest page;
-stop if the actual workflow requests payment or a paid service.
+Final status: application filled in under the RISE account. Owner approved the
+specific recording/publishing agreement; selected state verified. Submit opened
+a CAPTCHA, and the owner is still completing verification. No response-recorded
+receipt or booked interview confirmed. Do not submit a duplicate application.
+No fee stated on guest page; stop if payment or a paid service is requested.
 
 Excluded: iMore contact redirected to corporate Future site; no old address used.
 Cult of Mac addresses appeared protected in fetched text; none guessed or decoded.
