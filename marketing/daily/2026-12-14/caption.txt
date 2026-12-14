@@ -1,0 +1,13 @@
+Same sides. Same shape?
+
+Not always. Four equal sides alone do not make a square: a square also has four right angles.
+
+Try a 60-second practice check: write one rule you are learning, add its important condition, then try a counterexample. What did the condition change?
+
+Rize’s free public iPhone beta turns a goal into guided practice, a reflection and a quiz.
+Install: https://testflight.apple.com/join/gwYy6GNr
+Help: https://rise-daily-skill-missions.vercel.app/start
+TestFlight and a Rize account required.
+
+Original teaching illustrations, not app footage or a learner result.
+#Rize #LearnByDoing #StudyPractice

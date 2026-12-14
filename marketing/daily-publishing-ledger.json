@@ -1,0 +1,22 @@
+{
+  "updatedToronto": "2026-12-14",
+  "maximumPaidSpend": 0,
+  "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
+  "schedule": "Daily at 09:00 America/Toronto",
+  "posts": [{
+    "contentId": "2026-12-14-study-missing-condition",
+    "topic": "study",
+    "hook": "visual-question",
+    "assets": "marketing/daily/2026-12-14",
+    "review": "Five-slide contact sheet visually inspected; original geometry illustrations, not app screenshots.",
+    "instagram": {"account": "rise.app0", "status": "prepared_not_published", "url": null, "publishedAt": null, "views": null, "saves": null, "linkClicks": null},
+    "tiktok": {"account": "rise.app13", "status": "prepared_not_published", "url": null, "publishedAt": null, "views": null, "saves": null, "linkClicks": null},
+    "blocker": "Manual browser handoff remains pending; publishing access has not been verified.",
+    "attributedInstalls": null
+  }],
+  "testerObservations": [
+    {"checkedAt": "2026-12-11T23:31:31.164Z", "uniqueInstalledTesters": 27},
+    {"checkedAt": "2026-12-14T06:27:15.170Z", "uniqueInstalledTesters": 31}
+  ],
+  "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it."
+}

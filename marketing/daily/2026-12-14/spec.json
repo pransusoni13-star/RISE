@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "id": "study-missing-condition",
+  "topic": "study",
+  "hookStyle": "visual-question",
+  "caption": "Same sides. Same shape?\n\nNot always. Four equal sides alone do not make a square: a square also has four right angles.\n\nTry a 60-second practice check: write one rule you are learning, add its important condition, then try a counterexample. What did the condition change?\n\nRize’s free public iPhone beta turns a goal into guided practice, a reflection and a quiz.\nInstall: https://testflight.apple.com/join/gwYy6GNr\nHelp: https://rise-daily-skill-missions.vercel.app/start\nTestFlight and a Rize account required.\n\nOriginal teaching illustrations, not app footage or a learner result.\n#Rize #LearnByDoing #StudyPractice",
+  "slides": [
+    {"title":["Same sides.","Same shape?"],"art":"shapes","detail":["Both have four equal sides.","Are both squares?"],"alt":"A square and a slanted rhombus, each with four equal sides. The question asks whether both are squares."},
+    {"title":["Try before","you swipe."],"art":"question","detail":["Is every four-sided shape","with equal sides a square?"],"alt":"A question mark beside the prompt: Four equal sides. Enough information? Decide before you swipe."},
+    {"title":["No. Check","the angles."],"art":"answer","detail":["A square has four right angles.","Equal sides alone are not enough."],"alt":"The square has a right-angle marker; the slanted rhombus does not have four right angles. Equal sides alone do not define a square."},
+    {"title":["Your 60-second","practice check."],"art":"practice","detail":["Use something you are learning today.","Find what your first rule left out."],"alt":"Three steps: write one rule, add its condition, and try a counterexample. Use a topic you are currently learning."},
+    {"title":["One useful","attempt today."],"art":"cta","detail":["Try Rize’s free iPhone beta.","TestFlight + app account required.","See caption for the install link."],"alt":"Rize invitation: Learn, try, review, repeat. Free iPhone TestFlight beta; an app account is required. Install link is in the caption."}
+  ]
+}

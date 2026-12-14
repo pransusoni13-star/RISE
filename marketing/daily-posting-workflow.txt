@@ -1,0 +1,18 @@
+Rize daily free marketing workflow — 14 December 2026
+
+Daily run: 9 a.m. America/Toronto, in the existing chat.
+Automation: 51ba33e5-c138-4e6f-b025-38e9ea4ca412.
+This schedules an agent workflow, not a confirmed Instagram or TikTok post.
+
+1. Read the distribution and suppression ledgers before outreach. Continue one feasible relevant free non-social action. Record confirmed receipts; pending editorial review is not a placement. No mass mail, paid trials, subscriptions or boosts.
+2. Prepare a short original visual lesson, then a useful practice step and a factual beta invitation. Rotate genuinely different lessons. Do not merely rename the geometry artwork for other subjects. Keep text readable, green/black/white, and avoid stock quotations or invented results.
+3. Create a dated spec.json under marketing/daily. Render with:
+   node marketing/render-daily-slides.cjs <spec.json> <existing absolute @resvg/resvg-js module path> <existing absolute FFmpeg path>
+   The current dependencies are in .pytest_cache/release-audit/teaching-video-tools/node_modules/@resvg/resvg-js and .pytest_cache/release-audit/growth-media-tools/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe. No installation or paid API is required.
+4. Inspect every slide and the final video before publication. Include the caption, alt text and honest install requirements. These are original teaching illustrations, not app captures. Check current links and beta availability.
+5. When browser control has been returned, verify the owned Instagram rise.app0 and TikTok rise.app13 profiles. Check existing posts and the ledger to avoid duplicates. Publish at most one post per platform per Toronto date. Follow login/CAPTCHA/manual takeover rules. Never mark an asset published without a visible receipt or post URL.
+6. Save SHA-256 asset hashes, actual post URL, publication time, topic and hook. Record platform metrics when accessible, with observation times. Do not assume a caption URL is clickable or say link in bio without checking the bio.
+7. Refresh aggregate unique TestFlight tester counts at most once per daily review. They are not active-user counts and cannot identify which post drove an installation. Do not invent per-post download numbers or tracking consent.
+8. Each week, compare comparable posts using actual available clicks, useful feedback and engagement. Small samples remain inconclusive; vary one clear element where practical. Continue useful lessons rather than repeating the same advertisement.
+
+Prepared assets and blocked access remain separate from publication. Current browser handoff must be returned before browser work can resume. Existing weekly journal automation remains separate.
