@@ -1,13 +1,12 @@
-Same sides. Same shape?
+Which one is a square: A or B?
 
-Not always. Four equal sides alone do not make a square: a square also has four right angles.
+A. A square needs four equal sides AND four right angles. Shape B has equal sides, but its corners are not right angles.
 
-Try a 60-second practice check: write one rule you are learning, add its important condition, then try a counterexample. What did the condition change?
+Now cover the answer. Can you name both rules? Check what you missed.
 
-Rize’s free public iPhone beta turns a goal into guided practice, a reflection and a quiz.
+Try one guided practice mission in Rize’s free iPhone beta. TestFlight and a Rize account required.
 Install: https://testflight.apple.com/join/gwYy6GNr
 Help: https://rise-daily-skill-missions.vercel.app/start
-TestFlight and a Rize account required.
 
-Original teaching illustrations, not app footage or a learner result.
+Original teaching illustrations, not app screenshots or a learner result.
 #Rize #LearnByDoing #StudyPractice

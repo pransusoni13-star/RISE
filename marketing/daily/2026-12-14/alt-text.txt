@@ -1,9 +1,7 @@
-1. A square and a slanted rhombus, each with four equal sides. The question asks whether both are squares.
+1. Which is a square? A is upright; B is slanted. Both have four equal sides. Choose A or B, then swipe.
 
-2. A question mark beside the prompt: Four equal sides. Enough information? Decide before you swipe.
+2. A is the square: four equal sides and four right angles. All four corners are marked. B has equal sides but not four right angles.
 
-3. The square has a right-angle marker; the slanted rhombus does not have four right angles. Equal sides alone do not define a square.
+3. Cover the answer. Name both rules for a square. Then check slide 2 and notice what you missed.
 
-4. Three steps: write one rule, add its condition, and try a counterexample. Use a topic you are currently learning.
-
-5. Rize invitation: Learn, try, review, repeat. Free iPhone TestFlight beta; an app account is required. Install link is in the caption.
+4. Learn, try, review, repeat. Try Rize’s free iPhone TestFlight beta. An app account is required. The install link is in the caption.

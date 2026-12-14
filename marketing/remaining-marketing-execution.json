@@ -87,5 +87,27 @@
     "checkedAt": "2026-12-14T06:27:15.170Z",
     "previousUniqueInstalled": 27,
     "attributionKnown": false
+  },
+  "additionalEditorialPreparation": {
+    "date": "2026-12-14",
+    "file": "marketing/editorial-opportunities-dec14.txt",
+    "candidates": [
+      {
+        "name": "Indie App Review",
+        "status": "prepared_not_sent",
+        "testFlightExplicitlyAccepted": true
+      },
+      {
+        "name": "Hand Daily Reviews",
+        "status": "prepared_not_submitted",
+        "testFlightEligibility": "not_explicit_check_form"
+      },
+      {
+        "name": "App Comrade",
+        "status": "deferred_public_app_store_url_required"
+      }
+    ],
+    "gmailConnector": "requires_reauthentication",
+    "browser": "owner_still_completing_verification"
   }
 }
