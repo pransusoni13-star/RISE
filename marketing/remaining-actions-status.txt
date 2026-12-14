@@ -261,7 +261,7 @@ receipt yet. Application preserved for human verification, not marked submitted.
 
 DECEMBER 14 VERIFIED RESULTS
 Apple roster at 2026-12-14T06:27:15.170Z: 31 unique installed testers, including
-31 external and two internal overlapping those external testers. Public-link
+The external group contains 31; two internal testers overlap it. Public-link
 invitations 29; email invitations two. Not online users or retention.
 Awesome TestFlight directory maintainer confirmed addition and closed issue
 547; README shows the exact Rize invitation under iOS. No install attribution.

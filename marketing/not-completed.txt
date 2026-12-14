@@ -1,5 +1,5 @@
 RIZE MARKETING - NOT FULLY COMPLETED
-Updated 2026-12-12.
+Updated 2026-12-14.
 37 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
 All 1,140 concept materials exist; external distribution of those concepts is not claimed.
 Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
@@ -8,7 +8,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
 
-21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link issue #547 submitted December 11 after duplicate checks; maintainer review pending, not yet added to directory.
+21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link now lists Rize under iOS; maintainer confirmed addition and closed #547. README entry independently verified December 14.
 
 24 [prepared] Follow-ups: template prepared; none sent repeatedly on the same day.
 
@@ -16,7 +16,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
 
-37 [partial] Results review: fresh Apple roster shows 27 unique installed testers on December 10 (fresh Apple roster). Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
+37 [partial] Results review: fresh Apple roster shows 31 unique installed testers on December 14. Up four from the previous 27; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
 
 38 [partial] Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.
 
