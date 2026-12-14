@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "maximumPaidSpend": 0,
   "newMessagesSent": 2,
   "newSocialPostsPublished": 0,
@@ -62,7 +62,7 @@
     {
       "opportunity": "Directories",
       "status": "mixed_published_and_pending",
-      "nextStepAndLimit": "CodeWing live; Useful Apps queued for December 17; Betabound and Awesome TestFlight issue 547 pending. Indie App Catalog requires genuine current screenshots.",
+      "nextStepAndLimit": "CodeWing and Awesome TestFlight Link now published. Awesome maintainer confirmation and README verified December 14. Useful Apps queued December 17; Betabound pending. Indie App Catalog requires current genuine screenshots.",
       "sourceOrResource": "https://github.com/pluwen/awesome-testflight-link/issues/547"
     },
     {
@@ -81,5 +81,11 @@
   "newHardBounces": 1,
   "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee.",
   "confirmedEditorialFormsThisRound": 2,
-  "podcastApplicationStatus": "approved_agreement_accepted_submission_pending_human_captcha"
+  "podcastApplicationStatus": "approved_agreement_accepted_submission_pending_human_captcha",
+  "latestVerifiedTesters": {
+    "uniqueInstalled": 31,
+    "checkedAt": "2026-12-14T06:27:15.170Z",
+    "previousUniqueInstalled": 27,
+    "attributionKnown": false
+  }
 }
