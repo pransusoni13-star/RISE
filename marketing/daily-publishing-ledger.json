@@ -31,6 +31,33 @@
       },
       "blocker": "Manual browser handoff remains pending; publishing access has not been verified.",
       "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-14-cartoon-first-attempt",
+      "topic": "guided-practice",
+      "hook": "cartoon-story",
+      "assets": "marketing/cartoon-promo-2026-12-14",
+      "review": "Five scene samples and corrected quiz reveal visually reviewed. Full final MP4 decoded without errors; original 20-second 720x1280, 24 fps, silent animation. Actual platform preview still required before posting.",
+      "instagram": {
+        "account": "rise.app0",
+        "status": "prepared_not_published",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "tiktok": {
+        "account": "rise.app13",
+        "status": "prepared_not_published",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "blocker": "Owner verification handoff pending; authenticated publishing not verified.",
+      "attributedInstalls": null
     }
   ],
   "testerObservations": [
@@ -43,5 +70,6 @@
       "uniqueInstalledTesters": 31
     }
   ],
-  "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it."
+  "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it.",
+  "dailyLimit": "Multiple candidates may be prepared; choose at most one post per platform per Toronto date."
 }
