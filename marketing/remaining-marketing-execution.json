@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "maximumPaidSpend": 0,
   "newMessagesSent": 2,
   "newSocialPostsPublished": 0,
@@ -83,9 +83,9 @@
   "confirmedEditorialFormsThisRound": 2,
   "podcastApplicationStatus": "approved_agreement_accepted_submission_pending_human_captcha",
   "latestVerifiedTesters": {
-    "uniqueInstalled": 31,
-    "checkedAt": "2026-12-14T06:27:15.170Z",
-    "previousUniqueInstalled": 27,
+    "uniqueInstalled": 32,
+    "checkedAt": "2026-12-15T21:16:00.638Z",
+    "previousUniqueInstalled": 31,
     "attributionKnown": false
   },
   "additionalEditorialPreparation": {
@@ -109,5 +109,6 @@
     ],
     "gmailConnector": "requires_reauthentication",
     "browser": "owner_still_completing_verification"
-  }
+  },
+  "latestDailyReceipt": "marketing/daily/2026-12-15/run-receipt.json"
 }

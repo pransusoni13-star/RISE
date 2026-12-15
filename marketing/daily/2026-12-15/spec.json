@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "id": "coding-predict-output",
+  "topic": "beginner-coding",
+  "hookStyle": "predict-before-reveal",
+  "caption": "Before you run this JavaScript, predict the output: console.log(2 + 3);\n\nIt prints 5. Now change + to * and predict again. Run it in a JavaScript console to check your answer: 2 * 3 is 6.\n\nA tiny practice loop: predict, run, explain the difference.\n\nTry a guided practice mission in Rize’s free iPhone beta.\nInstall: https://testflight.apple.com/join/gwYy6GNr\nHelp: https://rise-daily-skill-missions.vercel.app/start\nTestFlight and a Rize account required.\n\nOriginal teaching illustration, not an app screenshot or a learner result.\n#Rize #LearnByDoing #BeginnerCoding",
+  "slides": [
+    {
+      "stage": "PREDICT",
+      "title": [
+        "What will",
+        "this print?"
+      ],
+      "art": "code-predict",
+      "detail": [
+        "Pause here. Predict the output.",
+        "Next: check your answer."
+      ],
+      "alt": "JavaScript: console.log, opening parenthesis, 2 plus 3, closing parenthesis, semicolon. Pause and predict the output. The next card reveals the answer."
+    },
+    {
+      "stage": "CHECK",
+      "title": [
+        "It prints 5.",
+        "Here is why."
+      ],
+      "art": "code-answer",
+      "detail": [
+        "2 + 3 adds the two numbers.",
+        "console.log displays the result."
+      ],
+      "alt": "The output is 5. JavaScript adds 2 and 3, then console.log displays that result."
+    },
+    {
+      "stage": "TRY",
+      "title": [
+        "Change one thing.",
+        "Predict again."
+      ],
+      "art": "code-try",
+      "detail": [
+        "Replace + with * (multiply).",
+        "Run it. Was your prediction right?"
+      ],
+      "alt": "Now try console.log with 2 times 3. Predict the result, then run it in a JavaScript console. The multiplication symbol is an asterisk."
+    },
+    {
+      "stage": "NEXT",
+      "title": [
+        "A goal. A mission.",
+        "A way to improve."
+      ],
+      "art": "cta",
+      "detail": [
+        "Try the free Rize iPhone beta.",
+        "TestFlight + app account required.",
+        "Install link in the caption."
+      ],
+      "alt": "Rize: choose your goal, try one guided mission and check what you learnt. Free iPhone TestFlight beta; an app account is required. Install link in the caption."
+    }
+  ]
+}
