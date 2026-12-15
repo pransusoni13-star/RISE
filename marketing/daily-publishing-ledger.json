@@ -2,7 +2,7 @@
   "updatedToronto": "2026-12-15",
   "maximumPaidSpend": 0,
   "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
-  "schedule": "Daily at 09:00 America/Toronto",
+  "schedule": "Five daily Instagram runs: 09:00, 12:00, 15:00, 18:00 and 21:00 America/Toronto",
   "posts": [
     {
       "contentId": "2026-12-14-study-missing-condition",
@@ -12,7 +12,7 @@
       "revision": 3,
       "review": "Four slides visually reviewed, including the final card at 390 pixels wide and vertical layout. Extra right/bottom space in vertical assets for platform controls; actual platform preview still required before publishing. Specific three-step Rize explanation, alt text and eight-second cards. Final MP4 fully decoded without errors.",
       "instagram": {
-        "account": "rise.app0",
+        "account": "rize.app0",
         "status": "prepared_not_published",
         "url": null,
         "publishedAt": null,
@@ -39,8 +39,8 @@
       "assets": "marketing/cartoon-promo-2026-12-14",
       "review": "Five scene samples and corrected quiz reveal visually reviewed. Full final MP4 decoded without errors; original 20-second 720x1280, 24 fps, silent animation. Actual platform preview still required before posting.",
       "instagram": {
-        "account": "rise.app0",
-        "status": "prepared_not_published",
+        "account": "rize.app0",
+        "status": "superseded_do_not_publish",
         "url": null,
         "publishedAt": null,
         "views": null,
@@ -56,7 +56,7 @@
         "saves": null,
         "linkClicks": null
       },
-      "blocker": "Owner verification handoff pending; authenticated publishing not verified.",
+      "blocker": "Owner rejected the unclear original. Revised study-start asset replaces it.",
       "attributedInstalls": null
     },
     {
@@ -66,7 +66,7 @@
       "assets": "marketing/daily/2026-12-15",
       "review": "Four-slide contact sheet, full-size code/practice and vertical samples visually reviewed. Both JavaScript example outputs verified. Final 32-second MP4 fully decoded without errors. Caption and alt text saved; nothing posted.",
       "instagram": {
-        "account": "rise.app0",
+        "account": "rize.app0",
         "status": "prepared_not_published",
         "url": null,
         "publishedAt": null,
@@ -85,6 +85,101 @@
       },
       "blocker": "Owner verification handoff has not been returned. Gmail connector still requires reauthentication.",
       "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-study-start",
+      "topic": "study-start",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/study-start",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published",
+        "url": "https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/",
+        "publishedAt": null,
+        "scheduledAt": null,
+        "sha256": "18e60651150322d90103eecee216a0685c371e893949eae3875415ede9086989",
+        "views": null,
+        "saves": 0,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-predict-first",
+      "topic": "predict-first",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/predict-first",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T18:00:00-05:00",
+        "sha256": "44adffb95228126b0a277ec7ca430a5fbb9bcd45686b0d8a94cc125ffe7afd15",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-photo-background",
+      "topic": "photo-background",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/photo-background",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T19:00:00-05:00",
+        "sha256": "d14567e8bb90ec49eb6e5300af2afdb86db348b804a0af976fd444aa4da42baa",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-small-goal",
+      "topic": "small-goal",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/small-goal",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T20:00:00-05:00",
+        "sha256": "34d7bf66a09c71579878d105b72978c23c4c47966a9e25f41eb976706698856f",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-notice-mistake",
+      "topic": "notice-mistake",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/notice-mistake",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T21:00:00-05:00",
+        "sha256": "b2947a12426d5812e635042ec4cf11508dff6375a5f43d3852dd29aa6e03ced9",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
     }
   ],
   "testerObservations": [
@@ -102,5 +197,6 @@
     }
   ],
   "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it.",
-  "dailyLimit": "Multiple candidates may be prepared; choose at most one post per platform per Toronto date."
+  "dailyLimit": "Five Instagram posts per Toronto date, counting native schedules and manual publications; TikTok remains at most one daily.",
+  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec15.json"
 }

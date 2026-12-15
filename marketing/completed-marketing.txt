@@ -1,10 +1,22 @@
 RIZE - COMPLETED FREE MARKETING AND RESOURCE WORK
-Updated 2026-12-14 (Toronto). No paid marketing purchased.
+Updated 2026-12-15 (Toronto). No paid marketing purchased.
 
 These records distinguish published resources, sent enquiries and prepared materials.
 They do not establish coverage, partnerships, attributed installs or retention gains.
 
-LATEST VERIFICATION - DECEMBER 14
+LATEST VERIFICATION - DECEMBER 15
+- One original revised Reel published to the verified @rize.app0 account.
+  https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/
+- Four native Instagram schedules confirmed for December 15 at 6, 7, 8 and 9 p.m. Toronto.
+- Five daily agent runs configured; scheduling is separate from publication. No viral or 24/7 guarantee.
+- Captions follow the existing account format, with the direct TestFlight link and Ontario location.
+- Bio clarified; account suggestions already enabled. Instagram reports no reach restrictions.
+- Apple roster shows 32 installed testers, up one from 31; source of the increase is unknown.
+- App Minded application now confirms Your response has been recorded. No interview booked.
+- A new photography practice article is live with matching RSS and sitemap.
+  https://rise-daily-skill-missions.vercel.app/blog/two-photo-background-practice
+
+PREVIOUS VERIFICATION - DECEMBER 14
 - Apple shows 31 unique installed testers, up four from 27. Two internal testers overlap the external group.
 - Awesome TestFlight Link accepted Rize under iOS; maintainer confirmation and README entry both verified.
   https://github.com/pluwen/awesome-testflight-link#ios-app-list
@@ -149,6 +161,7 @@ https://rise-daily-skill-missions.vercel.app/blog
 https://rise-daily-skill-missions.vercel.app/blog/ten-minute-skill-practice
 https://rise-daily-skill-missions.vercel.app/blog/active-recall-without-long-study-sessions
 https://rise-daily-skill-missions.vercel.app/blog/beginner-coding-input-output-tests
+https://rise-daily-skill-missions.vercel.app/blog/two-photo-background-practice
 https://rise-daily-skill-missions.vercel.app/challenge
 https://rise-daily-skill-missions.vercel.app/study
 https://rise-daily-skill-missions.vercel.app/coding

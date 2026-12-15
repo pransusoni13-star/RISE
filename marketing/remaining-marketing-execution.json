@@ -2,7 +2,7 @@
   "updated": "2026-12-15",
   "maximumPaidSpend": 0,
   "newMessagesSent": 2,
-  "newSocialPostsPublished": 0,
+  "newSocialPostsPublished": 1,
   "scope": "Twelve remaining non-social opportunities; preparation is separate from acceptance, participation and publication.",
   "actions": [
     {
@@ -13,8 +13,8 @@
     },
     {
       "opportunity": "Podcast appearances",
-      "status": "submission_pending_human_captcha",
-      "nextStepAndLimit": "Owner approved the specific recording agreement; selected state verified. Submit opened a Google image CAPTCHA. Human verification and response-recorded receipt still required; no interview booked.",
+      "status": "submission_receipt_confirmed_no_interview_booked",
+      "nextStepAndLimit": "Google form shows Your response has been recorded, verified December 15. No interview invitation, booked appearance or coverage yet.",
       "sourceOrResource": "https://appminded.co/guest"
     },
     {
@@ -81,7 +81,7 @@
   "newHardBounces": 1,
   "newMessagesSentMeaning": "Gmail accepted two initial sends; one was subsequently rejected by the recipient server. No inbox delivery or coverage guarantee.",
   "confirmedEditorialFormsThisRound": 2,
-  "podcastApplicationStatus": "approved_agreement_accepted_submission_pending_human_captcha",
+  "podcastApplicationStatus": "submission_receipt_confirmed_no_interview_booked",
   "latestVerifiedTesters": {
     "uniqueInstalled": 32,
     "checkedAt": "2026-12-15T21:16:00.638Z",
@@ -110,5 +110,7 @@
     "gmailConnector": "requires_reauthentication",
     "browser": "owner_still_completing_verification"
   },
-  "latestDailyReceipt": "marketing/daily/2026-12-15/run-receipt.json"
+  "latestDailyReceipt": "marketing/daily/2026-12-15/run-receipt.json",
+  "nativeInstagramSchedulesConfirmed": 4,
+  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec15.json"
 }

@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "scope": "75 tracked follow-through actions, not every possible marketing strategy. Delivered includes specific assets and completed actions; it does not mean 75 live acquisition channels. Prepared means a draft, script or workflow exists.",
   "counts": {
     "delivered": 38,
-    "partial": 11,
+    "partial": 12,
     "prepared": 1,
-    "needs_external_input_or_evidence": 25
+    "needs_external_input_or_evidence": 24
   },
   "conceptMaterials": 1140,
   "conceptsDistributed": 0,
@@ -14,7 +14,10 @@
   "publicResourceReleases": 1,
   "newOutreachContacts": 16,
   "confirmedEditorialForms": 4,
+  "confirmedPodcastApplications": 1,
   "unconfirmedCreatorForms": 1,
+  "socialPostsPublished": 1,
+  "nativeInstagramSchedulesConfirmed": 4,
   "replyMessagesSentAfterInitialOutreach": 2,
   "paidMarketingPurchased": false,
   "actions": [
@@ -128,7 +131,7 @@
     },
     {
       "id": 19,
-      "action": "Podcast research: segment outlines exist; suitable host/availability needed.",
+      "action": "Podcast application: App Minded form now confirms Your response has been recorded, verified December 15. Recording rights had owner approval. No interview invitation, booked appearance or publication is claimed.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -236,7 +239,7 @@
     },
     {
       "id": 37,
-      "action": "Results review: fresh Apple roster shows 31 unique installed testers on December 14. Up four from the previous 27; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
+      "action": "Results review: fresh Apple roster shows 32 unique installed testers on December 15. Up one from the previous 31; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.",
       "status": "partial",
       "costCommitted": 0
     },
@@ -290,8 +293,8 @@
     },
     {
       "id": 46,
-      "action": "Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.",
-      "status": "needs_external_input_or_evidence",
+      "action": "Social publishing: @rize.app0 verified signed in December 15. One original revised Reel is published: https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/ Four more are confirmed in Instagram's native calendar for December 15 at 6, 7, 8 and 9 p.m. Toronto time. Original music, captions, TestFlight links, Ontario location and hidden like/view counts applied. Five daily agent runs are active; no 24/7 or viral guarantee. TikTok and Story publishing remain unverified. Earlier originals rejected for clarity must not be posted.",
+      "status": "partial",
       "costCommitted": 0
     },
     {

@@ -1,12 +1,12 @@
 RIZE MARKETING - NOT FULLY COMPLETED
-Updated 2026-12-14.
+Updated 2026-12-15.
 37 of the 75 tracked execution actions remain prepared, partial or dependent on external input.
 All 1,140 concept materials exist; external distribution of those concepts is not claimed.
 Build 41 is already available in public TestFlight. Website resource changes do not require another binary.
 
 18 [partial] Newsletter research: draft copy exists; more verified suitable contacts needed.
 
-19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
+19 [partial] Podcast application: App Minded form now confirms Your response has been recorded, verified December 15. Recording rights had owner approval. No interview invitation, booked appearance or publication is claimed.
 
 21 [partial] Free directories: PH/Departures/Airport/Betabound blockers remain recorded. CodeWing listing is now live, with verified developer ownership, six factual features, the public TestFlight link and website saved. No paid option bought. https://www.codewing.app/platforms/ios/rize-daily-skill-missions The Useful Apps $0 submission is confirmed queued, place #347, with free review shown for December 17. Not a published listing or guaranteed acceptance. Awesome TestFlight Link now lists Rize under iOS; maintainer confirmed addition and closed #547. README entry independently verified December 14.
 
@@ -16,7 +16,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
 
-37 [partial] Results review: fresh Apple roster shows 31 unique installed testers on December 14. Up four from the previous 27; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
+37 [partial] Results review: fresh Apple roster shows 32 unique installed testers on December 15. Up one from the previous 31; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
 
 38 [partial] Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.
 
@@ -32,7 +32,7 @@ Build 41 is already available in public TestFlight. Website resource changes do 
 
 45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
 
-46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.
+46 [partial] Social publishing: @rize.app0 verified signed in December 15. One original revised Reel is published: https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/ Four more are confirmed in Instagram's native calendar for December 15 at 6, 7, 8 and 9 p.m. Toronto time. Original music, captions, TestFlight links, Ontario location and hidden like/view counts applied. Five daily agent runs are active; no 24/7 or viral guarantee. TikTok and Story publishing remain unverified. Earlier originals rejected for clarity must not be posted.
 
 47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
 

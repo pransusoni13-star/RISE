@@ -1,0 +1,110 @@
+{
+  "recordedAt": "2026-12-15T22:28:25.691Z",
+  "dateToronto": "2026-12-15",
+  "account": "rize.app0",
+  "verifiedSignedIn": true,
+  "scheduleUrl": "https://www.instagram.com/scheduled_content/",
+  "paidSpend": 0,
+  "postDefaults": {
+    "location": "Ontario, Canada",
+    "locationUrl": "https://www.instagram.com/explore/locations/103299874939232/ontario-canada/",
+    "collaborators": [],
+    "aiLabel": false,
+    "hideLikeAndViewCounts": true,
+    "commentsEnabled": true,
+    "audio": "Original synthesized instrumental; native editor confirmed Sound on. No popular commercial recording used."
+  },
+  "posts": [
+    {
+      "id": "study-start",
+      "status": "published",
+      "url": "https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/",
+      "publishedAt": null,
+      "publishedDateToronto": "2026-12-15",
+      "receipt": "Your reel has been shared; new profile link verified.",
+      "asset": "marketing/instagram-clear-2026-12-15/study-start/reel-with-music.mp4",
+      "sha256": "18e60651150322d90103eecee216a0685c371e893949eae3875415ede9086989",
+      "captionFile": "marketing/instagram-clear-2026-12-15/study-start/caption.txt"
+    },
+    {
+      "id": "predict-first",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T18:00:00-05:00",
+      "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
+      "asset": "marketing/instagram-clear-2026-12-15/predict-first/reel-with-music.mp4",
+      "sha256": "44adffb95228126b0a277ec7ca430a5fbb9bcd45686b0d8a94cc125ffe7afd15",
+      "captionFile": "marketing/instagram-clear-2026-12-15/predict-first/caption.txt"
+    },
+    {
+      "id": "photo-background",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T19:00:00-05:00",
+      "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
+      "asset": "marketing/instagram-clear-2026-12-15/photo-background/reel-with-music.mp4",
+      "sha256": "d14567e8bb90ec49eb6e5300af2afdb86db348b804a0af976fd444aa4da42baa",
+      "captionFile": "marketing/instagram-clear-2026-12-15/photo-background/caption.txt"
+    },
+    {
+      "id": "small-goal",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T20:00:00-05:00",
+      "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
+      "asset": "marketing/instagram-clear-2026-12-15/small-goal/reel-with-music.mp4",
+      "sha256": "34d7bf66a09c71579878d105b72978c23c4c47966a9e25f41eb976706698856f",
+      "captionFile": "marketing/instagram-clear-2026-12-15/small-goal/caption.txt"
+    },
+    {
+      "id": "notice-mistake",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T21:00:00-05:00",
+      "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
+      "asset": "marketing/instagram-clear-2026-12-15/notice-mistake/reel-with-music.mp4",
+      "sha256": "b2947a12426d5812e635042ec4cf11508dff6375a5f43d3852dd29aa6e03ced9",
+      "captionFile": "marketing/instagram-clear-2026-12-15/notice-mistake/caption.txt"
+    }
+  ],
+  "initialInsights": {
+    "source": "Native View insights for the published study-start Reel",
+    "views": null,
+    "viewers": null,
+    "accountsEngaged": null,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "profileActivity": 0,
+    "follows": 0,
+    "attributedInstalls": null,
+    "observation": "Immediately after publication; dashes mean unavailable, not zero. No winner or conversion rate inferred."
+  },
+  "profile": {
+    "followers": 162,
+    "postsBefore": 45,
+    "postsAfter": 46,
+    "bio": "🎯 Daily skill practice\n⚡ Guided missions + quizzes\n📈 Track your attempts\n💚 Free iPhone beta · TestFlight required ↓",
+    "bioSavedAndPubliclyVerified": true,
+    "accountSuggestionsAlreadyEnabled": true,
+    "noReachRestrictions": true,
+    "recommendationEligibility": "Explore, Reels and feed per Account Status; no exposure guarantee."
+  },
+  "story": {
+    "status": "not_published",
+    "reason": "Desktop Create and Share controls did not offer a Story publisher or reshare destination."
+  },
+  "replies": {
+    "outgoing": 0,
+    "generalInbox": "empty",
+    "requests": "empty",
+    "personalThread": "excluded_without_reply"
+  },
+  "podcast": {
+    "provider": "App Minded",
+    "status": "submission_receipt_confirmed",
+    "evidence": "Your response has been recorded",
+    "interviewBooked": false
+  }
+}

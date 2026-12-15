@@ -1,0 +1,103 @@
+Rize Instagram operations — owner instructions, 15 December 2026
+
+Account verified in authenticated UI: @rize.app0 (with a z), display name Rize.
+The OTHER Codex in-app browser tab 20 is signed in. Brave was not listed as
+connected. Profile baseline: 45 posts, 162 followers, 0 following. This is not
+the app tester count. Instagram's bio link resolves to the correct invitation.
+
+Current publishable invitation: https://testflight.apple.com/join/gwYy6GNr
+Put this exact link in EVERY caption, together with the verified link-in-bio
+instruction. Never claim Instagram caption links are clickable. Beta is free
+on iPhone; TestFlight and a Rize account are required.
+
+Five daily Instagram slots: 9am, noon, 3pm, 6pm, 9pm America/Toronto.
+Updated automation: 51ba33e5-c138-4e6f-b025-38e9ea4ca412.
+Check native schedules and ledger before posting. Use actual native scheduling
+receipts; no more than five Instagram posts per Toronto date. Avoid dumping
+missed slots together. Agent schedules depend on device and account access.
+
+Creative brief: clear first-second hook, one useful demonstration and a short
+practice action. Prefer close characters, large text, few words, white/black/
+green, readable covers and deliberate motion. The owner rejected the original
+December 14 cartoon as unclear. Do not publish that version. The replacement
+set is marketing/instagram-clear-2026-12-15, pending review and publication.
+No fake app screens, imitation testimonials, guaranteed virality or invented
+learning outcomes. Original illustrated concepts must remain identifiable.
+
+Caption format, based on the account's existing posts: a relatable question or
+hook; short paragraphs; three useful emoji-numbered steps; a short Rize feature
+list; free-beta invitation; verified install link and @rize.app0; one relevant
+question; a few relevant hashtags. Use Canadian English. Match the structure,
+not identical repeated text. No keyword lists disguised as natural sentences.
+
+Per-post defaults explicitly requested by owner:
+- Add the location Ontario, Canada if Instagram offers that actual place.
+- Add no collaborators or people tags.
+- Hide like/share/view counts where the relevant native control exists.
+- Keep comments available so genuine product questions can receive answers.
+- Leave the AI label off for original stylised/code-native illustrations.
+  Required disclosure still applies to realistic AI media; do not mislabel it.
+- Prefer permitted music from Instagram's actual library when available and
+  eligible for this account. Do not extract popular songs from other Reels.
+  Otherwise use an original recording and identify that choice accurately.
+
+Stories: invite voluntary beta feedback and reshare new Reels when the current
+publishing surface supports it. Keep links correct. Do not fabricate a Story
+receipt. Desktop Create currently exposes Post, Live video and Ad, not Story;
+inspect actual reshare/scheduling options before claiming support.
+
+Story/opt-in reply:
+Want to help shape Rize? 💚 Try our free iPhone beta and tell us what feels
+useful—or confusing. We would love your honest feedback.
+https://testflight.apple.com/join/gwYy6GNr
+TestFlight and a Rize account required.
+
+Replies: review genuine public product questions and incoming Rize enquiries.
+Give factual short replies and the correct link where useful. Check for an
+existing reply first. Never pretend to be a tester. Do not repeatedly bulk-DM
+all followers. Feedback updates go to people who ask for the link or agree to
+updates; honour stop requests. Escalate sensitive/personal issues, commitments,
+refunds, legal/medical claims and disputes. Keep private conversations private.
+
+Analytics: record post URL, content ID, topic/hook, actual publish/scheduled time,
+asset SHA256 and observation timestamp. Record only real accessible Insights:
+views/reach, watch time, saves/shares, profile activity and link metrics. Missing
+values stay null. Refresh installed-tester counts at most once daily. No active
+user or per-post download attribution can be inferred from the Apple roster.
+Compare comparable content weekly. Do not declare a winner from a few views.
+
+SEO: use relevant plain-language phrases in cover titles and opening captions,
+accurate bio/profile information, meaningful alt descriptions where supported,
+and the owned site's accurate canonical/RSS/sitemap. Tuesday journal automation
+remains separate. No paid promotion, subscriptions, trials or mass outreach.
+
+Current UI: the old unshared draft was replaced. The clearer study-start Reel
+is published at https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/.
+Native calendar https://www.instagram.com/scheduled_content/ confirms the other
+four for December 15 at 6, 7, 8 and 9 p.m. Toronto. Read the native schedule
+receipt before adding posts: today's five slots are already filled. Scheduled
+posts are not yet published. Do not add a sixth post in a heartbeat run.
+
+Profile bio was saved and re-read publicly: Daily skill practice; guided
+missions + quizzes; track your attempts; free iPhone beta, TestFlight required.
+Account suggestions were already enabled. Account Status states no limits to
+reach and eligibility for recommendations in Explore, Reels and feed. These
+settings do not guarantee views. Paid Meta AI business/ads onboarding was not
+accepted. No paid settings or security/privacy controls were changed.
+
+The inbox's General and Requests views were empty. The latest visible Primary
+reply was personal and excluded from automated business responses. No outgoing
+DMs were sent. Do not retain private conversation excerpts in public reports.
+
+Posting controls: choose 9:16 to avoid the default square crop. Schedule time
+inputs use key events: press the hour digit and press 0 twice for minutes;
+fill() did not persist minutes. Verify the visible date, hour and PM before
+saving, then the Scheduled reel confirmation and native calendar row.
+
+Future asset creation: use a NEW ISO date and a fresh five-lesson JSON array as
+the fourth and fifth arguments after the local Resvg module and FFmpeg paths:
+  node marketing/render-clear-reels.cjs <resvg-module> <ffmpeg> <YYYY-MM-DD> <fresh-lessons.json>
+  node marketing/add-original-reel-audio.cjs <ffmpeg> <YYYY-MM-DD>
+The renderer keeps dated outputs separate. Distributed packs are frozen and
+must not be overwritten; compare hashes and topics before scheduling. Do not
+reuse the built-in five examples as if they were fresh content every day.

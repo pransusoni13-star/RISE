@@ -1,12 +1,12 @@
 RIZE FREE MARKETING - COMPLETE REGISTER
-Updated 2026-12-14. No paid marketing purchased.
+Updated 2026-12-15. No paid marketing purchased.
 
 Two different inventories follow: 75 execution actions and 1,140 topic-format concepts.
 These are not 1,215 independent acquisition channels. Prepared is not published.
 Read the status and prerequisite for each item before calling it complete.
 
 PART A - ALL 75 EXECUTION ACTIONS
-Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or_evidence": 25}
+Counts: {"delivered": 38, "partial": 12, "prepared": 1, "needs_external_input_or_evidence": 24}
 
 01 [delivered] Strongest concepts into materials: creation delivered; all 1,140 have drafts. This completes the material-creation action, not external distribution.
 
@@ -44,7 +44,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 18 [partial] Newsletter research: draft copy exists; more verified suitable contacts needed.
 
-19 [partial] Podcast research: segment outlines exist; suitable host/availability needed.
+19 [partial] Podcast application: App Minded form now confirms Your response has been recorded, verified December 15. Recording rights had owner approval. No interview invitation, booked appearance or publication is claimed.
 
 20 [delivered] Local organisations: BEC, EDGE and SSU enquiries already sent. A separate tailored unpaid community-story pitch to Brampton Focus was sent December 9.
 
@@ -80,7 +80,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 36 [partial] Link/accessibility audit: generated-page contracts pass. The live /start page was visually checked at 393 x 852; the install button is above the fold and opens Apple's correct Rize invitation. This is browser QA, not device or assistive-technology certification.
 
-37 [partial] Results review: fresh Apple roster shows 31 unique installed testers on December 14. Up four from the previous 27; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
+37 [partial] Results review: fresh Apple roster shows 32 unique installed testers on December 15. Up one from the previous 31; acquisition source unconfirmed. Video views, unique visitors, installs and retention are different measures; no attributable campaign conversion rate is available.
 
 38 [partial] Improve using feedback: founder reports video attention without enough installs. Observed funnel detours informed the install-page update. Its effect has not been measured; no participant result or conversion gain is invented.
 
@@ -98,7 +98,7 @@ Counts: {"delivered": 38, "partial": 11, "prepared": 1, "needs_external_input_or
 
 45 [needs_external_input_or_evidence] Bing Webmaster Tools: account connection not done; IndexNow separate below.
 
-46 [needs_external_input_or_evidence] Social publishing: RISE social access still required. Metricool’s official connector supports its Free plan and was suggested, but is not connected. Three post records are prepared, with no social publication or schedule. Earlier CAPTCHA handoff resolved. Browser recovered December 11; TikTok shows Log in for the RISE profile. Owner sign-in required before publishing. No social post was created or scheduled.
+46 [partial] Social publishing: @rize.app0 verified signed in December 15. One original revised Reel is published: https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/ Four more are confirmed in Instagram's native calendar for December 15 at 6, 7, 8 and 9 p.m. Toronto time. Original music, captions, TestFlight links, Ontario location and hidden like/view counts applied. Five daily agent runs are active; no 24/7 or viral guarantee. TikTok and Story publishing remain unverified. Earlier originals rejected for clarity must not be posted.
 
 47 [needs_external_input_or_evidence] iPhone demonstrations: genuine current-build footage still needed.
 

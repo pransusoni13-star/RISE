@@ -1,6 +1,6 @@
-Rize daily free marketing workflow — 14 December 2026
+Rize daily free marketing workflow — 15 December 2026
 
-Daily run: 9 a.m. America/Toronto, in the existing chat.
+Daily runs: 9 a.m., noon, 3 p.m., 6 p.m. and 9 p.m. America/Toronto.
 Automation: 51ba33e5-c138-4e6f-b025-38e9ea4ca412.
 This schedules an agent workflow, not a confirmed Instagram or TikTok post.
 
@@ -10,9 +10,9 @@ This schedules an agent workflow, not a confirmed Instagram or TikTok post.
    node marketing/render-daily-slides.cjs <spec.json> <existing absolute @resvg/resvg-js module path> <existing absolute FFmpeg path>
    The current dependencies are in .pytest_cache/release-audit/teaching-video-tools/node_modules/@resvg/resvg-js and .pytest_cache/release-audit/growth-media-tools/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe. No installation or paid API is required.
 4. Inspect every slide and the final video before publication. Include the caption, alt text and honest install requirements. These are original teaching illustrations, not app captures. Check current links and beta availability.
-5. When browser control has been returned, verify the owned Instagram rise.app0 and TikTok rise.app13 profiles. Check existing posts and the ledger to avoid duplicates. Publish at most one post per platform per Toronto date. Follow login/CAPTCHA/manual takeover rules. Never mark an asset published without a visible receipt or post URL.
+5. Instagram is verified as rize.app0, with a z, in Codex in-app browser tab 20. Check existing posts, native schedules and the ledger to avoid duplicates. Fill five Instagram slots per Toronto date; TikTok remains at most one. Today already has one published and four native schedules. Do not add a sixth. Use actual native scheduling when possible, with receipt verification. Follow login/CAPTCHA/manual takeover rules. Never mark a schedule or draft published without a live receipt/post URL. Read instagram-operations.txt for captions, location, count visibility, music and reply defaults.
 6. Save SHA-256 asset hashes, actual post URL, publication time, topic and hook. Record platform metrics when accessible, with observation times. Do not assume a caption URL is clickable or say link in bio without checking the bio.
 7. Refresh aggregate unique TestFlight tester counts at most once per daily review. They are not active-user counts and cannot identify which post drove an installation. Do not invent per-post download numbers or tracking consent.
 8. Each week, compare comparable posts using actual available clicks, useful feedback and engagement. Small samples remain inconclusive; vary one clear element where practical. Continue useful lessons rather than repeating the same advertisement.
 
-Prepared assets and blocked access remain separate from publication. Current browser handoff must be returned before browser work can resume. Existing weekly journal automation remains separate.
+Prepared assets, confirmed native schedules and publication remain separate. Browser control was returned December 15; future authentication or manual handoffs still take priority. Existing weekly journal automation remains separate. Agent runs depend on device and account availability; continuous 24/7 execution is not guaranteed.
