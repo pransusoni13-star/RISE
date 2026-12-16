@@ -5,8 +5,11 @@ Remove --preview to render all 432 frames. Output is a review draft, not a post.
 import bpy, math, os, sys, random, json, time
 from mathutils import Vector
 random.seed(19)
-ROOT=os.path.abspath('marketing/local-3d-rize-2026-12-16')
+SPEC=json.load(open(os.environ['RIZE_FILM_SPEC'],encoding='utf-8-sig')) if os.environ.get('RIZE_FILM_SPEC') else {}
+ROOT=os.path.abspath(SPEC.get('outputFolder','marketing/local-3d-rize-2026-12-16'))
+if os.path.commonpath([ROOT,os.path.abspath('marketing')])!=os.path.abspath('marketing'):raise ValueError('Film output must stay under marketing')
 os.makedirs(ROOT,exist_ok=True)
+if os.path.exists(ROOT+'/manifest.json') and json.load(open(ROOT+'/manifest.json')).get('status') in ['scheduled_native','published','published_verified']:raise RuntimeError('Distributed film is frozen; use a new output folder')
 os.makedirs(ROOT+'/frames',exist_ok=True)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
@@ -156,8 +159,17 @@ def character(name,x,y,skin,coat,glasses=False,curly=False):
  for ob in eyes:ob['restScaleZ']=ob.scale.z
  return dict(root=root,body=body,head=head,arms=arms,mouth=mouth,eyes=eyes)
 
-A=character('Maya',-.58,.48,SKIN,GREEN,False,True)
-B=character('Theo',1.25,.95,SKIN2,PAPER,True,False)
+ca,cb=SPEC.get('characters',[{},{}])
+def costume(config,default,name):return mat(name,tuple(config['coat'])) if 'coat' in config else default
+def complexion(config,default,name):return mat(name,tuple(config['skin'])) if 'skin' in config else default
+A=character('Maya',-.58,.48,complexion(ca,SKIN,'New protagonist skin'),costume(ca,GREEN,'New protagonist coat'),ca.get('glasses',False),ca.get('curly',True))
+B=character('Theo',1.25,.95,complexion(cb,SKIN2,'New companion skin'),costume(cb,PAPER,'New companion coat'),cb.get('glasses',True),cb.get('curly',False))
+for c,config in [(A,ca),(B,cb)]:
+ c['head'].scale=tuple(config.get('headScale',[1,1,1]))
+ if 'hair' in config:
+  hm=mat('Individual hair',tuple(config['hair']))
+  for ob in c['head'].children:
+   if ob.name.startswith(('Sculpted curl','Curly hair foundation','Swept hair','Hair wave')):ob.data.materials.clear();ob.data.materials.append(hm)
 B['root'].scale=(.94,.94,.94)
 # Pencil held in the practising character's right hand.
 pencil=box('Graphite pencil',(.04,-.04,-.43),(.018,.018,.37),GOLD,.005,A['arms'][1][1]);pencil.rotation_euler=(.6,0,.2)
@@ -168,12 +180,12 @@ held=empty('Held phone',(-.56,-.35,1.80))
 box('Phone case',(0,0,0),(.27,.045,.49),INK,.04,held)
 box('Phone illuminated screen',(0,-.027,.02),(.23,.009,.40),GREEN,.025,held)
 for i in range(4):box('Saved tip line',(0,-.034,.14-i*.07),(.16,.006,.025),PAPER,.005,held)
-for o in [held]+list(held.children):vis(o,1,143)
+for o in [held]+list(held.children):vis(o,1,72)
 
 # A real supplied beta screenshot mounted on a 3D phone for the middle shot.
 phone=empty('Product phone',(0,-1.12,1.60))
 case=box('Product phone case',(0,0,0),(1.23,.12,2.63),INK,.13,phone)
-screenpath='C:/Users/prans/Downloads/IMG_3676.jpeg'
+screenpath=SPEC.get('screenshot','C:/Users/prans/Downloads/IMG_3676.jpeg')
 im=bpy.data.images.load(screenpath);im.pack()
 screenmat=bpy.data.materials.new('Genuine beta screenshot');screenmat.use_nodes=True
 nodes=screenmat.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');tex=nodes.new('ShaderNodeTexImage');tex.image=im
@@ -262,6 +274,7 @@ for obj in [cam,cam.data]:
 
 S.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=ROOT+'/rize-one-small-task.blend')
+if '--scene-only' in sys.argv:sys.exit(0)
 if '--preview' in sys.argv:
  for f in [36,108,192,288,360,408]:
   S.frame_set(f);S.render.filepath=ROOT+f'/preview-{f}.png';bpy.ops.render.render(write_still=True)

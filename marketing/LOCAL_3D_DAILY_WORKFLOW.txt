@@ -1,0 +1,94 @@
+Rize local 3D production — owner direction, 16 December 2026
+
+Make TWO different reviewed 3D Reels per Toronto day, with new original fictional
+characters, stories, captions and original music. Include a genuine supplied Rize
+screenshot in EVERY video, to show the app. Characters should speak with audible
+stock synthetic voices and speech-timed mouth movement. Keep the camera/action
+motion; a slideshow or narration over an unmoving face is not equivalent.
+Slots: 9am and 6pm; 9pm is reconciliation/report and next-day preparation.
+Today December 16 remains the already approved five-post exception.
+
+First talking film: marketing/local-3d-rize-talking-2026-12-17/film-spec.json.
+Do not also schedule its older music-only version: they are one creative/slot.
+Read its manifest and marketing/instagram-native-schedule-dec17.json before acting.
+
+Free toolchain installed and working
+- Blender: C:/Users/prans/.codex/tools/blender-4.5.9-windows-x64/blender.exe
+  Official portable ZIP SHA256 was verified. Workbench studio render is practical
+  on this machine; EEVEE's first test was too slow.
+- Python: backend/.venv/Scripts/python.exe, with imageio-ffmpeg.
+- Windows System.Speech: Microsoft Linda and Microsoft Richard, en-CA, are installed.
+  These are stock voices for original fictional dialogue, not cloned people.
+- No external/paid video API. fal is connected but blocked with no free allowance.
+- Improved local neural voices are now available: Python at
+  C:/Users/prans/.codex/tools/rize-neural-voice/Scripts/python.exe, using piper-tts.
+  Voice weights and retained model cards: C:/Users/prans/.codex/tools/rize-neural-voices.
+  Selected en_US-ljspeech-high (card: trained from scratch, public-domain dataset)
+  and en_US-joe-medium (card: CC0 dataset, rdh CC0 base). Do not substitute voices
+  with restrictive or undocumented commercial training provenance. Weights are
+  not redistributed in the app/repo. Voices remain synthetic, not cloned users.
+
+For each fresh video, create a unique output folder and film-spec.json. Preserve
+scheduled/published packs. Spec fields are outputFolder, filename, baseScene,
+screenshot, characters (exactly two configs), music {bpm,notes}, captions (six
+[start,end,line1,line2] rows) and socialCaption. Character configs support coat and
+skin RGB triples, hair RGB, glasses/curly booleans and headScale XYZ. Rig names
+Maya/Theo are internal role identifiers; identities and designs must differ.
+Save six dialogue cues in that output folder's dialogue.json with speaker Maya
+or Theo, an installed voice, start/end seconds and original text. Keep phrases
+short; use the example timing. Rize is pronounced 'rise' using a speech alias.
+
+Use different character designs, distinct scripts and different melody notes/BPM
+for each film; compare the last week's specs to avoid recycling. Rotate genuine
+screens among the owner's IMG_3674–3678 files and other verified original captures.
+Do not fabricate app screens or claim older captures are Build 43. Generic desk
+animation should illustrate practice/reflection, not falsely claim it demonstrates
+a sport or software interaction. Add authored props/gestures if a story needs them.
+
+Pipeline, from repository root
+1. Set the task-specific environment variable RIZE_FILM_SPEC to the new spec path.
+2. Make baseScene point to OUTPUT/rize-one-small-task.blend, then run Blender with
+   -b -t 6 --python marketing/render-local-3d-rize.py -- --studio --scene-only
+3. Prefer local neural Python marketing/synthesise-local-neural-dialogue.py;
+   the stock System.Speech script is an older fallback. Set conversationPerformance
+   true and voiceEngine 'Piper local neural TTS' in the spec for natural inward
+   attention, listener nods/gestures and proper closed eyelids.
+4. Run Python marketing/prepare-local-character-voices.py.
+5. Run Blender -b -t 6 --python marketing/render-talking-local-3d.py.
+6. Run Python marketing/finish-local-3d-rize.py.
+7. Unset RIZE_FILM_SPEC when finished. Do not mutate HOME/CODEX_HOME.
+
+Allow roughly ten minutes per film on this machine. Prepare ahead of posting
+slots, preferably next day's two assets at the evening/report run. The first
+December 17 morning film is already being prepared in this chat; no duplicate.
+Never promise uninterrupted 24/7 production or invent completed schedules.
+
+Review before upload
+Full 18-second H.264/AAC decode, 720x1280/24fps; readable phone-size captions;
+visible real app screenshot; independent mouth/body motion during speech; no
+floating props, clipped dialogue, illegible screens or face/hand intersections.
+Check dialogue timing and voice-over/music levels; label an actual listening
+check separately from measured loudness. Mouth motion follows audio energy and
+does not claim phoneme-level lip sync. Fix failures before scheduling.
+
+Native Instagram schedule required: exact correct TestFlight link in caption,
+@rize.app0 bio instruction, Ontario Canada actual location, no collaborators,
+hide like/view counts where supported, comments enabled. Honour required AI
+disclosure; do not claim a hidden share-count control or unsupported Story post.
+Store the confirmed date/time, caption, settings, media hash and actual UI receipt.
+Keep two per day as a maximum with duplicate checks and factual analytics.
+
+LATEST PUBLIC COPY: no technical 'original locally rendered/fictional characters/
+captured before Build43' paragraph in captions. Keep provenance internally. Use
+an engaging hook, concise value/practice, exact beta link, account requirement,
+one natural question and a few relevant tags. Do not stuff keywords. Set
+showScreenProvenance false for clean footage; do not make an exact-build claim.
+
+December17 morning film is CONFIRMED scheduled at9AM. Use rize-conversation-one-small-task.mp4,
+not the older SAPI or music-only versions. Read the receipt for the exact hash.
+Its AI disclosure was enabled during creation and multiple Edit/Save attempts,
+but reopened web editors showed it OFF; mobile verification is unresolved.
+Do not claim that label persisted. Report this once and require a trustworthy
+native/mobile check before scheduling additional voiced content with this issue.
+Continue preparing reviewed films meanwhile. Never silently suppress mandatory
+synthetic-audio disclosure because the owner dislikes technical caption footers.

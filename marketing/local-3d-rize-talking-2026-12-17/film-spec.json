@@ -1,0 +1,69 @@
+{
+  "outputFolder": "marketing/local-3d-rize-talking-2026-12-17",
+  "filename": "rize-conversation-one-small-task.mp4",
+  "baseScene": "marketing/local-3d-rize-2026-12-16/rize-one-small-task.blend",
+  "screenshot": "C:/Users/prans/Downloads/IMG_3676.jpeg",
+  "music": {
+    "bpm": 108,
+    "notes": [
+      60,
+      64,
+      67,
+      71,
+      62,
+      65,
+      69,
+      72,
+      57,
+      60,
+      64,
+      67,
+      55,
+      59,
+      62,
+      67
+    ]
+  },
+  "captions": [
+    [
+      0,
+      3,
+      "Too many tips.",
+      "Still not started?"
+    ],
+    [
+      3,
+      6,
+      "One small task.",
+      "Start there."
+    ],
+    [
+      6,
+      10,
+      "Rize shows",
+      "my next practice step."
+    ],
+    [
+      10,
+      14,
+      "Try it.",
+      "Notice one thing to improve."
+    ],
+    [
+      14,
+      16,
+      "Keep the lesson.",
+      "Try again."
+    ],
+    [
+      16,
+      18,
+      "Try Rize.",
+      "Link in bio."
+    ]
+  ],
+  "socialCaption": "Saved another tip\u2026 but still haven't tried it? \ud83d\udc40\n\nYour first step can be small:\n\ud83c\udfaf Choose one skill.\n\u270d\ufe0f Try one focused task.\n\ud83d\udd0d Keep one lesson for your next attempt.\n\nMeet Rize: guided daily practice with examples, saved work and quizzes.\nTry the FREE iPhone beta: https://testflight.apple.com/join/gwYy6GNr\nTestFlight + a Rize account required. Link also in @rize.app0's bio.\n\nWhat would you like to practise for five minutes today?\n\n#RizeApp #LearnByDoing #SkillPractice",
+  "conversationPerformance": true,
+  "voiceEngine": "Piper local neural TTS",
+  "showScreenProvenance": false
+}

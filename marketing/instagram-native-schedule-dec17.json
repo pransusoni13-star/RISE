@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-12-16T20:05:50.064255+00:00",
+  "account": "rize.app0",
+  "dateToronto": "2026-12-17",
+  "scheduleUrl": "https://www.instagram.com/scheduled_content/",
+  "posts": [
+    {
+      "id": "one-small-task-talking-3d",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-17T09:00:00-05:00",
+      "asset": "marketing/local-3d-rize-talking-2026-12-17/rize-conversation-one-small-task.mp4",
+      "sha256": "de253d10ecd1f66cbf10b5927295b31b3084166eed3dd037422016354c5f998c",
+      "captionFile": "marketing/local-3d-rize-talking-2026-12-17/caption.txt",
+      "captionSha256": "0c1cda85aeb2e75fd83369c90bf83f1def87123042d897e40cba011f59f13c1d",
+      "location": "Ontario, Canada",
+      "collaborators": [],
+      "hideLikeAndViewCountsSelected": true,
+      "commentsEnabled": true,
+      "aiDisclosure": {
+        "attemptedOn": true,
+        "saveToastObserved": true,
+        "editorReadbackOn": false,
+        "persistenceVerified": false,
+        "mobileVerificationRequired": true
+      },
+      "receipt": "Your reel has been scheduled; native editor readback confirmed Thursday December17 2026,9:00AM, full clean caption and Ontario Canada. AI disclosure not verified after repeated Save/readback.",
+      "url": null
+    }
+  ]
+}

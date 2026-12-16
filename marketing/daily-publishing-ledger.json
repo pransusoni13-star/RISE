@@ -277,6 +277,25 @@
         "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
       },
       "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-17-one-small-task-talking-3d",
+      "topic": "skill practice",
+      "hook": "saved tips without starting",
+      "assets": "marketing/local-3d-rize-talking-2026-12-17",
+      "review": "18-second H264/AAC fully decoded; six compositions, real app screenshot, inward head turns, listening/gestures and speech-timed mouths inspected. Piper neural speech generated locally. Audio levels measured; actual listening not claimed.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-17T09:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "disclosureVerificationPending": true
+      },
+      "attributedInstalls": null
     }
   ],
   "testerObservations": [
