@@ -1,6 +1,16 @@
 Rize moving 3D character production brief — 16 December 2026
 
-Status: production brief only. No new 3D video has been generated or published.
+Status: one original local 3D film is complete and reviewed, not published.
+File: marketing/local-3d-rize-2026-12-16/rize-one-small-task-3d.mp4
+Manifest and editable Blender scene are beside the video. It is an 18-second
+stylised studio/clay render with two original characters, keyframed motion,
+captions, a genuine beta screenshot and an original instrumental soundtrack.
+This is a local alternative, not a claim to match the reference's cinematic model.
+All 432 frames decoded. Six final compositions and independent character motion
+were inspected. Measured audio: -16.26 LUFS integrated, -1.44 dBTP true peak.
+No paid services were used. The video has not been scheduled or published.
+It may be considered for a future approved two-post day; do not add a sixth post
+to December 16 or call a draft a confirmed native schedule.
 Reference: ScreenRecording_12-15-2026 19-42-13_1.mp4, 20.32 seconds.
 Inspected sparse samples across 0–18 seconds. Audio was not auditioned; the exact song is unknown.
 

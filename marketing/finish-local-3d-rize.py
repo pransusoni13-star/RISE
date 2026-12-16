@@ -1,0 +1,71 @@
+"""Create an original soundtrack and encode the reviewed Blender frame sequence."""
+import os, math, wave, struct, subprocess, json, hashlib, shutil, sys
+from pathlib import Path
+import imageio_ffmpeg
+ROOT=Path('marketing/local-3d-rize-2026-12-16');ROOT.mkdir(exist_ok=True)
+RATE=48000;SECONDS=18;BPM=108;beat=60/BPM
+notes=[60,64,67,71,62,65,69,72,57,60,64,67,55,59,62,67]
+pcm=bytearray()
+for i in range(RATE*SECONDS):
+ t=i/RATE;slot=int(t/(beat/2));p=t%(beat/2);note=notes[slot%len(notes)];hz=440*2**((note-69)/12)
+ # Original bell/pluck melody, warm bass and restrained percussion.
+ melody=(math.sin(2*math.pi*hz*p)+.28*math.sin(4*math.pi*hz*p))*math.exp(-p*12)*.14
+ bar=int(t/(beat*4));root=[48,50,45,43][bar%4];freq=440*2**((root-69)/12)
+ bass=math.sin(2*math.pi*freq*t)*.09*(.7+.3*math.exp(-(t%beat)*6))
+ k=t%beat;kick=math.sin(2*math.pi*(47*k+4*(1-math.exp(-k*35))))*math.exp(-k*29)*.22
+ noise=math.sin(i*12.9898)*math.cos(i*4.1414)
+ hat=noise*math.exp(-p*130)*.035
+ snare=0
+ if int(t/beat)%2:snare=noise*math.exp(-k*40)*.065
+ # A subtle success chime at the story's reaction cut, not a borrowed sample.
+ chime=0
+ for onset,nn in [(14,72),(14.14,76),(14.28,79)]:
+  d=t-onset
+  if 0<=d<1:chime+=math.sin(2*math.pi*440*2**((nn-69)/12)*d)*math.exp(-d*5)*.07
+ fade=max(0,min(1,t/.15,(SECONDS-t)/.8));v=(melody+bass+kick+hat+snare+chime)*fade
+ l=max(-.95,min(.95,v));r=max(-.95,min(.95,v+melody*.08*math.sin(t*1.4)))
+ pcm.extend(struct.pack('<hh',int(l*32767),int(r*32767)))
+wav=ROOT/'original-small-steps.wav'
+with wave.open(str(wav),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(RATE);w.writeframes(pcm)
+ff=imageio_ffmpeg.get_ffmpeg_exe();out=ROOT/'rize-one-small-task-3d.mp4'
+font=Path('.pytest_cache/release-audit/local3d-caption-font.ttf');shutil.copyfile('C:/Windows/Fonts/arialbd.ttf',font)
+typework=ROOT/'typography';typework.mkdir(exist_ok=True)
+filters=[]
+def text(body,y,size,start=0,end=18,colour='white'):
+ p=typework/f'line-{len(filters)}.txt';p.write_text(body,encoding='utf-8')
+ filters.append(f"drawtext=fontfile='{font.as_posix()}':textfile='{p.as_posix()}':fontcolor={colour}:fontsize={size}:x=(w-text_w)/2:y={y}:shadowcolor=black@0.40:shadowx=1:shadowy=2:enable='between(t,{start},{end})'")
+text('R I Z E',78,25,colour='0x9BF0C1')
+for a,b,l1,l2 in [(0,3,'Saved every tip.','Started none?'),(3,6,'One small task.','Start there.'),(6,10,'Your next step.','Right here.'),(10,14,'Try it.','Notice one thing.'),(14,16,'Keep the lesson.','Try again.'),(16,18,'A little practice.','Rize.')]:
+ text(l1,157,43,a,b-.001);text(l2,213,43,a,b-.001)
+text('Actual beta screenshot · captured before Build 43',1085,16,6,9.999)
+text('Free iPhone beta · link in bio',981,29,16,18)
+text('TestFlight + Rize account required',1028,22,16,18)
+if '--frame-preview' in sys.argv:
+ for frame in [36,108,192,288,360,408]:
+  source=ROOT/f'preview-{frame}.png';target=ROOT/f'caption-review-{frame}.jpg'
+  subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',f'setpts=PTS+{(frame-1)/24}/TB,'+','.join(filters),'-frames:v','1',str(target)],check=True)
+ print('Six caption layouts generated');sys.exit(0)
+frames=list((ROOT/'frames').glob('*.png'))
+if len(frames)!=432:raise RuntimeError(f'Expected 432 rendered frames, found {len(frames)}')
+subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-framerate','24','-start_number','1','-i',str(ROOT/'frames/%04d.png'),'-i',str(wav),'-map','0:v:0','-map','1:a:0','-vf',','.join(filters),'-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=8','-c:a','aac','-b:a','160k','-t','18','-movflags','+faststart',str(out)],check=True)
+subprocess.run([ff,'-hide_banner','-loglevel','error','-i',str(out),'-f','null','-'],check=True)
+caption="""Saved every tip. Still waiting to start? 👀
+
+Try one small task today:
+🎯 Pick one skill.
+✍️ Make an honest attempt.
+🔍 Notice one thing to improve next time.
+
+Rize gives you guided daily practice, examples and quizzes.
+Try the free iPhone beta: https://testflight.apple.com/join/gwYy6GNr
+TestFlight + a Rize account required. Link also in @rize.app0's bio.
+
+What could you practise for five minutes today?
+
+Original locally rendered 3D animation with fictional characters and a genuine beta screenshot captured before Build 43. Original music; no promised results.
+#RizeApp #LearnByDoing #SkillPractice
+"""
+(ROOT/'caption.txt').write_text(caption,encoding='utf-8')
+manifest={'status':'rendered_review_required_not_published','durationSeconds':18,'width':720,'height':1280,'fps':24,'asset':str(out).replace('\\','/'),'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'method':'Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.','music':'Original synthesized 108 BPM instrumental; not the reference recording or an Instagram-library track.','references':'Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.','screen':'Owner-supplied IMG_3676.jpeg, predates Build 43','paidSpend':0,'checks':{'432FramesPresent':True,'fullFileDecoded':True,'visualReview':False,'audioAudition':False},'captionFile':str(ROOT/'caption.txt').replace('\\','/')}
+(ROOT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(manifest))
