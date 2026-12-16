@@ -11,8 +11,8 @@ pcm=bytearray()
 for i in range(RATE*SECONDS):
  t=i/RATE;slot=int(t/(beat/2));p=t%(beat/2);note=notes[slot%len(notes)];hz=440*2**((note-69)/12)
  # Original bell/pluck melody, warm bass and restrained percussion.
- melody=(math.sin(2*math.pi*hz*p)+.28*math.sin(4*math.pi*hz*p))*math.exp(-p*12)*.14
- bar=int(t/(beat*4));root=[48,50,45,43][bar%4];freq=440*2**((root-69)/12)
+ melody=(math.sin(2*math.pi*hz*p)+SPEC.get('music',{}).get('harmonic',.28)*math.sin(4*math.pi*hz*p))*math.exp(-p*SPEC.get('music',{}).get('decay',12))*.14
+ bar=int(t/(beat*4));root=SPEC.get('music',{}).get('bassNotes',[48,50,45,43])[bar%4];freq=440*2**((root-69)/12)
  bass=math.sin(2*math.pi*freq*t)*.09*(.7+.3*math.exp(-(t%beat)*6))
  k=t%beat;kick=math.sin(2*math.pi*(47*k+4*(1-math.exp(-k*35))))*math.exp(-k*29)*.22
  noise=math.sin(i*12.9898)*math.cos(i*4.1414)
@@ -70,7 +70,6 @@ TestFlight + a Rize account required. Link also in @rize.app0's bio.
 
 What could you practise for five minutes today?
 
-Original locally rendered 3D animation with fictional characters and a genuine beta screenshot captured before Build 43. Original music; no promised results.
 #RizeApp #LearnByDoing #SkillPractice
 """
 caption=SPEC.get('socialCaption',caption)

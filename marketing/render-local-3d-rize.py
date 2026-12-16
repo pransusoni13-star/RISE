@@ -190,7 +190,7 @@ im=bpy.data.images.load(screenpath);im.pack()
 screenmat=bpy.data.materials.new('Genuine beta screenshot');screenmat.use_nodes=True
 nodes=screenmat.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');tex=nodes.new('ShaderNodeTexImage');tex.image=im
 screenmat.node_tree.links.new(tex.outputs['Color'],em.inputs['Color']);em.inputs['Strength'].default_value=.8;screenmat.node_tree.links.new(em.outputs[0],out.inputs[0])
-bpy.ops.mesh.primitive_plane_add(size=1);screen=bpy.context.object;screen.name='Actual Rize beta capture';screen.parent=phone;screen.location=(0,-.066,0);screen.rotation_euler=(math.pi/2,0,0);screen.scale=(1.11,2.24,1);screen.data.materials.append(screenmat)
+bpy.ops.mesh.primitive_plane_add(size=1);screen=bpy.context.object;screen.name='Actual Rize beta capture';screen.parent=phone;screen.location=(0,-.066,0);screen.rotation_euler=(math.pi/2,0,0);screen.scale=(2.24*im.size[0]/im.size[1],2.24,1);screen.data.materials.append(screenmat)
 for o in [phone,case,screen]:vis(o,145,240)
 
 # Camera and soft studio lighting.

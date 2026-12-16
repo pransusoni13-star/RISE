@@ -58,14 +58,14 @@
     },
     {
       "id": "built-in-ontario",
-      "status": "scheduled_native",
+      "status": "published_verified",
       "scheduledAt": "2026-12-16T15:00:00-05:00",
       "asset": "marketing/animated-character-reels-2026-12-16/built-in-ontario/reel-distinct-audio.mp4",
       "sha256": "7051402e3bd89aa7dbb058a7203319416d4298a1f45d272d72d2569f98e5b2a8",
       "captionFile": "marketing/animated-character-reels-2026-12-16/built-in-ontario/caption-v3.txt",
       "captionSha256": "caa8ef983bede799a677ba4656df5f4720c28c621901078eda3ab4d6c6369d69",
       "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-      "url": null,
+      "url": "https://www.instagram.com/rize.app0/reel/DhBaXxzBXCY/",
       "audio": {
         "name": "Warm relaxed beat",
         "bpm": 84,
@@ -82,18 +82,21 @@
         "wave": "soft",
         "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
       },
-      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged."
+      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged.",
+      "publicationObservedAt": "2026-12-16T23:03:35.660616+00:00",
+      "publishedAt": null,
+      "publicationEvidence": "Authenticated owned Reel page showed Made in Ontario caption, exact beta link, Ontario location and No comments yet. Exact publication timestamp not independently read."
     },
     {
       "id": "predict-before-practice",
-      "status": "scheduled_native",
+      "status": "published_verified",
       "scheduledAt": "2026-12-16T18:00:00-05:00",
       "asset": "marketing/animated-character-reels-2026-12-16/predict-before-practice/reel-distinct-audio.mp4",
       "sha256": "232d3f76476e8d74616e97bcd187dcfc9dd8c89135e5a82de0081f55ca8c606c",
       "captionFile": "marketing/animated-character-reels-2026-12-16/predict-before-practice/caption-v3.txt",
       "captionSha256": "4b170ab56d008d66fed639dcb007f27ae36bd0244d904c1ed6edf0dd5ecfd038",
       "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-      "url": null,
+      "url": "https://www.instagram.com/rize.app0/reel/DhBu9vphvg3/",
       "audio": {
         "name": "Sparse rhythm pulse",
         "bpm": 96,
@@ -110,7 +113,10 @@
         "wave": "rhythm",
         "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
       },
-      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged."
+      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged.",
+      "publicationObservedAt": "2026-12-16T23:05:30.583086+00:00",
+      "publishedAt": null,
+      "publicationEvidence": "Matching full caption and exact TestFlight link visible on authenticated owned profile. Exact publication timestamp not independently read."
     },
     {
       "id": "one-small-mission-beta",
@@ -144,6 +150,6 @@
   "paidPurchaseMade": false,
   "storiesPublished": false,
   "famousSongAdded": false,
-  "lastReconciledAt": "2026-12-16T17:52:00Z",
-  "reconciliationNote": "Two matching Reels visible on profile; remaining three visible in native calendar at 3pm, 6pm and 9pm Toronto. No additional posts created."
+  "lastReconciledAt": "2026-12-16T23:05:30.583086+00:00",
+  "reconciliationNote": "Four matching Reels verified live; 9PM retains its prior native receipt. No extra or duplicate posts created."
 }
