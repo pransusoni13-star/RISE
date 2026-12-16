@@ -1,5 +1,6 @@
 // An original instrumental bed synthesized locally; no samples or commercial recordings.
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const {Buffer}=require('node:buffer');
 const date=process.argv[3]||new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Use an ISO pack date.');
 const root=path.resolve('marketing/instagram-clear-'+date),ffmpeg=process.argv[2];

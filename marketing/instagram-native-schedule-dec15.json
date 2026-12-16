@@ -24,7 +24,11 @@
       "receipt": "Your reel has been shared; new profile link verified.",
       "asset": "marketing/instagram-clear-2026-12-15/study-start/reel-with-music.mp4",
       "sha256": "18e60651150322d90103eecee216a0685c371e893949eae3875415ede9086989",
-      "captionFile": "marketing/instagram-clear-2026-12-15/study-start/caption.txt"
+      "captionFile": "marketing/instagram-clear-2026-12-15/study-start/caption-v2.txt",
+      "originalCaptionFile": "marketing/instagram-clear-2026-12-15/study-start/caption.txt",
+      "captionRevision": 2,
+      "captionSha256": "da6b20369c1e4183bd0aae85eed241c36bc8864efd9b8b2fb3052fbdd09c0956",
+      "captionVerification": "Saved in native editor and read back December 15; published Reel reloaded to verify its updated caption."
     },
     {
       "id": "predict-first",
@@ -34,7 +38,11 @@
       "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
       "asset": "marketing/instagram-clear-2026-12-15/predict-first/reel-with-music.mp4",
       "sha256": "44adffb95228126b0a277ec7ca430a5fbb9bcd45686b0d8a94cc125ffe7afd15",
-      "captionFile": "marketing/instagram-clear-2026-12-15/predict-first/caption.txt"
+      "captionFile": "marketing/instagram-clear-2026-12-15/predict-first/caption-v2.txt",
+      "originalCaptionFile": "marketing/instagram-clear-2026-12-15/predict-first/caption.txt",
+      "captionRevision": 2,
+      "captionSha256": "d76d3f8253468f0b87825c1bef71a7d2dd7f07fae022cffdb416d41a26feeaa0",
+      "captionVerification": "Saved in native editor and read back December 15; published Reel reloaded to verify its updated caption."
     },
     {
       "id": "photo-background",
@@ -44,7 +52,11 @@
       "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
       "asset": "marketing/instagram-clear-2026-12-15/photo-background/reel-with-music.mp4",
       "sha256": "d14567e8bb90ec49eb6e5300af2afdb86db348b804a0af976fd444aa4da42baa",
-      "captionFile": "marketing/instagram-clear-2026-12-15/photo-background/caption.txt"
+      "captionFile": "marketing/instagram-clear-2026-12-15/photo-background/caption-v2.txt",
+      "originalCaptionFile": "marketing/instagram-clear-2026-12-15/photo-background/caption.txt",
+      "captionRevision": 2,
+      "captionSha256": "66fd10a78ca8365f3b203be884151405bb451ceeea0c1316d81788846b28677e",
+      "captionVerification": "Saved in native editor and read back December 15; published Reel reloaded to verify its updated caption."
     },
     {
       "id": "small-goal",
@@ -54,7 +66,11 @@
       "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
       "asset": "marketing/instagram-clear-2026-12-15/small-goal/reel-with-music.mp4",
       "sha256": "34d7bf66a09c71579878d105b72978c23c4c47966a9e25f41eb976706698856f",
-      "captionFile": "marketing/instagram-clear-2026-12-15/small-goal/caption.txt"
+      "captionFile": "marketing/instagram-clear-2026-12-15/small-goal/caption-v2.txt",
+      "originalCaptionFile": "marketing/instagram-clear-2026-12-15/small-goal/caption.txt",
+      "captionRevision": 2,
+      "captionSha256": "87fa014724ae2b29150e8b0efc36309817ba43724450823b24366b30cf39b615",
+      "captionVerification": "Saved in native editor and read back December 15; published Reel reloaded to verify its updated caption."
     },
     {
       "id": "notice-mistake",
@@ -64,7 +80,11 @@
       "receipt": "Your reel has been scheduled; matching caption and time verified in the native calendar.",
       "asset": "marketing/instagram-clear-2026-12-15/notice-mistake/reel-with-music.mp4",
       "sha256": "b2947a12426d5812e635042ec4cf11508dff6375a5f43d3852dd29aa6e03ced9",
-      "captionFile": "marketing/instagram-clear-2026-12-15/notice-mistake/caption.txt"
+      "captionFile": "marketing/instagram-clear-2026-12-15/notice-mistake/caption-v2.txt",
+      "originalCaptionFile": "marketing/instagram-clear-2026-12-15/notice-mistake/caption.txt",
+      "captionRevision": 2,
+      "captionSha256": "d26f6f9a271f3077bd7ef24a807001e4d189c8bbc7cd3d98ce39f0ff7acf88a5",
+      "captionVerification": "Saved in native editor and read back December 15; published Reel reloaded to verify its updated caption."
     }
   ],
   "initialInsights": {
