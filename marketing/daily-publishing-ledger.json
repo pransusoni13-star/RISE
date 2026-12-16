@@ -1,5 +1,5 @@
 {
-  "updatedToronto": "2026-12-15",
+  "updatedToronto": "2026-12-16",
   "maximumPaidSpend": 0,
   "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
   "schedule": "Five daily Instagram runs: 09:00, 12:00, 15:00, 18:00 and 21:00 America/Toronto",
@@ -189,14 +189,15 @@
       "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
       "instagram": {
         "account": "rize.app0",
-        "status": "scheduled_native",
+        "status": "published_verified",
         "scheduledAt": "2026-12-16T09:00:00-05:00",
-        "url": null,
+        "url": "https://www.instagram.com/rize.app0/reel/DhAxKk_hPYq/",
         "publishedAt": null,
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T17:52:00Z"
       },
       "attributedInstalls": null
     },
@@ -208,14 +209,15 @@
       "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
       "instagram": {
         "account": "rize.app0",
-        "status": "scheduled_native",
+        "status": "published_verified",
         "scheduledAt": "2026-12-16T12:00:00-05:00",
-        "url": null,
+        "url": "https://www.instagram.com/rize.app0/reel/DhBFyNGB7OM/",
         "publishedAt": null,
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T17:52:00Z"
       },
       "attributedInstalls": null
     },

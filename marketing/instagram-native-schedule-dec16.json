@@ -14,25 +14,28 @@
   "posts": [
     {
       "id": "saved-tips-to-first-try",
-      "status": "scheduled_native",
+      "status": "published_verified",
       "scheduledAt": "2026-12-16T09:00:00-05:00",
       "asset": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/reel-final.mp4",
       "sha256": "30488f09bf47adf6a34414d1e7c8ef34e387ec60c3cbc9d17f16f01a1a5040d8",
       "captionFile": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/caption-v2.txt",
       "captionSha256": "85a1b9541d9e1d5a8b2da555d1a81f4970d39ea344dc66a612ef6e00feed5f2c",
       "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-      "url": null
+      "url": "https://www.instagram.com/rize.app0/reel/DhAxKk_hPYq/",
+      "publicationObservedAt": "2026-12-16T17:52:00Z",
+      "publishedAt": null,
+      "publicationEvidence": "Matching full caption and Reel URL visible on authenticated owned profile. Exact publish time not independently read."
     },
     {
       "id": "what-is-todays-mission",
-      "status": "scheduled_native",
+      "status": "published_verified",
       "scheduledAt": "2026-12-16T12:00:00-05:00",
       "asset": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/reel-distinct-audio.mp4",
       "sha256": "ef3c11b42093f3e845e7af4e403bebc9008191208edc98519fbd12963f874b5e",
       "captionFile": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/caption-v2.txt",
       "captionSha256": "3da6df467015b5e3fbf8e3ec5792dee061b4ea35274dae4fff982e127f10e469",
       "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-      "url": null,
+      "url": "https://www.instagram.com/rize.app0/reel/DhBFyNGB7OM/",
       "audio": {
         "name": "Bouncy plucked groove",
         "bpm": 112,
@@ -48,7 +51,10 @@
         ],
         "wave": "pluck",
         "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
-      }
+      },
+      "publicationObservedAt": "2026-12-16T17:52:00Z",
+      "publishedAt": null,
+      "publicationEvidence": "Matching full caption and Reel URL visible on authenticated owned profile. Exact publish time not independently read."
     },
     {
       "id": "built-in-ontario",
@@ -134,5 +140,7 @@
   ],
   "paidPurchaseMade": false,
   "storiesPublished": false,
-  "famousSongAdded": false
+  "famousSongAdded": false,
+  "lastReconciledAt": "2026-12-16T17:52:00Z",
+  "reconciliationNote": "Two matching Reels visible on profile; remaining three visible in native calendar at 3pm, 6pm and 9pm Toronto. No additional posts created."
 }

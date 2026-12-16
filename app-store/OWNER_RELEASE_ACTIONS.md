@@ -1,4 +1,10 @@
-# Remaining release actions for Build 42
+# Remaining release actions for Build 43
+
+Updated 16 December 2026 (Toronto): **1.0.2 (43) is submitted and WAITING_FOR_REVIEW**, verified from both the Apple version and review submission. Build 43 is VALID and available to the internal and public TestFlight groups. The installed name and welcome/header wordmarks now use Rize/RIZE. Reviewer login and the revised review notes were verified. See [Build 43 review receipt](build-43-review-submission.json) and [Build 43 preparation receipt](build-43-store-preparation.json).
+
+Build 43 replaced Build 42 at the owner's request. The previous review was cancelled before the new submission; no duplicate review remains intended. Release remains **MANUAL**. Current Build 43 iPhone QA and final-interface screenshots are still pending. The Build 38 owner attestation and December 15 screenshot provenance below remain historical evidence, not Build 43 testing. Apple approval and public availability have not been claimed.
+
+## Historical Build 42 preparation and retained evidence
 
 Updated 15 December 2026 (Toronto). **1.0.2 (42) was submitted to Apple for App Store review**, with status **WAITING_FOR_REVIEW** read back from both the version and review submission. Release type is **MANUAL**, so approval will not automatically publish the app. The binary is VALID and available to internal and public TestFlight testers. Review instructions and reviewer login were verified. See [review receipt](build-42-review-submission.json) and [preparation receipt](build-42-store-preparation.json).
 

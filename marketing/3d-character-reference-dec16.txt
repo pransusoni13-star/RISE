@@ -61,8 +61,9 @@ Use the same track only if identified and available for this account/use through
 or the owner supplies an appropriately licensed source. Do not rip it from the screen recording.
 If unavailable, disclose that fact and propose a similar licensed/original soundtrack.
 
-Current constraint
-No connected generative-video tool. fal was found in the plugin directory with video generation,
-cost estimation and free-request-availability tools. Connection and an actual free availability check
-are required before claiming a free moving-3D generation is possible.
+Current constraint — updated after setup on 16 December
+fal is connected. Home reports balance_exhausted and no free generations for this chat.
+No video generation or purchase was started. The owner's spending limit remains zero.
+Do not automatically retry paid work or repeatedly poll billing. Revisit only when the owner
+reports changed allowance, credits or account; check exact request eligibility before running.
 The existing five scheduled 2D files remain unchanged and are not represented as this new brief's output.
