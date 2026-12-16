@@ -1,6 +1,6 @@
-Listing rename: Rize is the new App Store name for RISE. Build 41 still displays RISE inside the installed app; it is the same app and account service.
+Listing rename: Rize is the new App Store name for RISE. Build 42 still displays RISE inside the installed app; it is the same app and account service.
 
-Rize: Daily Skill Missions 1.0.2 (41) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
+Rize: Daily Skill Missions 1.0.2 (42) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
 
 Review path:
 1. Use the demo credentials provided separately in Review Information. New users create an account, select a goal and 5, 10 or 20 minutes, then see an optional replayable tour.
@@ -17,4 +17,5 @@ The account API can need a wake-up after inactivity. This version starts a share
 
 Account deletion: Settings → Delete My RISE Data or Delete Account Everywhere. Owned private evidence files are removed with local data. Account export/deletion may require recent sign-in. No passwords or private evidence need to be sent to support.
 
-Build 41 retains owner-scoped draft recovery, replayable tours, Canadian English display text, background video pause, protected storage and Reduce Motion support. Capture prevention applies to credential screens; ordinary mission screenshots are allowed. Optional progress sharing previews counts and excludes private goals, evidence, notes and account details. Friend invitations explain TestFlight. CrossIndie is disabled. These controls do not guarantee against every capture or interruption.
+Build 42 retains owner-scoped draft recovery, replayable tours, Canadian English display text, background video pause, protected storage and Reduce Motion support. Capture prevention applies to credential screens; ordinary mission screenshots are allowed. Optional progress sharing previews counts and excludes private goals, evidence, notes and account details. Friend invitations explain TestFlight. CrossIndie is disabled. These controls do not guarantee against every capture or interruption.
+

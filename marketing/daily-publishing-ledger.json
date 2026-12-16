@@ -13,7 +13,7 @@
       "review": "Four slides visually reviewed, including the final card at 390 pixels wide and vertical layout. Extra right/bottom space in vertical assets for platform controls; actual platform preview still required before publishing. Specific three-step Rize explanation, alt text and eight-second cards. Final MP4 fully decoded without errors.",
       "instagram": {
         "account": "rize.app0",
-        "status": "prepared_not_published",
+        "status": "held_for_motion_revision",
         "url": null,
         "publishedAt": null,
         "views": null,
@@ -29,7 +29,7 @@
         "saves": null,
         "linkClicks": null
       },
-      "blocker": "Manual browser handoff remains pending; publishing access has not been verified.",
+      "blocker": "Owner now requests moving video; preserve this earlier slideshow draft without publishing.",
       "attributedInstalls": null
     },
     {
@@ -67,7 +67,7 @@
       "review": "Four-slide contact sheet, full-size code/practice and vertical samples visually reviewed. Both JavaScript example outputs verified. Final 32-second MP4 fully decoded without errors. Caption and alt text saved; nothing posted.",
       "instagram": {
         "account": "rize.app0",
-        "status": "prepared_not_published",
+        "status": "held_for_motion_revision",
         "url": null,
         "publishedAt": null,
         "views": null,
@@ -83,7 +83,7 @@
         "saves": null,
         "linkClicks": null
       },
-      "blocker": "Owner verification handoff has not been returned. Gmail connector still requires reauthentication.",
+      "blocker": "Owner now requests moving video; preserve this earlier slideshow draft without publishing.",
       "attributedInstalls": null
     },
     {
@@ -180,6 +180,101 @@
         "linkClicks": null
       },
       "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-saved-tips-to-first-try",
+      "topic": "Relatable illustrated story",
+      "assets": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/reel-final.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-16T09:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-what-is-todays-mission",
+      "topic": "Real product demonstration",
+      "assets": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-16T12:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-built-in-ontario",
+      "topic": "Factual product-building story",
+      "assets": "marketing/animated-character-reels-2026-12-16/built-in-ontario/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-16T15:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-predict-before-practice",
+      "topic": "Educational example",
+      "assets": "marketing/animated-character-reels-2026-12-16/predict-before-practice/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-16T18:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-one-small-mission-beta",
+      "topic": "Factual beta invitation",
+      "assets": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "scheduledAt": "2026-12-16T21:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+      },
+      "attributedInstalls": null
     }
   ],
   "testerObservations": [
@@ -198,5 +293,5 @@
   ],
   "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it.",
   "dailyLimit": "Five Instagram posts per Toronto date, counting native schedules and manual publications; TikTok remains at most one daily.",
-  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec15.json"
+  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec16.json"
 }

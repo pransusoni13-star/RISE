@@ -1,0 +1,138 @@
+{
+  "verifiedAt": "2026-12-16T04:39:20.239Z",
+  "account": "rize.app0",
+  "dateToronto": "2026-12-16",
+  "scheduleUrl": "https://www.instagram.com/scheduled_content/",
+  "postDefaults": {
+    "location": "Ontario, Canada",
+    "collaborators": [],
+    "aiLabel": false,
+    "hideLikeAndViewCounts": true,
+    "commentsEnabled": true,
+    "sharingCountControl": "not exposed by publisher"
+  },
+  "posts": [
+    {
+      "id": "saved-tips-to-first-try",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-16T09:00:00-05:00",
+      "asset": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/reel-final.mp4",
+      "sha256": "30488f09bf47adf6a34414d1e7c8ef34e387ec60c3cbc9d17f16f01a1a5040d8",
+      "captionFile": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/caption-v2.txt",
+      "captionSha256": "85a1b9541d9e1d5a8b2da555d1a81f4970d39ea344dc66a612ef6e00feed5f2c",
+      "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+      "url": null
+    },
+    {
+      "id": "what-is-todays-mission",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-16T12:00:00-05:00",
+      "asset": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/reel-distinct-audio.mp4",
+      "sha256": "ef3c11b42093f3e845e7af4e403bebc9008191208edc98519fbd12963f874b5e",
+      "captionFile": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/caption-v2.txt",
+      "captionSha256": "3da6df467015b5e3fbf8e3ec5792dee061b4ea35274dae4fff982e127f10e469",
+      "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+      "url": null,
+      "audio": {
+        "name": "Bouncy plucked groove",
+        "bpm": 112,
+        "notes": [
+          60,
+          64,
+          67,
+          72,
+          67,
+          64,
+          62,
+          67
+        ],
+        "wave": "pluck",
+        "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
+      }
+    },
+    {
+      "id": "built-in-ontario",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-16T15:00:00-05:00",
+      "asset": "marketing/animated-character-reels-2026-12-16/built-in-ontario/reel-distinct-audio.mp4",
+      "sha256": "7051402e3bd89aa7dbb058a7203319416d4298a1f45d272d72d2569f98e5b2a8",
+      "captionFile": "marketing/animated-character-reels-2026-12-16/built-in-ontario/caption-v2.txt",
+      "captionSha256": "ac0800a22e68613f1e5b86a8e8144ff59bd61567c1d3a3d87f48afe406f7e750",
+      "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+      "url": null,
+      "audio": {
+        "name": "Warm relaxed beat",
+        "bpm": 84,
+        "notes": [
+          57,
+          60,
+          64,
+          67,
+          64,
+          60,
+          55,
+          60
+        ],
+        "wave": "soft",
+        "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
+      }
+    },
+    {
+      "id": "predict-before-practice",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-16T18:00:00-05:00",
+      "asset": "marketing/animated-character-reels-2026-12-16/predict-before-practice/reel-distinct-audio.mp4",
+      "sha256": "232d3f76476e8d74616e97bcd187dcfc9dd8c89135e5a82de0081f55ca8c606c",
+      "captionFile": "marketing/animated-character-reels-2026-12-16/predict-before-practice/caption-v2.txt",
+      "captionSha256": "029f8b8ae36749b3f29181c6e7532479fa3d0bafa1c170f70637be1aa11c44ae",
+      "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+      "url": null,
+      "audio": {
+        "name": "Sparse rhythm pulse",
+        "bpm": 96,
+        "notes": [
+          60,
+          0,
+          67,
+          0,
+          60,
+          0,
+          64,
+          0
+        ],
+        "wave": "rhythm",
+        "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
+      }
+    },
+    {
+      "id": "one-small-mission-beta",
+      "status": "scheduled_native",
+      "scheduledAt": "2026-12-16T21:00:00-05:00",
+      "asset": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/reel-distinct-audio.mp4",
+      "sha256": "3094b683abf5c6f0a5a62364df492920059fa0413b2c23134f46fe06d827630e",
+      "captionFile": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/caption-v2.txt",
+      "captionSha256": "532d8aa0af6b23465d6dfd7a05aea64517f363e84dcd19d7686d63be65613c8b",
+      "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+      "url": null,
+      "audio": {
+        "name": "Bright electronic arpeggio",
+        "bpm": 124,
+        "notes": [
+          62,
+          66,
+          69,
+          74,
+          69,
+          66,
+          64,
+          69
+        ],
+        "wave": "bright",
+        "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
+      }
+    }
+  ],
+  "paidPurchaseMade": false,
+  "storiesPublished": false,
+  "famousSongAdded": false
+}
