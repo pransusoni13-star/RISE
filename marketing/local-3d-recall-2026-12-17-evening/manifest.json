@@ -75,12 +75,13 @@
     "musicDucked": true,
     "conversationPerformance": true
   },
-  "intendedSlot": "2026-12-17T18:00:00-05:00",
+  "intendedSlot": "2026-12-17T15:00:00-05:00",
   "scheduledAt": null,
   "publisherDisclosure": {
     "disclosureVerificationPending": true,
     "uploaded": false,
     "reason": "Existing morning film label persistence requires trustworthy native/mobile verification before additional voiced uploads."
   },
-  "screenProvenance": "Owner supplied IMG_3677.jpeg, 15 December capture before Build43; internal record only, no exact-build claim in public copy."
+  "screenProvenance": "Owner supplied IMG_3677.jpeg, 15 December capture before Build43; internal record only, no exact-build claim in public copy.",
+  "creativeVarietyReviewPending": true
 }

@@ -122,9 +122,10 @@
       "Free iPhone beta."
     ]
   ],
-  "socialCaption": "Give your memory 30 seconds. \ud83e\udde0\n\nAfter a short lesson:\n1\ufe0f\u20e3 Close the video or notes.\n2\ufe0f\u20e3 Explain one idea in your own words.\n3\ufe0f\u20e3 Check what you missed and try that part again.\n\nRize brings examples, guided practice and quizzes into a clear daily mission.\nTry the free iPhone beta: https://testflight.apple.com/join/gwYy6GNr\nTestFlight + a Rize account required. Link in @rize.app0's bio.\n\nWhich skill are you practising this week?\n\n#RizeApp #StudySkills #ActiveRecall",
+  "socialCaption": "Give your memory 30 seconds. 🧠\n\nAfter a short lesson:\n1️⃣ Close the video or notes.\n2️⃣ Explain one idea in your own words.\n3️⃣ Check what you missed and try that part again.\n\nRize brings examples, guided practice and quizzes into a clear daily mission.\nTry the free iPhone beta: https://testflight.apple.com/join/gwYy6GNr\nTestFlight + a Rize account required. Link in @rize.app0's bio.\n\nWhich skill are you practising this week?\n\n#RizeApp #StudySkills #ActiveRecall",
   "conversationPerformance": true,
   "voiceEngine": "Piper local neural TTS",
   "showScreenProvenance": false,
-  "intendedSlot": "2026-12-17T18:00:00-05:00"
+  "intendedSlot": "2026-12-17T15:00:00-05:00",
+  "creativeVarietyReviewPending": true
 }

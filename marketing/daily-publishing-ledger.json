@@ -2,7 +2,7 @@
   "updatedToronto": "2026-12-16",
   "maximumPaidSpend": 0,
   "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
-  "schedule": "From 17 December: two Instagram slots, 09:00 and 18:00 America/Toronto; 21:00 is reconciliation and next-day preparation. December 16 retains the five already approved native posts.",
+  "schedule": "Two Instagram slots only: 09:00 and 15:00 America/Toronto. 21:00 is reporting/preparation, never a third post.",
   "posts": [
     {
       "contentId": "2026-12-14-study-missing-condition",
@@ -321,7 +321,7 @@
       "instagram": {
         "account": "rize.app0",
         "status": "reviewed_held_for_disclosure_verification",
-        "intendedSlot": "2026-12-17T18:00:00-05:00",
+        "intendedSlot": "2026-12-17T15:00:00-05:00",
         "scheduledAt": null,
         "url": null,
         "publishedAt": null,
@@ -330,7 +330,8 @@
         "linkClicks": null,
         "disclosureVerificationPending": true
       },
-      "attributedInstalls": null
+      "attributedInstalls": null,
+      "creativeVarietyReviewPending": true
     }
   ],
   "testerObservations": [
