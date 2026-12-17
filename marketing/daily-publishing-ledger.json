@@ -2,7 +2,7 @@
   "updatedToronto": "2026-12-16",
   "maximumPaidSpend": 0,
   "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
-  "schedule": "Two Instagram slots only: 09:00 and 15:00 America/Toronto. 21:00 is reporting/preparation, never a third post.",
+  "schedule": "Exactly two daily slots:16:00 and20:00 America/Toronto.21:00 reporting/preparation only.",
   "posts": [
     {
       "contentId": "2026-12-14-study-missing-condition",
@@ -308,7 +308,9 @@
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "disclosureVerificationPending": true
+        "disclosureVerificationPending": true,
+        "requestedRescheduleAt": "2026-12-17T16:00:00-05:00",
+        "reconciliationPending": true
       },
       "attributedInstalls": null
     },
@@ -343,7 +345,7 @@
       "instagram": {
         "account": "rize.app0",
         "status": "reviewed_held_for_disclosure_verification",
-        "intendedSlot": "2026-12-17T15:00:00-05:00",
+        "intendedSlot": "2026-12-17T20:00:00-05:00",
         "scheduledAt": null,
         "url": null,
         "publishedAt": null,
@@ -371,5 +373,10 @@
   ],
   "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it.",
   "dailyLimit": "Two reviewed original talking 3D Instagram videos per Toronto date from December 17; no catch-up batching. December 16 is the existing five-post exception. TikTok at most one/day if authenticated.",
-  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec17.json"
+  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec17.json",
+  "currentAccess": {
+    "instagram": "signed_out",
+    "observedAt": "2026-12-17T20:41:03.136869+00:00",
+    "ownerReportedNoDecember17Posts": true
+  }
 }

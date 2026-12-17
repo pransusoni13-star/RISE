@@ -10,7 +10,7 @@ Put this exact link in EVERY caption, together with the verified link-in-bio
 instruction. Never claim Instagram caption links are clickable. Beta is free
 on iPhone; TestFlight and a Rize account are required.
 
-Current daily Instagram slots from December 17: 9am and 3pm America/Toronto.
+Current daily Instagram slots from December 17: 4pm and 8pm America/Toronto.
 The 9pm automation run is a report/reconciliation and next-day preparation slot.
 December 16's already approved five-post pack is historical, not the future cap.
 Updated automation: 51ba33e5-c138-4e6f-b025-38e9ea4ca412.
@@ -119,3 +119,5 @@ must not be overwritten; compare hashes and topics before scheduling. Do not
 reuse the built-in five examples as if they were fresh content every day.
 
 Latest owner direction: strict maximum TWO Reels daily, 9AM morning and 3PM afternoon Toronto. 9PM is reporting only. Avoid similar creative: vary scenarios, settings, action, characters and demonstrations; caption/music changes alone are insufficient. Skip weak repetitions rather than fill slots. Historical December16 five-post exception is complete.
+
+December17 owner override: exactly2 daily at4PM/8PM Toronto;9PM report only. Instagram signed out after password change. Owner reports neither video published; reconcile actual live/queue before any scheduling. AppStore approval is owner-reported, public availability unverified. Do not replace beta bio/link until public listing verified.
