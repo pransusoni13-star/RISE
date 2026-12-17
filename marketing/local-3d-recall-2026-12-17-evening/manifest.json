@@ -1,5 +1,5 @@
 {
-  "status": "reviewed_held_for_disclosure_verification",
+  "status": "superseded_do_not_publish",
   "durationSeconds": 18,
   "width": 720,
   "height": 1280,
@@ -83,5 +83,6 @@
     "reason": "Existing morning film label persistence requires trustworthy native/mobile verification before additional voiced uploads."
   },
   "screenProvenance": "Owner supplied IMG_3677.jpeg, 15 December capture before Build43; internal record only, no exact-build claim in public copy.",
-  "creativeVarietyReviewPending": true
+  "creativeVarietyReviewPending": true,
+  "replacement": "marketing/local-3d-classroom-2026-12-17-afternoon"
 }

@@ -71,6 +71,9 @@ for name in ['Maya','Theo']:
   mouth.keyframe_insert(data_path='scale',frame=frame);mouth.keyframe_insert(data_path='hide_render',frame=frame)
   teeth.keyframe_insert(data_path='hide_render',frame=frame);smile.keyframe_insert(data_path='hide_render',frame=frame)
   teeth.location.z=-.215+(.008+.072*amp)*.6;teeth.keyframe_insert(data_path='location',frame=frame)
+if spec.get('sceneVariant')=='recall_classroom':
+ import runpy
+ runpy.run_path('marketing/style-recall-classroom.py',init_globals={'SPEC':spec,'ENVELOPES':envelopes})
 bpy.ops.wm.save_as_mainfile(filepath=ROOT+'/rize-talking-characters.blend')
 frames=[24,96,168,264,348,408] if '--preview' in sys.argv else range(1,433)
 for frame in frames:

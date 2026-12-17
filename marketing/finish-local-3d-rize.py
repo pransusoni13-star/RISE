@@ -12,6 +12,10 @@ for i in range(RATE*SECONDS):
  t=i/RATE;slot=int(t/(beat/2));p=t%(beat/2);note=notes[slot%len(notes)];hz=440*2**((note-69)/12)
  # Original bell/pluck melody, warm bass and restrained percussion.
  melody=(math.sin(2*math.pi*hz*p)+SPEC.get('music',{}).get('harmonic',.28)*math.sin(4*math.pi*hz*p))*math.exp(-p*SPEC.get('music',{}).get('decay',12))*.14
+ if SPEC.get('music',{}).get('style')=='wooden-mallets':
+  # A slower wooden-mallet phrase with a separate timbre and rhythm.
+  p=t%beat;note=notes[int(t/beat)%len(notes)];hz=440*2**((note-69)/12)
+  melody=(math.sin(2*math.pi*hz*p)*math.exp(-p*7)+.35*math.sin(6*math.pi*hz*p)*math.exp(-p*22))*.17
  bar=int(t/(beat*4));root=SPEC.get('music',{}).get('bassNotes',[48,50,45,43])[bar%4];freq=440*2**((root-69)/12)
  bass=math.sin(2*math.pi*freq*t)*.09*(.7+.3*math.exp(-(t%beat)*6))
  k=t%beat;kick=math.sin(2*math.pi*(47*k+4*(1-math.exp(-k*35))))*math.exp(-k*29)*.22
@@ -19,6 +23,7 @@ for i in range(RATE*SECONDS):
  hat=noise*math.exp(-p*130)*.035
  snare=0
  if int(t/beat)%2:snare=noise*math.exp(-k*40)*.065
+ if SPEC.get('music',{}).get('style')=='wooden-mallets':kick*=.22;snare=0;hat*=.35
  # A subtle success chime at the story's reaction cut, not a borrowed sample.
  chime=0
  for onset,nn in [(14,72),(14.14,76),(14.28,79)]:
@@ -33,10 +38,13 @@ ff=imageio_ffmpeg.get_ffmpeg_exe();out=ROOT/SPEC.get('filename','rize-one-small-
 font=Path('.pytest_cache/release-audit/local3d-caption-font.ttf');shutil.copyfile('C:/Windows/Fonts/arialbd.ttf',font)
 typework=ROOT/'typography';typework.mkdir(exist_ok=True)
 filters=[]
-def text(body,y,size,start=0,end=18,colour='white'):
+if SPEC.get('captionPanel'):
+ filters+=['drawbox=x=18:y=142:w=684:h=139:color=0xF4F5EC@0.96:t=fill',"drawbox=x=28:y=963:w=664:h=100:color=0xF4F5EC@0.96:t=fill:enable='between(t,16,18)'"]
+def text(body,y,size,start=0,end=18,colour=None):
+ colour=colour or SPEC.get('captionColour','white')
  p=typework/f'line-{len(filters)}.txt';p.write_text(body,encoding='utf-8')
  filters.append(f"drawtext=fontfile='{font.as_posix()}':textfile='{p.as_posix()}':fontcolor={colour}:fontsize={size}:x=(w-text_w)/2:y={y}:shadowcolor=black@0.40:shadowx=1:shadowy=2:enable='between(t,{start},{end})'")
-text('R I Z E',78,25,colour='0x9BF0C1')
+text('R I Z E',78,25,colour=SPEC.get('brandColour','0x9BF0C1'))
 for a,b,l1,l2 in SPEC.get('captions',[(0,3,'Saved every tip.','Started none?'),(3,6,'One small task.','Start there.'),(6,10,'Your next step.','Right here.'),(10,14,'Try it.','Notice one thing.'),(14,16,'Keep the lesson.','Try again.'),(16,18,'A little practice.','Rize.')]):
  text(l1,157,43,a,b-.001);text(l2,213,43,a,b-.001)
 if SPEC.get('showScreenProvenance',True):text('Actual beta screenshot · captured before Build 43',1085,16,6,9.999)

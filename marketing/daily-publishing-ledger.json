@@ -320,7 +320,7 @@
       "review": "18s full decode; six final phone-width compositions, genuine screenshot, dialogue timing and speech-timed mouth/body performance reviewed. Audio measured, not auditioned. Different characters, 94 BPM original music and clean caption.",
       "instagram": {
         "account": "rize.app0",
-        "status": "reviewed_held_for_disclosure_verification",
+        "status": "superseded_do_not_publish",
         "intendedSlot": "2026-12-17T15:00:00-05:00",
         "scheduledAt": null,
         "url": null,
@@ -331,7 +331,28 @@
         "disclosureVerificationPending": true
       },
       "attributedInstalls": null,
-      "creativeVarietyReviewPending": true
+      "creativeVarietyReviewPending": true,
+      "replacement": "marketing/local-3d-classroom-2026-12-17-afternoon"
+    },
+    {
+      "contentId": "2026-12-17-classroom-recall-talking-3d",
+      "topic": "active recall",
+      "hook": "watched versus learnt",
+      "assets": "marketing/local-3d-classroom-2026-12-17-afternoon",
+      "review": "Full18s decode, six final phone-width compositions reviewed; readable contrast backing, new classroom and character silhouettes, book closing, inward speech/mouth/body animation and genuine Learn screenshot. Original94BPM mallet music. Actual listening unavailable.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "reviewed_held_for_disclosure_verification",
+        "intendedSlot": "2026-12-17T15:00:00-05:00",
+        "scheduledAt": null,
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "disclosureVerificationPending": true
+      },
+      "attributedInstalls": null
     }
   ],
   "testerObservations": [

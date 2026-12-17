@@ -1,0 +1,68 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "I watched. Did I learn?",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 1.7021768707482994,
+    "tempoFactor": 1,
+    "timedSeconds": 1.6987291666666666,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-0.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "Close it. Try from memory.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 2.213015873015873,
+    "tempoFactor": 1,
+    "timedSeconds": 2.2033125,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-1.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "Rize gives me examples and practice.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 2.3568253968253967,
+    "tempoFactor": 1,
+    "timedSeconds": 2.3529375,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-2.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Explain one idea. Then check it.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 2.839954648526077,
+    "tempoFactor": 1,
+    "timedSeconds": 2.8297916666666665,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-3.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "I missed a step.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 1.0913378684807256,
+    "tempoFactor": 1,
+    "timedSeconds": 1.0913333333333333,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-4.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Try your first mission.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 1.4628571428571429,
+    "tempoFactor": 1,
+    "timedSeconds": 1.4537083333333334,
+    "sourceFile": "marketing/local-3d-classroom-2026-12-17-afternoon/voice-5.wav"
+  }
+]
