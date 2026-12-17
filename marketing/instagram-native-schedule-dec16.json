@@ -120,14 +120,14 @@
     },
     {
       "id": "one-small-mission-beta",
-      "status": "scheduled_native",
+      "status": "published_verified",
       "scheduledAt": "2026-12-16T21:00:00-05:00",
       "asset": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/reel-distinct-audio.mp4",
       "sha256": "3094b683abf5c6f0a5a62364df492920059fa0413b2c23134f46fe06d827630e",
       "captionFile": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/caption-v3.txt",
       "captionSha256": "a275c7aee20cb12a7cf9b30c36bad106e7bf3b8c4e77120452d618d2821bc630",
       "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-      "url": null,
+      "url": "https://www.instagram.com/rize.app0/reel/DhCDjjjhW2q/",
       "audio": {
         "name": "Bright electronic arpeggio",
         "bpm": 124,
@@ -144,12 +144,15 @@
         "wave": "bright",
         "licence": "Original locally synthesized composition, no borrowed song or samples; not a claimed trending Instagram track."
       },
-      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged."
+      "captionRevisionNote": "Owner requested technical footer removal; saved and read back in native calendar 16 December. Media unchanged.",
+      "publicationObservedAt": "2026-12-17T02:35:06.247297+00:00",
+      "publishedAt": null,
+      "publicationEvidence": "Matching full photography-practice caption and exact beta link visible on authenticated owned profile; 55 profile posts. No exact publish timestamp independently read."
     }
   ],
   "paidPurchaseMade": false,
   "storiesPublished": false,
   "famousSongAdded": false,
-  "lastReconciledAt": "2026-12-16T23:05:30.583086+00:00",
-  "reconciliationNote": "Four matching Reels verified live; 9PM retains its prior native receipt. No extra or duplicate posts created."
+  "lastReconciledAt": "2026-12-17T02:35:06.247297+00:00",
+  "reconciliationNote": "All five approved December16 Reels verified live. No added or duplicate uploads."
 }

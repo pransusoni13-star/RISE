@@ -193,11 +193,21 @@
         "scheduledAt": "2026-12-16T09:00:00-05:00",
         "url": "https://www.instagram.com/rize.app0/reel/DhAxKk_hPYq/",
         "publishedAt": null,
-        "views": null,
-        "saves": null,
+        "views": 90,
+        "saves": 0,
         "linkClicks": null,
         "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
-        "publicationObservedAt": "2026-12-16T17:52:00Z"
+        "publicationObservedAt": "2026-12-16T17:52:00Z",
+        "shares": 0,
+        "likes": 3,
+        "comments": 0,
+        "viewers": 59,
+        "accountsEngaged": 3,
+        "follows": 0,
+        "profileActivity": 0,
+        "nonFollowerViewPercentage": 86.7,
+        "metricsObservedAt": "2026-12-17T02:35:06.247297+00:00",
+        "watchTimeSeconds": null
       },
       "attributedInstalls": null
     },
@@ -271,14 +281,15 @@
       "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
       "instagram": {
         "account": "rize.app0",
-        "status": "scheduled_native",
+        "status": "published_verified",
         "scheduledAt": "2026-12-16T21:00:00-05:00",
-        "url": null,
+        "url": "https://www.instagram.com/rize.app0/reel/DhCDjjjhW2q/",
         "publishedAt": null,
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar."
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-17T02:35:06.247297+00:00"
       },
       "attributedInstalls": null
     },
