@@ -301,16 +301,17 @@
       "review": "18-second H264/AAC fully decoded; six compositions, real app screenshot, inward head turns, listening/gestures and speech-timed mouths inspected. Piper neural speech generated locally. Audio levels measured; actual listening not claimed.",
       "instagram": {
         "account": "rize.app0",
-        "status": "scheduled_native",
+        "status": "published_verified",
         "scheduledAt": "2026-12-17T09:00:00-05:00",
-        "url": null,
+        "url": "https://www.instagram.com/rize.app0/reel/DhDWAqvhRBo/",
         "publishedAt": null,
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "disclosureVerificationPending": true,
+        "disclosureVerificationPending": false,
         "requestedRescheduleAt": "2026-12-17T16:00:00-05:00",
-        "reconciliationPending": true
+        "reconciliationPending": false,
+        "publicationObservedAt": "2026-12-17T21:14:05.439563+00:00"
       },
       "attributedInstalls": null
     },
@@ -344,15 +345,16 @@
       "review": "Full18s decode, six final phone-width compositions reviewed; readable contrast backing, new classroom and character silhouettes, book closing, inward speech/mouth/body animation and genuine Learn screenshot. Original94BPM mallet music. Actual listening unavailable.",
       "instagram": {
         "account": "rize.app0",
-        "status": "reviewed_held_for_disclosure_verification",
+        "status": "scheduled_native",
         "intendedSlot": "2026-12-17T20:00:00-05:00",
-        "scheduledAt": null,
+        "scheduledAt": "2026-12-17T20:00:00-05:00",
         "url": null,
         "publishedAt": null,
         "views": null,
         "saves": null,
         "linkClicks": null,
-        "disclosureVerificationPending": true
+        "disclosureVerificationPending": true,
+        "receiptFile": "marketing/instagram-native-schedule-dec17.json"
       },
       "attributedInstalls": null
     }
@@ -375,8 +377,7 @@
   "dailyLimit": "Two reviewed original talking 3D Instagram videos per Toronto date from December 17; no catch-up batching. December 16 is the existing five-post exception. TikTok at most one/day if authenticated.",
   "latestInstagramReceipt": "marketing/instagram-native-schedule-dec17.json",
   "currentAccess": {
-    "instagram": "signed_out",
-    "observedAt": "2026-12-17T20:41:03.136869+00:00",
-    "ownerReportedNoDecember17Posts": true
+    "instagram": "authenticated_owned_rize.app0",
+    "observedAt": "2026-12-17T21:14:05.439563+00:00"
   }
 }

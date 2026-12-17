@@ -1,5 +1,5 @@
 {
-  "status": "reviewed_held_for_disclosure_verification",
+  "status": "scheduled_native",
   "durationSeconds": 18,
   "width": 720,
   "height": 1280,
@@ -23,7 +23,8 @@
     "dialogueTimingVerified": true,
     "allSpeechCuesWithinFilm": true,
     "audioIntegratedLUFS": -16.41,
-    "audioTruePeakDBTP": -1.46
+    "audioTruePeakDBTP": -1.46,
+    "nativePortraitPreviewReviewed": true
   },
   "captionFile": "marketing/local-3d-classroom-2026-12-17-afternoon/caption.txt",
   "hasCharacterSpeech": true,
@@ -77,12 +78,13 @@
     "conversationPerformance": true
   },
   "intendedSlot": "2026-12-17T20:00:00-05:00",
-  "scheduledAt": null,
+  "scheduledAt": "2026-12-17T20:00:00-05:00",
   "creativeVarietyReviewed": true,
   "screenProvenance": "Genuine owner IMG_3677, captured beforeBuild43; internal only.",
   "publisherDisclosure": {
-    "disclosureVerificationPending": true,
-    "uploaded": false,
-    "reason": "Required native/mobile disclosure persistence verification remains outstanding."
+    "selectedOnBeforeSchedule": true,
+    "uploaded": true,
+    "publicVerificationPending": true,
+    "editorReadbackOn": false
   }
 }

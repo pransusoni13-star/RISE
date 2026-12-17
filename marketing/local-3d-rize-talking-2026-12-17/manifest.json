@@ -1,5 +1,5 @@
 {
-  "status": "scheduled_native",
+  "status": "published_verified",
   "durationSeconds": 18,
   "width": 720,
   "height": 1280,
@@ -80,7 +80,11 @@
     "attemptedOn": true,
     "saveToastObserved": true,
     "editorReadbackOn": false,
-    "persistenceVerified": false,
-    "mobileVerificationRequired": true
-  }
+    "persistenceVerified": true,
+    "mobileVerificationRequired": false,
+    "publicLabelVisible": true,
+    "method": "DirectShare after ON selection; live AI content label observed."
+  },
+  "url": "https://www.instagram.com/rize.app0/reel/DhDWAqvhRBo/",
+  "publicationObservedAt": "2026-12-17T21:18:43.064877+00:00"
 }
