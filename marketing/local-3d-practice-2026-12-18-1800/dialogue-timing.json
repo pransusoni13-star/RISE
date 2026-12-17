@@ -1,0 +1,68 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "Fifty saved tips. Still no photo.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 2.526485260770975,
+    "tempoFactor": 1,
+    "timedSeconds": 2.518875,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-0.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "Pick one subject. Try one frame.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 2.85156462585034,
+    "tempoFactor": 1.0801381158524017,
+    "timedSeconds": 2.6443958333333333,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-1.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "Choose your own goal in Rize.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 1.9156462585034013,
+    "tempoFactor": 1,
+    "timedSeconds": 1.9156041666666668,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-2.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Move slightly. Compare what changed.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 2.723854875283447,
+    "tempoFactor": 1,
+    "timedSeconds": 2.71475,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-3.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "Keep one lesson for next time.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 1.8459863945578232,
+    "tempoFactor": 1.0922996417501913,
+    "timedSeconds": 1.6983333333333333,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-4.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "One useful attempt. Rize for iPhone.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 3.0141043083900225,
+    "tempoFactor": 1.6838571555251542,
+    "timedSeconds": 1.790125,
+    "sourceFile": "marketing/local-3d-practice-2026-12-18-1800/voice-5.wav"
+  }
+]

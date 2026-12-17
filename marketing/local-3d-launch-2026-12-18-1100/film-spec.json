@@ -1,0 +1,135 @@
+{
+  "outputFolder": "marketing/local-3d-launch-2026-12-18-1100",
+  "filename": "rize-build43-app-store-launch.mp4",
+  "baseScene": "marketing/local-3d-launch-2026-12-18-1100/rize-one-small-task.blend",
+  "screenshot": "C:/Users/prans/rise app/RISE/app-store/screenshots/clean-dec17/03-today-crop.png",
+  "sceneVariant": "launch_studio",
+  "characters": [
+    {
+      "displayName": "Jules",
+      "skin": [
+        0.68,
+        0.35,
+        0.18
+      ],
+      "coat": [
+        0.91,
+        0.92,
+        0.85
+      ],
+      "hair": [
+        0.2,
+        0.065,
+        0.025
+      ],
+      "glasses": false,
+      "curly": true,
+      "headScale": [
+        1.05,
+        0.95,
+        0.96
+      ]
+    },
+    {
+      "displayName": "Sam",
+      "skin": [
+        0.83,
+        0.6,
+        0.39
+      ],
+      "coat": [
+        0.035,
+        0.11,
+        0.075
+      ],
+      "hair": [
+        0.045,
+        0.024,
+        0.014
+      ],
+      "glasses": true,
+      "curly": false,
+      "headScale": [
+        0.93,
+        1,
+        1.08
+      ]
+    }
+  ],
+  "music": {
+    "bpm": 124,
+    "notes": [
+      72,
+      79,
+      76,
+      84,
+      74,
+      81,
+      77,
+      86,
+      71,
+      78,
+      74,
+      83,
+      72,
+      79,
+      76,
+      84
+    ],
+    "bassNotes": [
+      36,
+      41,
+      43,
+      38
+    ],
+    "harmonic": 0.36,
+    "decay": 18
+  },
+  "captions": [
+    [
+      0,
+      3,
+      "Build 43.",
+      "Rize is live."
+    ],
+    [
+      3,
+      6,
+      "Big goals.",
+      "A clear first step."
+    ],
+    [
+      6,
+      10,
+      "Choose.",
+      "Learn. Practise."
+    ],
+    [
+      10,
+      14,
+      "Keep your work.",
+      "Check what you learnt."
+    ],
+    [
+      14,
+      16,
+      "Five minutes?",
+      "Make one attempt."
+    ],
+    [
+      16,
+      18,
+      "Rize for iPhone.",
+      "On the App Store."
+    ]
+  ],
+  "socialCaption": "Build 43. Rize is finally on the App Store. 💚\n\nA goal is easier to start when you know today's next step.\n🎯 Choose one skill.\n✍️ Try a guided practice mission.\n🧠 Reflect and check what you learnt.\n\nRize: Daily Skill Missions is now available for iPhone.\nDownload: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191\nA Rize account is required. Search Rize: Daily Skill Missions in the App Store.\n\nThank you to everyone who tried the beta and shared feedback. What skill will you start with?\n\n#RizeApp #IndieApp #LearnByDoing",
+  "socialCaptionAppStore": "Build 43. Rize is finally on the App Store. 💚\n\nA goal is easier to start when you know today's next step.\n🎯 Choose one skill.\n✍️ Try a guided practice mission.\n🧠 Reflect and check what you learnt.\n\nRize: Daily Skill Missions is now available for iPhone.\nDownload: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191\nA Rize account is required. Search Rize: Daily Skill Missions in the App Store.\n\nThank you to everyone who tried the beta and shared feedback. What skill will you start with?\n\n#RizeApp #IndieApp #LearnByDoing",
+  "conversationPerformance": true,
+  "voiceEngine": "Piper local neural TTS",
+  "showScreenProvenance": false,
+  "captionPanel": true,
+  "captionColour": "0x10291D",
+  "brandColour": "0x145C3B",
+  "intendedSlot": "2026-12-18T11:00:00-05:00"
+}

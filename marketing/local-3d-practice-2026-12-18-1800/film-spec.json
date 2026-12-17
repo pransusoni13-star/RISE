@@ -1,0 +1,135 @@
+{
+  "outputFolder": "marketing/local-3d-practice-2026-12-18-1800",
+  "filename": "rize-one-deliberate-change.mp4",
+  "baseScene": "marketing/local-3d-practice-2026-12-18-1800/rize-one-small-task.blend",
+  "screenshot": "C:/Users/prans/rise app/RISE/app-store/screenshots/clean-dec17/01-goal-crop.png",
+  "sceneVariant": "practice_lab",
+  "characters": [
+    {
+      "displayName": "Ari",
+      "skin": [
+        0.34,
+        0.18,
+        0.11
+      ],
+      "coat": [
+        0.09,
+        0.14,
+        0.2
+      ],
+      "hair": [
+        0.025,
+        0.018,
+        0.015
+      ],
+      "glasses": true,
+      "curly": false,
+      "headScale": [
+        0.97,
+        1,
+        1.08
+      ]
+    },
+    {
+      "displayName": "Remy",
+      "skin": [
+        0.88,
+        0.61,
+        0.4
+      ],
+      "coat": [
+        0.45,
+        0.25,
+        0.12
+      ],
+      "hair": [
+        0.16,
+        0.07,
+        0.025
+      ],
+      "glasses": false,
+      "curly": true,
+      "headScale": [
+        1.07,
+        0.95,
+        0.95
+      ]
+    }
+  ],
+  "music": {
+    "bpm": 100,
+    "notes": [
+      67,
+      74,
+      71,
+      79,
+      69,
+      76,
+      72,
+      81,
+      65,
+      72,
+      69,
+      77,
+      67,
+      74,
+      71,
+      79
+    ],
+    "bassNotes": [
+      43,
+      45,
+      41,
+      43
+    ],
+    "harmonic": 0.18,
+    "decay": 24
+  },
+  "captions": [
+    [
+      0,
+      3,
+      "Fifty saved tips.",
+      "One photo to try."
+    ],
+    [
+      3,
+      6,
+      "Pick a subject.",
+      "Make one frame."
+    ],
+    [
+      6,
+      10,
+      "Your own goal.",
+      "A clear next step."
+    ],
+    [
+      10,
+      14,
+      "Move. Compare.",
+      "Notice one change."
+    ],
+    [
+      14,
+      16,
+      "Keep the lesson.",
+      "Try it again."
+    ],
+    [
+      16,
+      18,
+      "One useful attempt.",
+      "Rize for iPhone."
+    ]
+  ],
+  "socialCaption": "Fifty saved photography tips. Still waiting for the first photo?\n\nTry this tiny exercise:\n1. Pick an object you own.\n2. Make one photo, then move slightly and try again.\n3. Compare the background. What changed?\n\nOne deliberate attempt gives you something to learn from. Rize helps you choose a goal and follow a clear practice mission.\nDownload for iPhone: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191\nA Rize account is required. Search Rize: Daily Skill Missions in the App Store.\n\nWhat would you photograph first?\n\n#RizeApp #PhotographyPractice #LearnByDoing",
+  "socialCaptionAppStore": "Fifty saved photography tips. Still waiting for the first photo?\n\nTry this tiny exercise:\n1. Pick an object you own.\n2. Make one photo, then move slightly and try again.\n3. Compare the background. What changed?\n\nOne deliberate attempt gives you something to learn from. Rize helps you choose a goal and follow a clear practice mission.\nDownload for iPhone: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191\nA Rize account is required. Search Rize: Daily Skill Missions in the App Store.\n\nWhat would you photograph first?\n\n#RizeApp #PhotographyPractice #LearnByDoing",
+  "conversationPerformance": true,
+  "voiceEngine": "Piper local neural TTS",
+  "showScreenProvenance": false,
+  "captionPanel": true,
+  "captionColour": "0x10291D",
+  "brandColour": "0x145C3B",
+  "intendedSlot": "2026-12-18T18:00:00-05:00"
+}

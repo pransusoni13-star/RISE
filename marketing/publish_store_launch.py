@@ -74,4 +74,3 @@ Press contact: Aayush Soni, {email}
     publish('press', 'Rize App Store launch — press room',
             'Rize: Daily Skill Missions launches on the App Store. Product facts, developer details and press contact.',
             f'<p class="eyebrow">Press room · December 17, 2026</p><h1>Rize is on the App Store.</h1><p class="lede">A clear practice mission for the skill you want to build.</p>{cta}<section><h2>Rize: Daily Skill Missions launches for iPhone</h2>{paragraphs}</section><section><h2>Press resources</h2><ul><li><a href="/press-assets/press-release.txt">Launch release</a></li><li><a href="/press-assets/factsheet.txt">Factsheet</a></li><li><a href="/press-assets/rize-icon.png">App icon</a></li></ul><p>Contact the developer for screenshot provenance or further information. No review or endorsement is implied.</p></section>')
-
