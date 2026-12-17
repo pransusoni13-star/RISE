@@ -86,5 +86,8 @@
     "uploaded": true,
     "publicVerificationPending": true,
     "editorReadbackOn": false
-  }
+  },
+  "currentCaptionFile": "marketing/app-store-launch-dec17/second-reel-caption.txt",
+  "captionAvailability": "verified_public_app_store",
+  "embeddedAvailability": "original_testflight_beta_footage_unchanged"
 }

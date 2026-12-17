@@ -1,0 +1,126 @@
+{
+  "capturedFromExactBuild43": false,
+  "images": [
+    {
+      "sourceFile": "IMG_3674.jpeg",
+      "sourceSha256": "e7f43181dd149cc0f2b721f0ad2eab88e9ec197c58e2538895ccc998935bd803",
+      "sourceWidth": 1179,
+      "sourceHeight": 2379,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1179,
+        "height": 2379
+      },
+      "storeFile": "01-goal-store.png",
+      "storeSha256": "5be146f6c09a85623a62b5f150c3836cfe0b6952ea8e98c5bdf268d8312c5e4b",
+      "canvas": {
+        "width": 1179,
+        "height": 2556,
+        "pasteX": 0,
+        "pasteY": 88,
+        "scaled": false,
+        "uiRedrawn": false
+      },
+      "assetId": "46c00019-65b8-83b7-8021-c970771fc71a"
+    },
+    {
+      "sourceFile": "IMG_3675.jpeg",
+      "sourceSha256": "6e5762a4312e497727d5e2bf0236fe9bc84d8cb077b271bfd18e44b5437e73b0",
+      "sourceWidth": 1179,
+      "sourceHeight": 2379,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1179,
+        "height": 2379
+      },
+      "storeFile": "02-tour-store.png",
+      "storeSha256": "4a28ea3fc19506dc01f11378b3354fa2c6956f9f04f66deff2e4849e1ec11b29",
+      "canvas": {
+        "width": 1179,
+        "height": 2556,
+        "pasteX": 0,
+        "pasteY": 88,
+        "scaled": false,
+        "uiRedrawn": false
+      },
+      "assetId": "79800019-65b8-83b7-8029-9f4fea864ac6"
+    },
+    {
+      "sourceFile": "IMG_3676.jpeg",
+      "sourceSha256": "5c44f6112c0c7c89ca39d1dbc88403acdb3500e44978cca28ec1c75046a0d278",
+      "sourceWidth": 1179,
+      "sourceHeight": 2379,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1179,
+        "height": 2379
+      },
+      "storeFile": "03-today-store.png",
+      "storeSha256": "dcfff10e2651e401b0c8ae6cb21ce1a03b7c86999af35e81204839ac0f18f351",
+      "canvas": {
+        "width": 1179,
+        "height": 2556,
+        "pasteX": 0,
+        "pasteY": 88,
+        "scaled": false,
+        "uiRedrawn": false
+      },
+      "assetId": "6ec00019-65b8-83b7-8015-624ecc318295"
+    },
+    {
+      "sourceFile": "IMG_3677.jpeg",
+      "sourceSha256": "1acf54255023e57dbe04758123dbfa1fe285727e67e77538bd7e9986aa95a307",
+      "sourceWidth": 1179,
+      "sourceHeight": 2556,
+      "crop": {
+        "x": 0,
+        "y": 177,
+        "width": 1179,
+        "height": 2379
+      },
+      "storeFile": "04-learn-example-store.png",
+      "storeSha256": "ee86bfd7b17773352351bd2655433489a34f53e2cf44087393cb137ee7185588",
+      "canvas": {
+        "width": 1179,
+        "height": 2556,
+        "pasteX": 0,
+        "pasteY": 88,
+        "scaled": false,
+        "uiRedrawn": false
+      },
+      "assetId": "29000019-65b8-83b7-8003-85ae14243c89"
+    },
+    {
+      "sourceFile": "IMG_3678.jpeg",
+      "sourceSha256": "e13525b811a9fc952463d7970a6666899215cefc29e58edf177d56483a48ecff",
+      "sourceWidth": 1179,
+      "sourceHeight": 2556,
+      "crop": {
+        "x": 0,
+        "y": 177,
+        "width": 1179,
+        "height": 2379
+      },
+      "storeFile": "05-learn-resources-store.png",
+      "storeSha256": "4ee7e79bdc83a06efeb1557606ce3dc7c2436562680cd8dfb83e96d03876e54c",
+      "canvas": {
+        "width": 1179,
+        "height": 2556,
+        "pasteX": 0,
+        "pasteY": 88,
+        "scaled": false,
+        "uiRedrawn": false
+      },
+      "assetId": "2d000019-65b8-83b7-803b-42dacd5506c2"
+    }
+  ],
+  "uploaded": true,
+  "createdAt": "2026-12-17T17:25:56.3250329-05:00",
+  "provenance": "Owner supplied December15 captures; two177px phone-status crops, three already-cropped originals. App pixels retained1:1, opaque neutral padding only; no generated UI or exact-build claim.",
+  "reviewStatus": "WAITING_FOR_REVIEW",
+  "submissionId": "39f6f391-8b56-406a-9984-bcbf20220529",
+  "publicPlacementUpdated": false
+}

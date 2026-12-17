@@ -10,8 +10,8 @@
       "scheduledAt": "2026-12-17T09:00:00-05:00",
       "asset": "marketing/local-3d-rize-talking-2026-12-17/rize-conversation-one-small-task.mp4",
       "sha256": "de253d10ecd1f66cbf10b5927295b31b3084166eed3dd037422016354c5f998c",
-      "captionFile": "marketing/local-3d-rize-talking-2026-12-17/caption.txt",
-      "captionSha256": "0c1cda85aeb2e75fd83369c90bf83f1def87123042d897e40cba011f59f13c1d",
+      "captionFile": "marketing/app-store-launch-dec17/first-reel-caption.txt",
+      "captionSha256": "1df285f75e39e38f5b151122a4c40b322ac56161e3cfe57781da8b4f2fad0126",
       "location": "Ontario, Canada",
       "collaborators": [],
       "hideLikeAndViewCountsSelected": true,
@@ -28,7 +28,8 @@
       },
       "receipt": "Native Your post was shared confirmation, exact matching new Reel visible on56-post owned profile; public Reel exposes AI content label. Existing saved9AM item shared at owner explicit request, no duplicate upload.",
       "url": "https://www.instagram.com/rize.app0/reel/DhDWAqvhRBo/",
-      "publicationObservedAt": "2026-12-17T21:14:05.439563+00:00"
+      "publicationObservedAt": "2026-12-17T21:14:05.439563+00:00",
+      "captionRevision": "AppStore launch link verified December17; prior beta copy retained as historical. No media overwritten."
     },
     {
       "id": "classroom-recall-talking-3d",
@@ -36,8 +37,8 @@
       "scheduledAt": "2026-12-17T20:00:00-05:00",
       "asset": "marketing/local-3d-classroom-2026-12-17-afternoon/rize-close-it-try-it-3d.mp4",
       "sha256": "42dbc09a58b668461a4edea1cb095a4781945727b4de690b92c8cf63e0666f18",
-      "captionFile": "marketing/local-3d-classroom-2026-12-17-afternoon/caption.txt",
-      "captionSha256": "c9cf655d514452f34fe6c522cb05837ea5c0a39631170c0f21bbe4f1da55ae76",
+      "captionFile": "marketing/app-store-launch-dec17/second-reel-caption.txt",
+      "captionSha256": "785c8b993108aa85e2e18f26099ebae6f1fc0b6c2a773f61f9cf7e929d5ab78f",
       "location": "Ontario, Canada",
       "collaborators": [],
       "hideLikeAndViewCountsSelected": true,
@@ -51,8 +52,10 @@
       },
       "receipt": "Your reel has been scheduled confirmation; after reload exact matching8:00PM calendar row; editor readback Thursday17December2026 8:00PM, full clean caption and OntarioCanada. Portrait9:16,18s platform preview checked.",
       "observedAt": "2026-12-17T21:18:43.064877+00:00",
-      "url": null
+      "url": null,
+      "captionRevision": "AppStore launch link verified December17; prior beta copy retained as historical. No media overwritten."
     }
   ],
-  "dailyCount": "One published, one natively scheduled. Hard maximum2; do not add another."
+  "dailyCount": "One published, one natively scheduled. Hard maximum2; do not add another.",
+  "launchReceipt": "marketing/app-store-launch-dec17/receipt.json"
 }

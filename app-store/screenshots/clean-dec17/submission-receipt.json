@@ -1,0 +1,20 @@
+{
+  "appId": "6817547191",
+  "version": "1.0.2",
+  "build": 43,
+  "versionStatus": "Ready for Distribution",
+  "submittedAt": "2026-12-17T17:34:00-05:00",
+  "submissionId": "39f6f391-8b56-406a-9984-bcbf20220529",
+  "assetIds": {
+    "03-today-store.png": "6ec00019-65b8-83b7-8015-624ecc318295",
+    "05-learn-resources-store.png": "2d000019-65b8-83b7-803b-42dacd5506c2",
+    "02-tour-store.png": "79800019-65b8-83b7-8029-9f4fea864ac6",
+    "04-learn-example-store.png": "29000019-65b8-83b7-8003-85ae14243c89",
+    "01-goal-store.png": "46c00019-65b8-83b7-8021-c970771fc71a"
+  },
+  "browserConfirmation": "5 Items Submitted",
+  "assetStatus": "Waiting for Review",
+  "reviewEstimate": "Apple says up to 48 hours",
+  "publicReplacementComplete": false,
+  "nextStep": "After asset approval, select cleaned screenshots for the product page where Apple permits; do not claim current public gallery replaced."
+}

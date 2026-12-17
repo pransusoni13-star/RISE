@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-12-17T21:48:08.670926+00:00",
+  "reel": "https://www.instagram.com/rize.app0/reel/DhDWAqvhRBo/",
+  "like": "Already selected (Unlike visible); did not toggle off.",
+  "repost": "One requested click attempted; no success indicator and target not found in owned Reposts grid. Unverified; do not repeatedly toggle.",
+  "story": "Web Share and SeeAll expose DM/external sharing only; no Add to Story. Not posted.",
+  "dailyRule": "For each newly published Reel, at most one owned like/repost/Story if supported and verified. Check existing state before action; no duplicate or unsolicited recipient sharing."
+}

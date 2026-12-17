@@ -5,8 +5,8 @@ characters, stories, captions and original music. Include a genuine supplied Riz
 screenshot in EVERY video, to show the app. Characters should speak with audible
 stock synthetic voices and speech-timed mouth movement. Keep the camera/action
 motion; a slideshow or narration over an unmoving face is not equivalent.
-Slots: 9am and 3pm; 9pm is reconciliation/report and next-day preparation.
-Today December 16 remains the already approved five-post exception.
+Slots from December 18: 11am and 6pm America/Toronto; 9pm is reconciliation/report and next-day preparation.
+December 17 keeps its already published first Reel and scheduled 8pm second Reel. Never add a third launch Reel today.
 
 First talking film: marketing/local-3d-rize-talking-2026-12-17/film-spec.json.
 Do not also schedule its older music-only version: they are one creative/slot.
@@ -94,3 +94,5 @@ Continue preparing reviewed films meanwhile. Never silently suppress mandatory
 synthetic-audio disclosure because the owner dislikes technical caption footers.
 
 Latest owner override: ONLY TWO daily, morning9AM and afternoon3PM Toronto. No catch-up batching. Reject near-duplicate scenes; vary setting, action and story, not just colours or captions. Prior6PM future-slot instructions are superseded.
+
+December17 PUBLIC RELEASE: Before preparing a fresh pack run marketing/check-public-release.py. release_copy.py checks a current verified actual Canadian product page or lookup evidence; Apple lookup canlag. Finisher auto-uses AppStore CTA/account requirement and public captions when state is verified within24h. Preserve hooks/guidance, verify the final public link, no TestFlight requirement in new AppStore videos. Do not rerender frozen scheduled/published files. A fresh socialCaptionAppStore may be supplied with exactverifiedURL. Daily slots now4PM/8PMToronto (latestowner); at most2. After each actualpublication, ownedLike ifnotalreadyselected, one verified repost, one Story ifsupported; no duplicates or unsupportedsuccessclaims. Publicbio website replacement still needs phone becauseIGwebdisabled.

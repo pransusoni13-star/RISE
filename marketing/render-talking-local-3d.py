@@ -74,6 +74,12 @@ for name in ['Maya','Theo']:
 if spec.get('sceneVariant')=='recall_classroom':
  import runpy
  runpy.run_path('marketing/style-recall-classroom.py',init_globals={'SPEC':spec,'ENVELOPES':envelopes})
+if spec.get('sceneVariant')=='launch_studio':
+ import runpy
+ runpy.run_path('marketing/style-launch-studio.py',init_globals={'SPEC':spec,'ENVELOPES':envelopes})
+if spec.get('sceneVariant')=='practice_lab':
+ import runpy
+ runpy.run_path('marketing/style-practice-lab.py',init_globals={'SPEC':spec,'ENVELOPES':envelopes})
 bpy.ops.wm.save_as_mainfile(filepath=ROOT+'/rize-talking-characters.blend')
 frames=[24,96,168,264,348,408] if '--preview' in sys.argv else range(1,433)
 for frame in frames:

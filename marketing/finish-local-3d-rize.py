@@ -2,9 +2,11 @@
 import os, math, wave, struct, subprocess, json, hashlib, shutil, sys
 from pathlib import Path
 import imageio_ffmpeg
+from release_copy import load_release, verified_release, public_caption
 SPEC=json.load(open(os.environ['RIZE_FILM_SPEC'],encoding='utf-8-sig')) if os.environ.get('RIZE_FILM_SPEC') else {}
 ROOT=Path(SPEC.get('outputFolder','marketing/local-3d-rize-2026-12-16'));ROOT.mkdir(exist_ok=True)
 if (ROOT/'manifest.json').exists() and json.loads((ROOT/'manifest.json').read_text(encoding='utf-8')).get('status') in ['scheduled_native','published','published_verified']:raise RuntimeError('Distributed film is frozen; use a new output folder')
+RELEASE=load_release();PUBLIC_RELEASE=verified_release(RELEASE)
 RATE=48000;SECONDS=18;BPM=SPEC.get('music',{}).get('bpm',108);beat=60/BPM
 notes=SPEC.get('music',{}).get('notes',[60,64,67,71,62,65,69,72,57,60,64,67,55,59,62,67])
 pcm=bytearray()
@@ -48,8 +50,8 @@ text('R I Z E',78,25,colour=SPEC.get('brandColour','0x9BF0C1'))
 for a,b,l1,l2 in SPEC.get('captions',[(0,3,'Saved every tip.','Started none?'),(3,6,'One small task.','Start there.'),(6,10,'Your next step.','Right here.'),(10,14,'Try it.','Notice one thing.'),(14,16,'Keep the lesson.','Try again.'),(16,18,'A little practice.','Rize.')]):
  text(l1,157,43,a,b-.001);text(l2,213,43,a,b-.001)
 if SPEC.get('showScreenProvenance',True):text('Actual beta screenshot · captured before Build 43',1085,16,6,9.999)
-text('Free iPhone beta · link in bio',981,29,16,18)
-text('TestFlight + Rize account required',1028,22,16,18)
+text('Find Rize on the App Store' if PUBLIC_RELEASE else 'Free iPhone beta · link in bio',981,29,16,18)
+text('Rize account required' if PUBLIC_RELEASE else 'TestFlight + Rize account required',1028,22,16,18)
 if '--frame-preview' in sys.argv:
  for frame in [36,108,192,288,360,408]:
   source=ROOT/f'preview-{frame}.png';target=ROOT/f'caption-review-{frame}.jpg'
@@ -81,10 +83,13 @@ What could you practise for five minutes today?
 #RizeApp #LearnByDoing #SkillPractice
 """
 caption=SPEC.get('socialCaption',caption)
+if PUBLIC_RELEASE:caption=public_caption(dict(SPEC,socialCaption=caption),RELEASE)
 (ROOT/'caption.txt').write_text(caption,encoding='utf-8')
 manifest={'status':'rendered_review_required_not_published','durationSeconds':18,'width':720,'height':1280,'fps':24,'asset':str(out).replace('\\','/'),'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'method':'Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.','music':'Original synthesized 108 BPM instrumental; not the reference recording or an Instagram-library track.','references':'Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.','screen':'Owner-supplied IMG_3676.jpeg, predates Build 43','paidSpend':0,'checks':{'432FramesPresent':True,'fullFileDecoded':True,'visualReview':False,'audioAudition':False},'captionFile':str(ROOT/'caption.txt').replace('\\','/')}
 manifest['music']=f'Original locally synthesised {BPM} BPM instrumental; no borrowed song or recording.'
 manifest['screen']=SPEC.get('screenshot','Owner-supplied IMG_3676.jpeg, predates Build 43')
+manifest['availability']='app_store' if PUBLIC_RELEASE else 'testflight_beta'
+manifest['availabilityEvidence']=RELEASE if PUBLIC_RELEASE else None
 manifest['hasCharacterSpeech']=talking
 if talking:manifest['speech']={'method':SPEC.get('voiceEngine','Installed stock Windows TTS')+' voices, timed locally; simple audio-amplitude mouth animation, not phoneme-level lip sync','cues':json.loads((ROOT/'dialogue.json').read_text(encoding='utf-8-sig')),'musicDucked':True,'conversationPerformance':SPEC.get('conversationPerformance',False)}
 (ROOT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

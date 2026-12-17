@@ -11,6 +11,7 @@ from learning_resources import generate_learning_resources
 from organiser_kits import generate_organiser_kits
 from acquisition_resources import generate_acquisition_resources
 from video_resources import generate_video_resources
+from publish_store_launch import publish_store_launch
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -125,6 +126,7 @@ TestFlight: ''' + BETA + '\nPress: ' + ORIGIN + '/press\nContact: Aayush Soni, '
         for key, value in [('title', post['title']), ('link', ORIGIN + '/blog/' + post['slug']), ('guid', ORIGIN + '/blog/' + post['slug']), ('description', post['description']), ('pubDate', dt.date.fromisoformat(post['published']).strftime('%a, %d %b %Y 12:00:00 +0000'))]:
             ET.SubElement(item, key).text = value
     write('blog/feed.xml', ET.tostring(rss, encoding='unicode', xml_declaration=True))
+    publish_store_launch(PUBLIC, write, page, ORIGIN, EMAIL)
     print(f'Generated {len(posts)} articles, press room, overview, sitemap and RSS.')
 
 
