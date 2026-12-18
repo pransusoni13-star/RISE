@@ -1,0 +1,47 @@
+December 16 content production — latest owner direction
+======================================================
+The owner supplied three creative-reference recordings and five app captures.
+All recordings were sampled across their duration locally. The video connector
+later decoded the animated reference; the two other cloud decodes failed. Local
+FFmpeg samples were inspected for those two. Audio was not reviewed or reused.
+
+Five original 3D cartoon stills were generated with the built-in image tool and
+saved in marketing/ai-story-art-dec16. Five edited videos with those stills and
+genuine app screenshots are in marketing/product-story-reels-2026-12-16.
+The owner then requested real character/action animation, not only slideshows.
+Those still-based edits are HELD FOR FORMAT REVISION: do not automatically post.
+Their first unscheduled Instagram upload was discarded; no December 16 native
+schedule or publication was created by that upload.
+
+The moving version is marketing/animated-character-reels-2026-12-16. It uses
+continuous original 2D code animation (walking, arm movement, blinking, writing,
+rhythm and objects), actual beta screenshot references, original instrumental
+audio and captions. This is not a 3D generative-video service. Check every final
+file, frame/phone readability, scene changes, caption and checksum before native
+scheduling. Preserve distributed assets; reconcile native schedules first.
+
+FINAL VERIFIED DELIVERY: all five moving videos were scheduled in Instagram for
+December 16 at 09:00, 12:00, 15:00, 18:00 and 21:00 Toronto time. Each received
+the native success message and matching full-caption/time readback. Captions
+were rewritten in five different formats. The first retains its original music;
+the remaining four have distinct original plucked, relaxed, rhythm and electronic
+tracks. No famous Instagram song was added: this web publisher has no licensed
+music selector. See instagram-native-schedule-dec16.json. Scheduled is not yet
+published; live URLs stay null until actual publication is verified. Media hashes
+are frozen and must not be regenerated or duplicated by the daily automation.
+
+Build 42 is available to public TestFlight testers and submitted to App Store
+review, WAITING_FOR_REVIEW, with MANUAL release. No Apple approval or public
+App Store availability is claimed. Final installed-iPhone evidence is pending.
+
+Five daily Toronto publishing runs remain active at 09:00, 12:00, 15:00, 18:00
+and 21:00 with a daily report at the final run. No claim of continuous 24/7
+execution. Native schedules need their own observed receipts. Use Ontario,
+Canada; no collaborators; hide like/view counts where supported. No separate
+hide-share-count control or Instagram web Story publisher has been verified.
+AI labels follow platform rules: stylised fictional artwork differs from
+realistic synthetic people. Never suppress a required label for realistic media.
+
+The requested 10,000-recipient fortnightly invitation has no verified consent
+list and is NOT scheduled. Do not mass-DM followers or duplicate the separate
+email operation. Keep unknown attribution and retention values null.

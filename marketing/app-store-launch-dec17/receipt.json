@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-17T21:48:08.670926+00:00",
+  "publicListing": "https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191",
+  "publicListingVerified": true,
+  "uiEvidence": [
+    "Rize: Daily Skill Missions",
+    "Free \u00b7 Designed for iPhone",
+    "Developer Aayush Soni"
+  ],
+  "appleLookupIndexLag": true,
+  "bioTextSavedAndPubliclyExpanded": true,
+  "clickableWebsiteChanged": false,
+  "websiteBlocker": "Instagram web Website field disabled; message says link editing only available on mobile. Current clickable Website remains TestFlight; verified AppStore address is in bio text.",
+  "firstReelCaptionUpdatedAndReloadVerified": true,
+  "firstReelAiLabelStillVisible": true,
+  "secondCaptionUpdatedAndReadBack": true,
+  "secondScheduledAt": "2026-12-17T20:00:00-05:00",
+  "distributedMediaUnchanged": true,
+  "phoneSteps": [
+    "Instagram > Edit profile > Links > replace TestFlight website with verified AppStore URL.",
+    "Use native Instagram Share > Add to Story if available; web share sheet has no Story destination."
+  ]
+}

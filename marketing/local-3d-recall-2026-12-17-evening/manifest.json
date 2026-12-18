@@ -1,0 +1,88 @@
+{
+  "status": "superseded_do_not_publish",
+  "durationSeconds": 18,
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "asset": "marketing/local-3d-recall-2026-12-17-evening/rize-try-from-memory-3d.mp4",
+  "sha256": "fbc52a374d4df2cfafe778465c2b93a6ef7f5ac36c0e5f1a2f4a8e314b79d184",
+  "method": "Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.",
+  "music": "Original locally synthesised 94 BPM instrumental; no borrowed song or recording.",
+  "references": "Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.",
+  "screen": "C:/Users/prans/Downloads/IMG_3677.jpeg",
+  "paidSpend": 0,
+  "checks": {
+    "432FramesPresent": true,
+    "fullFileDecoded": true,
+    "visualReview": true,
+    "audioAudition": false,
+    "speechTimedMouthReview": true,
+    "genuineScreenshotVisible": true,
+    "naturalConversationPerformanceReviewed": true,
+    "dialogueTimingVerified": true,
+    "allSpeechCuesWithinFilm": true,
+    "audioIntegratedLUFS": -16.3,
+    "audioTruePeakDBTP": -1.51
+  },
+  "captionFile": "marketing/local-3d-recall-2026-12-17-evening/caption.txt",
+  "hasCharacterSpeech": true,
+  "speech": {
+    "method": "Piper local neural TTS voices, timed locally; simple audio-amplitude mouth animation, not phoneme-level lip sync",
+    "cues": [
+      {
+        "speaker": "Maya",
+        "start": 0.2,
+        "end": 2.85,
+        "text": "I watched. Did I learn?",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 3.15,
+        "end": 5.85,
+        "text": "Close it. Try from memory.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 6.15,
+        "end": 9.75,
+        "text": "Rize gives me examples and practice.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 10.15,
+        "end": 13.75,
+        "text": "Explain one idea. Then check it.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 14.1,
+        "end": 15.85,
+        "text": "I missed a step.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 16.05,
+        "end": 17.9,
+        "text": "Try your first mission.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      }
+    ],
+    "musicDucked": true,
+    "conversationPerformance": true
+  },
+  "intendedSlot": "2026-12-17T15:00:00-05:00",
+  "scheduledAt": null,
+  "publisherDisclosure": {
+    "disclosureVerificationPending": true,
+    "uploaded": false,
+    "reason": "Existing morning film label persistence requires trustworthy native/mobile verification before additional voiced uploads."
+  },
+  "screenProvenance": "Owner supplied IMG_3677.jpeg, 15 December capture before Build43; internal record only, no exact-build claim in public copy.",
+  "creativeVarietyReviewPending": true,
+  "replacement": "marketing/local-3d-classroom-2026-12-17-afternoon"
+}

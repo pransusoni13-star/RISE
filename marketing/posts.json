@@ -37,5 +37,64 @@
       {"heading": "Carry the idea into your own project", "paragraphs": ["Choose one interaction and predict its result. For a counter, decide what two button presses should do. For a form, decide how a missing or invalid value should be handled. Then test the result rather than judging only the appearance of the screen.", "Rize’s public iPhone beta includes worked coding examples, a bounded counter demonstration and prediction questions with explanations. Those examples support practice; they do not execute or review arbitrary user code."]}
     ],
     "sources": []
+  },
+  {
+    "slug": "two-photo-background-practice",
+    "title": "One subject, two backgrounds: a ten-minute photo exercise",
+    "description": "Photograph the same object twice, change your position and compare what competes with the subject. A short exercise you can try with a phone.",
+    "published": "2026-12-15",
+    "sections": [
+      {
+        "heading": "Give the session one question",
+        "paragraphs": [
+          "What is competing with the subject in this photograph? You can practise answering that question with a mug, a book and the camera you already have. Set aside ten minutes. Your finish line is two photographs and one sentence about the difference.",
+          "Nikon’s photography guide recommends inspecting the background and changing position when unwanted objects distract from the subject. Adobe’s framing lesson also explores how the camera’s position changes a composition. The exercise below is an original way to try that idea; a cleaner background is a choice to examine, rather than a rule for every photograph."
+        ]
+      },
+      {
+        "heading": "Make a first photograph",
+        "paragraphs": [
+          "Place a mug on a table where you can move around it comfortably. Include a book or another ordinary object behind it. Keep the mug still, choose one camera lens and take your first photograph. For now, leave the background as you found it.",
+          "Look at the whole image, including its edges. Name one specific distraction, if there is one: perhaps a bright book cover draws your eye before the mug, or the book’s edge seems to run through its handle. If the background helps explain the scene, write that down instead."
+        ]
+      },
+      {
+        "heading": "Change your position, then compare",
+        "paragraphs": [
+          "Move a little to one side and reframe the mug. Look for a position where the background object is separated from the mug or falls outside the image. Keep the lens, the mug and the room lighting the same as far as practical. Take a second photograph.",
+          "This is a small comparison, not a controlled experiment: automatic exposure, focus or the mug’s apparent shape may change as you move. Notice those differences rather than assuming that every change came from removing clutter."
+        ],
+        "list": [
+          "View both images at a similar size.",
+          "Which part of each image draws your attention first?",
+          "Did moving change the relationship between the mug and the background?",
+          "Which version better expresses what you wanted to show, and why?"
+        ]
+      },
+      {
+        "heading": "A worked example to help you describe the result",
+        "paragraphs": [
+          "Imagine that the first image places a bright red book directly behind a white mug. From a second position, the book sits beside the mug with a visible gap. A useful note might be: “In the first image I notice the red book first. In the second I can follow the mug’s outline more easily because it no longer overlaps the book.”",
+          "That is a hypothetical observation, not a reported learner result. Your two images may suggest the opposite preference. A book can supply context that you want to keep. Describe what you actually see and the intention behind your choice."
+        ]
+      },
+      {
+        "heading": "Finish with one observation and a next attempt",
+        "paragraphs": [
+          "Complete this sentence: “When I moved ___, the background ___, so next time I will ___.” Keep the two images together so the note has something concrete to refer to. You can finish here; there is no need to take dozens of extra shots.",
+          "For another session, try a different camera height while keeping the object still. Ask the same question again. Rize’s public iPhone TestFlight beta offers guided practice missions and a place to reflect on an attempt. You can also use this exercise on its own, without installing anything."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nikon: Top 10 Photo Tips For Better Images — background and framing",
+        "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/top-10-photo-tips-for-better-images"
+      },
+      {
+        "label": "Adobe Lightroom Academy: Fill The Frame",
+        "url": "https://lightroom.adobe.com/academy/principles/composition/fill-the-frame"
+      }
+    ]
   }
 ]

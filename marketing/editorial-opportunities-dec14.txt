@@ -1,0 +1,56 @@
+Rize — additional free editorial opportunities, 14 December 2026
+Prepared and researched only. No submission, acceptance or coverage claimed.
+Sender: rise.app13@gmail.com only. Check mailbox history before sending.
+
+1. Indie App Review
+Official source: https://indieappreview.com/submit.html
+The form explicitly accepts TestFlight links. Optional FunnelHound screenshot
+and newsletter signup are not required; leave both unused. The site discloses
+FunnelHound sponsorship and gives hello@funnelhound.app as its email route.
+No fee is stated on the submission page; proceed only with a genuinely free
+route. No paid product, trial, newsletter or analytics account is authorised.
+
+Subject: Rize iPhone beta — can a new learner find the next useful action?
+Hello Indie App Review,
+I'm Aayush Soni, the developer of Rize: Daily Skill Missions in Brampton,
+Ontario. Your submission page accepts TestFlight apps, so I would like to offer
+the free iPhone beta for an independent review.
+Rize connects a goal to a guided practice mission, resources, a practical
+attempt, a reflection and a quiz. A useful question to test is whether a new
+user understands what to do next, rather than just tapping through a task list.
+I welcome criticism; I have not established measured learning or retention
+gains. It is a public TestFlight beta, not a public App Store launch.
+Beta: https://testflight.apple.com/join/gwYy6GNr
+Install help: https://rise-daily-skill-missions.vercel.app/start
+Press information: https://rise-daily-skill-missions.vercel.app/press
+TestFlight and an app account are required. No purchase is required for the
+beta. I am requesting unpaid editorial consideration only, with no promise of
+positive coverage. If beta apps are not a fit, no response is needed.
+Status: local draft only. Gmail connector requires reauthentication and the
+browser is under an active owner verification handoff. Do not claim this sent.
+
+2. Hand Daily Reviews
+Official source: https://reviews.handdaily.com/submit/
+The page states reviews are free, independent and selective. The form requests
+a store or web link, platform, category, email and pitch up to 1,000 characters.
+TestFlight acceptance is not explicit: disclose the beta status; do not fill a
+public App Store URL with a nonexistent listing. Check actual form eligibility.
+Name: Rize: Daily Skill Missions
+Link: https://testflight.apple.com/join/gwYy6GNr
+Platform: iPhone, if available
+Category: Education or Productivity, whichever the form actually offers
+Contact: Aayush Soni / rise.app13@gmail.com
+Pitch:
+I'm the developer of Rize, a free public iPhone TestFlight beta that connects a
+goal to guided practice, resources, a practical attempt, reflection and a quiz.
+Please consider an independent review of the first mission: does a new learner
+know what to do next? This is not a public App Store release. TestFlight and a
+Rize account are required. I have not measured learning or retention gains.
+Install help and press information: https://rise-daily-skill-missions.vercel.app/press
+No paid placement or positive review is requested. If you only cover released
+App Store apps, please leave this for a future release.
+Status: prepared, not submitted. No developer control over editorial verdict.
+
+Excluded for now: App Comrade asks specifically for an App Store URL at
+https://appcomrade.com/submit-app/; Rize's Canadian public listing remains
+unavailable. Do not misrepresent beta eligibility or pay to bypass it.

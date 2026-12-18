@@ -36,6 +36,7 @@ import { missionNextAction } from "../../services/missionReadiness";
 import { missionQuizParams } from "../../services/missionLesson";
 import {nextPracticeFocus} from "../../services/practiceRoadmap";
 import { MissionVisualHeader, PracticePath } from "../../components/practice-visuals";
+import { missionPreview } from "../../services/missionPreview";
 
 export default function TodayTabScreen() {
   useLocalDay();
@@ -129,9 +130,7 @@ export default function TodayTabScreen() {
         : hour < 21
           ? "Good evening"
           : "Good night";
-  const missionSummary = (
-    (todayMission?.steps[todayMission.dailyFlowVersion === 1 ? 1 : 0] || todayMission?.description) || "Your next focused step is ready."
-  ).split(/(?<=[.!?])\s+/)[0];
+  const missionSummary = todayMission ? missionPreview(todayMission) : "Your next focused step is ready.";
   const cycleComplete = plan.length > 0 && completedDays.length === plan.length;
   const lastCompletedAt = records[plan[plan.length - 1]?.id]?.completedAt;
   const canRenew = cycleComplete && canStartNextCycle(lastCompletedAt);

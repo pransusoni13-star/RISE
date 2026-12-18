@@ -1,0 +1,106 @@
+{
+  "status": "scheduled_native",
+  "durationSeconds": 18,
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "asset": "marketing/local-3d-launch-2026-12-18-1100/rize-build43-app-store-launch.mp4",
+  "sha256": "a19e62f8b8a111fccf4ee92257606ecbdd6c7da95027635aa4ab5a6d36c972e9",
+  "method": "Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.",
+  "music": "Original locally synthesised 124 BPM instrumental; no borrowed song or recording.",
+  "references": "Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.",
+  "screen": "C:/Users/prans/rise app/RISE/app-store/screenshots/clean-dec17/03-today-crop.png",
+  "paidSpend": 0,
+  "checks": {
+    "432FramesPresent": true,
+    "fullFileDecoded": true,
+    "visualReview": true,
+    "audioAudition": false,
+    "audioMeasurements": {
+      "input_i": "-16.33",
+      "input_tp": "-1.50",
+      "input_lra": "3.20",
+      "input_thresh": "-27.64",
+      "output_i": "-16.02",
+      "output_tp": "-1.50",
+      "output_lra": "3.20",
+      "output_thresh": "-27.42",
+      "normalization_type": "dynamic",
+      "target_offset": "0.02"
+    }
+  },
+  "captionFile": "marketing/local-3d-launch-2026-12-18-1100/caption.txt",
+  "availability": "app_store",
+  "availabilityEvidence": {
+    "appId": 6817547191,
+    "country": "ca",
+    "publicLive": true,
+    "checkedAt": "2026-12-17T21:42:40.878521+00:00",
+    "lookupUrl": "https://itunes.apple.com/lookup?id=6817547191&country=ca",
+    "storeUrl": "https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191",
+    "lookupCount": 0,
+    "listingHttpStatus": 200,
+    "listingIdentityVerified": true,
+    "error": null,
+    "listingTitle": "Rize: Daily Skill Missions App - App Store"
+  },
+  "hasCharacterSpeech": true,
+  "speech": {
+    "method": "Piper local neural TTS voices, timed locally; simple audio-amplitude mouth animation, not phoneme-level lip sync",
+    "cues": [
+      {
+        "speaker": "Maya",
+        "start": 0.2,
+        "end": 2.85,
+        "text": "Build forty-three. Rize is live.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 3.15,
+        "end": 5.85,
+        "text": "On the App Store. What's inside?",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 6.15,
+        "end": 9.75,
+        "text": "One goal. A clear practice mission.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 10.15,
+        "end": 13.75,
+        "text": "Try it. Reflect. Check what you learnt.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 14.1,
+        "end": 15.85,
+        "text": "Start with five minutes.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 16.05,
+        "end": 17.9,
+        "text": "Find Rize on the App Store.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      }
+    ],
+    "musicDucked": true,
+    "conversationPerformance": true
+  },
+  "intendedSlot": "2026-12-18T11:00:00-05:00",
+  "scheduledAt": "2026-12-18T11:00:00-05:00",
+  "scheduleEvidence": "Instagram Your reel has been scheduled. confirmation plus native calendar 11:00 AM row with exact launch caption.",
+  "aiLabelBeforeSchedule": true,
+  "publicAiLabelVerified": false,
+  "location": "Ontario, Canada",
+  "hiddenLikeViewCountsBeforeSchedule": true,
+  "commentsEnabledBeforeSchedule": true,
+  "collaborators": []
+}

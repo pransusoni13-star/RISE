@@ -1,0 +1,26 @@
+{
+  "status": "reviewed_not_published",
+  "durationSeconds": 18,
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "asset": "marketing/local-3d-rize-2026-12-16/rize-one-small-task-3d.mp4",
+  "sha256": "34649c34415d90e760e669df96064f1bc3bb2760440f35140f77436edac873b3",
+  "method": "Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.",
+  "music": "Original synthesized 108 BPM instrumental; not the reference recording or an Instagram-library track.",
+  "references": "Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.",
+  "screen": "Owner-supplied IMG_3676.jpeg, predates Build 43",
+  "paidSpend": 0,
+  "checks": {
+    "432FramesPresent": true,
+    "fullFileDecoded": true,
+    "visualReview": true,
+    "audioAudition": false,
+    "motionReview": "Independent head turns, arm/elbow poses and blinks checked in source frames; all six encoded compositions inspected.",
+    "audioIntegratedLUFS": -16.26,
+    "audioTruePeakDBTP": -1.44,
+    "clippingDetected": false
+  },
+  "captionFile": "marketing/local-3d-rize-2026-12-16/caption.txt",
+  "renderEngine": "Blender Workbench studio"
+}

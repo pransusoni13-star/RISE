@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-12T21:11:08.860Z",
+  "appId": "6817547191",
+  "version": "1.0.2",
+  "build": "41",
+  "appleBuildId": "a1853a36-56da-4cfb-8f33-ed0f7ca15914",
+  "state": "PREPARE_FOR_SUBMISSION",
+  "buildSelectionVerified": true,
+  "reviewNotesVerified": true,
+  "reviewLoginVerified": true,
+  "submittedForReview": false,
+  "screenshotsChanged": false,
+  "currentDeviceQAPending": true,
+  "currentScreenshotsPending": true,
+  "automatedConfigurationPreflight": "passed 2026-12-12",
+  "dependencyAudit": {
+    "date": "2026-12-12",
+    "source": "npm audit on current marketing branch lockfile",
+    "knownVulnerabilities": 0,
+    "notSecurityCertification": true
+  }
+}

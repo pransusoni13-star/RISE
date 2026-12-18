@@ -593,7 +593,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     const goalDay = Array.from({ length: index }, (_, previous) => balancedGoals[previous % balancedGoals.length]).filter((item) => item === missionGoal).length;
     const templateIndex = goalDay % template.titles.length;
     const round = Math.floor(goalDay / template.titles.length) + Math.max(1, Math.floor(profile.practiceCycle || 1));
-    const baseTitle = template === genericTemplate
+    const musicTitles = ["Play one short phrase", "Listen, then try it", "Keep a steady rhythm", "Compare two attempts", "Use yesterday’s correction", "Slow down one tricky part", "Hear what changed"];
+    const baseTitle = profile.dailyFlowVersion === 1 && template === domainTemplates.music ? musicTitles[templateIndex]
+      : template === genericTemplate
       ? [ `Measure your ${missionFocusSkill} baseline`, `Study one ${missionFocusSkill} technique`, `Repeat your ${missionFocusSkill} drill`, `Get feedback on ${missionFocusSkill}`, `Apply ${missionFocusSkill} in practice`, `Correct one ${missionFocusSkill} mistake`, `Retest your ${missionFocusSkill} baseline` ][templateIndex]
       : template.titles[templateIndex];
     const personalAction = selectedGoals.length === 1 && template === genericTemplate ? profile.practiceAction?.trim() : undefined;
@@ -687,7 +689,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       difficulty,
       reward: 30 + day * 10,
       coinReward: 10 + Math.min(day, 5),
-      proof: "Record what you tried and one observable result. A written log is enough; a photo or short video is optional.",
+      proof: profile.dailyFlowVersion === 1
+        ? "Save a short summary and a photo, screenshot or short video of your work. Keep faces and private information out of the frame. Then complete the daily quiz."
+        : "Record what you tried and one observable result. A written log is enough; a photo or short video is optional.",
       skillId: (missionFocusSkill.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || skillSlug || "focused-practice").slice(0, 48),
       goal: missionGoal,
       track,

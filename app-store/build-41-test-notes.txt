@@ -1,0 +1,21 @@
+Rize 1.0.2 (41): proposed TestFlight notes
+======================================
+Native changes since Build 40:
+- Optional progress sharing shows a count-only preview before the native share
+  sheet. It excludes private goals, evidence, account details and notes.
+- Friend invitations explain TestFlight and link to the free study challenge.
+- Cross-promotion integration is prepared but must remain disabled while the
+  app lacks a public App Store listing and an approved publisher configuration.
+
+Please test: update without losing progress; open Progress after completing a
+mission; expand optional sharing, review the message, cancel and retry; confirm
+private work is absent. Check the invitation and resource links on iPhone.
+Also check large text, VoiceOver, offline/reconnect and a complete mission.
+
+The seven-day web challenge, worksheets, graphics and website guides are public
+web resources; they are not 1,040 new native app features or campaigns already
+published on external platforms. No paid placement or subscriber campaign is
+activated by this build.
+
+Build creation, upload, Apple processing and external tester availability are
+separate states. Do not label this build available until those are verified.

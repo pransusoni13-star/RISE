@@ -1,0 +1,19 @@
+{
+  "account": "rize.app0",
+  "scheduledAt": "2026-12-18T11:00:00-05:00",
+  "timezone": "America/Toronto",
+  "assetSha256": "a19e62f8b8a111fccf4ee92257606ecbdd6c7da95027635aa4ab5a6d36c972e9",
+  "nativeConfirmation": "Your reel has been scheduled.",
+  "calendarTime": "11:00 AM",
+  "captionFile": "marketing/local-3d-launch-2026-12-18-1100/caption.txt",
+  "location": "Ontario, Canada",
+  "aiLabelSelectedBeforeSchedule": true,
+  "publicAiLabelVerified": false,
+  "hideLikeViewCountsSelected": true,
+  "commentsEnabled": true,
+  "collaborators": [],
+  "status": "scheduled_not_published",
+  "secondSlot": "2026-12-18T18:00:00-05:00",
+  "secondSlotStatus": "rendering_not_scheduled",
+  "secondFolder": "marketing/local-3d-practice-2026-12-18-1800"
+}

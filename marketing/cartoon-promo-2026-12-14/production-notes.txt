@@ -1,0 +1,13 @@
+Rize original cartoon promo — 14 December 2026
+
+Format: 720 x 1280, 24 fps, 20 seconds, H.264 MP4. Silent, with on-screen text and a WebVTT companion. No paid API, stock animation, borrowed music, cloned voice or outside character assets.
+
+Story: a learner is unsure where to start; an illustrated mission provides a first step; the learner makes an attempt; a quiz checks a simple idea; the final invitation explains Rize's free TestFlight beta.
+
+These are original illustrated concepts, not the native app's screens. They must not be submitted as App Store screenshots. No claim of measured learning gains, real user outcomes or a public App Store launch.
+
+The editable SVG scene samples and the deterministic renderer are included. Render frames are temporary workspace files under .pytest_cache/release-audit/cartoon-promo-frames. The source is marketing/render-cartoon-promo.cjs and uses the existing local Resvg and FFmpeg tools.
+
+Status: prepared, not posted. Check actual platform preview, caption and installation link before publishing. Browser control remains with the owner during verification. Do not post this and the teaching carousel to the same platform on the same day without revising the existing one-post-per-day plan.
+
+Access description: a recurring cartoon learner in a green jumper changes from worried to smiling, floating goal cards become one mission, writing appears on a page, and a square answer receives a checkmark. Gentle bobbing, sliding and line reveals; no flashes.

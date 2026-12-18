@@ -41,7 +41,7 @@ export function AppPageHeader({ minimal = false }: { minimal?: boolean }) {
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Go to today's RISE mission"
+          accessibilityLabel="Go to today's Rize mission"
           hitSlop={8}
           onPress={() => router.replace("/(tabs)/today" as never)}
           style={({ pressed }) => [
@@ -49,7 +49,7 @@ export function AppPageHeader({ minimal = false }: { minimal?: boolean }) {
             pressed && styles.pressed,
           ]}
         >
-          <Text style={[styles.logo, { color: theme.accent }]}>RISE</Text>
+          <Text style={[styles.logo, { color: theme.accent }]}>RIZE</Text>
         </Pressable>
         <View
           style={[
@@ -61,7 +61,7 @@ export function AppPageHeader({ minimal = false }: { minimal?: boolean }) {
               width: "100%",
             },
           ]}
-          accessibilityLabel="RISE shortcuts"
+          accessibilityLabel="Rize shortcuts"
         >
           {APP_HEADER_ACTIONS.map((action) => (
             <HeaderButton

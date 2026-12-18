@@ -1,0 +1,384 @@
+{
+  "updatedToronto": "2026-12-17",
+  "maximumPaidSpend": 0,
+  "automationId": "51ba33e5-c138-4e6f-b025-38e9ea4ca412",
+  "schedule": "From December18: exactly two daily slots,11:00 and18:00 America/Toronto.21:00 preparation/reconciliation only. December17 keeps its published first Reel and8PM second Reel.",
+  "posts": [
+    {
+      "contentId": "2026-12-14-study-missing-condition",
+      "topic": "study",
+      "hook": "visual-question",
+      "assets": "marketing/daily/2026-12-14",
+      "revision": 3,
+      "review": "Four slides visually reviewed, including the final card at 390 pixels wide and vertical layout. Extra right/bottom space in vertical assets for platform controls; actual platform preview still required before publishing. Specific three-step Rize explanation, alt text and eight-second cards. Final MP4 fully decoded without errors.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "held_for_motion_revision",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "tiktok": {
+        "account": "rise.app13",
+        "status": "prepared_not_published",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "blocker": "Owner now requests moving video; preserve this earlier slideshow draft without publishing.",
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-14-cartoon-first-attempt",
+      "topic": "guided-practice",
+      "hook": "cartoon-story",
+      "assets": "marketing/cartoon-promo-2026-12-14",
+      "review": "Five scene samples and corrected quiz reveal visually reviewed. Full final MP4 decoded without errors; original 20-second 720x1280, 24 fps, silent animation. Actual platform preview still required before posting.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "superseded_do_not_publish",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "tiktok": {
+        "account": "rise.app13",
+        "status": "prepared_not_published",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "blocker": "Owner rejected the unclear original. Revised study-start asset replaces it.",
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-coding-predict-output",
+      "topic": "beginner-coding",
+      "hook": "predict-before-reveal",
+      "assets": "marketing/daily/2026-12-15",
+      "review": "Four-slide contact sheet, full-size code/practice and vertical samples visually reviewed. Both JavaScript example outputs verified. Final 32-second MP4 fully decoded without errors. Caption and alt text saved; nothing posted.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "held_for_motion_revision",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "tiktok": {
+        "account": "rise.app13",
+        "status": "prepared_not_published",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "blocker": "Owner now requests moving video; preserve this earlier slideshow draft without publishing.",
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-study-start",
+      "topic": "study-start",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/study-start",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published",
+        "url": "https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/",
+        "publishedAt": null,
+        "scheduledAt": null,
+        "sha256": "18e60651150322d90103eecee216a0685c371e893949eae3875415ede9086989",
+        "views": null,
+        "saves": 0,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-predict-first",
+      "topic": "predict-first",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/predict-first",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T18:00:00-05:00",
+        "sha256": "44adffb95228126b0a277ec7ca430a5fbb9bcd45686b0d8a94cc125ffe7afd15",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-photo-background",
+      "topic": "photo-background",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/photo-background",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T19:00:00-05:00",
+        "sha256": "d14567e8bb90ec49eb6e5300af2afdb86db348b804a0af976fd444aa4da42baa",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-small-goal",
+      "topic": "small-goal",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/small-goal",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T20:00:00-05:00",
+        "sha256": "34d7bf66a09c71579878d105b72978c23c4c47966a9e25f41eb976706698856f",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-15-clear-notice-mistake",
+      "topic": "notice-mistake",
+      "hook": "hook-demonstration-invitation",
+      "assets": "marketing/instagram-clear-2026-12-15/notice-mistake",
+      "review": "Original large-text illustration and instrumental. All five music videos decoded. Actual Instagram preview checked; captions, location and toggles verified in publisher.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "url": null,
+        "publishedAt": null,
+        "scheduledAt": "2026-12-15T21:00:00-05:00",
+        "sha256": "b2947a12426d5812e635042ec4cf11508dff6375a5f43d3852dd29aa6e03ced9",
+        "views": null,
+        "saves": null,
+        "linkClicks": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-saved-tips-to-first-try",
+      "topic": "Relatable illustrated story",
+      "assets": "marketing/animated-character-reels-2026-12-16/saved-tips-to-first-try/reel-final.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-16T09:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhAxKk_hPYq/",
+        "publishedAt": null,
+        "views": 90,
+        "saves": 0,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T17:52:00Z",
+        "shares": 0,
+        "likes": 3,
+        "comments": 0,
+        "viewers": 59,
+        "accountsEngaged": 3,
+        "follows": 0,
+        "profileActivity": 0,
+        "nonFollowerViewPercentage": 86.7,
+        "metricsObservedAt": "2026-12-17T02:35:06.247297+00:00",
+        "watchTimeSeconds": null
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-what-is-todays-mission",
+      "topic": "Real product demonstration",
+      "assets": "marketing/animated-character-reels-2026-12-16/what-is-todays-mission/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-16T12:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhBFyNGB7OM/",
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T17:52:00Z"
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-built-in-ontario",
+      "topic": "Factual product-building story",
+      "assets": "marketing/animated-character-reels-2026-12-16/built-in-ontario/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-16T15:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhBaXxzBXCY/",
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T23:03:35.660616+00:00",
+        "commentsObserved": 0,
+        "commentsObservedAt": "2026-12-16T23:03:35.660616+00:00"
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-predict-before-practice",
+      "topic": "Educational example",
+      "assets": "marketing/animated-character-reels-2026-12-16/predict-before-practice/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-16T18:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhBu9vphvg3/",
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-16T23:05:30.583086+00:00"
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-16-motion-one-small-mission-beta",
+      "topic": "Factual beta invitation",
+      "assets": "marketing/animated-character-reels-2026-12-16/one-small-mission-beta/reel-distinct-audio.mp4",
+      "revision": 2,
+      "review": "Continuous 2D motion, real screenshot references, final files fully decoded, native publisher preview checked. Four new original tracks plus original first track; varied caption formats.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-16T21:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhCDjjjhW2q/",
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "receipt": "Your reel has been scheduled; complete caption and matching time read back in native Instagram calendar.",
+        "publicationObservedAt": "2026-12-17T02:35:06.247297+00:00"
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-17-one-small-task-talking-3d",
+      "topic": "skill practice",
+      "hook": "saved tips without starting",
+      "assets": "marketing/local-3d-rize-talking-2026-12-17",
+      "review": "18-second H264/AAC fully decoded; six compositions, real app screenshot, inward head turns, listening/gestures and speech-timed mouths inspected. Piper neural speech generated locally. Audio levels measured; actual listening not claimed.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "published_verified",
+        "scheduledAt": "2026-12-17T09:00:00-05:00",
+        "url": "https://www.instagram.com/rize.app0/reel/DhDWAqvhRBo/",
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "disclosureVerificationPending": false,
+        "requestedRescheduleAt": "2026-12-17T16:00:00-05:00",
+        "reconciliationPending": false,
+        "publicationObservedAt": "2026-12-17T21:14:05.439563+00:00"
+      },
+      "attributedInstalls": null
+    },
+    {
+      "contentId": "2026-12-17-try-from-memory-talking-3d",
+      "topic": "active recall",
+      "hook": "watched versus learnt",
+      "assets": "marketing/local-3d-recall-2026-12-17-evening",
+      "review": "18s full decode; six final phone-width compositions, genuine screenshot, dialogue timing and speech-timed mouth/body performance reviewed. Audio measured, not auditioned. Different characters, 94 BPM original music and clean caption.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "superseded_do_not_publish",
+        "intendedSlot": "2026-12-17T15:00:00-05:00",
+        "scheduledAt": null,
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "disclosureVerificationPending": true
+      },
+      "attributedInstalls": null,
+      "creativeVarietyReviewPending": true,
+      "replacement": "marketing/local-3d-classroom-2026-12-17-afternoon"
+    },
+    {
+      "contentId": "2026-12-17-classroom-recall-talking-3d",
+      "topic": "active recall",
+      "hook": "watched versus learnt",
+      "assets": "marketing/local-3d-classroom-2026-12-17-afternoon",
+      "review": "Full18s decode, six final phone-width compositions reviewed; readable contrast backing, new classroom and character silhouettes, book closing, inward speech/mouth/body animation and genuine Learn screenshot. Original94BPM mallet music. Actual listening unavailable.",
+      "instagram": {
+        "account": "rize.app0",
+        "status": "scheduled_native",
+        "intendedSlot": "2026-12-17T20:00:00-05:00",
+        "scheduledAt": "2026-12-17T20:00:00-05:00",
+        "url": null,
+        "publishedAt": null,
+        "views": null,
+        "saves": null,
+        "linkClicks": null,
+        "disclosureVerificationPending": true,
+        "receiptFile": "marketing/instagram-native-schedule-dec17.json"
+      },
+      "attributedInstalls": null
+    }
+  ],
+  "testerObservations": [
+    {
+      "checkedAt": "2026-12-11T23:31:31.164Z",
+      "uniqueInstalledTesters": 27
+    },
+    {
+      "checkedAt": "2026-12-14T06:27:15.170Z",
+      "uniqueInstalledTesters": 31
+    },
+    {
+      "checkedAt": "2026-12-15T21:16:00.638Z",
+      "uniqueInstalledTesters": 32
+    }
+  ],
+  "measurementLimits": "Apple tester counts are aggregate and deduplicated, not daily active users. No per-post installation attribution is available. Missing metrics are null, not zero. A change between counts does not establish which channel caused it.",
+  "dailyLimit": "Two reviewed original talking 3D Instagram videos per Toronto date from December 17; no catch-up batching. December 16 is the existing five-post exception. TikTok at most one/day if authenticated.",
+  "latestInstagramReceipt": "marketing/instagram-native-schedule-dec17.json",
+  "currentAccess": {
+    "instagram": "authenticated_owned_rize.app0",
+    "observedAt": "2026-12-17T21:14:05.439563+00:00"
+  },
+  "currentNativeReceipt": "marketing/instagram-native-schedule-dec18.json"
+}

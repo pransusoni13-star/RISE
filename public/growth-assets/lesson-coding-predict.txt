@@ -1,0 +1,24 @@
+Predict before Run
+
+POST CAPTION
+A toy total should multiply price by quantity. What should total(4, 3) return?
+
+Try guided practice in Rize’s free public iPhone beta:
+https://testflight.apple.com/join/gwYy6GNr
+Installation help: https://rise-daily-skill-missions.vercel.app/start
+TestFlight and an app account required.
+Original teaching illustration; not iPhone footage or a user result.
+
+#Rize #LearnByDoing #Practice
+
+TRANSCRIPT
+0-4s: Before Run: what is the result? The function should multiply. Predict total(4, 3).
+4-8s: This version returns 7. It adds instead of multiplying. Compare actual with expected.
+8-12s: Change the operation. Multiply, then rerun the case. Check the result.
+12-16s: One pass is not the finish. Now test quantity 0. Then test invalid inputs separately.
+16-20s: Make one useful attempt. Free iPhone beta. TestFlight + app account required.
+
+PUBLISHING
+Prepared, not posted to social media. Share only where promotion is allowed.
+Keep any required own-brand or collaboration disclosure. No paid boost or
+borrowed music. Captions and transcript supplied; keep original credit.

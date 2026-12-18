@@ -1,0 +1,93 @@
+RIZE — PATH TO A MONTHLY SALES TARGET
+Prepared December 10, 2026. A working plan, not a revenue forecast.
+
+WORKING TARGET
+C$40,000 monthly gross sales before store/platform fees, refunds, taxes and
+operating costs. Currency and gross/net basis are assumptions, not confirmed
+owner preferences. No deadline or probability of reaching this target is known.
+
+CURRENT VERIFIED POSITION
+Apple roster checked December 10: 27 unique installed TestFlight testers.
+That is not 27 paying customers, users online, monthly active users or retained
+users. Current source explicitly states no payment or subscription is active.
+Canadian public Apple lookup has no listing; the direct listing returned 404.
+14 individual initial outreach emails and two confirmed announcement/editorial
+forms have been recorded. There is no attributed acquisition or sales gain.
+No price, checkout, subscription, paid service or paid ad is being enabled here.
+
+THE ARITHMETIC — ILLUSTRATIVE PRICES, NOT RECOMMENDATIONS
+At C$9.99 per purchase: at least 4,005 purchases each month to exceed C$40,000.
+At C$14.99 per purchase: at least 2,669 purchases each month.
+At C$19.99 per purchase: at least 2,002 purchases each month.
+For a one-time product these are new purchases in each month, not a permanent
+income stream from old buyers. If a recurring model is chosen later, the same
+arithmetic describes billed customer-months, with cancellations and failed
+payments separately accounted for. No recurring model is approved or created.
+100 purchases at C$19.99 would be C$1,999, before fees and costs.
+100 free testers would generate no app-purchase revenue by themselves.
+Cross-promotion credits are not cash revenue.
+
+SEQUENCE
+1. Recruit the first 100 willing testers through suitable free channels.
+   Current gap: 73 additional installed testers, subject to fresh Apple readback.
+   Complete useful listing reviews; do not count submission receipts as users.
+2. Observe ten willing adults trying a mission in one initial audience.
+   Suggested starting audience: adults learning a small beginner coding skill.
+   This is a test segment, not a claim it is the best market. A study or photo
+   cohort can be compared later using the same questions.
+3. Ask about the existing problem before pitching a solution. Record what
+   people already do, where they get stuck, and whether the example helps.
+4. Invite a voluntary return seven days later. Record actual returns, not
+   statements that someone might return. Do not enrol anyone in marketing email.
+5. Discuss a specific possible paid benefit only after someone has tried the
+   current free flow. An example for research is a coherent multiweek practice
+   path for one skill. It is a proposed offer, not an available paid feature.
+6. Record objections and reasons to decline. A positive answer to a hypothetical
+   price is interest, not a sale or proof of willingness to pay.
+7. Once a concrete offer is selected, build and test an appropriate purchase
+   flow, entitlement verification, restore/refund handling, exact disclosures
+   and support process. Complete store eligibility and required agreements.
+8. Measure actual paid conversion, refunds, repeat use and contribution after
+   costs. Expand a channel only when its own results justify more effort.
+
+VOLUNTARY CUSTOMER CONVERSATION — ABOUT 15 MINUTES
+Opening: We are testing a beta and learning where it helps or falls short.
+Participation is optional. May I take brief notes? Recording is a separate choice.
+Before: What are you trying to learn? What do you currently use? Where did your
+last practice session become difficult? Avoid suggesting an answer.
+During: Try one mission without the organiser explaining every button.
+After: What did you think the task wanted? What did the attempt help you notice?
+What felt unnecessary? Would your current alternative work better here?
+Offer research: If a focused practice path solved that specific difficulty,
+how would you decide whether it was worth paying for? What would stop you?
+Close: Thank you. No purchase, referral, public quote or positive review required.
+Ask separately before any follow-up, recording or publication of a story.
+
+SUCCESS CRITERIA FOR THE FIRST SMALL COHORT — PROPOSED DECISION RULES
+Observe ten sessions; document confusion and abandonment as well as completions.
+Use actual behaviour to decide whether the core task is useful and understandable.
+Predefine the return window and report numerator and denominator, including
+people who decline. Small convenience samples do not establish global retention.
+If the task is unclear, fix it before adding more acquisition volume.
+If people like it but do not need a paid benefit, revise the offer rather than
+assuming more traffic will produce C$40,000.
+
+FREE CHANNEL EXECUTION ORDER
+First: respond to genuine replies and complete already prepared beta listings.
+Second: get organiser permission for one small adult community pilot.
+Third: use genuine current-build demonstrations and optional permissioned stories.
+Fourth: repeat the channel producing useful testers; record costs and time.
+Do not buy reach, scrape contact lists, manufacture testimonials or promise
+income, learning results, funding, partnerships or a release date.
+
+CURRENT ACCESS DEPENDENCIES
+The Useful Apps $0 form: human CAPTCHA step pending in browser; newsletter off.
+RISE Gmail browser access: paused during that manual handoff.
+Gmail connector: reauthentication required; no fallback to a personal sender.
+Current native screenshots/recordings: exact-build captures still needed.
+Partners, creators and participants: agreement and availability still needed.
+
+PRIMARY REFERENCES
+https://developer.apple.com/testflight/
+https://developer.apple.com/in-app-purchase/
+The current app's legal and terms source confirms the no-payment release state.

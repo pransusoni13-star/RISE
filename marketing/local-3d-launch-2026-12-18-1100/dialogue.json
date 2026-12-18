@@ -1,0 +1,44 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "Build forty-three. Rize is live.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "On the App Store. What's inside?",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  },
+  {
+    "speaker": "Maya",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "One goal. A clear practice mission.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Try it. Reflect. Check what you learnt.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  },
+  {
+    "speaker": "Maya",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "Start with five minutes.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Find Rize on the App Store.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  }
+]

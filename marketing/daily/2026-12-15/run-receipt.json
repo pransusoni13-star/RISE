@@ -1,0 +1,21 @@
+{
+  "dateToronto": "2026-12-15",
+  "spend": 0,
+  "socialPublished": 0,
+  "outreachSent": 0,
+  "newSubmissions": 0,
+  "publishingBlocker": "The owner has not returned browser control after the verification handoff. Gmail connector rechecked today and still requires reauthentication. No browser access attempted during handoff.",
+  "nonSocialWork": {
+    "action": "Reverified two relevant editorial intake routes and their eligibility before distribution; existing drafts retained without duplicate sends.",
+    "routes": [
+      {"name":"Hand Daily Reviews","source":"https://reviews.handdaily.com/submit/","freeReviewExplicit":true,"testFlightEligibility":"not_explicit","status":"prepared_not_submitted"},
+      {"name":"Indie App Review","source":"https://indieappreview.com/submit.html","testFlightExplicitlyAccepted":true,"optionalNewsletterRequired":false,"optionalFunnelScreenshotRequired":false,"status":"prepared_not_sent"}
+    ],
+    "suppressionRespected": ["Tapscape / WebOrange paid enquiry closed", "MacDailyNews hard-bounced address"],
+    "coverageConfirmed": false
+  },
+  "publicInvitation": {"url":"https://testflight.apple.com/join/gwYy6GNr","httpStatus":200,"namesRize":true,"unavailableMessageFound":false},
+  "testerObservation": {"checkedAt":"2026-12-15T21:16:00.638Z","uniqueInstalledTesters":32,"internal":2,"external":32,"overlap":2,"previousUniqueInstalled":31,"attributionKnown":false},
+  "platformMetrics": {"views":null,"saves":null,"clicks":null,"attributedInstalls":null},
+  "comparison": "No posts have been verified published, so there is no creative-performance comparison to make. The extra tester cannot be attributed to a draft or a particular channel."
+}

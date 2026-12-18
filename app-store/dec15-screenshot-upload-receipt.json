@@ -1,0 +1,37 @@
+{
+  "appId": "6817547191",
+  "locale": "en-CA",
+  "setId": "85a91c19-c89e-4c77-881e-01d1c8d1d5bb",
+  "uploaded": [
+    {
+      "id": "b6c00019-65b8-83b7-802c-7f27d06a268c",
+      "fileName": "IMG_3677.jpeg",
+      "fileSize": 271432,
+      "sha256": "1acf54255023e57dbe04758123dbfa1fe285727e67e77538bd7e9986aa95a307",
+      "width": 1179,
+      "height": 2556,
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    {
+      "id": "31000019-65b8-83b7-801f-9121c1ed3231",
+      "fileName": "IMG_3678.jpeg",
+      "fileSize": 247357,
+      "sha256": "e13525b811a9fc952463d7970a6666899215cefc29e58edf177d56483a48ecff",
+      "width": 1179,
+      "height": 2556,
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    }
+  ],
+  "capturedFromBuild42": false,
+  "provenance": "Owner supplied December 15 original iPhone captures; exact installed build not attested; predate Build 42 UI changes.",
+  "checkedAt": "2026-12-16T04:03:22.934Z",
+  "replacedHistoricalFile": "IMG_3166.jpeg"
+}

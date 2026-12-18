@@ -1,10 +1,11 @@
 Rize: Daily Skill Missions
 Developer: Aayush Soni
 Location: Brampton, Ontario, Canada
-Status: public iPhone beta, TestFlight required
-Current public beta: 1.0.2 (40)
-TestFlight: https://testflight.apple.com/join/gwYy6GNr
-Press contact: rise.app13@gmail.com
-Website: https://rise-daily-skill-missions.vercel.app/about-rize
-No independently measured learning or retention results are claimed.
-The app icon is a brand asset, not a screenshot of the iPhone build.
+Status: available on the Canadian App Store
+Version: 1.0.2 (43)
+Price: Free, account required
+Platform: iPhone, iOS 16.4 or later
+Age rating: 13+
+App Store: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191
+Contact: rise.app13@gmail.com
+No independently measured learning or retention gains are claimed.

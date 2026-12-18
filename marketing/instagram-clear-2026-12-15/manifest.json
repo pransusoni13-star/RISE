@@ -1,0 +1,50 @@
+{
+  "created": "2026-12-15",
+  "format": "720x1280 H.264/AAC, 24fps, 16 seconds, original instrumental",
+  "account": "rize.app0",
+  "status": "one_published_four_scheduled",
+  "lessons": [
+    {
+      "id": "study-start",
+      "hook": "Saved another study tip. Still not sure where to start? 😭",
+      "status": "published",
+      "url": "https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/",
+      "scheduledAt": null,
+      "sha256": "18e60651150322d90103eecee216a0685c371e893949eae3875415ede9086989"
+    },
+    {
+      "id": "predict-first",
+      "hook": "Watching a coding example feels easy. Predicting it yourself is the useful part. 👀",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T18:00:00-05:00",
+      "sha256": "44adffb95228126b0a277ec7ca430a5fbb9bcd45686b0d8a94cc125ffe7afd15"
+    },
+    {
+      "id": "photo-background",
+      "hook": "Your subject looks good. But what is the background doing? 📷",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T19:00:00-05:00",
+      "sha256": "d14567e8bb90ec49eb6e5300af2afdb86db348b804a0af976fd444aa4da42baa"
+    },
+    {
+      "id": "small-goal",
+      "hook": "“I’ll get better at everything tomorrow.” Where do you actually start? 😭",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T20:00:00-05:00",
+      "sha256": "34d7bf66a09c71579878d105b72978c23c4c47966a9e25f41eb976706698856f"
+    },
+    {
+      "id": "notice-mistake",
+      "hook": "Ticking “done” is a start. What did your attempt teach you? 👀",
+      "status": "scheduled_native",
+      "url": null,
+      "scheduledAt": "2026-12-15T21:00:00-05:00",
+      "sha256": "b2947a12426d5812e635042ec4cf11508dff6375a5f43d3852dd29aa6e03ced9"
+    }
+  ],
+  "audio": "Original synthesized instrumental, not a popular commercial song or Instagram-library selection.",
+  "publicationReceipt": "marketing/instagram-native-schedule-dec15.json"
+}

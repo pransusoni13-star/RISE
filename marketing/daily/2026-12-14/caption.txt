@@ -1,0 +1,12 @@
+Which one is a square: A or B?
+
+A. A square needs four equal sides AND four right angles. Shape B has equal sides, but its corners are not right angles.
+
+Now cover the answer. Can you name both rules? Check what you missed.
+
+Try one guided practice mission in Rize’s free iPhone beta. TestFlight and a Rize account required.
+Install: https://testflight.apple.com/join/gwYy6GNr
+Help: https://rise-daily-skill-missions.vercel.app/start
+
+Original teaching illustrations, not app screenshots or a learner result.
+#Rize #LearnByDoing #StudyPractice

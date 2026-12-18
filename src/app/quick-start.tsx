@@ -104,6 +104,7 @@ export default function QuickStartScreen() {
     >
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
         contentContainerStyle={[
           styles.content,
           { paddingTop: insets.top + 16 },
@@ -119,7 +120,7 @@ export default function QuickStartScreen() {
           <Text style={{ color: theme.muted, fontSize: 15 }}>← Back</Text>
         </Pressable>
         <Text style={[styles.eyebrow, { color: theme.accent }]}>
-          LET’S KEEP IT SIMPLE
+          YOUR FIRST MISSION
         </Text>
         <Text
           accessibilityRole="header"
@@ -130,7 +131,7 @@ export default function QuickStartScreen() {
         <Text style={[styles.subtitle, { color: theme.muted }]}>
           Pick one to try. You can change it later.
         </Text>
-        <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
+        {draft.hadSaved || draft.status !== "saved" ? <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} /> : null}
         <View style={styles.grid}>
           {QUICK_START_GOALS.map((option) => {
             const selected = goal === option.id;
@@ -153,7 +154,7 @@ export default function QuickStartScreen() {
                   pressed && styles.pressed,
                 ]}
               >
-                <View style={styles.choiceTop}>
+                <View style={styles.choiceTop} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                   <Text style={[styles.mark, { color: theme.accent }]}>
                     {option.mark}
                   </Text>
@@ -393,7 +394,7 @@ export default function QuickStartScreen() {
               ? "Saving…"
               : valid
                 ? `Continue`
-                : "Choose a direction to start"}
+                : "Choose your goal above"}
           </Text>
         </Pressable>
       </View>
@@ -414,7 +415,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
     justifyContent: "center",
     alignSelf: "flex-start",
-    marginBottom: 16,
+    marginBottom: 6,
   },
   eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 1.5 },
   title: {
@@ -424,24 +425,26 @@ const styles = StyleSheet.create({
     letterSpacing: -1,
     marginTop: 12,
   },
-  subtitle: { fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 16 },
+  subtitle: { fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 16 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   choice: {
     width: "48%",
     flexGrow: 1,
-    minHeight: 82,
+    minHeight: 72,
     borderRadius: 12,
     borderWidth: 1,
-    padding: 15,
+    padding: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
   },
   choiceTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 5,
   },
-  mark: { fontSize: 23, fontWeight: "600" },
-  choiceTitle: { fontSize: 17, fontWeight: "700" },
+  mark: { fontSize: 22, fontWeight: "600" },
+  choiceTitle: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: "600" },
   choiceDetail: { fontSize: 12, lineHeight: 18, marginTop: 5 },
   input: {
     minHeight: 72,

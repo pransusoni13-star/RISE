@@ -1,0 +1,36 @@
+RIZE EDITORIAL BRIEF — December 9, 2026
+
+PURPOSE
+Help people turn a broad skill goal into a practical next action they can try
+and review. This is the product’s purpose, not measured evidence of results.
+
+FOUNDER
+Aayush Soni is an independent developer based in Brampton, Ontario, Canada.
+He is building Rize: Daily Skill Missions, a public iPhone TestFlight beta.
+
+WHAT IS AVAILABLE
+Public beta 1.0.2 (41), plus separate free web exercises and practice worksheets.
+The app requires an account and Apple TestFlight. The web examples do not.
+Missions connect resources, an attempt, reflection/evidence and a quiz.
+No independently measured learning gains, retention gains or universal skill
+mastery are claimed. This is not an announcement of a public App Store launch.
+
+THREE POSSIBLE EDITORIAL ANGLES
+Education: Can a learner explain the next action after reading one mission?
+Photography: Compare two frames after making one deliberate change.
+Programming: Predict a function’s output, inspect a mismatch, then rerun it.
+These are independent review questions, not success stories or endorsements.
+
+FAQ
+Can I test it? The public invitation is below, subject to beta availability.
+Are interviews arranged? Request availability; no interview date is confirmed.
+Are positive reviews expected? No. Editorial judgement remains independent.
+Is coverage paid? No paid placement or sponsorship is offered.
+Are teaching graphics screenshots? No. Request verified iPhone captures.
+Can I quote a user? No user testimonial or permission is supplied in this kit.
+
+TestFlight: https://testflight.apple.com/join/gwYy6GNr
+Installation: https://rise-daily-skill-missions.vercel.app/start
+Examples: https://rise-daily-skill-missions.vercel.app/examples
+Press resources: https://rise-daily-skill-missions.vercel.app/press
+Contact: Aayush Soni, rise.app13@gmail.com

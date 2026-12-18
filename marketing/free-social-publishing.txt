@@ -1,0 +1,47 @@
+RIZE — FREE SOCIAL PUBLISHING READINESS
+Updated December 11, 2026. Prepared queue; no external social publication claimed.
+
+CONNECTION ROUTE VERIFIED
+Metricool's official connector works on its Free plan. The current documented
+limit is twenty scheduled posts per month. Instagram and TikTok are supported
+on Free; account types, available publishing options and remaining usage still
+need inspection after the owner connects. LinkedIn requires a paid plan and
+is excluded. Do not use the separate paid developer API or purchase an upgrade.
+Sources:
+https://metricool.com/chatgpt-connector/
+https://help.metricool.com/mcp-limits-and-plan-requirements-h72jg
+
+CURRENT STATE
+Metricool was found and suggested, but connection is not confirmed.
+No new account, subscription, paid trial or ad boost was created by this work.
+Earlier Useful Apps CAPTCHA handoff is resolved: the free submission is queued.
+Browser recovered December 11. The RISE TikTok profile explicitly shows Log in.
+Owner sign-in is required before publishing or saving the prepared short bio.
+Direct social publishing remains incomplete; no new manual takeover pending.
+
+READY POSTS
+The vendor-neutral queue is video-publishing-queue.json. It contains three
+original posts with titles, full captions, public MP4/poster/caption-file URLs,
+and explicit prepared_not_published status. No future schedule was created.
+Media page: https://rise-daily-skill-missions.vercel.app/videos
+
+AFTER CONNECTION IS CONFIRMED
+1. Inspect the connected brand and profiles; use only RISE-owned destinations.
+2. Verify Free plan and remaining post allowance. Stop at any paid requirement.
+3. Check upload/format limits and platform-specific own-brand disclosure rules.
+4. Inspect existing scheduled/published posts to avoid duplicates.
+5. Publish a relevant original video using the authorised destination and the
+   actual supported workflow. Do not imply these illustrations are app footage.
+6. Record the returned platform post ID and public URL. A draft, queue entry,
+   review request or scheduled state is not a completed public publication.
+7. Verify the platform status or public post before marking it published.
+   Do not infer viewers, installs or retention from successful publication.
+
+No contact scraping, automatic DMs, forced referrals, paid reach or invented
+testimonials. Respect group rules and any refusal or suppression record.
+
+DECEMBER 11 PUBLIC RESOURCE MIRROR
+The owned GitHub release is now public with seven verified assets and eleven
+unique videos across the packs. This is resource distribution; it is not a
+TikTok/Instagram publication or App Store release. Full receipt and hashes:
+github-resource-release.json. The earlier browser handoff has since resolved.

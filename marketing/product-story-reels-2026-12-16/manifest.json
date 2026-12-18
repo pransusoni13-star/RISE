@@ -1,0 +1,89 @@
+{
+  "dateToronto": "2026-12-16",
+  "account": "rize.app0",
+  "status": "held_for_motion_revision",
+  "format": "720x1280, 24fps H.264/AAC, 18 seconds",
+  "source": "Owner-supplied app captures plus original built-in AI-generated character artwork, animated with camera movement. Not full generative-video motion.",
+  "referenceReview": "All three reference recordings sampled across their full duration. Two cloud decodes failed; local FFmpeg frame overviews inspected. Audio not reviewed or reused.",
+  "originalAudio": "Locally synthesized instrumental from December 15; no commercial music or voice imitation.",
+  "captures": [
+    {
+      "fileName": "IMG_3674.jpeg",
+      "sha256": "e7f43181dd149cc0f2b721f0ad2eab88e9ec197c58e2538895ccc998935bd803"
+    },
+    {
+      "fileName": "IMG_3675.jpeg",
+      "sha256": "6e5762a4312e497727d5e2bf0236fe9bc84d8cb077b271bfd18e44b5437e73b0"
+    },
+    {
+      "fileName": "IMG_3676.jpeg",
+      "sha256": "5c44f6112c0c7c89ca39d1dbc88403acdb3500e44978cca28ec1c75046a0d278"
+    },
+    {
+      "fileName": "IMG_3677.jpeg",
+      "sha256": "1acf54255023e57dbe04758123dbfa1fe285727e67e77538bd7e9986aa95a307"
+    },
+    {
+      "fileName": "IMG_3678.jpeg",
+      "sha256": "e13525b811a9fc952463d7970a6666899215cefc29e58edf177d56483a48ecff"
+    }
+  ],
+  "posts": [
+    {
+      "id": "saved-tips-to-first-try",
+      "pillar": "Relatable illustrated story",
+      "status": "prepared_not_published",
+      "asset": "marketing/product-story-reels-2026-12-16/saved-tips-to-first-try/reel.mp4",
+      "sha256": "186c10da4d345037d325c5c12b903b87cbf29e1f2298f5e6d4cedaaaa81e4880",
+      "aiArtwork": "marketing/ai-story-art-dec16/saved-tips-to-first-try.png",
+      "captionFile": "marketing/product-story-reels-2026-12-16/saved-tips-to-first-try/caption.txt",
+      "scheduledAt": null,
+      "url": null
+    },
+    {
+      "id": "what-is-todays-mission",
+      "pillar": "Real product demonstration",
+      "status": "prepared_not_published",
+      "asset": "marketing/product-story-reels-2026-12-16/what-is-todays-mission/reel.mp4",
+      "sha256": "50571ecc581ddff232abc12a33c4ee31125a3e2bafe1ac9cba9095fb2349f604",
+      "aiArtwork": "marketing/ai-story-art-dec16/what-is-todays-mission.png",
+      "captionFile": "marketing/product-story-reels-2026-12-16/what-is-todays-mission/caption.txt",
+      "scheduledAt": null,
+      "url": null
+    },
+    {
+      "id": "built-in-ontario",
+      "pillar": "Factual product-building story",
+      "status": "prepared_not_published",
+      "asset": "marketing/product-story-reels-2026-12-16/built-in-ontario/reel.mp4",
+      "sha256": "3447945e93c2aed84aca616cd9288be41eaedfed5f01c92697f3f425ab49d577",
+      "aiArtwork": "marketing/ai-story-art-dec16/built-in-ontario.png",
+      "captionFile": "marketing/product-story-reels-2026-12-16/built-in-ontario/caption.txt",
+      "scheduledAt": null,
+      "url": null
+    },
+    {
+      "id": "predict-before-practice",
+      "pillar": "Educational example",
+      "status": "prepared_not_published",
+      "asset": "marketing/product-story-reels-2026-12-16/predict-before-practice/reel.mp4",
+      "sha256": "5fc3dbb0566f56008351b84751654123a5dc8a82893c08603d177e2c7475c5a2",
+      "aiArtwork": "marketing/ai-story-art-dec16/predict-before-practice.png",
+      "captionFile": "marketing/product-story-reels-2026-12-16/predict-before-practice/caption.txt",
+      "scheduledAt": null,
+      "url": null
+    },
+    {
+      "id": "one-small-mission-beta",
+      "pillar": "Factual beta invitation",
+      "status": "prepared_not_published",
+      "asset": "marketing/product-story-reels-2026-12-16/one-small-mission-beta/reel.mp4",
+      "sha256": "0b536d010edece7c2f6a45cee85341380f7eb8986bd2a4df9e34c3d52860d11d",
+      "aiArtwork": "marketing/ai-story-art-dec16/one-small-mission-beta.png",
+      "captionFile": "marketing/product-story-reels-2026-12-16/one-small-mission-beta/caption.txt",
+      "scheduledAt": null,
+      "url": null
+    }
+  ],
+  "reason": "Owner requested moving characters instead of slideshow-only videos. Animated-character batch was scheduled instead."
+}

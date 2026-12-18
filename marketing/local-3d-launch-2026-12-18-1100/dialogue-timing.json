@@ -1,0 +1,68 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "Build forty-three. Rize is live.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 2.4916553287981857,
+    "tempoFactor": 1,
+    "timedSeconds": 2.4863125,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-0.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "On the App Store. What's inside?",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 2.770294784580499,
+    "tempoFactor": 1.049354085068371,
+    "timedSeconds": 2.6468125,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-1.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "One goal. A clear practice mission.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 2.1085260770975056,
+    "tempoFactor": 1,
+    "timedSeconds": 2.1073125,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-2.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Try it. Reflect. Check what you learnt.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 3.0792743764172337,
+    "tempoFactor": 1,
+    "timedSeconds": 3.072979166666667,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-3.wav"
+  },
+  {
+    "speaker": "Maya",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "Start with five minutes.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "rawSeconds": 1.5441269841269842,
+    "tempoFactor": 1,
+    "timedSeconds": 1.541375,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-4.wav"
+  },
+  {
+    "speaker": "Theo",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Find Rize on the App Store.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "rawSeconds": 1.9272562358276644,
+    "tempoFactor": 1.0766794613562385,
+    "timedSeconds": 1.805625,
+    "sourceFile": "marketing/local-3d-launch-2026-12-18-1100/voice-5.wav"
+  }
+]

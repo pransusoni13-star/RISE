@@ -1,0 +1,68 @@
+[
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "Too many tips. Still not started?",
+    "rawSeconds": 2.2942857142857145,
+    "tempoFactor": 1,
+    "timedSeconds": 2.2905625,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-0.wav"
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "One small task. Start there.",
+    "rawSeconds": 2.6309750566893424,
+    "tempoFactor": 1,
+    "timedSeconds": 2.6228541666666665,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-1.wav"
+  },
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "Rize shows my next practice step.",
+    "rawSeconds": 2.2871655328798184,
+    "tempoFactor": 1,
+    "timedSeconds": 2.284,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-2.wav"
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Try it. Notice one thing to improve.",
+    "rawSeconds": 2.9444444444444446,
+    "tempoFactor": 1,
+    "timedSeconds": 2.933708333333333,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-3.wav"
+  },
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "Keep the lesson.",
+    "rawSeconds": 0.893968253968254,
+    "tempoFactor": 1,
+    "timedSeconds": 0.8900833333333333,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-4.wav"
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Try Rize.",
+    "rawSeconds": 1.1493877551020408,
+    "tempoFactor": 1,
+    "timedSeconds": 1.139875,
+    "sourceFile": "marketing/local-3d-rize-talking-2026-12-17/voice-5.wav"
+  }
+]

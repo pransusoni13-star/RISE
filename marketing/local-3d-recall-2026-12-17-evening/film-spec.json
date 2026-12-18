@@ -1,0 +1,131 @@
+{
+  "outputFolder": "marketing/local-3d-recall-2026-12-17-evening",
+  "filename": "rize-try-from-memory-3d.mp4",
+  "baseScene": "marketing/local-3d-recall-2026-12-17-evening/rize-one-small-task.blend",
+  "screenshot": "C:/Users/prans/Downloads/IMG_3677.jpeg",
+  "characters": [
+    {
+      "displayName": "Aria",
+      "skin": [
+        0.73,
+        0.45,
+        0.28
+      ],
+      "coat": [
+        0.83,
+        0.86,
+        0.8
+      ],
+      "hair": [
+        0.13,
+        0.05,
+        0.02
+      ],
+      "glasses": true,
+      "curly": false,
+      "headScale": [
+        0.94,
+        1,
+        1.08
+      ]
+    },
+    {
+      "displayName": "Ben",
+      "skin": [
+        0.31,
+        0.13,
+        0.07
+      ],
+      "coat": [
+        0.07,
+        0.14,
+        0.11
+      ],
+      "hair": [
+        0.012,
+        0.008,
+        0.006
+      ],
+      "glasses": false,
+      "curly": true,
+      "headScale": [
+        1.08,
+        0.96,
+        0.96
+      ]
+    }
+  ],
+  "music": {
+    "bpm": 94,
+    "notes": [
+      62,
+      65,
+      69,
+      72,
+      60,
+      64,
+      67,
+      71,
+      57,
+      60,
+      65,
+      69,
+      55,
+      59,
+      64,
+      67
+    ],
+    "bassNotes": [
+      50,
+      48,
+      45,
+      43
+    ],
+    "harmonic": 0.12,
+    "decay": 9
+  },
+  "captions": [
+    [
+      0,
+      3,
+      "Watched it.",
+      "Learnt it?"
+    ],
+    [
+      3,
+      6,
+      "Close the video.",
+      "Try from memory."
+    ],
+    [
+      6,
+      10,
+      "An example.",
+      "Then your attempt."
+    ],
+    [
+      10,
+      14,
+      "Explain one idea.",
+      "Check what you missed."
+    ],
+    [
+      14,
+      16,
+      "Found a gap?",
+      "That is your next step."
+    ],
+    [
+      16,
+      18,
+      "Try a Rize mission.",
+      "Free iPhone beta."
+    ]
+  ],
+  "socialCaption": "Give your memory 30 seconds. 🧠\n\nAfter a short lesson:\n1️⃣ Close the video or notes.\n2️⃣ Explain one idea in your own words.\n3️⃣ Check what you missed and try that part again.\n\nRize brings examples, guided practice and quizzes into a clear daily mission.\nTry the free iPhone beta: https://testflight.apple.com/join/gwYy6GNr\nTestFlight + a Rize account required. Link in @rize.app0's bio.\n\nWhich skill are you practising this week?\n\n#RizeApp #StudySkills #ActiveRecall",
+  "conversationPerformance": true,
+  "voiceEngine": "Piper local neural TTS",
+  "showScreenProvenance": false,
+  "intendedSlot": "2026-12-17T15:00:00-05:00",
+  "creativeVarietyReviewPending": true
+}

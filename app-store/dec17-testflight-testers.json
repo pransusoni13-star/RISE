@@ -1,0 +1,10 @@
+{
+  "observedDateToronto": "2026-12-17",
+  "source": "Authenticated App Store Connect > TestFlight > All Testers",
+  "visibleHeading": "Testers (32)",
+  "totalTesters": 32,
+  "isDailyActiveUsers": false,
+  "isAppStoreDownloads": false,
+  "checkedBeforeHeartbeat": true,
+  "requeryNeededToday": false
+}
