@@ -3,7 +3,7 @@
     "name": "Rize",
     "slug": "RISE",
     "description": "Personalised daily missions for building career and life skills through focused action, reflection, and visible progress.",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -20,7 +20,7 @@
       "appleTeamId": "C428XF4X3T",
       "bundleIdentifier": "com.riseapp13.riseapp",
       "icon": "./assets/images/rise-icon.png",
-      "buildNumber": "43",
+      "buildNumber": "45",
       "supportsTablet": false,
       "infoPlist": {
         "NSAppTransportSecurity": {
