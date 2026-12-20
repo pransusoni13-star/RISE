@@ -6,7 +6,7 @@ Independent developer Aayush Soni has released Rize: Daily Skill Missions for iP
 
 Users choose a skill goal and a 5, 10 or 20-minute session. Guided missions connect learning resources with a practical attempt, a summary, photo or video evidence and a quiz. Saved work and milestones connect daily sessions to a longer goal. The replayable tour helps users find the main features.
 
-This release has no purchases, subscriptions or advertising. Rize supports educational practice and self-improvement; it does not certify mastery or promise independently measured learning or retention gains.
+This release has no purchases, subscriptions or advertising. A completed mission records practice. It does not certify mastery or guarantee results.
 
 The developer welcomes independent testing and feedback on mission clarity, accessibility and learning examples. Coverage and opinions remain the journalist's own.
 

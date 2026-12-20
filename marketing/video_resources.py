@@ -6,7 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 
-def generate_video_resources(write, page, origin, beta):
+def generate_video_resources(write, page, origin, store):
     assets = Path(__file__).resolve().parents[1] / 'public/growth-assets'
     manifest = json.loads((assets / 'teaching-videos-manifest.json').read_text(encoding='utf-8'))
     sections = []
@@ -38,7 +38,7 @@ def generate_video_resources(write, page, origin, beta):
             ET.SubElement(video_entry, '{' + video_ns + '}' + key).text = value
         sections.append(f'''<section><h2>{title}</h2><video controls playsinline muted preload="none" width="360" style="max-width:100%;height:auto" poster="/growth-assets/{stem}.png" aria-label="Twenty-second illustrated lesson: {title}"><source src="/growth-assets/{stem}.mp4" type="video/mp4"><track kind="captions" src="/growth-assets/{stem}.vtt" srclang="en" label="English" default></video><p><a href="/growth-assets/{stem}.mp4" download>Download video (MP4)</a> · <a href="/growth-assets/{stem}.txt">Post caption and transcript</a> · <a href="/growth-assets/{stem}.vtt" download>Captions (VTT)</a></p><details><summary>Read the lesson</summary><pre style="white-space:pre-wrap">{html.escape(transcript)}</pre></details></section>''')
         names += video['files']
-    readme = '''RIZE ORIGINAL TEACHING VIDEO PACK
+    readme = f'''RIZE ORIGINAL TEACHING VIDEO PACK
 Three 20-second silent illustrated lessons, 1080x1920, 24 frames per second.
 Each has MP4, PNG poster, SVG poster source, VTT captions and a text caption/
 transcript. Original artwork: not native iPhone captures or learner results.
@@ -47,8 +47,8 @@ to Rize. They are not a complete course, assessment or promise of improvement.
 Post only where permitted; keep own-brand/collaboration disclosures as required.
 No music licence, paid boost, subscription or positive review is required.
 The videos have not been posted to third-party social accounts by this pack.
-Free public iPhone beta: https://testflight.apple.com/join/gwYy6GNr
-TestFlight and an app account required.
+Get Rize on the App Store: {store}
+Free for iPhone. A Rize account is required.
 Help: https://rise-daily-skill-missions.vercel.app/start
 '''
     write('growth-assets/teaching-videos-README.txt', readme)
@@ -61,7 +61,7 @@ Help: https://rise-daily-skill-missions.vercel.app/start
             info = zipfile.ZipInfo(name, date_time=(2026, 12, 10, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             bundle.writestr(info, (assets / name).read_bytes())
-    body = f'''<p class="eyebrow">Try a small lesson</p><h1>Predict.<br>Try. Review.</h1><p class="lede">Three short visual exercises for study, coding and photography. Pause whenever you want to make an attempt.</p><p><a class="button" href="{beta}">Try the free iPhone beta</a></p><p>Apple TestFlight and an app account required. <a href="/start">Installation help</a>.</p><p><a href="/growth-assets/rize-teaching-videos.zip" download>Download all three videos, captions and post copy (ZIP)</a>.</p><p>These are original teaching illustrations with on-screen text. They are silent and contain no iPhone app footage, founder recording or verified user results.</p>{''.join(sections)}<section><h2>Make your own attempt</h2><p><a href="/examples">Use the worked examples</a>, then choose one adjustment. Posting your work publicly is optional.</p></section>'''
+    body = f'''<p class="eyebrow">Try a small lesson</p><h1>Three skills to try<br>in 20 seconds each.</h1><p class="lede">Three short visual exercises for study, coding and photography. Pause whenever you want to try a step. <a href="https://youtube.com/shorts/CA0CXsOvh0s">See Rize in an 18-second YouTube Short</a>.</p><p><a class="button" href="{store}">Get Rize on the App Store</a></p><p>Free for iPhone. A Rize account is required. <a href="/start">Installation help</a>.</p><p><a href="/growth-assets/rize-teaching-videos.zip" download>Download all three videos, captions and post copy (ZIP)</a>.</p><p>These are original teaching illustrations with on-screen text. They are silent and contain no iPhone app footage, founder recording or verified user results.</p>{''.join(sections)}<section><h2>Make your own attempt</h2><p><a href="/examples">Use the worked examples</a>, then choose one adjustment. Posting your work publicly is optional.</p></section>'''
     write('videos.html', page('/videos', 'Three short Rize practice videos', 'Original captioned study, coding and photography illustrations with free downloads.', body, {'@context': 'https://schema.org', '@graph': structured_videos}))
     write('video-sitemap.xml', ET.tostring(video_sitemap, encoding='unicode', xml_declaration=True))
     public = assets.parent

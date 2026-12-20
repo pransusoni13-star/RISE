@@ -1,5 +1,6 @@
 """Original QR codes for public URLs only. Optional local qrcode 8.2 tool."""
 import sys
+from publish_store_launch import STORE
 from pathlib import Path
 
 if len(sys.argv) > 1:
@@ -10,7 +11,7 @@ import qrcode.image.svg
 folder = Path(__file__).resolve().parents[1] / 'public/growth-assets'
 for name, url in {
     'challenge':'https://rise-daily-skill-missions.vercel.app/challenge',
-    'testflight':'https://testflight.apple.com/join/gwYy6GNr',
+    'app-store':STORE,
     'examples':'https://rise-daily-skill-missions.vercel.app/examples',
 }.items():
     code = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=10,border=4)

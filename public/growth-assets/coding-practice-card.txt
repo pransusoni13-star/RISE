@@ -1,4 +1,4 @@
-MAKE ONE SMALL BEHAVIOUR WORK
+TEST ONE FUNCTION WITH THREE INPUTS
 
 1. Choose one function, such as a counter or total.
 2. Write a normal input, an edge case and an invalid input, with expected results.

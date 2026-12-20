@@ -7,6 +7,6 @@ to Rize. They are not a complete course, assessment or promise of improvement.
 Post only where permitted; keep own-brand/collaboration disclosures as required.
 No music licence, paid boost, subscription or positive review is required.
 The videos have not been posted to third-party social accounts by this pack.
-Free public iPhone beta: https://testflight.apple.com/join/gwYy6GNr
-TestFlight and an app account required.
+Get Rize on the App Store: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191
+Free for iPhone. A Rize account is required.
 Help: https://rise-daily-skill-missions.vercel.app/start

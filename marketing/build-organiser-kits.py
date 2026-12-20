@@ -7,6 +7,7 @@ import argparse
 import sys
 from pathlib import Path
 import zipfile
+from publish_store_launch import STORE
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--dependency-dir', type=Path)
@@ -50,7 +51,8 @@ def page(c, title, subtitle, sections, number=1, total=1):
     c.setFillColor(HexColor(MUTED)); c.setFont('Helvetica', 9)
     c.drawString(46, 60, 'Free web resources: ' + ORIGIN + '/organiser-kits')
     c.linkURL(ORIGIN+'/organiser-kits', (46,53,W-46,72), relative=0)
-    c.drawString(46, 44, 'Public iPhone beta requires TestFlight. No measured learning gains claimed.')
+    c.drawString(46, 44, 'Get Rize on the App Store for iPhone. Free to download. A Rize account is required.')
+    c.linkURL(STORE, (46,37,W-46,52), relative=0)
     c.drawRightString(W-46, 27, f'{number} / {total}')
     c.showPage()
 
@@ -62,9 +64,9 @@ KITS = {
         ('03 / Make one adjustment', 'Let the learner correct the explanation, cover the source and try again. Ask which change made the idea clearer. An attempt is practice, not evidence of mastery.'),
         ('Keep these observations', 'Was the next step clear? Could the learner describe the correction? Would another short attempt be useful? Keep notes anonymous unless the learner separately agrees.'),
         ('Give people a choice', 'No school records, student lists, recording, public post, testimonial or marketing subscription is needed. An organiser must agree before any group session is scheduled.'),
-        ('Continue independently', 'Use /examples for a worked exercise, /practice-library for prompts, or /start for the optional iPhone beta. Contact rise.app13@gmail.com for questions.')]),
+        ('Continue independently', 'Use /examples for a worked exercise, /practice-library for prompts, or /start for the optional iPhone app. Contact rise.app13@gmail.com for questions.')]),
     'club': ('Club session guide', 'A voluntary twenty-minute adult session. This is a suggested format, not a booked event.', [
-        ('Before inviting anyone', 'Ask the organiser whether this is relevant and permitted. Agree on a time and accessible space first. Say Rize is an independent beta; do not imply the club endorses it.'),
+        ('Before inviting anyone', 'Ask the organiser whether this is relevant and permitted. Agree on a time and accessible space first. Say Rize is an independent app. Do not imply the club endorses it.'),
         ('00-05 / Explain and predict', 'Open the study example at /examples. Explain that everyone may keep their work private. Read one short source paragraph and predict the main point it will test.'),
         ('05-12 / Make an attempt', 'Cover the source and write a short explanation. Reopen it, identify one gap and make one correction. Offer a quiet individual option instead of speaking to the group.'),
         ('12-20 / Compare and choose', 'Invite volunteers to describe a correction, not to show private work. Passing is fine. Offer one retry and ask whether the next step was clear and useful.'),
@@ -75,7 +77,7 @@ KITS = {
         ('A short recording sequence', 'Show the two frames first. Name the distracting detail. Show the position change. Compare the result. Explain what you would try next. Use captions that match the finished footage.'),
         ('Say what this demonstrates', 'This is one framing exercise, not proof of mastery or a measured Rize outcome. Do not stage a testimonial or identify these original worksheets as iPhone screenshots.'),
         ('Disclose the relationship', 'If you worked with Rize, explain that clearly in your own words. Obtain permission for anyone shown and for any work you share. Use material you own or may lawfully reuse.'),
-        ('Optional description', 'Try a free photography exercise at /photography. Rize also has a public iPhone beta through TestFlight. I am showing my own attempt; your observations may differ.'),
+        ('Optional description', 'Try a free photography exercise at /photography. Rize is free on the App Store for iPhone. A Rize account is required. This is my own attempt.'),
         ('Assets and contact', 'Original graphics and captioned teaching cards are at /launch-kit. Current release facts are at /press. No fee, partnership, date or editorial acceptance is implied. Contact rise.app13@gmail.com.')]),
 }
 
@@ -102,7 +104,7 @@ cards = [
         ('Notice', 'What differed between your first and second explanation? What became clearer? What is still uncertain?'),
         ('Adjust', 'Choose one correction to practise again. Make the next task small enough to describe in one sentence.'),
         ('Ask for honest feedback', 'Was the task clear? Was it useful? Would you choose another session? Record only actual, consented observations. Do not turn a positive comment into a retention claim.'),
-        ('Continue', 'Try /practice-library or the separate seven-day /challenge. The optional iPhone beta uses TestFlight; /start explains installation.')]),
+        ('Continue', 'Try /practice-library or the separate seven-day /challenge. See /start for the iPhone app.')]),
 ]
 target = OUT / 'rize-workshop-cards.pdf'
 c = canvas.Canvas(str(target), pagesize=(W,H), invariant=1)
@@ -120,5 +122,5 @@ for slug in KITS:
             data=(PUBLIC/name).read_bytes()
             info=zipfile.ZipInfo(name,date_time=(2026,12,9,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED
             z.writestr(info,data)
-        z.writestr('README.txt',f'RIZE FREE {slug.upper()} KIT\nOriginal practice resources; no booking, endorsement or partner agreement is implied.\nHTML alternatives and complete links: {ORIGIN}/organiser-kits\nPublic iPhone beta: https://testflight.apple.com/join/gwYy6GNr\nContact: rise.app13@gmail.com\nShare only where permitted. Keep criticism independent.\n')
+        z.writestr(zipfile.ZipInfo('README.txt', date_time=(2026,12,18,0,0,0)),f'RIZE FREE {slug.upper()} KIT\nOriginal practice resources; no booking, endorsement or partner agreement is implied.\nHTML alternatives and complete links: {ORIGIN}/organiser-kits\nApp Store for iPhone (free, account required): {STORE}\nContact: rise.app13@gmail.com\nShare only where permitted. Keep criticism independent.\n')
 print('Created 4 PDFs (6 pages) and 3 public audience ZIPs.')

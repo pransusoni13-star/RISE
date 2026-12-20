@@ -47,11 +47,21 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(text.strip(), 'google-site-verification: google69a6f842f046c779.html')
                 continue  # Google's exact ownership file is plain text, not a marketing document.
             doc = Document(text)
+            redirects = {'beta-questions.html':'/questions','beta-session.html':'/try-one-mission'}
+            if path.name in redirects:
+                destination = redirects[path.name]
+                self.assertEqual(doc.links, [destination])
+                self.assertEqual(doc.canonical, [generate_site.ORIGIN + destination])
+                self.assertIn('content="noindex"', text)
+                self.assertIn('content="0;url=' + destination + '"', text)
+                self.assertTrue((PUBLIC / (destination[1:] + '.html')).is_file())
+                continue
             self.assertEqual(doc.headings, 1, str(path))
             route = '/' + path.relative_to(PUBLIC).as_posix().removesuffix('.html')
             self.assertEqual(doc.canonical, [generate_site.ORIGIN + route])
             self.assertIn('lang="en-CA"', text)
-            self.assertIn('TestFlight', text)
+            self.assertNotIn('testflight', text.lower())
+            self.assertIn(generate_site.STORE, doc.links, str(path))
             executable = [s for s in doc.scripts if s.get('type') != 'application/ld+json']
             self.assertEqual(executable, [{'src': '/press-assets/invite.js', 'defer': None}] if route == '/invite' else [])
             self.assertTrue(all('src' not in s for s in doc.scripts if s.get('type') == 'application/ld+json'))
@@ -142,7 +152,7 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('manifest.json',bundle.namelist())
             self.assertFalse(any(name.startswith('RIZE-') for name in bundle.namelist()))
         urls = {n.text for n in ET.parse(PUBLIC / 'sitemap.xml').findall('.//{*}loc')}
-        for route in ['start','beta-questions','examples','practice-library','workshop','updates']:
+        for route in ['start','questions','try-one-mission','examples','practice-library','workshop','updates']:
             self.assertIn(generate_site.ORIGIN + '/' + route, urls)
 
     def test_campaign_pack_never_misrepresents_preparation_as_distribution(self):

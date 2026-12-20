@@ -3,10 +3,10 @@ Predict before Run
 POST CAPTION
 A toy total should multiply price by quantity. What should total(4, 3) return?
 
-Try guided practice in Rize’s free public iPhone beta:
-https://testflight.apple.com/join/gwYy6GNr
+Download Rize on the App Store for iPhone:
+https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191
 Installation help: https://rise-daily-skill-missions.vercel.app/start
-TestFlight and an app account required.
+Free to download. A Rize account is required.
 Original teaching illustration; not iPhone footage or a user result.
 
 #Rize #LearnByDoing #Practice
@@ -16,7 +16,7 @@ TRANSCRIPT
 4-8s: This version returns 7. It adds instead of multiplying. Compare actual with expected.
 8-12s: Change the operation. Multiply, then rerun the case. Check the result.
 12-16s: One pass is not the finish. Now test quantity 0. Then test invalid inputs separately.
-16-20s: Make one useful attempt. Free iPhone beta. TestFlight + app account required.
+16-20s: Try Rize on the App Store. Free for iPhone. Account required.
 
 PUBLISHING
 Prepared, not posted to social media. Share only where promotion is allowed.
