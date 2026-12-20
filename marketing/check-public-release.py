@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from urllib.parse import urlparse
+from release_copy import is_store_url
 from html.parser import HTMLParser
 
 
@@ -31,8 +31,7 @@ try:
     app = next((x for x in result.get('results', []) if x.get('trackId') == APP_ID), None)
     if app:
         candidate = app.get('trackViewUrl', '')
-        parsed = urlparse(candidate)
-        if parsed.scheme != 'https' or parsed.hostname != 'apps.apple.com' or f'/id{APP_ID}' not in parsed.path:
+        if not is_store_url(candidate):
             raise ValueError('Unexpected public store destination')
         state.update(storeUrl=candidate, name=app.get('trackName'), version=app.get('version'), price=app.get('price'))
     try:
@@ -41,10 +40,8 @@ try:
             metadata = ListingMeta()
             metadata.feed(response.read().decode('utf-8'))
             canonical = metadata.values.get('og:url', '')
-            parsed = urlparse(canonical)
             state['listingTitle'] = metadata.values.get('og:title', '')
-            state['listingIdentityVerified'] = (parsed.hostname == 'apps.apple.com'
-                and parsed.path.startswith('/ca/app/') and f'/id{APP_ID}' in parsed.path
+            state['listingIdentityVerified'] = (is_store_url(canonical)
                 and state['listingTitle'] == 'Rize: Daily Skill Missions App - App Store')
             if state['listingIdentityVerified']:
                 state['storeUrl'] = canonical

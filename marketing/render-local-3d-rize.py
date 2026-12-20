@@ -185,7 +185,7 @@ for o in [held]+list(held.children):vis(o,1,72)
 # A real supplied beta screenshot mounted on a 3D phone for the middle shot.
 phone=empty('Product phone',(0,-1.12,1.60))
 case=box('Product phone case',(0,0,0),(1.23,.12,2.63),INK,.13,phone)
-screenpath=SPEC.get('screenshot','C:/Users/prans/Downloads/IMG_3676.jpeg')
+screenpath=SPEC.get('screenshot','app-store/screenshots/clean-dec17/03-today-crop.png')
 im=bpy.data.images.load(screenpath);im.pack()
 screenmat=bpy.data.materials.new('Genuine beta screenshot');screenmat.use_nodes=True
 nodes=screenmat.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');tex=nodes.new('ShaderNodeTexImage');tex.image=im
@@ -207,11 +207,9 @@ brand=txt('Brand','R I Z E',(-.89,2.30,-5),.12,TEXTMINT,cam)
 captions=[(1,72,'Saved every tip.\nStarted none?'),(73,144,'One small task.\nStart there.'),(145,240,'Your next step.\nRight here.'),(241,336,'Try it.\nNotice one thing.'),(337,384,'Keep the lesson.\nTry again.'),(385,432,'A little practice.\nRize.')]
 for a,b,line in captions:
  o=txt('Story caption',line,(0,1.68,-5),.25,TEXTWHITE,cam);vis(o,a,b)
-detail=txt('Beta qualifier','Free iPhone beta · link in bio',(0,-2.05,-5),.12,TEXTWHITE,cam)
-fine=txt('Account requirement','TestFlight + Rize account required',(0,-2.28,-5),.085,TEXTWHITE,cam)
-proof=txt('Fictional scene','Original 3D animation · fictional learners',(0,-2.42,-5),.069,TEXTWHITE,cam)
+detail=txt('Store destination','Find Rize on the App Store',(0,-2.05,-5),.12,TEXTWHITE,cam)
+fine=txt('Account requirement','Rize account required',(0,-2.28,-5),.085,TEXTWHITE,cam)
 for o in [detail,fine]:vis(o,385,432)
-screencredit=txt('Screen provenance','Actual beta screenshot · captured before Build 43',(0,-2.08,-5),.067,TEXTWHITE,cam);vis(screencredit,145,240)
 overlay=empty('Phone-safe caption layout',(0,0,-5),cam)
 for ob in list(cam.children):
  if ob.type=='FONT':ob.parent=overlay;ob.location.z=0
