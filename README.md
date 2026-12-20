@@ -1,56 +1,44 @@
-# Welcome to your Expo app 👋
+# Rize: Daily Skill Missions
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Rize turns a broad goal into a short, guided practice session: work through a
+mission, use learning resources, record an attempt and check your understanding.
+It is an independent iPhone beta by Aayush Soni in Brampton, Ontario, Canada.
+Learning effectiveness and retention have not been independently measured.
 
-## Get started
+- [Try the public TestFlight beta](https://testflight.apple.com/join/gwYy6GNr)
+- [Installation and first-session guide](https://rise-daily-skill-missions.vercel.app/start)
+- [Free seven-day study challenge](https://rise-daily-skill-missions.vercel.app/challenge)
+- [Worked examples](https://rise-daily-skill-missions.vercel.app/examples)
+- [52 free practice prompts and graphics](https://rise-daily-skill-missions.vercel.app/practice-library)
+- [Press information](https://rise-daily-skill-missions.vercel.app/press)
 
-1. Install dependencies
+The public website resources can be used without creating an account. TestFlight
+availability and public App Store release are separate; an App Store launch is
+not announced here. Contact: [rise.app13@gmail.com](mailto:rise.app13@gmail.com).
 
-   ```bash
-   npm install
-   ```
+## Development
 
-2. Start the app
+The app uses Expo SDK 57, React Native and TypeScript. Read the
+[SDK 57 documentation](https://docs.expo.dev/versions/v57.0.0/) before changing
+native integrations. Server setup is in [backend/README.md](backend/README.md).
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Use [.env.example](.env.example) for documented public client configuration.
+Server credentials belong only in the backend environment; never put secrets in
+`EXPO_PUBLIC_` variables. A development build is needed for full native behaviour.
 
-### Other setup steps
+```sh
+npm run check
+npm run test:logic
+python -m unittest discover -s marketing -p test_site.py
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Release scripts default to preflight checks. See [app-store](app-store) for
+release notes and [marketing/README.txt](marketing/README.txt) for website and
+campaign workflows. The campaign manifest records prepared materials separately
+from actual external distribution. No guaranteed downloads, paid placements or
+fabricated learner results are part of the campaign.

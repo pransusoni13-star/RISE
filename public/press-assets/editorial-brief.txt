@@ -1,0 +1,36 @@
+RIZE EDITORIAL BRIEF — December 18, 2026
+
+PURPOSE
+Help people turn a broad skill goal into a practical next action they can try
+and review. This is the product’s purpose, not measured evidence of results.
+
+FOUNDER
+Aayush Soni is an independent developer based in Brampton, Ontario, Canada.
+He launched Rize: Daily Skill Missions for iPhone on the App Store.
+
+WHAT IS AVAILABLE
+Free iPhone app, plus separate web exercises and practice worksheets.
+The app requires a Rize account. The web examples do not.
+Missions connect resources, an attempt, reflection/evidence and a quiz.
+No independently measured learning gains, retention gains or universal skill
+mastery are claimed.
+
+THREE POSSIBLE EDITORIAL ANGLES
+Education: Can a learner explain the next action after reading one mission?
+Photography: Compare two frames after making one deliberate change.
+Programming: Predict a function’s output, inspect a mismatch, then rerun it.
+These are independent review questions, not success stories or endorsements.
+
+FAQ
+Can I test it? Download Rize on the App Store where available.
+Are interviews arranged? Request availability; no interview date is confirmed.
+Are positive reviews expected? No. Editorial judgement remains independent.
+Is coverage paid? No paid placement or sponsorship is offered.
+Are teaching graphics screenshots? No. Request verified iPhone captures.
+Can I quote a user? No user testimonial or permission is supplied in this kit.
+
+App Store: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191
+Installation: https://rise-daily-skill-missions.vercel.app/start
+Examples: https://rise-daily-skill-missions.vercel.app/examples
+Press resources: https://rise-daily-skill-missions.vercel.app/press
+Contact: Aayush Soni, rise.app13@gmail.com

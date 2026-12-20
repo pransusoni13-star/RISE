@@ -1,0 +1,44 @@
+[
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "Too many tips. Still not started?"
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "One small task. Start there."
+  },
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "Rize shows my next practice step."
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Try it. Notice one thing to improve."
+  },
+  {
+    "speaker": "Maya",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "Keep the lesson."
+  },
+  {
+    "speaker": "Theo",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Try Rize."
+  }
+]

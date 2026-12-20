@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-16T17:52:20.671Z",
+  "appId": "6817547191",
+  "version": "1.0.2",
+  "build": "43",
+  "appleBuildId": "39300804-c750-4b4f-b0b1-4694ec19003c",
+  "state": "PREPARE_FOR_SUBMISSION",
+  "buildSelectionVerified": true,
+  "reviewNotesVerified": true,
+  "reviewLoginVerified": true,
+  "submittedForReview": false,
+  "screenshotsChanged": false,
+  "screenshotReceipt": "app-store/dec15-screenshot-upload-receipt.json",
+  "testflight": {
+    "appId": "6817547191",
+    "buildId": "39300804-c750-4b4f-b0b1-4694ec19003c",
+    "version": "43",
+    "processing": "VALID",
+    "expired": false,
+    "internalState": "IN_BETA_TESTING",
+    "externalState": "IN_BETA_TESTING",
+    "checkedAt": "2026-12-16T05:47:55.811Z",
+    "reviewLoginVerified": true,
+    "metadataSaved": true,
+    "reviewRequested": true,
+    "assignedToPublicGroup": true,
+    "publicLinkEnabled": true,
+    "publicLink": "https://testflight.apple.com/join/gwYy6GNr"
+  },
+  "sourceCommit": "630934ecb4fe8b60f334cc00e0380380c1ffd884",
+  "easBuildId": "8cce36f4-be85-4c4e-8d98-41a6aac8a230"
+}

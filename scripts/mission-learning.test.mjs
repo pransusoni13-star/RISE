@@ -5,14 +5,56 @@ import vm from "node:vm";
 import ts from "typescript";
 import { reflectionQuality } from "../src/services/proofValidation.ts";
 import { lessonChecks } from "../src/services/lessonChecks.ts";
-import { createSevenDayPlan, fallbackProfile } from "../src/services/missionPlanner.ts";
+import { createSevenDayPlan, fallbackProfile, parseMissionPayload } from "../src/services/missionPlanner.ts";
 import { readFileSync } from "node:fs";
 
 const lessonExports = {};
 vm.runInNewContext(ts.transpileModule(readFileSync(new URL("../src/services/missionLesson.ts", import.meta.url), "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: lessonExports, require: name => { assert.equal(name, "./lessonChecks"); return { lessonChecks }; } });
-const { missionLesson, missionLessonQuiz, missionQuizParams, missionPracticeFocus } = lessonExports;
+const { missionLesson, missionLessonQuiz, missionQuizParams, missionPracticeFocus, dailyMissionQuiz } = lessonExports;
+
+test("custom instruments get a week of rhythm lessons, private searches and day-specific quizzes", () => {
+  for (const subject of ["piano", "guitar", "drums"]) {
+    const plan = createSevenDayPlan({ ...fallbackProfile, selectedGoals: ["custom-life"],
+      customGoal: `Learn ${subject} with PRIVATE_NAME`, weeklySkill: "Technique", focusSkills: ["Technique"],
+      goalLibraryVersion: 2, dailyFlowVersion: 1 });
+    const questions = new Set();
+    for (const mission of plan) {
+      assert.equal(missionLesson(mission).title, "Slow enough to notice");
+      assert.equal(mission.rhythmDay, mission.day);
+      assert.equal(parseMissionPayload(JSON.stringify(mission)).rhythmDay, mission.day);
+      assert.equal(new URL(mission.guideUrl).hostname, "learningmusic.ableton.com");
+      assert.match(decodeURIComponent(mission.resourceUrl), /music rhythm/);
+      assert.doesNotMatch(decodeURIComponent(mission.resourceUrl), /PRIVATE_NAME/);
+      const quiz = dailyMissionQuiz(mission);
+      assert.deepEqual(quiz, dailyMissionQuiz(mission));
+      assert.equal(quiz.length, 3);
+      assert.equal(new Set(quiz.map(q => q.question)).size, 3);
+      assert.ok(quiz.every(q => q.options[q.answer] && q.explanation.length > 20));
+      questions.add(quiz[0].question);
+    }
+    assert.equal(questions.size, 7);
+    assert.equal(dailyMissionQuiz(plan[1])[1].question, dailyMissionQuiz(plan[0])[0].question);
+    for (const rhythmDay of [0, 1.1, 8, "2", {}, null])
+      assert.equal(parseMissionPayload(JSON.stringify({ ...plan[0], rhythmDay })), null);
+  }
+});
+
+test("music alternates with another goal without skipping its first lesson or grading the wrong day", () => {
+  const plan = createSevenDayPlan({ ...fallbackProfile, selectedGoals: ["fitness", "custom-life"],
+    customGoal: "Exercise + Learn guitar", weeklySkill: "Technique", focusSkills: ["Strength Basics", "Technique"],
+    goalLibraryVersion: 2, dailyFlowVersion: 1 });
+  assert.equal(plan[0].rhythmDay, undefined);
+  assert.equal(plan[1].rhythmDay, 1);
+  assert.equal(plan[3].rhythmDay, 2);
+  for (const mission of [plan[1], plan[3]]) {
+    const params = missionQuizParams(mission);
+    assert.equal(missionLesson(mission).sequenceDay, mission.rhythmDay);
+    assert.equal(params.lessonDay, String(mission.rhythmDay));
+    assert.deepEqual(dailyMissionQuiz(mission), missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic, Number(params.lessonDay)));
+  }
+});
 
 test("account continuation restores saved plans and introduces new users without resetting work", () => {
   assert.equal(setupDestination(false, true, false), "/quick-start");
@@ -223,4 +265,13 @@ test("API, debugging, Git and lighting practice teach and check their own topic"
   assert.equal(questions.length,3);assert.ok(questions[0].explanation.length>20);
   assert.ok(questions.every(q=>q.options.every(o=>o.length<=100)));
  }
+});
+
+test("Today reports only real step completions and returns to the first unfinished step", () => {
+  const mission = { ...receiptMission, dailyFlowVersion: 1 };
+  const partial = {...receiptRecord, status:"in_progress", completedSteps:[0,0,2,-1,99]};
+  assert.equal(missionReadiness(mission, partial)[0].label, "Practice · 2 of 4 steps");
+  assert.equal(readinessExports.missionNextAction(mission, partial).label, "Continue at step 2 of 4");
+  assert.equal(missionReadiness(mission, {...partial, missionId:"other"})[0].label, "Practice · 0 of 4 steps");
+  assert.equal(readinessExports.missionNextAction(receiptMission, partial).label, "Continue today’s practice");
 });

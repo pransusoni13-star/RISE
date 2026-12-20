@@ -61,14 +61,14 @@ export default function EntryScreen() {
     <SafeAreaView style={[styles.page, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.brandRow}>
-          <Text style={[styles.logo, { color: theme.text }]}>RISE<Text style={{ color: theme.accent }}>.</Text></Text>
+          <Text style={[styles.logo, { color: theme.text }]}>RIZE<Text style={{ color: theme.accent }}>.</Text></Text>
           <Text style={[styles.badge, { color: theme.muted }]}>A little, every day.</Text>
         </View>
         <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <View style={[styles.rule, { backgroundColor: theme.accent }]} />
           <Text accessibilityRole="header" style={[styles.title, { color: theme.text }, (height < 720 || fontScale > 1.2) && { fontSize: 32, lineHeight: 38 }]}>One mission.{'\n'}Real progress.</Text>
           <Text style={[styles.subtitle, { color: theme.muted }]}>Build the skill you care about. Know what to practise today.</Text>
-          <View accessibilityLabel="How RISE works" style={[styles.path, { borderColor: theme.border }]}>
+          <View accessibilityLabel="How Rize works" style={[styles.path, { borderColor: theme.border }]}>
             {[["01", "Learn something", "A short lesson and a clear example."], ["02", "Put it into practice", "Four steps. One focused mission."], ["03", "Show what changed", "Your work, a summary and a daily quiz."]].map(([number, title, detail]) => (
               <View key={number} style={styles.pathRow}>
                 <Text style={[styles.pathNumber, { color: theme.accent }]}>{number}</Text>

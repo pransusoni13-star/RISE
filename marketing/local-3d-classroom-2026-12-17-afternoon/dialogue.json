@@ -1,0 +1,44 @@
+[
+  {
+    "speaker": "Maya",
+    "start": 0.2,
+    "end": 2.85,
+    "text": "I watched. Did I learn?",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 3.15,
+    "end": 5.85,
+    "text": "Close it. Try from memory.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  },
+  {
+    "speaker": "Maya",
+    "start": 6.15,
+    "end": 9.75,
+    "text": "Rize gives me examples and practice.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 10.15,
+    "end": 13.75,
+    "text": "Explain one idea. Then check it.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  },
+  {
+    "speaker": "Maya",
+    "start": 14.1,
+    "end": 15.85,
+    "text": "I missed a step.",
+    "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+  },
+  {
+    "speaker": "Theo",
+    "start": 16.05,
+    "end": 17.9,
+    "text": "Try your first mission.",
+    "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+  }
+]

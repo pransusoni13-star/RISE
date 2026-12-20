@@ -18,7 +18,7 @@ import { progressRepository } from "../services/progressRepository";
 import { createSevenDayPlan, loadProfile, updateProfile } from "../services/personalization";
 import { missionRepository } from "../services/missionRepository";
 import { recordProgressEvent } from "../services/auth";
-import { missionLessonQuiz, missionQuizParams } from "../services/missionLesson";
+import { dailyMissionQuiz, missionLessonQuiz } from "../services/missionLesson";
 import { useRiseAppearance } from "../services/appearance";
 
 type QuizResult = {
@@ -91,7 +91,7 @@ export default function QuizScreen() {
     return () => { active = false; };
   }, [dailyMissionId]);
   const questions = useMemo<CycleQuestion[]>(
-    () => dailyMission ? (() => { const p = missionQuizParams(dailyMission); return missionLessonQuiz(p.goal, p.focusSkill, p.lessonSeed, p.lessonTopic, dailyMission.day); })() : !cycleGate && (params.lessonVersion === "1" || params.lessonVersion === "2" || params.lessonVersion === "3")
+    () => dailyMission ? dailyMissionQuiz(dailyMission) : !cycleGate && (params.lessonVersion === "1" || params.lessonVersion === "2" || params.lessonVersion === "3")
       ? missionLessonQuiz(primaryGoal, learningContext.focusSkill || skillId, routeString(params.lessonSeed, `${primaryGoal}:${skillId}`), routeString(params.lessonTopic) || undefined, params.lessonVersion === "3" ? Number(routeString(params.lessonDay)) : undefined)
       : getCycleQuestions(primaryGoal, `${primaryGoal} ${selectedGoals}`, learningContext),
     [dailyMission, learningContext, primaryGoal, selectedGoals, cycleGate, params.lessonVersion, params.lessonSeed, params.lessonTopic, params.lessonDay, skillId],

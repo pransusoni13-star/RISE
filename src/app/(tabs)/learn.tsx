@@ -11,6 +11,7 @@ import { router, useFocusEffect } from "expo-router";
 import { createSevenDayPlan, loadProfile, PersonalizedMission, RiseProfile } from "../../services/personalization";
 import { spiritualResource, spiritualVideoSearch } from "../../services/spiritualResources";
 import { RiseButton, RiseCard, RiseEyebrow } from "../../components/rise-ui";
+import { missionNextAction } from "../../services/missionReadiness";
 import { getAvailableMissionDay } from "../../services/dayUnlock";
 import { missionRepository, MissionRecord } from "../../services/missionRepository";
 import { missionLesson, missionQuizParams, missionPracticeFocus } from "../../services/missionLesson";
@@ -69,11 +70,25 @@ export default function LearnTabScreen() {
   if (loadError) return <View style={[styles.loading, { backgroundColor: theme.background }]}><Text style={[styles.stateTitle, { color: theme.text }]}>Your lesson is still safe.</Text><Text style={[styles.loadingText, { color: theme.muted }]}>{loadError}</Text><View style={styles.stateAction}><RiseButton label="Try again" onPress={() => { setLoading(true); setReloadKey((value) => value + 1); }} /></View></View>;
   if (!profile || !mission || !lesson) return <View style={[styles.loading, { backgroundColor: theme.background }]}><Text style={[styles.stateTitle, { color: theme.text }]}>Build a plan first.</Text><Text style={[styles.loadingText, { color: theme.muted }]}>Choose one direction so RISE can prepare a focused lesson.</Text><View style={styles.stateAction}><RiseButton label="Build my plan" onPress={() => router.replace("/popular-skills" as never)} /></View></View>;
 
+  const next = missionNextAction(mission, records[mission.id]);
+  const quizLocked = mission.dailyFlowVersion === 1 && next.stage !== "quiz" && next.stage !== "complete";
+  const openQuiz = () => router.push({ pathname: "/quiz", params: {
+    ...missionQuizParams(mission), ...(mission.dailyFlowVersion === 1 ? { dailyMissionId: mission.id } : {}),
+    goals: JSON.stringify(profile.selectedGoals),
+  } } as never);
+  const openTask = () => {
+    if (next.stage === "quiz") return openQuiz();
+    if (next.stage === "evidence") return router.push({ pathname: "/proof", params: {
+      missionId: mission.id, task: mission.title, goal: mission.goal, skillId: mission.skillId,
+      missionContext: `${mission.title} ${mission.focusSkill} ${mission.successCriteria}`,
+    } } as never);
+    router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never);
+  };
   return <ScrollView style={[styles.page, { backgroundColor: theme.background }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <RiseEyebrow>{`DAY ${mission.day} · ${mission.duration} MIN`}</RiseEyebrow>
-    <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{formatCanadianCopy(mission.focusSkill)}</Text>
+    <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>{mission.rhythmDay ? "Rhythm" : formatCanadianCopy(mission.focusSkill)}</Text>
     <Text style={[styles.subtitle, { color: theme.muted }]}>{formatCanadianCopy(mission.title)}</Text>
-    <LessonPractice key={mission.id} missionId={mission.id} day={mission.day} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} review={review} needsSupport={profile.lastDifficultyFeedback === "too_hard" || profile.lastBlocker === "instructions"} taskLabel={records[mission.id]?.status === "completed" ? "View completed mission" : "Start today’s task"} onPractise={() => router.push({ pathname: "/action", params: { mission: JSON.stringify(mission) } } as never)} />
+    <LessonPractice key={mission.id} missionId={mission.id} day={mission.day} lesson={lesson} practiceFocus={missionPracticeFocus(mission)} finishLine={mission.successCriteria} review={review} needsSupport={profile.lastDifficultyFeedback === "too_hard" || profile.lastBlocker === "instructions"} taskLabel={next.stage === "learn" ? "Start today’s task" : next.label} onPractise={openTask} />
     <View style={styles.learningHeader}>
       <View style={styles.learningHeaderCopy}><RiseEyebrow>RESOURCES</RiseEyebrow><Text style={[styles.learningHeaderText, { color: theme.muted }]}>Read or watch, then return to practise.</Text></View>
     </View>
@@ -90,8 +105,10 @@ export default function LearnTabScreen() {
       <View style={styles.actionGap}><RiseButton variant="secondary" label="Explore practice projects" onPress={() => router.push("/(tabs)/projects" as never)} /></View>
     </View></MotionAccordion>
     <Text style={[styles.sourceCaution, { color: theme.muted }]}>External results are not RISE endorsements. Check the source.</Text>
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed }} disabled={mission.dailyFlowVersion === 1 && !records[mission.id]?.proof?.review?.passed} style={({ pressed }) => [styles.quizButton, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]} onPress={() => router.push({ pathname: "/quiz", params: { ...missionQuizParams(mission), ...(mission.dailyFlowVersion === 1 ? { dailyMissionId: mission.id } : {}), goals: JSON.stringify(profile.selectedGoals) } } as any)}>
-      <View><RiseEyebrow>MISSION QUIZ</RiseEyebrow><Text style={[styles.quizTitle, { color: theme.text }]}>Check what I learned</Text><Text style={[styles.quizHelp, { color: theme.muted }]}>{mission.dailyFlowVersion === 1 ? records[mission.id]?.proof?.review?.passed ? "Required · answers explained" : "Save your summary and media first" : "Optional · answers explained"}</Text></View><Text style={[styles.quizArrow, { color: theme.accent }]}>→</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled: quizLocked }}
+      disabled={quizLocked} onPress={openQuiz}
+      style={({ pressed }) => [styles.quizButton, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && { opacity: .8 }]}>
+      <View><RiseEyebrow>MISSION QUIZ</RiseEyebrow><Text style={[styles.quizTitle, { color: theme.text }]}>Check what I learnt</Text><Text style={[styles.quizHelp, { color: theme.muted }]}>{mission.dailyFlowVersion !== 1 ? "Optional · answers explained" : next.stage === "complete" ? "Completed · practise again" : next.stage === "quiz" ? "Ready · answers explained" : "Save your summary and media first"}</Text></View><Text style={[styles.quizArrow, { color: theme.accent }]}>→</Text>
     </Pressable>
   </ScrollView>;
 }

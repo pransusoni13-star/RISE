@@ -17,10 +17,11 @@ import {
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRiseAppearance } from "../services/appearance";
-import { QUICK_START_GOALS, quickStartProfile } from "../services/quickStart";
+import { QUICK_START_GOALS, quickStartIssue, quickStartProfile } from "../services/quickStart";
 import { createSevenDayPlan, updateProfile } from "../services/personalization";
 import { consentRepository } from "../services/consentRepository";
 import { hasCompletedRequiredTour } from "../services/tourState";
+import { missionPreview } from "../services/missionPreview";
 import { fallbackProfile } from "../services/missionPlanner";
 
 export default function QuickStartScreen() {
@@ -38,13 +39,12 @@ export default function QuickStartScreen() {
   const [noTools, setNoTools] = draft.field("noTools");
   const { width, fontScale } = useWindowDimensions();
   const lock = useRef(false);
-  const valid =
-    Boolean(goal) &&
-    (goal !== "custom" ||
-      (custom.trim().length >= 3 &&
-        (!action.trim() || action.trim().length >= 5)));
+  const issue = quickStartIssue(goal, minutes, custom, action, measure);
+  const valid = !issue;
+  const invalidDetail = goal === "custom" && Boolean(issue) && !quickStartIssue(goal, minutes, custom);
+  const optionsVisible = showFit || invalidDetail;
   const preview = (() => {
-    if (!goal || (goal === "custom" && custom.trim().length < 3)) return null;
+    if (!valid) return null;
     try {
       return createSevenDayPlan({
         ...fallbackProfile,
@@ -104,6 +104,7 @@ export default function QuickStartScreen() {
     >
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
         contentContainerStyle={[
           styles.content,
           { paddingTop: insets.top + 16 },
@@ -119,7 +120,7 @@ export default function QuickStartScreen() {
           <Text style={{ color: theme.muted, fontSize: 15 }}>← Back</Text>
         </Pressable>
         <Text style={[styles.eyebrow, { color: theme.accent }]}>
-          LET’S KEEP IT SIMPLE
+          YOUR FIRST MISSION
         </Text>
         <Text
           accessibilityRole="header"
@@ -128,9 +129,9 @@ export default function QuickStartScreen() {
           What’s your goal?
         </Text>
         <Text style={[styles.subtitle, { color: theme.muted }]}>
-          Pick one to try. You can change it later.
+          Pick one. You can change it later.
         </Text>
-        <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} />
+        {draft.hadSaved || draft.status !== "saved" ? <DraftStatus saved={draft.hadSaved} status={draft.status} retry={draft.retry} /> : null}
         <View style={styles.grid}>
           {QUICK_START_GOALS.map((option) => {
             const selected = goal === option.id;
@@ -153,7 +154,7 @@ export default function QuickStartScreen() {
                   pressed && styles.pressed,
                 ]}
               >
-                <View style={styles.choiceTop}>
+                <View style={styles.choiceTop} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                   <Text style={[styles.mark, { color: theme.accent }]}>
                     {option.mark}
                   </Text>
@@ -192,33 +193,32 @@ export default function QuickStartScreen() {
         ) : null}
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ expanded: showFit }}
+          accessibilityState={{ expanded: optionsVisible, disabled: invalidDetail }}
+          disabled={invalidDetail}
           onPress={() => setShowFit(!showFit)}
           style={styles.advanced}
         >
           <Text style={{ color: theme.accent, fontSize: 14 }}>
-            {showFit
+            {invalidDetail ? "Check your practice details" : showFit
               ? "Hide personal options −"
               : "Make this fit me (optional) +"}
           </Text>
         </Pressable>
-        {showFit ? (
+        {optionsVisible ? (
           <View style={{ gap: 12 }}>
             {goal === "custom" ? (
               <>
                 <Text
                   style={{ color: theme.muted, fontSize: 14, lineHeight: 22 }}
                 >
-                  If your goal is unfamiliar, name a safe practice action and
-                  what you want to observe. RISE uses this brief for goals
-                  outside its exercise library.
+                  For an uncommon goal, add one safe action to try and one result to watch.
                 </Text>
                 <TextInput
                   accessibilityLabel="My specific practice action"
                   placeholder="For example: practise one juggling throw"
                   placeholderTextColor={theme.muted}
                   value={action}
-                  onChangeText={setAction}
+                  onChangeText={value => { setShowFit(true); setAction(value); }}
                   maxLength={200}
                   editable={!saving}
                   multiline
@@ -232,7 +232,7 @@ export default function QuickStartScreen() {
                   placeholder="For example: catches before dropping"
                   placeholderTextColor={theme.muted}
                   value={measure}
-                  onChangeText={setMeasure}
+                  onChangeText={value => { setShowFit(true); setMeasure(value); }}
                   maxLength={100}
                   editable={!saving}
                   style={[
@@ -316,9 +316,10 @@ export default function QuickStartScreen() {
         </View>
         {preview ? (
           <View
+            accessibilityLiveRegion="polite"
             style={{
-              padding: 18,
-              marginTop: 20,
+              padding: 14,
+              marginTop: 14,
               borderRadius: 10,
               backgroundColor: theme.surfaceStrong,
               gap: 8,
@@ -339,21 +340,12 @@ export default function QuickStartScreen() {
             >
               {preview.title}
             </Text>
-            {preview.focusSkill === "Goal-specific practice" ? <Text style={{ color: theme.muted, fontSize: 14, lineHeight: 21 }}>Add a practice action if this feels too broad.</Text> : null}
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setShowFit(true)}
-              style={{ minHeight: 48, justifyContent: "center" }}
-            >
-              <Text style={{ color: theme.accent, fontSize: 14 }}>
-                Adjust the personal options
-              </Text>
-            </Pressable>
+            <Text style={{ color: theme.text, fontSize: 15, lineHeight: 22 }}>
+              {missionPreview(preview)}
+            </Text>
+            {preview.focusSkill === "Goal-specific practice" ? <Text style={{ color: theme.muted, fontSize: 14, lineHeight: 21 }}>Use the options above to add a specific action.</Text> : null}
           </View>
         ) : null}
-        <Text style={[styles.note, { color: theme.muted }]}>
-          Your plan can change later.
-        </Text>
         <Pressable
           accessibilityRole="button"
           disabled={saving}
@@ -361,7 +353,7 @@ export default function QuickStartScreen() {
           style={styles.advanced}
         >
           <Text style={{ color: theme.muted, fontSize: 13 }}>
-            Want more control? Full planning options →
+            More planning options →
           </Text>
         </Pressable>
       </ScrollView>
@@ -375,6 +367,7 @@ export default function QuickStartScreen() {
           },
         ]}
       >
+        {goal && issue ? <Text accessibilityLiveRegion="polite" style={[styles.note, { color: theme.text }]}>{issue}</Text> : null}
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: !valid || saving, busy: saving }}
@@ -392,8 +385,8 @@ export default function QuickStartScreen() {
             {saving
               ? "Saving…"
               : valid
-                ? `Continue`
-                : "Choose a direction to start"}
+                ? "Save my plan"
+                : goal ? "Check your plan" : "Choose a goal"}
           </Text>
         </Pressable>
       </View>
@@ -414,7 +407,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
     justifyContent: "center",
     alignSelf: "flex-start",
-    marginBottom: 16,
+    marginBottom: 6,
   },
   eyebrow: { fontSize: 10, fontWeight: "700", letterSpacing: 1.5 },
   title: {
@@ -424,25 +417,26 @@ const styles = StyleSheet.create({
     letterSpacing: -1,
     marginTop: 12,
   },
-  subtitle: { fontSize: 15, lineHeight: 23, marginTop: 12, marginBottom: 16 },
+  subtitle: { fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 16 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   choice: {
     width: "48%",
     flexGrow: 1,
-    minHeight: 82,
+    minHeight: 72,
     borderRadius: 12,
     borderWidth: 1,
-    padding: 15,
+    padding: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
   },
   choiceTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 5,
   },
-  mark: { fontSize: 23, fontWeight: "600" },
-  choiceTitle: { fontSize: 17, fontWeight: "700" },
-  choiceDetail: { fontSize: 12, lineHeight: 18, marginTop: 5 },
+  mark: { fontSize: 22, fontWeight: "600" },
+  choiceTitle: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: "600" },
   input: {
     minHeight: 72,
     borderWidth: 1,
@@ -469,7 +463,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   timeText: { fontSize: 16, fontWeight: "700" },
-  note: { fontSize: 12, lineHeight: 19, marginTop: 14 },
+  note: { fontSize: 14, lineHeight: 20, marginBottom: 8 },
   advanced: { minHeight: 48, justifyContent: "center", marginTop: 8 },
   footer: {
     paddingHorizontal: 24,

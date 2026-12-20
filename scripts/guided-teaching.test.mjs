@@ -12,8 +12,8 @@ function moduleAt(path, imports) {
 const teaching = moduleAt("../src/services/guidedTeaching.ts", { "./lessonChecks": { lessonChecks } });
 const { teachingLesson, teachingFeedback, selectTeachingReview, teachingDefaults, validTeachingDraft, reviewTeachingPatch } = teaching;
 const lesson = title => ({ title, idea: "A guide", example: "An existing worked example", recall: "Explain it" });
-const titles = ["Make the result testable", "Recall before you reread", "Change one thing in the frame"];
-test("three supported paths each provide seven different worked examples and valid explained checks", () => {
+const titles = ["Make the result testable", "Recall before you reread", "Change one thing in the frame", "Slow enough to notice"];
+test("four supported paths each provide seven different worked examples and valid explained checks", () => {
  for (const title of titles) {
   const seen = new Set();
   for (let day = 1; day <= 7; day++) {
@@ -31,7 +31,7 @@ test("examples have correct arithmetic and meaningful input validation", () => {
  const invalid = teachingLesson(lesson(titles[0]), 3, "invalid"); assert.match(invalid.challenge.options[invalid.challenge.answer], /error/);
 });
 test("fallback goals retain their lesson example and domain-specific explanations", () => {
- for (const title of ["Control before speed", "Map the fade before cutting", "Compare a repeatable launch", "Read the response", "Reproduce before changing", "Inspect before committing", "Compare one light change", "Slow enough to notice", "Comfortable movement first", "Unknown topic"]) {
+ for (const title of ["Control before speed", "Map the fade before cutting", "Compare a repeatable launch", "Read the response", "Reproduce before changing", "Inspect before committing", "Compare one light change", "Comfortable movement first", "Unknown topic"]) {
   for (let day = 1; day <= 7; day++) { const model = teachingLesson(lesson(title), day, "same"); assert.equal(model.example, lesson(title).example); assert.ok(model.challenge.explanation); }
  }
 });
@@ -69,6 +69,44 @@ test("saved state validates answer bounds, hint limits and completed practice se
 const jsx = (type, props, key) => ({ type, props, key });
 const theme = { text: "#fff", muted: "#ccc", accent: "#7AF5B8", controlBorder: "#777", border: "#333", surface: "#111", surfaceStrong: "#222" };
 function nodes(tree) { if (!tree || typeof tree !== "object") return []; return [tree, ...[tree.props?.children].flat(Infinity).flatMap(nodes)]; }
+test("the music sequence follows actual practice order on alternating days", () => {
+ const rhythm = { ...lesson(titles[3]), sequenceDay: 2 };
+ const model = teachingLesson(rhythm, 4, "same");
+ assert.match(model.example, /silent three/);
+ assert.equal(model.challenge.options[model.challenge.answer], "Three");
+ assert.deepEqual(model, teachingLesson(lesson(titles[3]), 2, "same"));
+});
+test("four practice taps give real local feedback and a long pause restarts the count", () => {
+ let taps = [], time = 0;
+ const path = "../src/components/rhythm-practice.tsx";
+ const code = readFileSync(new URL(path, import.meta.url), "utf8");
+ assert.doesNotMatch(code, /fetch\(|AsyncStorage|setInterval|setTimeout|addXP|completeMission/);
+ const output = {};
+ const deps = {
+   react: { __esModule: true, default: {}, useState: () => [taps, next => { taps = typeof next === "function" ? next(taps) : next; }] },
+   "react/jsx-runtime": { jsx, jsxs: jsx },
+   "react-native": { View: "View", Text: "Text", StyleSheet: {create: x => x} },
+   "../services/appearance": { useRiseAppearance: () => ({ theme }) },
+   "./rise-ui": { RiseButton: "RiseButton" },
+ };
+ vm.runInNewContext(ts.transpileModule(code, {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText, { exports:output, require:name=>deps[name], performance:{now:()=>time} });
+ const render = () => nodes(output.RhythmPractice());
+ const button = () => render().find(n => n.type === "RiseButton").props;
+ const count = () => render().find(n => n.props.accessibilityRole === "progressbar").props.accessibilityValue.now;
+ const result = () => render().find(n => n.props.accessibilityLiveRegion === "polite").props.children;
+ const press = t => {time = t; button().onPress();};
+ assert.equal(count(), 0);
+ [0, 500, 1210, 1710].forEach(press);
+ assert.equal(count(), 4);
+ assert.match(result(), /500, 710, 500 milliseconds.*before beat 3/);
+ assert.equal(button().label, "Reset taps");
+ press(2000);
+ assert.equal(count(), 0);
+ [2100, 2600, 9700].forEach(press);
+ assert.equal(count(), 1);
+ [10200, 10700, 11200].forEach(press);
+ assert.match(result(), /All three gaps matched/);
+});
 function challengeHarness() {
  return moduleAt("../src/components/teaching-challenge.tsx", { react: { __esModule: true, default: {} }, "react/jsx-runtime": { jsx, jsxs: jsx }, "react-native": { Pressable: "Pressable", Text: "Text", View: "View", StyleSheet: { create: x => x } }, "../services/guidedTeaching": teaching, "../services/appearance": { useRiseAppearance: () => ({ theme }) }, "../services/canadianEnglish": { formatCanadianCopy: x => x }, "./rise-ui": { RiseButton: "RiseButton" } }).TeachingChallenge;
 }
@@ -97,7 +135,7 @@ test("practice has a single owner-scoped draft and cannot grant mission completi
 function lessonHarness(initial = teachingDefaults, loadError = false) {
  let value = { ...initial }, started = 0, cleared = 0;
  const draft = () => ({ value, ready: !loadError, loadError, status: "saved", hadSaved: true, retry() {}, clear: async () => { value = { ...teachingDefaults }; cleared++; }, update: async patch => { value = { ...value, ...patch }; } });
- const Component = moduleAt("../src/components/lesson-practice.tsx", { react: { __esModule: true, default: {}, useState: initial => [initial, () => {}] }, "react/jsx-runtime": { jsx, jsxs: jsx }, "react-native": { Text: "Text", View: "View", useWindowDimensions: () => ({ fontScale: 1 }), StyleSheet: { create: x => x } }, "../services/guidedTeaching": teaching, "../services/useFormDraft": { useFormDraft: draft }, "../services/quizDraft": { quizDraftKey: () => "teaching-draft" }, "../services/appearance": { useRiseAppearance: () => ({ theme }) }, "../services/canadianEnglish": { formatCanadianCopy: x => x }, "../services/practiceEngagement": { practiceArtwork: () => "study", visualLesson: () => ({ safety: "Keep the safety instruction visible." }) }, "./rise-ui": { RiseButton: "RiseButton" }, "./motion": { MotionAccordion: "MotionAccordion" }, "./practice-visuals": { PracticeArt: "PracticeArt" }, "./teaching-challenge": { TeachingChallenge: "TeachingChallenge" }, "./teaching-example": { TeachingExample: "TeachingExample" }, "./draft-status": { DraftStatus: "DraftStatus" } }).LessonPractice;
+ const Component = moduleAt("../src/components/lesson-practice.tsx", { react: { __esModule: true, default: {}, useState: initial => [initial, () => {}] }, "react/jsx-runtime": { jsx, jsxs: jsx }, "react-native": { Text: "Text", View: "View", useWindowDimensions: () => ({ fontScale: 1 }), StyleSheet: { create: x => x } }, "../services/guidedTeaching": teaching, "../services/useFormDraft": { useFormDraft: draft }, "../services/quizDraft": { quizDraftKey: () => "teaching-draft" }, "../services/appearance": { useRiseAppearance: () => ({ theme }) }, "../services/canadianEnglish": { formatCanadianCopy: x => x }, "../services/practiceEngagement": { practiceArtwork: () => "study", visualLesson: () => ({ safety: "Keep the safety instruction visible." }) }, "./rise-ui": { RiseButton: "RiseButton" }, "./motion": { MotionAccordion: "MotionAccordion" }, "./practice-visuals": { PracticeArt: "PracticeArt" }, "./teaching-challenge": { TeachingChallenge: "TeachingChallenge" }, "./teaching-example": { TeachingExample: "TeachingExample" }, "./rhythm-practice": { RhythmPractice: "RhythmPractice" }, "./draft-status": { DraftStatus: "DraftStatus" } }).LessonPractice;
  return { render: () => Component({ lesson: lesson(titles[0]), missionId: "current", day: 1, finishLine: "A working test", practiceFocus: { task: "Practise your actual project", prompt: "Compare the result" }, onPractise: () => started++ }), value: () => value, started: () => started, cleared: () => cleared };
 }
 test("the actual lesson shows one stage, resumes its saved stage and routes to the real mission", () => {

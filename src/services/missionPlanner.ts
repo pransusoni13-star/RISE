@@ -34,6 +34,8 @@ export type PersonalizedMission = {
   description: string;
   steps: string[];
   dailyFlowVersion?: 1;
+  /** Position in the music sequence, independent of calendar day in a mixed plan. */
+  rhythmDay?: number;
   skills: string[];
   duration: number;
   difficulty: "Starter" | "Stretch" | "Challenge";
@@ -73,6 +75,7 @@ export function parseMissionPayload(raw?: string): PersonalizedMission | null {
     if (!["duration", "reward", "coinReward"].every(key => Number.isFinite(candidate[key]) && candidate[key] >= 0 && candidate[key] <= 1440)) return null;
     if (new URL(candidate.resourceUrl).protocol !== "https:" || (candidate.guideUrl && new URL(candidate.guideUrl).protocol !== "https:")) return null;
     if (candidate.dailyFlowVersion !== undefined && candidate.dailyFlowVersion !== 1) return null;
+    if (candidate.rhythmDay !== undefined && (!Number.isInteger(candidate.rhythmDay) || candidate.rhythmDay < 1 || candidate.rhythmDay > 7)) return null;
     return candidate as PersonalizedMission;
   } catch {
     return null;
@@ -416,6 +419,53 @@ function domainTemplate(domain: typeof practiceDomains[string]): MissionTemplate
 }
 
 const domainTemplates = Object.fromEntries(Object.entries(practiceDomains).map(([key, domain]) => [key, domainTemplate(domain)]));
+
+// No instrument, teacher, or connection is needed to try the four counts.
+const rhythmWeek = [
+  {
+    title: "Play one short phrase",
+    learn: "Count slowly from one to four. Leave the same space between each number.",
+    task: "Tap a four-beat passage or rhythm, one tap per count.",
+    review: "Which beat came early or late? If the gaps felt even, try the same pace again.",
+  },
+  {
+    title: "Leave a beat silent",
+    learn: "A rest is a silent beat. Count all four beats even when your hand stays still.",
+    task: "Tap on one and two, rest on three, then tap on four.",
+    review: "Did the last tap land on four? Count three aloud to hold the space.",
+  },
+  {
+    title: "Bring out one beat",
+    learn: "An accent makes a beat stand out. Emphasize a tap without moving it earlier.",
+    task: "Tap four even beats, with a slightly louder tap on one.",
+    review: "Did the second tap come too soon? Try a gentler accent while keeping the gaps even.",
+  },
+  {
+    title: "Move the accent",
+    learn: "Keep the count steady as you move the louder tap from one beat to another.",
+    task: "Tap four beats with the accent on one, then four with the accent on three.",
+    review: "Which pattern felt steadier? Note the beat where your timing changed.",
+  },
+  {
+    title: "Keep counting through a rest",
+    learn: "A silent beat still takes up time at the end of a pattern.",
+    task: "Tap on one, two and three, rest on four, then start again on one.",
+    review: "Was the pause long enough? Count four aloud and listen for the next one.",
+  },
+  {
+    title: "Loop a tricky pair",
+    learn: "A short loop lets you hear exactly where the timing changes.",
+    task: "Choose two difficult beats and tap just that pair slowly twice.",
+    review: "Put that pair back into four beats. Notice whether the same gap still feels uneven.",
+  },
+  {
+    title: "Hear what changed",
+    learn: "A fair comparison uses the same four beats and the same starting pace.",
+    task: "Repeat your first four taps at the original pace.",
+    review: "Compare with your first note. Which beat feels steadier, and which will you practise next?",
+  },
+] as const;
+
 const domainAliases: [string, RegExp][] = [
   ["chess", /\bchess\b/], ["drawing", /\b(?:drawing|sketching|illustration)\b|learn to draw/],
   ["writing", /creative writing|write.{0,12}\b(?:story|novel|poem|essay)\b|\bpoetry\b|\bjournaling\b/],
@@ -593,12 +643,18 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     const goalDay = Array.from({ length: index }, (_, previous) => balancedGoals[previous % balancedGoals.length]).filter((item) => item === missionGoal).length;
     const templateIndex = goalDay % template.titles.length;
     const round = Math.floor(goalDay / template.titles.length) + Math.max(1, Math.floor(profile.practiceCycle || 1));
-    const baseTitle = template === genericTemplate
+    const rhythm = profile.dailyFlowVersion === 1 && template === domainTemplates.music ? rhythmWeek[templateIndex] : undefined;
+    const baseTitle = rhythm ? rhythm.title
+      : template === genericTemplate
       ? [ `Measure your ${missionFocusSkill} baseline`, `Study one ${missionFocusSkill} technique`, `Repeat your ${missionFocusSkill} drill`, `Get feedback on ${missionFocusSkill}`, `Apply ${missionFocusSkill} in practice`, `Correct one ${missionFocusSkill} mistake`, `Retest your ${missionFocusSkill} baseline` ][templateIndex]
       : template.titles[templateIndex];
     const personalAction = selectedGoals.length === 1 && template === genericTemplate ? profile.practiceAction?.trim() : undefined;
     const title = `${round > 1 ? `Level ${round}: ` : ""}${personalAction ? `${["First try", "Learn", "Repeat", "Feedback", "Apply", "Adjust", "Compare"][templateIndex]}: ${personalAction.slice(0,100)}` : baseTitle}`;
-    const resources = trustedResources(missionGoal, template, title, missionFocusSkill, level);
+    const resources = rhythm ? {
+      video: `music rhythm practice four beats ${rhythm.title}`,
+      guideLabel: "Ableton · Beat and tempo",
+      guideUrl: "https://learningmusic.ableton.com/make-beats/beat-and-tempo.html",
+    } : trustedResources(missionGoal, template, title, missionFocusSkill, level);
     const difficulty: PersonalizedMission["difficulty"] = adaptation === "too_easy"
       ? (day <= 2 ? "Stretch" : "Challenge")
       : adaptation === "too_hard"
@@ -613,7 +669,7 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
     const isSpiritual = template === templates.spirituality;
     const isBeyblade = template === templates.beyblade;
     const isFirstCustomerResearchMission = template === templates["customer-research"] && templateIndex === 0;
-    const baseSteps = isFirstCustomerResearchMission
+    const baseSteps = rhythm ? [rhythm.task, rhythm.review] : isFirstCustomerResearchMission
       ? [
           "Choose one audience and problem, then draft three neutral, open-ended questions about a recent experience, current workaround, and desired outcome.",
           "Read the questions aloud, remove leading or private wording, and save a clearly labelled final draft.",
@@ -644,7 +700,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       baseSteps[1] = "Notice whether this example was useful for your actual goal. Keep what helped and change one irrelevant part next time.";
     }
     const adjustment = profile.lastBlocker;
-    const steps = adjustment === "tools"
+    const steps = rhythm && (adjustment === "time" || adjustment === "tools")
+      ? [baseSteps[0], adjustment === "time" ? `${baseSteps[1]} Stop after ${adaptiveDuration} minutes.` : baseSteps[1]]
+      : adjustment === "tools"
       ? [
           `Prepare a safe alternative for “${title}”: use a paper sketch, a dry run, or a worked example to practise ${missionFocusSkill} without the missing equipment. Do not imitate hazardous equipment or claim you performed the real task.`,
           "Save the preparation, name the missing tool, and record the exact step you will test when it is available.",
@@ -665,7 +723,7 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       steps[steps.length - 1] += ` If practical, observe ${profile.practiceMeasure}.`;
     }
     const guidedSteps = profile.dailyFlowVersion === 1 ? [
-      `Learn ${missionFocusSkill}: read the linked guide or watch a short relevant segment, then name the result you will look for. Keep learning and practice within your ${adaptiveDuration}-minute session.`,
+      rhythm?.learn ?? `Learn ${missionFocusSkill}: read the linked guide or watch a short relevant segment, then name the result you will look for. Keep learning and practice within your ${adaptiveDuration}-minute session.`,
       steps[0],
       steps[1],
       "Write a 2–3 sentence summary: what you tried, the result, and one change for next time. Capture one photo, screenshot or short video of your work, then complete today's quiz.",
@@ -682,12 +740,15 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       description: `${steps[0]} This moves you toward “${goalContext || customGoal}”.`,
       steps: guidedSteps,
       dailyFlowVersion: profile.dailyFlowVersion,
+      ...(rhythm ? { rhythmDay: templateIndex + 1 } : {}),
       skills: Array.from(new Set([...focusSkills, ...template.skills])).slice(0, 5),
       duration: adaptiveDuration,
       difficulty,
       reward: 30 + day * 10,
       coinReward: 10 + Math.min(day, 5),
-      proof: "Record what you tried and one observable result. A written log is enough; a photo or short video is optional.",
+      proof: profile.dailyFlowVersion === 1
+        ? "Save a short summary and a photo, screenshot or short video of your work. Keep faces and private information out of the frame. Then complete the daily quiz."
+        : "Record what you tried and one observable result. A written log is enough; a photo or short video is optional.",
       skillId: (missionFocusSkill.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || skillSlug || "focused-practice").slice(0, 48),
       goal: missionGoal,
       track,
@@ -701,7 +762,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
       mapQuery: isSpiritual ? undefined : template.mapQuery,
       why: `${profile.practiceReason ? `${profile.practiceReason} ` : ""}${day === 1 ? "This creates a clear baseline for the rest of your cycle." : `Day ${day} builds on the previous step so you improve one measurable part at a time.`}${adaptation === "too_hard" ? " Your last mission felt hard, so this version is smaller and more guided." : adaptation === "too_easy" ? " Your last mission felt easy, so this version raises the challenge." : ""}${profile.lastMissionUseful === false ? " The focus has been made more practical because the last mission was not useful enough." : ""}${personalizedContext}`,
       onePercent: `Today you are not trying to master ${missionFocusSkill}. You are improving one specific part: ${title.toLowerCase()}.`,
-      successCriteria: adjustment === "tools"
+      successCriteria: rhythm
+        ? "Name one beat that felt steady, early or late. Keep a picture of your count marks or a short clip of your taps."
+        : adjustment === "tools"
         ? "Save a clearly labelled preparation or simulation, the missing tool, and the next real test. Do not record a simulated result as a real-world outcome."
         : adjustment === "time"
         ? `Record one honest attempt within ${adaptiveDuration} minutes, its observed result, and where you will continue. A full-size result is not required for this smaller session.`
@@ -717,7 +780,9 @@ export function createSevenDayPlan(profile: RiseProfile): PersonalizedMission[] 
         : level.includes("advanced")
         ? `Raise the standard: measure one quality signal and compare it with your previous attempt.`
         : `Keep the first attempt small. Clear completion teaches you more than waiting for a perfect attempt.`,
-      ifStuck: isBeyblade
+      ifStuck: rhythm
+        ? "Count aloud or mark four beats on paper. Circle the beat you want to try again."
+        : isBeyblade
         ? "If you have safe equipment, begin with three solo launches and record each result. Without equipment, study the manufacturer's instructions and prepare your trial log; complete the launch test when equipment is available."
         : `Do the smallest version in 5 minutes: create one rough example, study what happened, then improve only one part.`,
       reflectionPrompt: `What changed in your ${missionFocusSkill} ability, and what single adjustment should tomorrow's mission make?`,

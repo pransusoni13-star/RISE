@@ -1,0 +1,129 @@
+Rize Instagram operations — owner instructions, 15 December 2026
+
+Account verified in authenticated UI: @rize.app0 (with a z), display name Rize.
+The OTHER Codex in-app browser tab 20 is signed in. Brave was not listed as
+connected. Profile baseline: 45 posts, 162 followers, 0 following. This is not
+the app tester count. Instagram's bio link resolves to the correct invitation.
+
+Current publishable invitation: https://testflight.apple.com/join/gwYy6GNr
+Put this exact link in EVERY caption, together with the verified link-in-bio
+instruction. Never claim Instagram caption links are clickable. Beta is free
+on iPhone; TestFlight and a Rize account are required.
+
+Current daily Instagram slots from December 17: 4pm and 8pm America/Toronto.
+The 9pm automation run is a report/reconciliation and next-day preparation slot.
+December 16's already approved five-post pack is historical, not the future cap.
+Updated automation: 51ba33e5-c138-4e6f-b025-38e9ea4ca412.
+Check native schedules and ledger before posting. Use actual native scheduling
+receipts; no more than two Instagram posts per Toronto date from December 17. Avoid dumping
+missed slots together. Agent schedules depend on device and account access.
+
+Creative brief: clear first-second hook, one useful demonstration and a short
+practice action. Prefer close characters, large text, few words, white/black/
+green, readable covers and deliberate motion. The owner rejected the original
+December 14 cartoon as unclear. Do not publish that version. The replacement
+set is marketing/instagram-clear-2026-12-15, pending review and publication.
+No fake app screens, imitation testimonials, guaranteed virality or invented
+learning outcomes. Original illustrated concepts must remain identifiable.
+
+Latest format: moving local 3D characters speaking to each other, natural inward
+attention, listener reactions and gestures. Use local neural voices and original
+music; show a genuine Rize screenshot in EVERY film. Read LOCAL_3D_DAILY_WORKFLOW.txt.
+Every film needs fresh character designs, story/copy and a distinct soundtrack.
+Keep source provenance in internal records; the owner removed the technical
+'locally rendered / fictional characters / captured before Build43' footer from
+public captions. Keep public copy concise and natural, with the exact beta link,
+factual account requirement, relevant product keywords and a few hashtags.
+The mandatory native AI disclosure remains separate from optional caption prose.
+The December17 9AM voiced film is scheduled, but the web editor repeatedly shows
+the disclosure OFF after successful Save messages. Phone verification is pending;
+do not claim that setting persisted or schedule more voiced content through the
+same unresolved control. Continue preparing two distinct reviewed films daily.
+
+Caption format, based on the account's existing posts: a relatable question or
+hook; short paragraphs; three useful emoji-numbered steps; a short Rize feature
+list; free-beta invitation; verified install link and @rize.app0; one relevant
+question; a few relevant hashtags. Use Canadian English. Match the structure,
+not identical repeated text. No keyword lists disguised as natural sentences.
+
+Per-post defaults explicitly requested by owner:
+- Add the location Ontario, Canada if Instagram offers that actual place.
+- Add no collaborators or people tags.
+- Hide like/share/view counts where the relevant native control exists.
+- Keep comments available so genuine product questions can receive answers.
+- Leave the AI label off for original stylised/code-native illustrations.
+  Required disclosure still applies to realistic AI media; do not mislabel it.
+- Prefer permitted music from Instagram's actual library when available and
+  eligible for this account. Do not extract popular songs from other Reels.
+  Otherwise use an original recording and identify that choice accurately.
+
+Stories: invite voluntary beta feedback and reshare new Reels when the current
+publishing surface supports it. Keep links correct. Do not fabricate a Story
+receipt. Desktop Create currently exposes Post, Live video and Ad, not Story;
+inspect actual reshare/scheduling options before claiming support.
+
+Story/opt-in reply:
+Want to help shape Rize? 💚 Try our free iPhone beta and tell us what feels
+useful—or confusing. We would love your honest feedback.
+https://testflight.apple.com/join/gwYy6GNr
+TestFlight and a Rize account required.
+
+Replies: review genuine public product questions and incoming Rize enquiries.
+Give factual short replies and the correct link where useful. Check for an
+existing reply first. Never pretend to be a tester. Do not repeatedly bulk-DM
+all followers. Feedback updates go to people who ask for the link or agree to
+updates; honour stop requests. Escalate sensitive/personal issues, commitments,
+refunds, legal/medical claims and disputes. Keep private conversations private.
+
+Analytics: record post URL, content ID, topic/hook, actual publish/scheduled time,
+asset SHA256 and observation timestamp. Record only real accessible Insights:
+views/reach, watch time, saves/shares, profile activity and link metrics. Missing
+values stay null. Refresh installed-tester counts at most once daily. No active
+user or per-post download attribution can be inferred from the Apple roster.
+Compare comparable content weekly. Do not declare a winner from a few views.
+
+SEO: use relevant plain-language phrases in cover titles and opening captions,
+accurate bio/profile information, meaningful alt descriptions where supported,
+and the owned site's accurate canonical/RSS/sitemap. Tuesday journal automation
+remains separate. No paid promotion, subscriptions, trials or mass outreach.
+
+Current UI: the old unshared draft was replaced. The clearer study-start Reel
+is published at https://www.instagram.com/rize.app0/reel/Dg_C4pOvsO2/.
+Native calendar https://www.instagram.com/scheduled_content/ confirms the other
+four for December 15 at 6, 7, 8 and 9 p.m. Toronto. Read the native schedule
+receipt before adding posts: today's five slots are already filled. Scheduled
+posts are not yet published. Do not add a sixth post in a heartbeat run.
+
+Profile bio was saved and re-read publicly: Daily skill practice; guided
+missions + quizzes; track your attempts; free iPhone beta, TestFlight required.
+Account suggestions were already enabled. Account Status states no limits to
+reach and eligibility for recommendations in Explore, Reels and feed. These
+settings do not guarantee views. Paid Meta AI business/ads onboarding was not
+accepted. No paid settings or security/privacy controls were changed.
+
+The inbox's General and Requests views were empty. The latest visible Primary
+reply was personal and excluded from automated business responses. No outgoing
+DMs were sent. Do not retain private conversation excerpts in public reports.
+
+Posting controls: choose 9:16 to avoid the default square crop. Schedule time
+inputs use key events: press the hour digit and press 0 twice for minutes;
+fill() did not persist minutes. Verify the visible date, hour and PM before
+saving, then the Scheduled reel confirmation and native calendar row.
+
+Future asset creation: use a NEW ISO date and a fresh five-lesson JSON array as
+the fourth and fifth arguments after the local Resvg module and FFmpeg paths:
+  node marketing/render-clear-reels.cjs <resvg-module> <ffmpeg> <YYYY-MM-DD> <fresh-lessons.json>
+  node marketing/add-original-reel-audio.cjs <ffmpeg> <YYYY-MM-DD>
+The renderer keeps dated outputs separate. Distributed packs are frozen and
+must not be overwritten; compare hashes and topics before scheduling. Do not
+reuse the built-in five examples as if they were fresh content every day.
+
+Latest owner direction: strict maximum TWO Reels daily, 9AM morning and 3PM afternoon Toronto. 9PM is reporting only. Avoid similar creative: vary scenarios, settings, action, characters and demonstrations; caption/music changes alone are insufficient. Skip weak repetitions rather than fill slots. Historical December16 five-post exception is complete.
+
+December17 owner override: exactly2 daily at4PM/8PM Toronto;9PM report only. Instagram signed out after password change. Owner reports neither video published; reconcile actual live/queue before any scheduling. AppStore approval is owner-reported, public availability unverified. Do not replace beta bio/link until public listing verified.
+
+December17 completed update: signed-in owned account reconciled56posts. Existing9AM item explicitly shared at owner request; live Reel DhDWAqvhRBo exposes public AI content label. Bio updated/read back, correct TestFlight bio URL retained. Classroom film now natively queued Dec17 8PM, receipt in instagram-native-schedule-dec17.json; no third post. AI ON beforeSchedule, saved editor defaultsOFF so check live disclosure after publication. General/Requests empty; visible Primary previews contained no new identifiable Rize enquiry. No outgoingDMs. Public AppStore availability still unverified (AppleCanada lookup0); Gmail connector requires reauthentication, no launch-tomorrow claim.
+
+LIVE APP STORE TRANSITION December17: Actual Canadian product page verified Rize:DailySkillMissions, developerAayushSoni, Free,13+. Canonical https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191 . Apple lookup index returned0 while real canonical page200/identity match; use check-public-release.py actual-page fallback. Bio text and both current Reel captions saved/read back with AppStore URL, first after refresh retainsAIlabel. Clickable Website field is mobile-only and still TestFlight; one owner phone replacement needed, do not claim it changed. Notifications46push+6optionalemail categories allOff afterreload; feed hideLikeSharecountsON. Creator outreach3sent, receipt creator-outreach-dec17.json. Owner requests one like,repost,Story perownReel: currentLike alreadyselected; repostoneattemptunverified, webShare/SeeAll noStory option. No DMblast or repeated toggling. Futurefilm CTA/caption automatically uses fresh verified release state via release_copy.py. No frozen video modified.
+
+December17 final scheduling receipt: instagram-native-schedule-dec18.json confirms new launch studio Reel natively queued December18 11AM, AI label ON before scheduling, OntarioCanada, hideLikeViewcountsON, commentsON, no collaborators. Public AI label must be verified after publication. Separate practice_lab film for December18 6PM is rendering, NOT yet scheduled; use its actual completed manifest, decode and visual QA before scheduling once. Latest AppStore Analytics shows NotEnoughData, available dateDecember16, so no launch-day user count can be claimed. Five clean screenshot assets remain WaitingForReview, not public replacement.

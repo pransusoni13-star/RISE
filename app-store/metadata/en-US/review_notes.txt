@@ -1,6 +1,6 @@
-Listing rename: Rize is the new App Store name for RISE. Build 38 still displays RISE inside the installed app; it is the same app and account service.
+Listing rename: Rize is the new App Store name for RISE. Build 43 uses Rize for the installed app name and RIZE on its welcome screen and main header. Some existing feature and data labels retain RISE; it is the same app and account service.
 
-Rize: Daily Skill Missions 1.0.2 (38) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
+Rize: Daily Skill Missions 1.0.2 (43) is a free educational self-improvement app, without purchases, subscriptions, advertising or public user-generated content.
 
 Review path:
 1. Use the demo credentials provided separately in Review Information. New users create an account, select a goal and 5, 10 or 20 minutes, then see an optional replayable tour.
@@ -17,4 +17,5 @@ The account API can need a wake-up after inactivity. This version starts a share
 
 Account deletion: Settings → Delete My RISE Data or Delete Account Everywhere. Owned private evidence files are removed with local data. Account export/deletion may require recent sign-in. No passwords or private evidence need to be sent to support.
 
-Build 38 includes owner-scoped recovery for unfinished setup, proof, project checklists, feedback, quizzes and tour position. Tour is available from setup and member screens; replay returns to the previous task. Canadian English is applied to authored display text and local dates while preserving saved identifiers and user writing. Draft writes report failures, coalesce rapid edits, and drain before clearing or suspending resume. Replaced attachments are cleaned up after their draft save; completed evidence remains private. Sensitive focus preferences use protected native storage. Video pauses on inactive/background transitions and Today/Learn refresh on return. Update checks share one request and handle restart failures. Restrained motion respects Reduce Motion. Credential screens request native capture prevention and the app requests app-switcher blur; ordinary mission screenshots remain allowed. These controls do not provide a guarantee against all captures or interruptions.
+Build 43 retains owner-scoped draft recovery, replayable tours, Canadian English display text, background video pause, protected storage and Reduce Motion support. Capture prevention applies to credential screens; ordinary mission screenshots are allowed. Optional progress sharing previews counts and excludes private goals, evidence, notes and account details. Friend invitations explain TestFlight. CrossIndie is disabled. These controls do not guarantee against every capture or interruption.
+

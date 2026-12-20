@@ -1,0 +1,19 @@
+Rize 1.0.2 (42)
+
+- Compact goal choices with readable labels and less setup text.
+- Today shows the action behind a short session, rather than a timer-only line.
+- Clearer music mission names and consistent summary/media/quiz instructions.
+- A more visual replayable tour, with a progress strip and concise steps.
+- Canadian wording and patched semver dependencies.
+
+Please verify on iPhone: updating preserves progress; finish one guided mission
+with an attachment and quiz; resume an interrupted save; go offline and reconnect;
+check camera/photo permissions, reminders, large text and VoiceOver. Replay the
+tour and check that all controls remain reachable with the keyboard open.
+
+Automated verification: 225 app logic tests passed; 55 backend tests passed and
+one skipped; TypeScript, lint, Expo dependency checks and iOS export passed.
+The dependency audit reported zero known advisories on December 15.
+These checks do not replace testing this installed binary on a physical iPhone.
+
+No purchases, subscriptions, advertising or automatic marketing enrolment added.

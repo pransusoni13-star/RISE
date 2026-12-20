@@ -1,15 +1,15 @@
-Brampton developer opens public iPhone beta of Rize: Daily Skill Missions
+Rize: Daily Skill Missions launches on the App Store
 
-Brampton, Ontario, Canada — December 8, 2026
+Brampton, Ontario, Canada — December 17, 2026
 
-Independent developer Aayush Soni is inviting iPhone users to test Rize: Daily Skill Missions, an app that turns skill goals into short guided practice sessions. Rize is currently a public beta distributed through Apple TestFlight, rather than a public App Store release.
+Independent developer Aayush Soni has released Rize: Daily Skill Missions for iPhone on the App Store. Version 1.0.2, Build 43, is free to download. A Rize account is required.
 
-Users choose a goal and a 5, 10 or 20-minute session. Guided missions connect learning resources with a practical attempt, a summary, photo or video evidence, and a quiz. Saved progress and milestones connect daily sessions to a longer goal.
+Users choose a skill goal and a 5, 10 or 20-minute session. Guided missions connect learning resources with a practical attempt, a summary, photo or video evidence and a quiz. Saved work and milestones connect daily sessions to a longer goal. The replayable tour helps users find the main features.
 
-The current beta includes interactive examples for studying, beginner coding and photography. Hints, explanations and retries help users examine a mistake before making another attempt. These features are designed to support practice; Rize does not claim independently measured learning gains, guaranteed results or mastery of every skill.
+This release has no purchases, subscriptions or advertising. A completed mission records practice. It does not certify mastery or guarantee results.
 
-The developer welcomes feedback on the clarity of missions, accessibility and the usefulness of the practice examples. Journalists can request further information or arrange their own testing. No endorsement or positive review is required.
+The developer welcomes independent testing and feedback on mission clarity, accessibility and learning examples. Coverage and opinions remain the journalist's own.
 
-TestFlight: https://testflight.apple.com/join/gwYy6GNr
-Press: https://rise-daily-skill-missions.vercel.app/press
-Contact: Aayush Soni, rise.app13@gmail.com
+App Store: https://apps.apple.com/ca/app/rize-daily-skill-missions/id6817547191
+Website: https://rise-daily-skill-missions.vercel.app/about-rize
+Press contact: Aayush Soni, rise.app13@gmail.com

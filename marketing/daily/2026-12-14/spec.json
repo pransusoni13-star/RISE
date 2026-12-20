@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "id": "study-missing-condition",
+  "topic": "study",
+  "hookStyle": "visual-question",
+  "caption": "Which one is a square: A or B?\n\nA. A square needs four equal sides AND four right angles. Shape B has equal sides, but its corners are not right angles.\n\nNow cover the answer. Can you name both rules? Check what you missed.\n\nTry one guided practice mission in Rize’s free iPhone beta. TestFlight and a Rize account required.\nInstall: https://testflight.apple.com/join/gwYy6GNr\nHelp: https://rise-daily-skill-missions.vercel.app/start\n\nOriginal teaching illustrations, not app screenshots or a learner result.\n#Rize #LearnByDoing #StudyPractice",
+  "slides": [
+    {
+      "stage": "TRY",
+      "title": [
+        "Which one",
+        "is a square?"
+      ],
+      "art": "shapes",
+      "detail": [
+        "Both have four equal sides.",
+        "Choose A or B. Then swipe."
+      ],
+      "alt": "Which is a square? A is upright; B is slanted. Both have four equal sides. Choose A or B, then swipe."
+    },
+    {
+      "stage": "CHECK",
+      "title": [
+        "A. Look at",
+        "the corners."
+      ],
+      "art": "answer",
+      "detail": [
+        "Four equal sides.",
+        "Four right angles. You need both."
+      ],
+      "alt": "A is the square: four equal sides and four right angles. All four corners are marked. B has equal sides but not four right angles."
+    },
+    {
+      "stage": "PRACTISE",
+      "title": [
+        "Explain it",
+        "without looking."
+      ],
+      "art": "practice",
+      "detail": [
+        "What makes a shape a square?",
+        "Say it. Then check slide 2."
+      ],
+      "alt": "Cover the answer. Name both rules for a square. Then check slide 2 and notice what you missed."
+    },
+    {
+      "stage": "NEXT",
+      "title": [
+        "A goal. A mission.",
+        "A way to improve."
+      ],
+      "art": "cta",
+      "detail": [
+        "Try the free Rize iPhone beta.",
+        "TestFlight + app account required.",
+        "Install link in the caption."
+      ],
+      "alt": "Rize: choose your goal, try one guided mission, and check what you learnt. Free iPhone TestFlight beta; an app account is required. Install link in the caption."
+    }
+  ],
+  "revision": 3
+}

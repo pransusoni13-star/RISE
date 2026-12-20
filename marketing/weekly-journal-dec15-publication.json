@@ -1,0 +1,62 @@
+{
+  "dateToronto": "2026-12-15",
+  "articleUrl": "https://rise-daily-skill-missions.vercel.app/blog/two-photo-background-practice",
+  "commit": "e52d37a60e2f3ccb0c30dc4a51d792927eda277a",
+  "projectId": "prj_OFHDZURVatQAad7ItGA1pr1oap1Y",
+  "orgId": "team_PtSZcbFFS8Mfw980WEom37s4",
+  "deployment": {
+    "id": "dpl_HKXxNipUejwVopGjYwLtzZ6dotBU",
+    "url": "https://rise-daily-skill-missions-cf5br3szj-rise-2e4b.vercel.app",
+    "productionUrl": "https://rise-daily-skill-missions.vercel.app",
+    "inspectorUrl": "https://vercel.com/rise-2e4b/rise-daily-skill-missions/HKXxNipUejwVopGjYwLtzZ6dotBU",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_HKXxNipUejwVopGjYwLtzZ6dotBU",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "validated": {
+    "siteTests": 11,
+    "npmCheck": "passed",
+    "nativeChanges": false
+  },
+  "verification": [
+    {
+      "url": "https://rise-daily-skill-missions.vercel.app/blog/two-photo-background-practice",
+      "status": 200,
+      "localSha256": "6046342c2e930362704476ae6cada894b766df453857189fdfe257d598937de7",
+      "liveSha256": "6046342c2e930362704476ae6cada894b766df453857189fdfe257d598937de7",
+      "matches": true
+    },
+    {
+      "url": "https://rise-daily-skill-missions.vercel.app/blog",
+      "status": 200,
+      "localSha256": "4d4629908a24daec1297a5147648e8671e8e52b2eb46a7407848a983d0d02924",
+      "liveSha256": "4d4629908a24daec1297a5147648e8671e8e52b2eb46a7407848a983d0d02924",
+      "matches": true
+    },
+    {
+      "url": "https://rise-daily-skill-missions.vercel.app/blog/feed.xml",
+      "status": 200,
+      "localSha256": "8e8b021b6041f170b340e13c09386c7dbc6e02ac64915a36989da29859f2c10b",
+      "liveSha256": "8e8b021b6041f170b340e13c09386c7dbc6e02ac64915a36989da29859f2c10b",
+      "matches": true
+    },
+    {
+      "url": "https://rise-daily-skill-missions.vercel.app/sitemap.xml",
+      "status": 200,
+      "localSha256": "6f02c4ec812c789a97e874a499b021cab78dfa9232b21a04dcfb1d40ef1087bd",
+      "liveSha256": "6f02c4ec812c789a97e874a499b021cab78dfa9232b21a04dcfb1d40ef1087bd",
+      "matches": true
+    }
+  ]
+}

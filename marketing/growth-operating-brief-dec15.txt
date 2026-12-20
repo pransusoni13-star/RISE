@@ -1,0 +1,78 @@
+Rize growth operating brief — 15 December 2026
+============================================
+Owner-supplied master brief incorporated into the existing daily automation.
+Target: 10,000 genuine downloads by February 2027. This is a target, not a
+forecast, guaranteed outcome or permission to invent analytics.
+
+Existing operation
+- Five daily Toronto runs: 09:00, 12:00, 15:00, 18:00, 21:00. Reconcile actual
+  native schedules and live posts first; maximum five Instagram Reels per day.
+- Daily growth heartbeat 51ba33e5-c138-4e6f-b025-38e9ea4ca412 updated and ACTIVE.
+- Separate Tuesday SEO journal and gated CrossIndie check remain in place.
+- Use verified @rize.app0. Correct beta invitation:
+  https://testflight.apple.com/join/gwYy6GNr
+- Existing delivered actions and pending actions remain in the finite marketing
+  register. Draft concepts are not distributed campaigns.
+- Marketing email is managed separately. Do not duplicate email campaigns.
+
+Creative direction
+Rotate five distinct pillars: relatable story; genuine product demonstration;
+factual founder journey; useful educational exercise; clear beta invitation.
+Use a clear 1–2 second hook, understandable demonstration and one invitation.
+Phone-readable subtitles, short scenes, controlled motion, black/white/green.
+Never fabricate app interfaces, customer outcomes or founder experiences.
+Owner's three screen recordings are THIRD-PARTY CREATIVE REFERENCES. Reviewed
+as sparse local frames; audio has not been reviewed. They show motivational
+creator clips, expressive animated characters and product motion graphics.
+Learn pacing, expressive framing and typography; do not reuse those creators'
+footage, voices, likenesses, cartoons, commercial songs or endorsement claims.
+Use original art or actual owned Rize assets instead. Realistic synthetic media
+must carry required platform disclosures even if stylised original artwork does
+not require the AI switch. Do not generate a false founder/tester testimonial.
+
+Supplied app asset inventory
+IMG_3674.jpeg: goal choices, 1179x2379, cropped height; not an Apple screenshot.
+IMG_3675.jpeg: tour, 1179x2379, cropped height; not an Apple screenshot.
+IMG_3676.jpeg: Today, 1179x2379, cropped height; not an Apple screenshot.
+IMG_3677.jpeg: Learn example, 1179x2556, native accepted-size candidate.
+IMG_3678.jpeg: Learn resources, 1179x2556, native accepted-size candidate.
+The clipboard image duplicates Today. Supplied photos predate Build 42 changes;
+do not mark them captured from Build 42 or treat them as a complete QA report.
+Use non-sensitive work in public product demonstrations.
+
+Recording inventory (local Downloads; original files remain untouched)
+19-47-45: 24.05s, 1180x2556 HEVC/HDR, AAC audio present. Motivational references.
+19-42-13: 20.32s, 1180x2556 HEVC/HDR, AAC audio present. Animated story reference.
+19-41-23: 32.58s, 1180x2556 HEVC/HDR, AAC audio present. Motion graphics reference.
+All are December 15 screen recordings. Frame contact sheets are private audit
+artifacts, not new licensed marketing assets or publication receipts.
+
+Publishing and measurement
+Retain Ontario, Canada location, no collaborators, hidden like/view counts where
+supported, comments available, original/licensed audio, truthful CTA and link.
+Verify every publication/schedule. No bulk repeated follower DMs, scraped lists,
+unsolicited mass email or paid services, boosts, subscriptions and trials.
+Stories are required when an authenticated surface actually supports publishing
+them; current Instagram web creator exposes no verified Story publishing path.
+TikTok and YouTube publishing remain unverified; do not pretend assets are posted.
+Review routine incoming product questions; exclude unrelated private messages.
+
+Keep time-stamped views/reach, saves/shares, watch time, profile activity, link
+clicks and attribution when available. Missing metrics remain null. Compare
+posts at equivalent ages and avoid declaring a winner from tiny samples.
+TestFlight installed testers are not registrations, active users, retention or
+per-post installs. Existing observed tester total is 32 on December 15.
+Tuesday growth review: actual funnel metrics, best comparable creative, useful
+feedback, distribution outcomes, bottlenecks and one next-week experiment.
+Do not add duplicate automations or promise unattended 24/7 operation.
+
+Security and release
+2FA requires settings evidence per account; passwords and active sessions prove
+nothing about 2FA. Existing owner reports retain their provenance. Uninspected
+accounts remain unverified. Do not change recovery/authentication methods without
+explicit approval. Keep keys, codes, sensitive DMs and private receipts excluded.
+App Store publication still needs a valid processed binary, actual submission
+checks, representative screenshots and current device QA. No legal/security
+perfection claim. Public CrossIndie participation waits for App Store listing
+and publisher approval. Verify the owner's riseapp.co destination before changing
+hosting/canonical URLs; do not replace the known working deployment blindly.

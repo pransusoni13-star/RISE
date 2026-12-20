@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-12-17T21:48:08.670926+00:00",
+  "sender": "rise.app13@gmail.com",
+  "method": "Authenticated owned Gmail browser",
+  "cost": 0,
+  "duplicateCheck": "Local prior ledger plus Gmail in:anywhere query for all three sender/recipient pairs returned No matches before composing.",
+  "deliveryStatus": "Gmail Message sent confirmations plus three matching Sent rows; delivery, replies and coverage unconfirmed.",
+  "massFollowerDmSent": false,
+  "contacts": [
+    {
+      "to": "amysthriiviing.ugc@gmail.com",
+      "purpose": "One unpaid portfolio mini-lesson enquiry",
+      "source": "https://www.reddit.com/r/UGCconnect/comments/1uuhg6e/gifted_ugc_portfolio_opportunity_mobile_app/",
+      "basis": "Creator explicitly invited emails about unpaid app portfolio opportunities",
+      "subject": "Unpaid Rize app portfolio collaboration — a practical mini-lesson",
+      "sentTimeToronto": "16:36"
+    },
+    {
+      "to": "hello@funnelhound.app",
+      "purpose": "Independent video-review submission",
+      "source": "https://indieappreview.com/submit.html",
+      "basis": "Official submission route explicitly accepts TestFlight links",
+      "subject": "Indie App Review submission: Rize — is the first practice step clear?",
+      "sentTimeToronto": "16:36"
+    },
+    {
+      "to": "hello@brandonbutch.com",
+      "purpose": "Unpaid independent Apple-focused editorial enquiry",
+      "source": "https://links.brandonbutch.com/",
+      "basis": "Public creator business contact; relevant iPhone product pitch",
+      "subject": "Independent iPhone app idea: Rize turns a skill goal into a practice attempt",
+      "sentTimeToronto": "16:37"
+    }
+  ],
+  "copyLimits": "No viral-growth, guaranteed outcomes or confirmed-launch-date claims; no paid placement; independent opinion and no-thanks opt-out. Messages accurately described TestFlight at send time, before public listing was verified. Do not immediately resend launch update; wait for reply or a justified bounded follow-up after seven days, and honour opt-outs."
+}

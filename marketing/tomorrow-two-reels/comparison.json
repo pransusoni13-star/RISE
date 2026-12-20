@@ -1,0 +1,28 @@
+{
+  "dateToronto": "2026-12-17",
+  "slots": [
+    "09:00",
+    "15:00"
+  ],
+  "morning": {
+    "folder": "marketing/local-3d-rize-talking-2026-12-17",
+    "story": "Stop saving tips and start one focused task",
+    "setting": "Sage desk studio, notebook and lamp",
+    "characters": "Curly dark-haired mint-jacket learner and glasses-wearing cream-jacket companion",
+    "music": "Original108BPM upbeat synth/pluck",
+    "screen": "IMG_3676 genuine Rize Today",
+    "status": "scheduled_native_disclosure_pending"
+  },
+  "afternoon": {
+    "folder": "marketing/local-3d-classroom-2026-12-17-afternoon",
+    "story": "Close the lesson and explain an idea from memory",
+    "setting": "Bright classroom, closing book, standing lectern and chalkboard",
+    "characters": "Auburn ponytail and glasses with dark jacket; mint-cap companion with cream jacket",
+    "music": "Original94BPM slower wooden mallets, no snare",
+    "screen": "IMG_3677 genuine Rize Learn",
+    "status": "reviewed_held_for_disclosure_verification",
+    "sha256": "42dbc09a58b668461a4edea1cb095a4781945727b4de690b92c8cf63e0666f18"
+  },
+  "sharedBrand": "Stylised talking3D, original practice story, real Rize screenshot and factual free-beta invitation. Same stock voice pair; no claim of different voice actors.",
+  "creativeVarietyReviewed": true
+}

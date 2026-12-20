@@ -1,0 +1,93 @@
+{
+  "status": "scheduled_native",
+  "durationSeconds": 18,
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "asset": "marketing/local-3d-classroom-2026-12-17-afternoon/rize-close-it-try-it-3d.mp4",
+  "sha256": "42dbc09a58b668461a4edea1cb095a4781945727b4de690b92c8cf63e0666f18",
+  "method": "Original procedural 3D scene and keyframed characters rendered locally in Blender 4.5.9. AI-assisted authoring, no charged video generation.",
+  "music": "Original94BPM wooden-mallet composition, slower note rhythm and no snare; different from morning108BPM synth/pluck.",
+  "references": "Third-party recording used for general story/edit inspiration only; none of its footage, characters or audio is included.",
+  "screen": "C:/Users/prans/Downloads/IMG_3677.jpeg",
+  "paidSpend": 0,
+  "checks": {
+    "432FramesPresent": true,
+    "fullFileDecoded": true,
+    "visualReview": true,
+    "audioAudition": false,
+    "captionContrastCorrected": true,
+    "speechTimedMouthReview": true,
+    "genuineScreenshotVisible": true,
+    "naturalConversationPerformanceReviewed": true,
+    "dialogueTimingVerified": true,
+    "allSpeechCuesWithinFilm": true,
+    "audioIntegratedLUFS": -16.41,
+    "audioTruePeakDBTP": -1.46,
+    "nativePortraitPreviewReviewed": true
+  },
+  "captionFile": "marketing/local-3d-classroom-2026-12-17-afternoon/caption.txt",
+  "hasCharacterSpeech": true,
+  "speech": {
+    "method": "Piper local neural TTS voices, timed locally; simple audio-amplitude mouth animation, not phoneme-level lip sync",
+    "cues": [
+      {
+        "speaker": "Maya",
+        "start": 0.2,
+        "end": 2.85,
+        "text": "I watched. Did I learn?",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 3.15,
+        "end": 5.85,
+        "text": "Close it. Try from memory.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 6.15,
+        "end": 9.75,
+        "text": "Rize gives me examples and practice.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 10.15,
+        "end": 13.75,
+        "text": "Explain one idea. Then check it.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      },
+      {
+        "speaker": "Maya",
+        "start": 14.1,
+        "end": 15.85,
+        "text": "I missed a step.",
+        "voice": "Piper en_US-ljspeech-high (local synthetic stock model)"
+      },
+      {
+        "speaker": "Theo",
+        "start": 16.05,
+        "end": 17.9,
+        "text": "Try your first mission.",
+        "voice": "Piper en_US-joe-medium (local synthetic stock model)"
+      }
+    ],
+    "musicDucked": true,
+    "conversationPerformance": true
+  },
+  "intendedSlot": "2026-12-17T20:00:00-05:00",
+  "scheduledAt": "2026-12-17T20:00:00-05:00",
+  "creativeVarietyReviewed": true,
+  "screenProvenance": "Genuine owner IMG_3677, captured beforeBuild43; internal only.",
+  "publisherDisclosure": {
+    "selectedOnBeforeSchedule": true,
+    "uploaded": true,
+    "publicVerificationPending": true,
+    "editorReadbackOn": false
+  },
+  "currentCaptionFile": "marketing/app-store-launch-dec17/second-reel-caption.txt",
+  "captionAvailability": "verified_public_app_store",
+  "embeddedAvailability": "original_testflight_beta_footage_unchanged"
+}

@@ -1,0 +1,13 @@
+Before you run this JavaScript, predict the output: console.log(2 + 3);
+
+It prints 5. Now change + to * and predict again. Run it in a JavaScript console to check your answer: 2 * 3 is 6.
+
+A tiny practice loop: predict, run, explain the difference.
+
+Try a guided practice mission in Rize’s free iPhone beta.
+Install: https://testflight.apple.com/join/gwYy6GNr
+Help: https://rise-daily-skill-missions.vercel.app/start
+TestFlight and a Rize account required.
+
+Original teaching illustration, not an app screenshot or a learner result.
+#Rize #LearnByDoing #BeginnerCoding

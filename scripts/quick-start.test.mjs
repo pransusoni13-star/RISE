@@ -419,3 +419,18 @@ test("a single bad day, rebound or tied pair does not overrule an otherwise mixe
   const { profile, plan, records } = roadmapFixture([3, 2, 1], "lower");
   assert.equal(roadmapExports.nextPracticeFocus(profile, plan, records).practiceMode, "transfer");
 });
+
+test("setup explains blocked custom drafts and uses the same rules when saving", () => {
+  for (const [name, action, measure, problem] of [
+    ["  a  ", "", "", /goal/], ["Guitar", "tap", "", /action/],
+    ["Guitar", "  ", "x".repeat(101), /measure/],
+  ]) {
+    const issue = exports.quickStartIssue("custom", 5, name, action, measure);
+    assert.match(issue, problem);
+    assert.throws(() => quickStartProfile("custom", 5, name, undefined, { action, measure }), e => e.message === issue);
+  }
+  assert.equal(exports.quickStartIssue("custom", 5, "Guitar", "  "), "");
+  assert.equal(exports.quickStartIssue("custom", 5, "Guitar", "strum"), "");
+  assert.equal(exports.quickStartIssue("study", 5, "Guitar", "tap"), "");
+  assert.equal(quickStartProfile("study", 5, "Guitar", undefined, {action:"tap"}).practiceAction, undefined);
+});

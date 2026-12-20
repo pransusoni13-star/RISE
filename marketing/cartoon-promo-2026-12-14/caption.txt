@@ -1,0 +1,11 @@
+Want to study, but not sure where to start?
+
+Try one useful attempt: choose a goal, follow a guided mission, save what you did, and check what you learnt.
+
+Rize's free iPhone beta is available through TestFlight.
+Install: https://testflight.apple.com/join/gwYy6GNr
+Install help: https://rise-daily-skill-missions.vercel.app/start
+
+TestFlight and a Rize account required. Original cartoon animation; illustrated concepts rather than app screenshots or real learner results. This version is silent with on-screen text.
+
+#Rize #LearnByDoing #StudyPractice

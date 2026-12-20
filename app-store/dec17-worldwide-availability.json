@@ -1,0 +1,22 @@
+{
+  "appId": "6817547191",
+  "requestedDateToronto": "2026-12-17",
+  "priorCountries": [
+    "Canada"
+  ],
+  "selectedCountriesCount": 175,
+  "automaticallyAvailableInFutureStorefrontsSelected": true,
+  "confirmation": "Your app will become available in 174 countries or regions. Your changes will take effect within 24 hours.",
+  "confirmed": true,
+  "postSaveHeading": "Availability (146 Countries or Regions)",
+  "canadaStatus": "Available",
+  "newProcessingCountries": 145,
+  "blockedEuCountriesCount": 27,
+  "blockedEuReason": "Trader Status Not Provided",
+  "otherBlockedCountries": {
+    "Afghanistan": "Apps that contain contests cannot be sold in Afghanistan.",
+    "Morocco": "Apps that contain contests cannot be sold in Morocco."
+  },
+  "fullyWorldwideLive": false,
+  "newFeesOrPurchases": false
+}

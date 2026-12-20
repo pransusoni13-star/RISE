@@ -11,7 +11,7 @@ export const QUICK_START_GOALS = [
   },
   {
     id: "coding",
-    label: "Build something",
+    label: "Learn to code",
     detail: "Practise a coding skill",
     goal: "software-engineer",
     title: "Learn to build software",
@@ -35,7 +35,7 @@ export const QUICK_START_GOALS = [
   },
   {
     id: "creative",
-    label: "Get creative",
+    label: "Take photos",
     detail: "Try a photography exercise",
     goal: "photography",
     title: "Improve my photography",
@@ -51,6 +51,19 @@ export const QUICK_START_GOALS = [
   },
 ] as const;
 
+/** Shared by the setup form and the save path, including restored drafts. */
+export function quickStartIssue(id: string, minutes: number, custom = "", action = "", measure = "") {
+  if (!QUICK_START_GOALS.some(option => option.id === id)) return "Choose a goal";
+  if (![5, 10, 20].includes(minutes)) return "Choose a time";
+  if (id !== "custom") return "";
+  const name = custom.trim().replace(/\s+/g, " ");
+  if (name.length < 3 || name.length > 200) return "Use 3–200 characters for your goal";
+  const length = action.trim().length;
+  if (length > 0 && (length < 5 || length > 200)) return "Use 5–200 characters for your action or leave it blank";
+  if (measure.trim().length > 100) return "Shorten your measure to 100 characters";
+  return "";
+}
+
 export function quickStartProfile(
   id: string,
   minutes: number,
@@ -64,23 +77,12 @@ export function quickStartProfile(
   } = {},
 ): Partial<RiseProfile> {
   const choice = QUICK_START_GOALS.find((option) => option.id === id);
-  if (!choice || ![5, 10, 20].includes(minutes))
-    throw new Error("Choose a goal and a time to start.");
-  const goal =
-    id === "custom" ? customGoal.trim().replace(/\s+/g, " ") : choice.title;
-  if (goal.length < 3 || goal.length > 200)
-    throw new Error("Describe your goal in 3–200 characters.");
-  if (!Number.isFinite(Date.parse(now)))
-    throw new Error("The start date could not be read.");
-  const action = details.action?.trim();
-  const measure = details.measure?.trim();
-  if (
-    (action && (action.length < 5 || action.length > 200)) ||
-    (measure && measure.length > 100)
-  )
-    throw new Error(
-      "Keep your practice action to 5–200 characters and its measure to 100 characters.",
-    );
+  const issue = quickStartIssue(id, minutes, customGoal, details.action, details.measure);
+  if (!choice || issue) throw new Error(issue || "Choose a goal");
+  const goal = id === "custom" ? customGoal.trim().replace(/\s+/g, " ") : choice.title;
+  if (!Number.isFinite(Date.parse(now))) throw new Error("The start date could not be read.");
+  const action = id === "custom" ? details.action?.trim() : undefined;
+  const measure = id === "custom" ? details.measure?.trim() : undefined;
   const skills =
     id === "coding" ? ["Programming"] : getRecommendedSkills(choice.goal, goal);
   return {

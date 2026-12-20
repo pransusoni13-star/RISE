@@ -1,11 +1,19 @@
 import { lessonChecks } from "./lessonChecks";
 import type { PersonalizedMission } from "./missionPlanner";
 
-export type MissionLesson = { title: string; idea: string; example: string; recall: string };
+export type MissionLesson = { title: string; idea: string; example: string; recall: string; sequenceDay?: number };
 
 /** Small offline lessons. Domain examples are teaching examples, not reported user results. */
-export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl" | "guideUrl">>): MissionLesson {
+export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focusSkill"> & Partial<Pick<PersonalizedMission, "resourceUrl" | "guideUrl" | "rhythmDay">>): MissionLesson {
   const context = `${mission.goal} ${mission.focusSkill}`.toLowerCase();
+  // A custom piano or guitar goal can have only "Technique" as its saved focus.
+  if (mission.rhythmDay || /music|rhythm|ear training/.test(context)) return {
+    title: "Slow enough to notice",
+    idea: "Practise one short phrase or rhythm at a comfortable pace. Notice the difficult part before changing speed.",
+    example: "Clap a four-beat rhythm slowly twice. If beat three is late, repeat that transition at the same pace.",
+    recall: "Which transition needs attention, and what will you keep the same?",
+    sequenceDay: mission.rhythmDay,
+  };
   if (/basketball|ball[- ]handling|dribbl|usab\.com/i.test(`${context} ${mission.resourceUrl || ""} ${mission.guideUrl || ""}`)) return {
     title: "Control before speed",
     idea: "Practise a stationary dribble in a clear area. Use a comfortable stance and controlled bounces before trying to go faster. Count losses of control so you have something to compare.",
@@ -46,12 +54,6 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
     example: "Photograph a mug from eye level, then move slightly to remove a distracting object behind it. Compare where your eye goes first.",
     recall: "Which framing choice directs attention to your subject?",
   };
-  if (/music|rhythm|ear training/.test(context)) return {
-    title: "Slow enough to notice",
-    idea: "Practise one short phrase or rhythm at a comfortable pace. Notice the same difficult part before changing speed.",
-    example: "Clap a four-beat rhythm slowly twice. If beat three is late, repeat that transition at the same pace rather than rushing the full pattern.",
-    recall: "Which transition needs attention, and what will you keep the same?",
-  };
   if (/fitness|athlete|mobility|strength|cardio/.test(context)) return {
     title: "Comfortable movement first",
     idea: "Use a comfortable range and controlled movement. Reduce the range or stop if it does not feel right. Sharp pain or dizziness means stop.",
@@ -67,16 +69,22 @@ export function missionLesson(mission: Pick<PersonalizedMission, "goal" | "focus
 }
 
 export function missionQuizParams(mission: PersonalizedMission) {
-  return { lessonVersion: "3", lessonDay: String(mission.day), lessonSeed: mission.id, lessonTopic: missionLesson(mission).title, skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
+  return { lessonVersion: "3", lessonDay: String(mission.rhythmDay ?? mission.day), lessonSeed: mission.id, lessonTopic: missionLesson(mission).title, skillId: mission.skillId, goal: mission.goal, focusSkill: mission.focusSkill,
     missionTitle: mission.title, missionSteps: JSON.stringify(mission.steps),
     successCriteria: mission.successCriteria, reflectionPrompt: mission.reflectionPrompt || "" };
 }
 
 /** A short review of the lesson actually shown, rather than an unrelated skill exam. */
 export function missionLessonQuiz(goal: string, focusSkill: string, seed = `${goal}:${focusSkill}`, topic?: string, day?: number) {
-  const questions = lessonChecks(topic || missionLesson({ goal, focusSkill }).title, seed);
+  const questions = lessonChecks(topic || missionLesson({ goal, focusSkill }).title, seed, day);
   if (day !== undefined && Number.isInteger(day) && day >= 1 && day <= 7) return [...questions.slice(0, 2), ...lessonChecks(`Practice day ${day}`, seed)];
   return questions;
+}
+
+/** The UI and the evidence check must grade exactly the same mission. */
+export function dailyMissionQuiz(mission: PersonalizedMission) {
+  const params = missionQuizParams(mission);
+  return missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic, Number(params.lessonDay));
 }
 
 

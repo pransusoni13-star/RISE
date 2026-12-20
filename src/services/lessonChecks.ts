@@ -62,9 +62,23 @@ const checks: Record<string, Check[]> = {
   ],
 };
 
+const rhythmChecks: Check[] = [
+  ["Four taps are evenly spaced. How many gaps are there between them?", "Three", "Four", "Two", "There is one gap between each pair of neighbouring taps."],
+  ["Count four beats and rest on beat two. Which beats do you tap?", "One, three and four", "One, two and four", "One and three", "Beat two stays silent while the count continues."],
+  ["How do you accent beat four without changing the pace?", "Tap four a little louder", "Pause before four", "Tap four earlier", "An accent can stand out through volume while the spacing stays even."],
+  ["You move the accent from beat one to beat two. What should you hear?", "A louder second tap at the same pace", "A pause on beat one", "Two extra beats", "The emphasis moves to the second tap. The count and pace stay the same."],
+  ["You rest on four and rush back to one. What might help?", "Count four aloud before tapping one", "Leave out the silent beat", "Make beat three louder", "Counting the silent beat helps you give it its full length."],
+  ["You rush from two to three. What should you loop first?", "Two and three", "One and two", "Three and four", "Practising the pair around the short gap lets you focus on that transition."],
+  ["Which note helps you plan the next session?", "The last tap was still early at the original pace", "I finished another day", "I changed everything", "A specific beat and a comparable pace give you a clear place to start."],
+];
+
 /** Stable per mission so rerenders cannot change the right answer mid-attempt. */
-export function lessonChecks(title: string, seed: string): CycleQuestion[] {
-  return (Object.hasOwn(checks, title) ? checks[title] : checks["Learn from one controlled attempt"]).map((check, index) => {
+export function lessonChecks(title: string, seed: string, day?: number): CycleQuestion[] {
+  let rows = Object.hasOwn(checks, title) ? checks[title] : checks["Learn from one controlled attempt"];
+  if (title === "Slow enough to notice" && day !== undefined && Number.isInteger(day) && day >= 1 && day <= rhythmChecks.length) {
+    rows = [rhythmChecks[day - 1], rhythmChecks[day - 2] ?? rows[0], rows[1]];
+  }
+  return rows.map((check, index) => {
     const [prompt, correct, wrongA, wrongB, explanation] = check;
     let hash = 2166136261;
     for (const char of `${seed.slice(0, 512)}:${index}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;

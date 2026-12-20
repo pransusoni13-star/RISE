@@ -1,0 +1,26 @@
+{
+  "purpose": "Template for voluntary customer discovery, not a customer list or sales report",
+  "prepared": "2026-12-10",
+  "targetCurrencyAssumption": "CAD",
+  "monthlyGrossSalesTarget": 40000,
+  "verifiedTesterCount": 27,
+  "testerCountCheckedAt": "2026-12-10T20:41:41.839Z",
+  "actualPaidCustomerCount": null,
+  "actualRevenue": null,
+  "attributedInstalls": null,
+  "sessions": [],
+  "recordFieldsForFutureConsentingSessions": {
+    "anonymousSessionId": "Use a random code, not an email address or name",
+    "notesPermission": "Ask before taking notes; record yes or no",
+    "audience": "One declared practice context",
+    "existingAlternative": "What the participant actually uses",
+    "observedConfusion": "What happened, without private work or attachments",
+    "missionAttempted": "Observed behaviour, not a predicted outcome",
+    "voluntaryFeedback": "Paraphrase; do not publish as a quote without separate permission",
+    "paidOfferInterest": "Hypothetical interest is not a purchase",
+    "followUpPermission": "Separate optional permission; no marketing enrolment",
+    "actualReturnDate": "Null until a real return is observed",
+    "publicationPermission": "No by default; obtain exact scope separately"
+  },
+  "dataHandling": "Keep completed records in ignored marketing/private only. Do not commit participant notes or contact information."
+}

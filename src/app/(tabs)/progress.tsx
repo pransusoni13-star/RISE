@@ -1,7 +1,7 @@
 import { formatCanadianCopy, formatCanadianDate } from "../../services/canadianEnglish";
 import { LoadFailure, LoadPending } from "../../components/load-failure";
 import React, { useMemo, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useFocusEffect } from "expo-router";
 
 import {
@@ -23,6 +23,8 @@ import { summarizeMeasurements, practiceContextKey } from "../../services/practi
 import {PracticeRoadmap} from "../../components/practice-roadmap";
 import { PracticeArt } from "../../components/practice-visuals";
 import { rewardPresentation } from "../../services/practiceEngagement";
+import { buildPracticeShareMessage } from "../../services/shareRise";
+import { RiseButton } from "../../components/rise-ui";
 
 export default function ProgressTabScreen() {
   const { theme } = useRiseAppearance();
@@ -36,6 +38,7 @@ export default function ProgressTabScreen() {
   const [loaded, setLoaded] = useState(false);
   const [showWins, setShowWins] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [showShare, setShowShare] = useState(false);
 
   useFocusEffect(React.useCallback(() => {
     let active = true;
@@ -122,6 +125,16 @@ export default function ProgressTabScreen() {
     >
       <Text style={[styles.heading, { color: theme.text }]}>Your progress</Text>
       <Text style={[styles.subtitle, { color: theme.muted }]}>Every real step adds up.</Text>
+
+      {completedRecords.length > 0 ? <>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: showShare }} onPress={() => setShowShare(value => !value)} style={[styles.moreButton, { borderColor: theme.controlBorder, marginBottom: 12 }]}><Text style={[styles.moreButtonText, { color: theme.text }]}>{showShare ? "Hide sharing options" : "Share progress · optional"}</Text></Pressable>
+      {showShare ? <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <Text accessibilityRole="header" style={[styles.sectionTitle, { color: theme.text }]}>SHARE AN ATTEMPT</Text>
+        <Text style={[styles.summaryText, { color: theme.muted }]}>{buildPracticeShareMessage(completedRecords.length)}</Text>
+        <Text style={[styles.summaryText, { color: theme.muted }]}>Optional. Only the count and public challenge link are shared. You choose the recipient.</Text>
+        <RiseButton variant="secondary" label="Choose where to share" onPress={() => { void Share.share({ title: "My practice in Rize", message: buildPracticeShareMessage(completedRecords.length) }).catch(() => Alert.alert("Could not share", "Your progress is unchanged. Try again later.")); }} />
+        <RiseButton variant="secondary" label="Get a practice card" onPress={() => { void Linking.openURL("https://rise-daily-skill-missions.vercel.app/share-progress").catch(() => Alert.alert("Could not open cards", "Check your connection and try again.")); }} />
+      </View> : null}</> : null}
 
       <View style={[styles.summaryCard, { backgroundColor: theme.surfaceStrong, borderColor: theme.border }]}>
         <Text style={[styles.summaryLabel, { color: theme.accent }]}>RIGHT NOW</Text>

@@ -1,0 +1,17 @@
+{
+  "appId": "6817547191",
+  "versionId": "919e7d31-b8d9-4279-9bab-e0f2db5ad502",
+  "buildNumber": "42",
+  "appleBuildId": "dfd6c79d-1b5f-4d92-a5c4-0e5fcecc085d",
+  "exactBuildDeviceQAConfirmed": false,
+  "publicReleaseAuthorisedByGate": false,
+  "reviewRequestedByOwner": true,
+  "releaseType": "MANUAL",
+  "checkedAt": "2026-12-16T04:20:51.789Z",
+  "reviewSubmissionId": "a60e148f-0ccf-4525-8f9a-36532d1887b5",
+  "reviewItemAdded": true,
+  "reviewState": "WAITING_FOR_REVIEW",
+  "versionState": "WAITING_FOR_REVIEW",
+  "submittedForReview": true,
+  "validationErrors": []
+}

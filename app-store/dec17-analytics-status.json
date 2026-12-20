@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-17T22:55:07.257579+00:00",
+  "appId": "6817547191",
+  "source": "Authenticated App Store Connect Analytics Overview",
+  "latestSelectableDate": "2026-12-16",
+  "firstTimeDownloads": "Not Enough Data",
+  "redownloads": "Not Enough Data",
+  "todayAppStoreUsers": null,
+  "interpretation": "No verified launch-day App Store count available; missing data is not zero and must not be replaced with TestFlight testers."
+}

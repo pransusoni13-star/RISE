@@ -1,0 +1,7 @@
+1. JavaScript: console.log, opening parenthesis, 2 plus 3, closing parenthesis, semicolon. Pause and predict the output. The next card reveals the answer.
+
+2. The output is 5. JavaScript adds 2 and 3, then console.log displays that result.
+
+3. Now try console.log with 2 times 3. Predict the result, then run it in a JavaScript console. The multiplication symbol is an asterisk.
+
+4. Rize: choose your goal, try one guided mission and check what you learnt. Free iPhone TestFlight beta; an app account is required. Install link in the caption.

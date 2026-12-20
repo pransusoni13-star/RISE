@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-17T21:48:08.670926+00:00",
+  "account": "rize.app0",
+  "pushCategoriesOff": 46,
+  "pushReloadVerified": true,
+  "optionalEmailCategoriesOff": 6,
+  "emailReloadVerified": true,
+  "temporaryPauseOnly": false,
+  "hideLikeShareCountsOnOtherAccounts": true,
+  "ownLiveReelLikeCountHiddenVerified": true,
+  "futureReelHideLikeViewCounts": true,
+  "separateOwnShareCountSwitch": "not exposed by publisher",
+  "likesAndSharesFunctionallyDisabled": false,
+  "authenticationAndSecuritySettingsChanged": false
+}
