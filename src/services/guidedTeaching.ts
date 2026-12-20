@@ -6,6 +6,15 @@ import type { CycleQuestion } from "./cycleQuiz";
 type Example = [example: string, question: string, correct: string, wrong: string, other: string, explanation: string, practice: string];
 // Original worked examples. They illustrate a strategy, never report a user's result.
 const examples: Record<string, Example[]> = {
+  "Slow enough to notice": [
+    ["Tap once per count. If the third tap comes late, the space between two and three gets longer.", "Beat two comes early. Which gap gets shorter?", "One to two", "Two to three", "Three to four", "The second tap arrives closer to the first. Count slowly to leave space for it.", "Try it with your hand or a single note."],
+    ["Tap on one and two. Keep counting through a silent three, then tap on four.", "How many taps will you hear in four counts?", "Three", "Four", "Two", "There are three taps and one rest. The silent beat still takes time.", "Say the number of the silent beat."],
+    ["The first tap stands out because it sounds louder. All four taps are still evenly spaced.", "How could you accent the second beat?", "Tap two a little louder", "Tap two earlier", "Skip the first tap", "A louder second tap changes the emphasis while keeping the time between beats steady.", "Count at the same pace through the accent."],
+    ["The louder tap moves from beat one to beat three. The other three taps stay quiet.", "What should stay the same for a fair comparison?", "The pace", "The position of the accent", "The volume of every tap", "Moving only the accent lets you hear how the pattern changes.", "Count through both patterns without speeding up."],
+    ["Tap on one, two and three. Keep four silent, then repeat. The next tap comes on one.", "How long is the gap from the last tap to the next?", "Two beats", "One beat", "Four beats", "From three to four is one beat. From four to the next one is another.", "Keep the last count as long as the others."],
+    ["The last tap keeps coming early. Practising counts three and four together puts that gap in focus.", "Which pair would help if beat two came late?", "One and two", "Three and four", "Four and one", "The gap leading into the late tap is the place to start.", "Try a pair slowly before the full phrase."],
+    ["On the first try, beat three came late. At the same pace today, the gaps sound more even.", "What would make the two tries harder to compare?", "Changing the pace and the pattern together", "Repeating the same four counts", "Keeping a note of each attempt", "If two things change at once, it is harder to tell what helped.", "Use one specific observation to plan your next try."],
+  ],
   "Make the result testable": [
     ["A total uses price × quantity. Price 4 and quantity 3 produce 12.", "What should price 4 and quantity 2 return?", "8", "6", "12", "Multiply the two inputs: 4 × 2 = 8. The example's answer changes when quantity changes.", "Write the input and expected output for one small part of your project."],
     ["A counter starts at 0. Each press adds 1. One press shows 1.", "What should two presses show?", "2", "1", "0", "Each press adds one to the current count: 0 → 1 → 2.", "Choose an action in your project. Predict the result after using it twice, then test it."],
@@ -36,7 +45,8 @@ const examples: Record<string, Example[]> = {
 };
 
 export function teachingLesson(lesson: MissionLesson, day: number, seed: string) {
-  const index = Number.isInteger(day) && day >= 1 && day <= 7 ? day - 1 : 0;
+  const lessonDay = lesson.sequenceDay ?? day;
+  const index = Number.isInteger(lessonDay) && lessonDay >= 1 && lessonDay <= 7 ? lessonDay - 1 : 0;
   const row = Object.hasOwn(examples, lesson.title) ? examples[lesson.title][index] : undefined;
   const checks = lessonChecks(lesson.title, seed);
   const fallback = checks[index % checks.length];

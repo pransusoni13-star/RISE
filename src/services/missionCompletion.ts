@@ -6,7 +6,7 @@ import { addSkillXP, addXP, progressRepository } from "./progressEngine";
 import { createSerializedMutationQueue } from "./serializedMutations";
 import { getAvailableMissionDay } from "./dayUnlock";
 import { reflectionQuality, reviewProof, isProofUriReused, type ProofAssetDetails } from "./proofValidation";
-import { missionQuizParams, missionLessonQuiz } from "./missionLesson";
+import { dailyMissionQuiz } from "./missionLesson";
 import { measurementInput, practiceContextKey } from "./practiceResults";
 
 const completeInOrder = createSerializedMutationQueue();
@@ -167,8 +167,7 @@ export async function submitDailyMissionQuiz(missionId: string, answers: number[
     if (!mission || mission.dailyFlowVersion !== 1) throw new Error("Open today's mission quiz from your saved evidence.");
     const record = await missionRepository.get(missionId);
     if (!record.proof?.review?.passed || !["photo", "video"].includes(record.proof.type) || !record.proof.uri || !reflectionQuality(record.reflection || "").passed) throw new Error("Save the summary and media evidence before taking this quiz.");
-    const params = missionQuizParams(mission);
-    const questions = missionLessonQuiz(params.goal, params.focusSkill, params.lessonSeed, params.lessonTopic, mission.day);
+    const questions = dailyMissionQuiz(mission);
     if (!Array.isArray(answers) || answers.length !== questions.length || !answers.every((a, i) => Number.isInteger(a) && a >= 0 && a < questions[i].options.length)) throw new Error("Answer each question before saving.");
     const score = questions.filter((q, i) => q.answer === answers[i]).length;
     const passed = score >= Math.ceil(questions.length * 0.8);

@@ -30,4 +30,18 @@ test('older two-step missions retain their original preview and optional evidenc
   const mission = createSevenDayPlan({selectedGoals:['music'],customGoal:'Music',focusSkills:['Technique'],weeklySkill:'Technique',skillStartDate:'2026-12-15T12:00:00Z'})[0];
   assert.match(mission.proof, /optional/);
   assert.ok(missionPreview(mission));
+  assert.equal(mission.rhythmDay, undefined);
+  assert.equal(mission.steps.length, 2);
+});
+
+test('every guided music preview starts a distinct exercise with no instrument or web requirement', () => {
+  for (const lastBlocker of ['time', 'tools', undefined]) {
+    const plan = createSevenDayPlan({...quickProfile('music'), lastBlocker});
+    assert.equal(new Set(plan.map(missionPreview)).size, 7);
+    assert.ok(plan.every(m => m.duration === 5 && m.steps.length === 4));
+    assert.ok(plan.every(m => m.steps[1] === missionPreview(m) && missionPreview(m).length <= 90));
+    assert.ok(plan.every(m => !/linked guide|missing tool/.test(m.steps.join(' '))));
+    assert.match(plan[1].steps[1], /rest on three/);
+    assert.match(plan[6].steps[2], /first note/);
+  }
 });

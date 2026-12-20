@@ -256,13 +256,13 @@ export default function TodayTabScreen() {
         style={[styles.heading, { color: theme.text }]}
       >
         {todayComplete
-          ? "Today, completed."
+          ? "Mission complete"
           : "Today’s mission"}
       </Text>
       <RiseCard style={styles.missionCard}>
         <View style={styles.cardTop}>
           <View style={{ flex: 1, minWidth: 0 }}><RiseEyebrow>
-            {`DAY ${todayMission.day} · ${todayMission.focusSkill}`}
+            {`DAY ${todayMission.day} · ${todayMission.rhythmDay ? "Rhythm" : todayMission.focusSkill}`}
           </RiseEyebrow></View>
           <View
             style={[styles.timePill, { backgroundColor: theme.surfaceStrong }]}
@@ -272,17 +272,16 @@ export default function TodayTabScreen() {
             </Text>
           </View>
         </View>
-        <MissionVisualHeader title={formatCanadianCopy(todayMission.title)} context={`${todayMission.goal} ${todayMission.focusSkill}`} seed={todayMission.id} completed={todayComplete} photoUri={todayComplete && todayRecord?.proof?.type === "photo" ? todayRecord.proof.uri : undefined} />
+        <MissionVisualHeader title={formatCanadianCopy(todayMission.title)} context={todayMission.rhythmDay ? "music" : `${todayMission.goal} ${todayMission.focusSkill}`} seed={todayMission.id} completed={todayComplete} photoUri={todayComplete && todayRecord?.proof?.type === "photo" ? todayRecord.proof.uri : undefined} />
         <Text
           style={[styles.missionSummary, { color: theme.muted }]}
-          numberOfLines={3}
+          numberOfLines={todayComplete ? 3 : undefined}
         >
           {todayComplete
             ? todayRecord?.proof?.description ||
               "Your task is saved on this device."
             : formatCanadianCopy(missionSummary)}
         </Text>
-        <MissionReceipt mission={todayMission} record={todayRecord} />
         <View style={styles.primaryAction}>
           <RiseButton
             label={
@@ -304,6 +303,7 @@ export default function TodayTabScreen() {
             }
           />
         </View>
+        <MissionReceipt mission={todayMission} record={todayRecord} />
         {renewError ? (
           <Text
             accessibilityRole="alert"
@@ -312,17 +312,14 @@ export default function TodayTabScreen() {
             {renewError}
           </Text>
         ) : null}
-        <Text style={[styles.progressNote, { color: theme.muted }]}>
-          {cycleComplete
-            ? canRenew
-              ? "Same goal. One fresh step at a time."
-              : "Your next week opens tomorrow. No setup needed."
-            : todayComplete
-              ? "Saved. Your next mission opens tomorrow."
-              : hasStarted
-                ? "Your last step is saved. Start from there."
-                : todayMission.dailyFlowVersion === 1 ? "Four steps · summary & media · daily quiz" : "Learn first, or start with step one."}
-        </Text>
+        {todayComplete || cycleComplete || todayMission.dailyFlowVersion !== 1 ? (
+          <Text style={[styles.progressNote, { color: theme.muted }]}>
+            {cycleComplete
+              ? canRenew ? "Keep your goal and start a new week." : "Your next week opens tomorrow."
+              : todayComplete ? "Your next mission opens tomorrow."
+              : hasStarted ? "Your last step is saved." : "Learn first, or start with step one."}
+          </Text>
+        ) : null}
         {cycleComplete ? (
           <View style={styles.primaryAction}>
             <RiseButton
@@ -341,7 +338,7 @@ export default function TodayTabScreen() {
             <Text style={{ color: theme.text }}>{todayRecord?.feedback?.useful === value ? "✓ " : ""}{value ? "Yes, useful" : "Needs a change"}</Text>
           </Pressable>)}
         </View>
-        <Text style={{ color: theme.muted, fontSize: 12, lineHeight: 18, marginTop: 6 }}>Optional. This helps shape your next practice cycle; it awards no extra XP.</Text>
+        <Text style={{ color: theme.muted, fontSize: 12, lineHeight: 18, marginTop: 6 }}>Your answer helps shape your next week.</Text>
       </View> : null}
       {profile.dailyFlowVersion !== 1 ? <View style={{ marginTop: 12 }}>
         <RiseButton variant="secondary" label="Use four-step missions" disabled={renewing || (hasStarted && !todayComplete)} onPress={() => Alert.alert("Start guided practice?", "Your completed work stays in Progress. This starts a fresh four-step cycle for the same goal, with a summary, photo or video, and a daily quiz.", [
@@ -359,13 +356,6 @@ export default function TodayTabScreen() {
         ])} />
         {hasStarted && !todayComplete ? <Text style={[styles.cycleHelp, { color: theme.muted }]}>Finish your saved task first, then switch without losing its work.</Text> : null}
       </View> : null}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
-        {[["/(tabs)/learn", "Guide & quiz"], ["/tour", "How to use RISE"]].map(([route, label]) => (
-          <Pressable key={route} accessibilityRole="button" onPress={() => router.push(route as never)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12, borderWidth: 1, borderColor: theme.controlBorder, borderRadius: 12 }}>
-            <Text style={{ color: theme.accent, fontSize: 14 }}>{label}</Text>
-          </Pressable>
-        ))}
-      </View>
       <View style={styles.cycleHeader}>
         <Text style={[styles.cycleTitle, { color: theme.text }]}>
           {plan.length === 7 ? "Your week" : "Your practice cycle"}

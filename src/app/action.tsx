@@ -518,7 +518,7 @@ function TaskFlow({ mission }: { mission: PersonalizedMission }) {
           {formatCanadianCopy(ready ? mission.dailyFlowVersion === 1 ? "Show your work" : "Save your mission" : mission.title)}
         </Text>
         <Text style={[styles.taskName, { color: theme.muted }]}>
-          {formatCanadianCopy(mission.focusSkill)} · {mission.duration} min
+          {mission.rhythmDay ? "Rhythm" : formatCanadianCopy(mission.focusSkill)} · {mission.duration} min
         </Text>
         {!ready ? <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/learn" as never)} style={styles.textButton}><Text style={[styles.link, { color: theme.accent }]}>Read the lesson & see an example →</Text></Pressable> : null}
         {ready ? (

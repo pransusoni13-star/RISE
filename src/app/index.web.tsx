@@ -6,13 +6,14 @@ export default function WebHomeScreen() {
   return (
     <>
       <Head>
-        <title>Rize (formerly RISE) — Daily Skill Missions for iPhone</title>
+        <title>Rize: Daily Skill Missions for iPhone | App Store</title>
         <meta
           name="description"
-          content="Rize, formerly RISE, turns a skill goal into guided daily practice. Free iPhone beta with examples, missions and quizzes. TestFlight and a Rize account required. Ages 13+."
+          content="Get Rize (formerly RISE) on the App Store. Practise a skill in 5, 10 or 20 minutes with guided missions and quizzes. Free for iPhone. Account required."
         />
+        <meta name="apple-itunes-app" content="app-id=6817547191" />
         <meta property="og:title" content="Rize — Daily Skill Missions" />
-        <meta property="og:description" content="Choose a goal. Practise one task. Keep what you learnt. Free iPhone beta; TestFlight and a Rize account required." />
+        <meta property="og:description" content="Choose a skill and try a guided daily mission. Download Rize free on the App Store for iPhone. Account required." />
         <meta property="og:url" content="https://rise-daily-skill-missions.vercel.app/" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="en_CA" />

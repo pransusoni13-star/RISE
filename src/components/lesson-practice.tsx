@@ -14,6 +14,7 @@ import { RiseButton } from "./rise-ui";
 import { DraftStatus } from "./draft-status";
 import { TeachingExample } from "./teaching-example";
 import { TeachingChallenge } from "./teaching-challenge";
+import { RhythmPractice } from "./rhythm-practice";
 
 /** Content-keyed drafts preserve practice without changing required daily quiz identities. */
 export function LessonPractice({ lesson, finishLine, practiceFocus, missionId, day, onPractise, review, needsSupport, taskLabel }: { lesson: MissionLesson; finishLine: string; practiceFocus: ReturnType<typeof missionPracticeFocus>; missionId: string; day: number; needsSupport?: boolean; taskLabel?: string; onPractise: () => void; review?: { day: number; id: string; question: CycleQuestion; reflection?: string; photoUri?: string } }) {
@@ -29,12 +30,13 @@ export function LessonPractice({ lesson, finishLine, practiceFocus, missionId, d
   const stage = draft.value.stage;
   return <View style={[styles.lesson, { borderColor: theme.border }]}>
     <Text style={[styles.label, { color: theme.muted }]}>{["1 OF 3 · SEE AN EXAMPLE", "2 OF 3 · MAKE A PREDICTION", "3 OF 3 · YOUR TURN"][valid ? stage : 0]}</Text>
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}><Text accessibilityRole="header" style={[styles.title, { color: theme.text, flex: 1 }]}>{copy(lesson.title)}</Text>{fontScale <= 1.3 ? <PracticeArt kind={lesson.title === "Make the result testable" ? "code" : practiceArtwork(lesson.title)} size={72} /> : null}</View>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}><Text accessibilityRole="header" style={[styles.title, { color: theme.text, flex: 1 }]}>{copy(lesson.title)}</Text>{fontScale <= 1.3 ? <PracticeArt kind={picture?.steps?.[0]?.artwork ?? practiceArtwork(lesson.title)} size={72} /> : null}</View>
     {picture?.safety ? <Text style={[styles.safety, { color: theme.text, borderColor: theme.controlBorder }]}>{copy(picture.safety)}</Text> : null}
     {draft.loadError || !valid ? <Text style={[styles.body, { color: theme.text }]}>Your lesson position could not be opened. Your task and saved work are unchanged.</Text> : !draft.ready ? <Text style={[styles.body, { color: theme.muted }]}>Opening your lesson…</Text> : <>
       {stage === 0 ? <>
         <Text style={[styles.label, { color: theme.accent }]}>Worked example</Text>
-        <TeachingExample title={lesson.title} day={day} example={model.example} />
+        <TeachingExample title={lesson.title} day={lesson.sequenceDay ?? day} example={model.example} />
+        {lesson.title === "Slow enough to notice" && (lesson.sequenceDay === 1 || lesson.sequenceDay === 7) ? <RhythmPractice /> : null}
         <View style={styles.action}><RiseButton label="Make a prediction" onPress={() => { void draft.update({ stage: 1 }).catch(() => undefined); }} /></View>
       </> : stage === 1 ? <View style={styles.action}><TeachingChallenge value={draft.value} onChange={fields => { void draft.update(fields).catch(() => undefined); }} question={model.challenge} hints={model.hints} onPassed={() => { void draft.update({ stage: 2 }).catch(() => undefined); }} /></View> : <>
         <Text style={[styles.body, { color: theme.text }]}>{copy(practiceFocus.task)}</Text>
@@ -49,7 +51,7 @@ export function LessonPractice({ lesson, finishLine, practiceFocus, missionId, d
     </>}
     <DraftStatus status={draft.status} saved={draft.hadSaved} retry={draft.retry} />
     {draft.loadError || !valid ? <RiseButton variant="secondary" label={draft.loadError ? "Retry opening lesson" : "Reset example practice"} onPress={() => { if (draft.loadError) draft.retry(); else void draft.clear().catch(() => undefined); }} /> : null}
-    {stage !== 2 || !draft.ready || !valid ? <RiseButton variant="secondary" label="Go to my task" onPress={onPractise} /> : null}
+    {stage !== 2 || !draft.ready || !valid ? <RiseButton variant="secondary" label={taskLabel || "Go to my task"} onPress={onPractise} /> : null}
 
   </View>;
 }

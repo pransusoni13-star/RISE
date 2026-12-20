@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -17,10 +17,14 @@ export function TourSlides({ index, onIndex, onClose, busy = false, error = "", 
   const { theme } = useRiseAppearance();
   const [direction, setDirection] = useState(1);
   const step = TOUR_STEPS[index];
-  useEffect(() => { AccessibilityInfo.announceForAccessibility(`Tour step ${index + 1} of ${TOUR_STEPS.length}. ${step.title}`); }, [index, step.title]);
+  const scroll = useRef<ScrollView>(null);
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    AccessibilityInfo.announceForAccessibility(`Tour step ${index + 1} of ${TOUR_STEPS.length}. ${step.title}`);
+  }, [index, step.title]);
   const move = (value: number) => { setDirection(value > index ? 1 : -1); onIndex(value); };
   return <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: theme.background }}>
-    <ScrollView contentContainerStyle={{ width: "100%", maxWidth: 560, alignSelf: "center", padding: 18, gap: 16 }}>
+    <ScrollView ref={scroll} contentContainerStyle={{ width: "100%", maxWidth: 560, alignSelf: "center", padding: 18, gap: 16 }}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
         <Text style={{ color: theme.muted, fontSize: 14 }}>Quick tour · {index + 1} of {TOUR_STEPS.length}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={required ? "Skip the introduction and open Today" : "Close the tour and return to the previous screen"} disabled={busy} onPress={onClose} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 8 }}><Text style={{ color: theme.accent }}>{required ? "Skip" : "Close tour"}</Text></Pressable>
